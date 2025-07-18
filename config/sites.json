@@ -1,0 +1,19 @@
+{
+  "sites": [
+    {
+      "name": "Tampa",
+      "url": "http://localhost:3000",
+      "sections": ["Home", "News", "Sports"]
+    },
+    {
+      "name": "Florida Sports",
+      "url": "http://localhost:3001",
+      "sections": ["Florida Sports News"]
+    },
+    {
+      "name": "Mexican Sports",
+      "url": "http://localhost:3002",
+      "sections": ["Mexican Sports News"]
+    }
+  ]
+}
