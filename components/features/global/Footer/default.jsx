@@ -1,35 +1,75 @@
-import React from 'react';
-import ImgAdd3 from "../../../../resources/images/add3.png";
-import "./Footer.css"
+import "./Footer.css";
+import image9 from "../../../../resources/images/BM.svg";
+import footerImg from "../../../../resources/images/footer-img.svg";
 
-const Footer = () => (
-  <>
-    <div className="footer_top_area">
-      <div className="inner_footer_top"><img src={ImgAdd3} alt="" /></div>
-    </div>
-    <div className="footer_bottom_area">
-      <div className="footer_menu">
-        <ul id="f_menu">
-          <li><a href="#">world news</a></li>
-          <li><a href="#">sports</a></li>
-          <li><a href="#">tech</a></li>
-          <li><a href="#">business</a></li>
-          <li><a href="#">Movies</a></li>
-          <li><a href="#">entertainment</a></li>
-          <li><a href="#">culture</a></li>
-          <li><a href="#">Books</a></li>
-          <li><a href="#">classifieds</a></li>
-          <li><a href="#">blogs</a></li>
-        </ul>
+const Footer = () => {
+  return (
+    <div className="footer">
+      <div className="newsFooter">
+        <div className="heading">
+          <div className="logo">
+            <div className="logo1">
+              <div className="rectangleParent">
+                <div className="frameChild" />
+                <b className="beaconMedia">Beacon Media</b>
+                <img className="bmIcon" alt="" src={image9} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="footerlinkcolumnParent">
+          <div className="footerlinkcolumn">
+            <b className="aboutUs">SECTIONS</b>
+            <div className="ourStory">Opinions</div>
+            <div className="ourStory">Events</div>
+            <div className="ourStory">Submit an Event</div>
+            <div className="ourStory">Photo Galleries</div>
+            <div className="contact1">Public Notices</div>
+            <div className="ourStory">Obituaries</div>
+          </div>
+          <div className="footerlinkcolumn1">
+            <b className="aboutUs">CONTACT</b>
+            <div className="ourStory">Help Chat</div>
+            <div className="ourStory">Customer Service</div>
+            <div className="ourStory">Submit a News Tip</div>
+            <div className="ourStory">Contact</div>
+          </div>
+          <div className="footerlinkcolumn2">
+            <b className="aboutUs">PUBLICATIONS</b>
+            <div className="ourStory">St. Petersburg Beacon</div>
+            <div className="ourStory">Seminole & Beach Beacon</div>
+            <div className="ourStory">Belleair & Largo Bee</div>
+            <div className="ourStory">Dunedin & Clearwater Beacon</div>
+            <div className="ourStory">
+              North Pinellas - Tarpon Springs Beacon
+            </div>
+            <div className="ourStory">
+              Palm Harbor, Safety Harbor & Oldsmar Beacon
+            </div>
+          </div>
+          <div className="footerlinkcolumn3">
+            <div className="ourStory">Suncoast News</div>
+            <div className="ourStory">Hernando Today</div>
+            <div className="ourStory">Land O' Lakes Beacon</div>
+            <div className="ourStory">Wesley Chapel Beacon</div>
+            <div className="ourStory">
+              Carrollwood, Westchase & Citrus Park Beacon
+            </div>
+            <div className="ourStory">New Tampa & Temple Terrace Beacon</div>
+            <div className="ourStory">CENTRO Tampa</div>
+          </div>
+          <div className="footerlinkcolumn4">
+            <img className="" alt="" src={footerImg} />
+          </div>
+        </div>
+        <div className="allRightsReservedParent">
+          <div className="allRightsReserved">© 2025 All Rights Reserved</div>
+          <div className="allRightsReserved">Times Publishing Company</div>
+          <div className="allRightsReserved">Privacy Policy</div>
+        </div>
       </div>
-      <div className="copyright_text">
-        <p>Copyright &copy; 2045 The News Reporter Inc. All rights reserved |
-          Design by <a target="_blank" rel="nofollow" href="http://www.graphicsfuel.com/2045/10/wp-magazine-theme-template-psd/">Rafi MD</a>
-        </p>
-        <p>Trade marks and images used in the design are the copyright of their respective owners and are used for demo purposes only.</p>
-      </div>
     </div>
-  </>
-);
+  );
+};
 
 export default Footer;
