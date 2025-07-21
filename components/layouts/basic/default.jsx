@@ -9,6 +9,10 @@ const BasicLayout = (props) => {
     <div>
       <div>
         <header className="col-lg-12 header">{header}</header>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1"
+        ></meta>
         <div className="row">
           <div className="col-md-8 main">{main}</div>
           <div className="col-md-4 aside">{aside}</div>
