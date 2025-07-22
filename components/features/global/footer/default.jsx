@@ -1,4 +1,4 @@
-import "./Footer.css";
+import "./footer.css";
 import image9 from "../../../../resources/images/BM.svg";
 import footerImg from "../../../../resources/images/footer-img.svg";
 

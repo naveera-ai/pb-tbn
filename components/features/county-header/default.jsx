@@ -1,6 +1,8 @@
 import React from "react";
+import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import { ENVIRONMENT } from "fusion:environment";
-import "./Header.css"; // Optional: for custom CSS tweaks
+import "./header.css"; // Optional: for custom CSS tweaks
 import logoImg from "../../../../resources/images/logo.png";
 import TBNWeeklyLogo from "../../../../resources/images/tbnweekly_logo.png";
 import StpeteLogo from "../../../../resources/images/stpete_logo.png";
@@ -41,7 +43,17 @@ const getBgClass = () => {
   return "";
 };
 
-const Header = () => (
+const Header = () => {
+const { arcSite } = useFusionContext();
+  const navigationData = useContent({
+    source: 'navigation',
+    query: { arcSite },
+  });
+
+  if (!navigationData) return null;
+
+console.log("Story Query:", navigationData);
+
   <div className="body_wrapper" style={{ position: "relative", zIndex: 100 }}>
     <div className="center">
       {/* Header Row 1 */}
@@ -121,6 +133,6 @@ const Header = () => (
       </div>
     </div>
   </div>
-);
+}
 
 export default Header;
