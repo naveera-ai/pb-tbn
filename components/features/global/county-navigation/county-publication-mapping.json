@@ -1,0 +1,401 @@
+[
+    {
+        "county": "Pinellas",
+        "url": "/pinellas",
+        "publication": [
+            {
+                "order": 1,
+                "name": "St. Petersburg",
+                "url": "/pinellas/st-petersburg",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pinellas/st-petersburg/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pinellas/st-petersburg/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pinellas/st-petersburg/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 2,
+                "name": "Seminole & Beaches",
+                "url": "/pinellas/seminole-beaches",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pinellas/seminole-beaches/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pinellas/seminole-beaches/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pinellas/seminole-beaches/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 3,
+                "name": "Belleair & Largo Bee",
+                "url": "/pinellas/belleair-largo-bee",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pinellas/belleair-largo-bee/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pinellas/belleair-largo-bee/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pinellas/belleair-largo-bee/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 4,
+                "name": "Clearwater & Dunedin",
+                "url": "/pinellas/clearwater-dunedin",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pinellas/clearwater-dunedin/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pinellas/clearwater-dunedin/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pinellas/clearwater-dunedin/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 5,
+                "name": "Tarpon Springs & East Lake",
+                "url": "/pinellas/tarpon-springs-east-lake",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pinellas/tarpon-springs-east-lake/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pinellas/tarpon-springs-east-lake/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pinellas/tarpon-springs-east-lake/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 6,
+                "name": "Palm Harbor, Safety Harbor & Oldsmar",
+                "url": "/pinellas/palm-harbor-safety-harbor-oldsmar",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pinellas/palm-harbor-safety-harbor-oldsmar/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pinellas/palm-harbor-safety-harbor-oldsmar/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pinellas/palm-harbor-safety-harbor-oldsmar/sports",
+                        "html": "sports"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "county": "Pasco",
+        "url": "/pasco",
+        "publication": [
+            {
+                "order": 1,
+                "name": "Land O’ Lakes",
+                "url": "/pasco/land-o-lakes",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pasco/land-o-lakes/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pasco/land-o-lakes/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pasco/land-o-lakes/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 2,
+                "name": "Wesley Chapel",
+                "url": "/pasco/wesley-chapel",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pasco/wesley-chapel/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pasco/wesley-chapel/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pasco/wesley-chapel/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 3,
+                "name": "New Port Richey",
+                "url": "/pasco/new-port-richey",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pasco/new-port-richey/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pasco/new-port-richey/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pasco/new-port-richey/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 4,
+                "name": "Port Richey",
+                "url": "/pasco/port-richey",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/pasco/port-richey/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/pasco/port-richey/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/pasco/port-richey/sports",
+                        "html": "sports"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "county": "Hillsborough",
+        "url": "/hillsborough",
+        "publication": [
+            {
+                "order": 1,
+                "name": "Carrollwood, Westchase & Citrus Park",
+                "url": "/hillsborough/carrollwood-westchase-citrus-park",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/hillsborough/carrollwood-westchase-citrus-park/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/hillsborough/carrollwood-westchase-citrus-park/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/hillsborough/carrollwood-westchase-citrus-park/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 2,
+                "name": "New Tampa & Temple Terrace",
+                "url": "/hillsborough/new-tampa-temple-terrace",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/hillsborough/new-tampa-temple-terrace/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/hillsborough/new-tampa-temple-terrace/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/hillsborough/new-tampa-temple-terrace/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 3,
+                "name": "CENTRO Tampa",
+                "url": "/hillsborough/centro-tampa",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/hillsborough/centro-tampa/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/hillsborough/centro-tampa/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/hillsborough/centro-tampa/sports",
+                        "html": "sports"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "county": "Hernando",
+        "url": "/hernando",
+        "publication": [
+            {
+                "order": 1,
+                "name": "Spring Hill",
+                "url": "/hernando/spring-hill",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/hernando/spring-hill/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/hernando/spring-hill/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/hernando/spring-hill/sports",
+                        "html": "sports"
+                    }
+                ]
+            },
+            {
+                "order": 2,
+                "name": "Brooksville",
+                "url": "/hernando/brooksville",
+                "category": [
+                    {
+                        "order": 1,
+                        "name": "Home",
+                        "url": "/hernando/brooksville/home",
+                        "html": "home"
+                    },
+                    {
+                        "order": 2,
+                        "name": "News",
+                        "url": "/hernando/brooksville/news",
+                        "html": "news"
+                    },
+                    {
+                        "order": 3,
+                        "name": "Sports",
+                        "url": "/hernando/brooksville/sports",
+                        "html": "sports"
+                    }
+                ]
+            }
+        ]
+    }
+]

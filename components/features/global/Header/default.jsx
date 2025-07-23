@@ -1,18 +1,8 @@
 import React from "react";
 import { ENVIRONMENT } from "fusion:environment";
+import { useFusionContext } from "fusion:context";
 import "./Header.css"; // Optional: for custom CSS tweaks
-import logoImg from "../../../../resources/images/logo.png";
-import TBNWeeklyLogo from "../../../../resources/images/tbnweekly_logo.png";
-import StpeteLogo from "../../../../resources/images/stpete_logo.png";
-import FloridatrendLogo from "../../../../resources/images/floridatrend_logo.png";
-
-// Define logos for different sites
-
-const logos = {
-  tbnweekly: TBNWeeklyLogo,
-  suncoast: StpeteLogo,
-  default: logoImg,
-};
+import BMLogo from "../../../../resources/images/logo.png";
 
 // Function to generate correct path based on environment
 const generatePath = (path, query = "") => {
@@ -25,102 +15,31 @@ const generatePath = (path, query = "") => {
   }`;
 };
 
-// Function to get the appropriate site logo based on pathname
-const getSiteLogo = () => {
-  const pathname = window.location.pathname;
-  if (pathname.includes("tbnweekly")) return logos.tbnweekly;
-  if (pathname.includes("suncoast")) return logos.suncoast;
-  return logos.default;
-};
+const Header = () => {
+  const { customFields } = useFusionContext();
 
-// Function to determine background class based on pathname
-const getBgClass = () => {
-  const pathname = window.location.pathname;
-  if (pathname.includes("tbnweekly")) return "tbnweekly";
-  if (pathname.includes("suncoast")) return "suncoast";
-  return "";
-};
-
-const Header = () => (
-  <div className="body_wrapper" style={{ position: "relative", zIndex: 100 }}>
-    <div className="center">
-      {/* Header Row 1 */}
-      <div className="header_area header_row_1">
-        <div className="logo floatleft">
-          <a href={generatePath("/")}>
-            <img src={getSiteLogo()} alt="logo" />
-          </a>
-        </div>
-
-                  <div className={`top_menu main_menu center_menu ${getBgClass()}`}>
-          <ul>
-            <li>
-              <a href={generatePath("/live")}>Live</a>
-            </li>
-            <li>
-              <a href={generatePath("/")}>Home</a>
-            </li>
-            <li>
-              <a href={generatePath("/economy")}>Economy</a>
-            </li>
-            <li>
-              <a href={generatePath("/about")}>About</a>
-            </li>
-            <li>
-              <a href={generatePath("/subscribe")}>Subscribe</a>
-            </li>
-            <li>
-              <a href={generatePath("/login")}>Login</a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="social_plus_search floatright">
-          <div className="social">
-            <ul>
-              <li>
-                <a href="#" className="twitter"></a>
-              </li>
-              <li>
-                <a href="#" className="facebook"></a>
-              </li>
-              <li>
-                <a href="#" className="feed"></a>
-              </li>
+  const headerBg = customFields?.headerBgColor || "#1B62B7";
+  return (
+    <header className="beacon-header">
+      <div className="main-header" style={{ backgroundColor: headerBg }}>
+        <div className="header-container">
+          <div className="logo-section">
+            <a href={generatePath("/")} className="main-logo">
+              <img src={BMLogo} alt="test" />
+            </a>
+          </div>
+          <nav className="primary-navigation">
+            <ul className="nav-menu">
+              <li className="nav-item"><a href={generatePath("/about")}>About Us</a></li>
+              <li className="nav-item"><a href={generatePath("/contact")}>Contact Us</a></li>
+              <li className="nav-item"><a href={generatePath("/e-edition")}>e-Edition</a></li>
+              <li className="nav-item"><a href={generatePath("/delivery")}>Delivery</a></li>
             </ul>
-          </div>
-          <div className="search">
-            <form
-              action={generatePath("/search")}
-              method="post"
-              id="search_form"
-            >
-              <input type="text" placeholder="Search news" id="s" />
-              <input type="submit" id="searchform" value="search" />
-              <input type="hidden" value="post" name="post_type" />
-            </form>
-          </div>
+          </nav>
         </div>
       </div>
-
-      {/* Header Row 2: Subdomain menu */}
-      <div className="header_area header_row_2">
-        <div className={`subdomain_menu ${getBgClass()}`}>
-          <ul>
-            <li>
-              <a href={generatePath("/tbnweekly")}>TBN Weekly</a>
-            </li>
-            <li>
-              <a href={generatePath("/suncoast")}>Sun Coast</a>
-            </li>
-             <li>
-              <a href={generatePath("/setup-scroll")}>Big Story</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-);
+</header>
+  );
+};
 
 export default Header;
