@@ -2,7 +2,7 @@ import React from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
 import "./header.css"; // Optional: for custom CSS tweaks
-import BMLogo from "../../../../resources/images/logo.png";
+import BMLogo from "../../../../resources/images/BM.svg";
 import Menu from "../../../../resources/images/listMenu.svg";
 // Function to generate correct path based on environment
 const generatePath = (path, query = "") => {
@@ -26,12 +26,18 @@ const Header = () => {
         className="main-header"
         style={{ backgroundColor: headerBg, minHeight: "80px" }}
       >
-        <div className="header-container">
-          <div className="logo-section">
-            <a href={generatePath("/")} className="main-logo">
-              <img src={BMLogo} alt="test" />
-            </a>
+        <div className="header-container container">
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div className="logo-section">
+              <a href={generatePath("/")} className="main-logo">
+                <img src={BMLogo} alt="test" />
+              </a>
+            </div>
+            <h2 className="main-logo-header" style={{ margin: "0" }}>
+              BEACON MEDIA
+            </h2>
           </div>
+
           <nav className="primary-navigation">
             <ul className="nav-menu">
               <li className="nav-item">

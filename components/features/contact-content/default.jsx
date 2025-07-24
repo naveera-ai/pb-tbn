@@ -14,13 +14,12 @@ const About = () => {
             fontSize: 13,
             fontWeight: "500",
             wordWrap: "break-word",
+            marginBottom: "30px",
           }}
         >
           The Beacon
           <br />
-          9911 Seminole Blvd., Seminole, FL 33772
-          <br />
-          Phone: (727) 322-6900
+          9911 Seminole Blvd., Seminole, FL 33772 ...
         </div>
         <div
           style={{
@@ -28,6 +27,7 @@ const About = () => {
             fontSize: 13,
             fontWeight: "500",
             wordWrap: "break-word",
+            marginBottom: "30px",
           }}
         >
           <b>Advertising</b>
@@ -40,9 +40,10 @@ const About = () => {
             fontSize: 13,
             fontWeight: "500",
             wordWrap: "break-word",
+            marginBottom: "30px",
           }}
         >
-          <b>To Place a Display Ad</b>
+          <b>To Place a Display Ad </b>
           <br />
           dpleus@suncoastnews.com or (813) 448-9005
         </div>
@@ -52,6 +53,7 @@ const About = () => {
             fontSize: 13,
             fontWeight: "500",
             wordWrap: "break-word",
+            marginBottom: "30px",
           }}
         >
           <b>Editorial</b>

@@ -78,7 +78,7 @@ const CountyHeader = () => {
       className="secondary-navigation"
       style={{ backgroundColor: secondaryBg }}
     >
-      <div className="nav-container">
+      <div className="nav-container container">
         <div className="menu-container">
           <i className="fas fa-bars hamburger-icon"></i>
 

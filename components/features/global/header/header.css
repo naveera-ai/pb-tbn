@@ -118,7 +118,7 @@
 /* Main Header */
 .main-header {
   display: flex;
-  padding: 15px 160px;
+  /* padding: 15px 160px; */
   background-color: #1b62b7;
   color: white;
   align-items: center;
@@ -128,13 +128,14 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 100px;
 }
 
 /*logo section */
 .logo-section {
   flex: 0 0 auto;
-  margin-right: 40px; /* Space between logo and nav */
+  background: white;
+  padding: 5px;
+  border-radius: 5px;
 }
 
 .main-logo img {
@@ -157,11 +158,10 @@
 .primary-navigation .nav-menu {
   display: flex;
   gap: 40px;
+  margin-left: 30px;
   list-style: none;
-  margin: 0;
   padding: 0;
   position: relative;
-  left: -80px;
 }
 
 .hamburger-menu {
@@ -245,18 +245,21 @@
 /* Responsive */
 @media (max-width: 1024px) {
   .main-header {
-    padding: 16px 80px;
+    /* padding: 16px 80px; */
   }
 
   .primary-navigation .nav-menu {
     gap: 25px;
-    left: -40px;
+    margin-left: 30px;
   }
   .nav-item a {
     font-size: 16px;
   }
-  .header-container {
-    gap: 60px;
+  .logo-section img {
+    height: 30px;
+  }
+  .main-logo-header {
+    font-size: 20px;
   }
 }
 
@@ -264,8 +267,16 @@
   .country-header {
     display: block;
   }
+  .logo-section img {
+    height: 25px;
+  }
+
+  .header-container::before,
+  .header-container::after {
+    display: none;
+  }
   .main-header {
-    padding: 12px 20px;
+    /* padding: 12px 20px; */
   }
   .hamburger-menu {
     display: block;
@@ -278,7 +289,7 @@
     display: none;
   }
   .header-container {
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
   }
   .mobile-menu .nav-item {
@@ -293,6 +304,5 @@
 
   .logo-section {
     margin-right: 0;
-    margin-bottom: 10px;
   }
 }

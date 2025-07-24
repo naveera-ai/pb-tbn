@@ -3,9 +3,10 @@
 }
 .contact-us {
   /* padding: 0 40px 0 var(--footer-padding-left-right); */
-  padding: 0 40px;
+  padding: 0 px;
   margin-top: 40px;
 }
+
 .latest-news {
   flex: 1;
   position: relative;
@@ -154,7 +155,7 @@ form input[type="text"],
 
 @media screen and (max-width: 768px) {
   .contact-us {
-    padding: 0 0px;
+    padding: 0 16px;
   }
   :root {
     --footer-padding-left-right: 20px;

@@ -7,7 +7,7 @@
 .about-us {
   /* padding: 0 40px 0 var(--footer-padding-left-right); */
   margin-top: 40px;
-  padding: 0 40px;
+  padding: 0px;
 }
 .latest-news {
   flex: 1;
