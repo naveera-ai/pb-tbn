@@ -61,7 +61,7 @@ const Delivery = () => {
                   className="text-area"
                 ></textarea>
                 <p className="additional-info-new">
-                  What action would you like to take?*
+                  What action would you like to take ? *
                 </p>
               </div>
               <div className="col-md-12">

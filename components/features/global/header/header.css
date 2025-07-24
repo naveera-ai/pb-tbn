@@ -128,6 +128,7 @@
   display: flex;
   width: 100%;
   align-items: center;
+  gap: 100px;
 }
 
 /*logo section */
@@ -151,7 +152,6 @@
 .primary-navigation {
   flex: 1; /* Takes available space to push other elements */
   display: flex;
-  justify-content: center; /* Center the nav items */
 }
 
 .primary-navigation .nav-menu {
@@ -174,7 +174,7 @@
 }
 
 .nav-item a {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: #fff;
   text-transform: capitalize;
@@ -251,6 +251,12 @@
   .primary-navigation .nav-menu {
     gap: 25px;
     left: -40px;
+  }
+  .nav-item a {
+    font-size: 16px;
+  }
+  .header-container {
+    gap: 60px;
   }
 }
 

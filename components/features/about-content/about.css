@@ -1,9 +1,13 @@
 :root {
   --footer-padding-left-right: 160px;
 }
+.common-header {
+  padding: 0 !important;
+}
 .about-us {
-  padding: 0 40px 0 var(--footer-padding-left-right);
+  /* padding: 0 40px 0 var(--footer-padding-left-right); */
   margin-top: 40px;
+  padding: 0 40px;
 }
 .latest-news {
   flex: 1;
@@ -30,7 +34,7 @@
 }
 
 .the-tampa-beacon {
-  margin: 0;
+  margin-bottom: 40px;
 }
 .details {
   overflow: hidden;
@@ -57,5 +61,8 @@
 @media screen and (max-width: 768px) {
   :root {
     --footer-padding-left-right: 20px;
+  }
+  .about-us {
+    padding: 0 20px;
   }
 }

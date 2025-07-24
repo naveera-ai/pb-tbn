@@ -2,7 +2,8 @@
   --footer-padding-left-right: 160px 40px;
 }
 .contact-us {
-  padding: 0 40px 0 var(--footer-padding-left-right);
+  /* padding: 0 40px 0 var(--footer-padding-left-right); */
+  padding: 0 40px;
   margin-top: 40px;
 }
 .latest-news {
