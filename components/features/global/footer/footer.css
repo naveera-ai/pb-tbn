@@ -223,7 +223,7 @@
 }
 
 .footerlinkcolumn4 {
-  align-self: center;
+  margin-top: 45px;
 }
 
 @media screen and (max-width: 1440px) {
@@ -263,6 +263,11 @@
   .footerlinkcolumn2,
   .footerlinkcolumn3 {
     gap: 15px;
+  }
+
+  .footerlinkcolumn3,
+  .footerlinkcolumn4 {
+    margin-top: 0;
   }
 
   .footerlinkcolumn1 {

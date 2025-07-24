@@ -8,14 +8,14 @@ Version: 1.0
 License: GPL
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
-
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
 * {
   margin: 0;
   padding: 0;
-  font-family: sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 body {
-  font-family: sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 12px;
   line-height: 13px;
   line-height: normal;
@@ -142,7 +142,7 @@ div {
   border-right: none;
 }
 .top_menu ul li a {
-  font-family: sans-serif;
+  font-family: "Open Sans", sans-serif;
   color: #cf0000;
   display: block;
   font-size: 14px;
@@ -519,4 +519,401 @@ div {
 .copyright_text {
   line-height: 17px;
   text-align: center;
+}
+
+/* Home Main Page Styles */
+.home-page {
+  display: flex;
+  gap: 30px;
+}
+.home-content-right-side {
+  width: 70%;
+}
+.home-content-left-side {
+  width: 30%;
+}
+
+/* Banner Component Styles */
+.banner-news h1,
+p {
+  margin: 0;
+  padding: 0;
+}
+.banner-news h1 {
+  font-size: 52px;
+  line-height: 70px;
+}
+.banner-image {
+  width: 100%;
+}
+.banner-news-details {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  color: #787878;
+}
+/* Most Popular Component */
+.most-popular-news {
+  margin-top: 20px;
+}
+.most-popular-news-item {
+  display: flex;
+  gap: 20px;
+  margin: 15px 0;
+  align-items: center;
+  font-size: 17px;
+  border-top: 1px solid grey;
+}
+.most-popular-news-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.most-popular-news-item h1 {
+  margin: 12px 0;
+  font-size: 50px;
+}
+.most-popular-news-item p {
+  line-height: 25px;
+  font-size: 17px;
+}
+/* Subnews Styles */
+.sub-news {
+  display: flex;
+  gap: 20px;
+  margin-top: 40px;
+}
+.sub-news img {
+  width: 100%;
+}
+.banner-sub-news {
+  width: 33.3%;
+}
+.sub-news p {
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Articles Design */
+
+.region-section {
+  margin-bottom: 2rem;
+}
+
+.region-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+}
+.region-header a {
+  text-decoration: none;
+  color: #787878;
+}
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 10px 0;
+}
+.article-item .meta {
+  color: gray;
+  line-height: 35px;
+}
+
+.article-item .title {
+  line-height: 23px;
+  margin-bottom: 0.25rem;
+}
+
+/* Blogs styles */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.section-header a {
+  font-size: 0.95rem;
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.section-header a:hover {
+  text-decoration: underline;
+}
+
+.section-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 10px 0;
+}
+
+.featured-article {
+  background-color: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.featured-article img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.featured-article h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.featured-article p {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+
+.featured-article .meta {
+  color: #777;
+}
+
+.side-articles {
+  list-style: none;
+  padding: 16px 0;
+  margin: 0;
+}
+
+.side-articles li {
+  margin-bottom: 1rem;
+}
+
+.side-articles .title {
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.side-articles .meta {
+  color: #888;
+  line-height: 35px;
+}
+
+/* Opinion Section */
+.opinions-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #787878;
+}
+.opinion-title {
+  margin: 13px 0;
+}
+.see-all {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #787878;
+}
+.opinions-cards,
+.opinion-card {
+  display: flex;
+  gap: 10px;
+}
+.opinion-description {
+  line-height: 22px;
+  color: #313131;
+
+  font-size: 16px;
+}
+.opinion-meta span {
+  font-size: 16px;
+}
+.opinion-content {
+  font-size: 18px;
+}
+/* Multimedia styles */
+.multi-media-items-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.multimedia-img {
+  border-radius: 10px;
+}
+.multi-media-items {
+  position: relative;
+}
+.multi-media-items img {
+  width: 100%;
+}
+.count-list {
+  display: flex;
+  gap: 10px;
+  padding: 5px 10px;
+  background: white;
+  border-radius: 10px;
+  align-items: center;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+}
+
+/* Around the Web Styles */
+.around-web-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+/* responsive styles */
+@media only screen and (max-width: 1440px) {
+  .banner-news h1 {
+    font-size: 45px;
+    line-height: 55px;
+  }
+  .around-web-wrapper {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+@media only screen and (max-width: 1200px) {
+  .banner-news h1 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .sub-news,
+  .opinions-cards {
+    flex-direction: column;
+  }
+  .section-content {
+    grid-template-columns: 1fr;
+  }
+  .home-content-right-side {
+    width: 50%;
+    margin: 10px 0;
+  }
+  .home-content-left-side {
+    width: 50%;
+  }
+  .banner-news h1 {
+    font-size: 25px;
+    line-height: 35px;
+  }
+  .banner-news-details p {
+    font-size: 15px;
+  }
+  .banner-sub-news {
+    width: 100%;
+  }
+  .around-web-wrapper {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .banner-sub-news h4 {
+    margin: 10px 0;
+    font-size: 20px;
+  }
+  .article-grid .article-item .title {
+    line-height: 23px;
+  }
+  .most-popular-news-item img {
+    height: 70px;
+    width: 70px;
+  }
+  .most-popular-news-item p {
+    line-height: 20px;
+    font-size: 16px;
+  }
+  .most-popular-news-item h1 {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-news h1 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+  .section-content {
+    gap: 1rem;
+  }
+  .around-web-wrapper {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .home-page,
+  .sub-news,
+  .opinion-card,
+  .opinions-cards {
+    flex-direction: column;
+    gap: 0;
+  }
+  .opinions-cards {
+    gap: 20px;
+  }
+  .opinion-content h4 {
+    font-size: 22px;
+  }
+  .home-content-right-side,
+  .banner-sub-news {
+    width: 100%;
+    margin: 10px 0;
+  }
+  .home-content-left-side {
+    width: 100%;
+  }
+  .banner-news h1 {
+    font-size: 21px;
+    line-height: 32px;
+  }
+  .banner-news p {
+    font-size: 12px;
+  }
+
+  .article-item .meta {
+    font-size: 15px;
+  }
+  .most-popular-news-item p {
+    line-height: 20px;
+    font-size: 15px;
+  }
+
+  .section-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .side-articles li {
+    margin-bottom: 0;
+  }
+  .most-popular-news-item {
+    gap: 10px;
+    margin: 0 0 10px 0;
+  }
+  .multi-media-items {
+    width: 100%;
+  }
+  .multi-media-items img {
+    width: 100%;
+  }
+  .around-web-wrapper {
+    grid-template-columns: 1fr;
+  }
 }

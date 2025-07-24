@@ -1,0 +1,78 @@
+{
+  "selectedCounty": {
+    "type": "text",
+    "display_name": "County Slug",
+    "description": "Enter the county slug (e.g. pinellas, pasco, hillsborough, hernando)"
+  },
+  "zones_pinellas": {
+    "type": "list",
+    "display_name": "Zones for Pinellas County",
+    "conditional": {
+      "field": "selectedCounty",
+      "value": "pinellas"
+    },
+    "schema": {
+      "name": { "type": "text", "display_name": "Zone Name" },
+      "slug": { "type": "text", "display_name": "Zone Slug" }
+    },
+    "default": [
+      { "name": "St. Petersburg", "slug": "st-petersburg" },
+      { "name": "Seminole & Beaches", "slug": "seminole-beaches" },
+      { "name": "Belleair & Largo Bee", "slug": "belleair-largo-bee" },
+      { "name": "Clearwater & Dunedin", "slug": "clearwater-dunedin" },
+      { "name": "Tarpon Springs & East Lake", "slug": "tarpon-east-lake" },
+      { "name": "Palm Harbor, Safety Harbor & Oldsmar", "slug": "palm-safety-oldsmar" }
+    ]
+  },
+  "zones_pasco": {
+    "type": "list",
+    "display_name": "Zones for Pasco County",
+    "conditional": {
+      "field": "selectedCounty",
+      "value": "pasco"
+    },
+    "schema": {
+      "name": { "type": "text", "display_name": "Zone Name" },
+      "slug": { "type": "text", "display_name": "Zone Slug" }
+    },
+    "default": [
+      { "name": "Land O’ Lakes", "slug": "land-o-lakes" },
+      { "name": "Wesley Chapel", "slug": "wesley-chapel" },
+      { "name": "New Port Richey", "slug": "new-port-richey" },
+      { "name": "Port Richey", "slug": "port-richey" }
+    ]
+  },
+  "zones_hillsborough": {
+    "type": "list",
+    "display_name": "Zones for Hillsborough County",
+    "conditional": {
+      "field": "selectedCounty",
+      "value": "hillsborough"
+    },
+    "schema": {
+      "name": { "type": "text", "display_name": "Zone Name" },
+      "slug": { "type": "text", "display_name": "Zone Slug" }
+    },
+    "default": [
+      { "name": "Carrollwood, Westchase & Citrus Park", "slug": "carrollwood-westchase" },
+      { "name": "New Tampa & Temple Terrace", "slug": "new-tampa-temple" },
+      { "name": "CENTRO Tampa", "slug": "centro-tampa" }
+    ]
+  },
+  "zones_hernando": {
+    "type": "list",
+    "display_name": "Zones for Hernando County",
+    "conditional": {
+      "field": "selectedCounty",
+      "value": "hernando"
+    },
+    "schema": {
+      "name": { "type": "text", "display_name": "Zone Name" },
+      "slug": { "type": "text", "display_name": "Zone Slug" }
+    },
+    "default": [
+      { "name": "Spring Hill", "slug": "spring-hill" },
+      { "name": "Brooksville", "slug": "brooksville" }
+    ]
+  }
+}
