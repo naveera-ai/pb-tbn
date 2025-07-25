@@ -133,7 +133,7 @@
 /*logo section */
 .beacon-header .btn-logo-section {
   flex: 0 0 auto;
-  padding: 5px;
+  padding: 0px;
   border-radius: 5px;
 }
 

@@ -1,5 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
+import "./default.scss";
 
 const AboutLayout = (props) => {
   const [top, main, rail, bottom] = props.children;
@@ -19,7 +20,7 @@ const AboutLayout = (props) => {
           </div>
         </div>
 
-        <footer className="col-lg-12 ">{bottom}</footer>
+        <footer className="col-lg-12 beacon-footer-bg ">{bottom}</footer>
       </div>
     </div>
   );
