@@ -33,12 +33,12 @@ const data = [
 
 export default function LatestNews() {
   return (
-    <div className="most-popular-news">
+    <div className="beacon-most-popular-news">
       <h2>
         <b>Latest News</b>{" "}
       </h2>
       {data.map((item, index) => (
-        <div key={index} className="most-popular-news-item">
+        <div key={index} className="btn-most-popular-news-item">
           <h1>{item.id}</h1>
           <p>{item.title}</p>
         </div>

@@ -2,7 +2,7 @@
   --footer-padding-left-right: 160px;
 }
 
-.frameChild {
+.btn-news-footer .heading .frameChild {
   width: 46px;
   position: relative;
   border-radius: 6px;
@@ -11,14 +11,14 @@
   z-index: 0;
 }
 
-.beaconMedia {
+.btn-news-footer .heading .beaconMedia {
   position: relative;
   text-transform: uppercase;
   z-index: 1;
   white-space: nowrap;
 }
 
-.bmIcon {
+.btn-news-footer .heading .bmIcon {
   width: 33px;
   position: absolute;
   margin: 0 !important;
@@ -28,7 +28,7 @@
   z-index: 2;
 }
 
-.rectangleParent {
+.btn-news-footer .heading .rectangleParent {
   width: 248px;
   display: flex;
   flex-direction: row;
@@ -38,7 +38,7 @@
   gap: 16px;
 }
 
-.logo1 {
+.btn-news-footer .heading .logo1 {
   align-self: stretch;
   display: flex;
   flex-direction: row;
@@ -46,7 +46,7 @@
   justify-content: flex-start;
 }
 
-.logo {
+.btn-news-footer .heading .logo {
   width: 268px;
   display: flex;
   flex-direction: column;
@@ -56,7 +56,7 @@
   box-sizing: border-box;
 }
 
-.heading {
+.btn-news-footer .heading {
   align-self: stretch;
   border-bottom: 1.5px solid #adadad;
   display: flex;
@@ -66,7 +66,7 @@
   padding: 24px var(--footer-padding-left-right);
 }
 
-.newsFooter {
+.beacon-footer .newsFooter {
   align-self: stretch;
   background-color: #fffbfa;
   overflow: hidden;
@@ -77,14 +77,20 @@
   font-family: "Product Sans";
 }
 
-.aboutUs {
+.footerlinkcolumn .aboutUs,
+.footerlinkcolumn1 .aboutUs,
+.footerlinkcolumn2 .aboutUs,
+.footerlinkcolumn3 .aboutUs {
   align-self: stretch;
   position: relative;
   font-size: 16px;
   color: #000;
 }
 
-.ourStory {
+.footerlinkcolumn .ourStory,
+.footerlinkcolumn1 .ourStory,
+.footerlinkcolumn2 .ourStory,
+.footerlinkcolumn3 .ourStory {
   align-self: stretch;
   position: relative;
   line-height: 24px;
@@ -182,7 +188,7 @@
   z-index: 4;
 }
 
-.footerlinkcolumnParent {
+.btn-news-footer .footerlinkcolumnParent {
   align-self: stretch;
   background-color: #fffbfa;
   display: flex;
@@ -200,7 +206,7 @@
   position: relative;
 }
 
-.allRightsReservedParent {
+.btn-news-footer .allRightsReservedParent {
   background-color: #fffbfa;
   display: flex;
   justify-content: space-between;
@@ -243,18 +249,21 @@
     --footer-padding-left-right: 20px;
   }
 
-  .heading {
+  .btn-news-footer .heading {
     justify-content: center;
     color: green;
   }
 
-  .footerlinkcolumnParent {
+  .btn-news-footer .footerlinkcolumnParent {
     flex-direction: column;
     align-items: center;
     justify-content: center;
   }
 
-  .aboutUs {
+  .footerlinkcolumn .aboutUs,
+  .footerlinkcolumn1 .aboutUs,
+  .footerlinkcolumn2 .aboutUs,
+  .footerlinkcolumn3 .aboutUs {
     text-align: center;
   }
 
@@ -279,7 +288,7 @@
     text-align: center;
   }
 
-  .allRightsReservedParent {
+  .btn-news-footer .allRightsReservedParent {
     flex-direction: column;
     gap: 10px;
     align-items: center;

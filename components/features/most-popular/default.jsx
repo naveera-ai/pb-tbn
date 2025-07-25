@@ -30,12 +30,12 @@ const data = [
 
 export default function MostPopular() {
   return (
-    <div className="most-popular-news">
+    <div className="beacon-most-popular-news">
       <h2>
         <b>Most Popular</b>{" "}
       </h2>
       {data.map((item, index) => (
-        <div key={index} className="most-popular-news-item">
+        <div key={index} className="btn-most-popular-news-item">
           <img src={item.image} alt={item.description} />
           <p>{item.description}</p>
         </div>

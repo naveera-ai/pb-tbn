@@ -18,14 +18,14 @@ const data = [
 
 export default function Edition() {
   return (
-    <div className="most-popular-news">
+    <div className="beacon-most-popular-news">
       <h2>
         <b>Last Week’s e-Edition </b>{" "}
       </h2>
       {data.map((item, index) => (
         <div
           key={index}
-          className="most-popular-news-item"
+          className="btn-most-popular-news-item"
           style={{ justifyContent: "center" }}
         >
           <img

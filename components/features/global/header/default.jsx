@@ -23,22 +23,22 @@ const Header = () => {
   return (
     <header className="beacon-header">
       <div
-        className="main-header"
+        className="tbn-main-header "
         style={{ backgroundColor: headerBg, minHeight: "80px" }}
       >
-        <div className="header-container container">
+        <div className="btn-header-container container">
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div className="logo-section">
-              <a href={generatePath("/")} className="main-logo">
+            <div className="btn-logo-section">
+              <a href={generatePath("/")} className="btn-main-logo">
                 <img src={BMLogo} alt="test" />
               </a>
             </div>
-            <h2 className="main-logo-header" style={{ margin: "0" }}>
+            <h2 className="btn-main-logo-header" style={{ margin: "0" }}>
               BEACON MEDIA
             </h2>
           </div>
 
-          <nav className="primary-navigation">
+          <nav className="btn-primary-navigation">
             <ul className="nav-menu">
               <li className="nav-item">
                 <a href={generatePath("/about")}>About Us</a>
@@ -66,7 +66,7 @@ const Header = () => {
           </div>
 
           {menuOpen && (
-            <div className="mobile-menu">
+            <div className="beacon-mobile-menu">
               <ul className="nav-menu">
                 <li className="nav-item">
                   <a href={generatePath("/about")}>About Us</a>
