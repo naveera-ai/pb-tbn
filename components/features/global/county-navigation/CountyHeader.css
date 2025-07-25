@@ -1,0 +1,161 @@
+/* Secondary Navigation */
+.secondary-navigation {
+  display: flex;
+  background-color: #f8b038;
+  min-height: 60px;
+}
+
+.nav-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.menu-container {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 20px;
+}
+.menu-container .hamburger-icon {
+  font-size: 20px;
+}
+
+.menu-container .search-icon {
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+.hamburger-icon,
+.search-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #f0f0f0;
+  transition: opacity 0.2s ease;
+}
+
+.hamburger-icon:hover,
+.search-icon:hover {
+  opacity: 0.8;
+}
+
+.secondary-menu {
+  display: flex;
+  flex-grow: 1;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-item-group,
+.nav-item-single {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-text a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav-text a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.dropdown-arrow {
+  color: #fff;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.nav-item-group:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* Active county styling */
+.secondary-item.active > .nav-item-group > .nav-text {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Dropdown arrow animation */
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* Improved hover states */
+.nav-item-group:hover .nav-text,
+.nav-item-single:hover .nav-text {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .secondary-navigation {
+    /* padding: 12px 80px; */
+  }
+
+  .secondary-menu {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .secondary-navigation {
+    /* padding: 12px 24px; */
+    display: none;
+  }
+
+  .secondary-item.active {
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    padding: 8px;
+  }
+
+  .sub-menu {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .secondary-navigation {
+    /* padding: 12px 20px; */
+    margin-top: 10px;
+    border-radius: 5px;
+  }
+
+  .menu-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .secondary-menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-text {
+    font-size: 18px;
+    line-height: 20px;
+  }
+}

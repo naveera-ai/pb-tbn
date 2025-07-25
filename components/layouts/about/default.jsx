@@ -1,0 +1,34 @@
+import React from "react";
+import PropTypes from "prop-types";
+
+const AboutLayout = (props) => {
+  const [top, main, rail, bottom] = props.children;
+
+  return (
+    <div>
+      <div>
+        <header className="col-lg-12 common-header">{top}</header>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1"
+        ></meta>
+        <div className="container">
+          <div className="row">
+            <div className="col-md-8 ">{main}</div>
+            <div className="col-md-4 ">{rail}</div>
+          </div>
+        </div>
+
+        <footer className="col-lg-12 ">{bottom}</footer>
+      </div>
+    </div>
+  );
+};
+
+AboutLayout.propTypes = {
+  children: PropTypes.node,
+};
+
+AboutLayout.sections = ["Top", "Main", "Rail", "Bottom"];
+
+export default AboutLayout;

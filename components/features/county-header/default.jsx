@@ -1,138 +1,182 @@
-import React from "react";
-import { useContent } from "fusion:content";
-import { useFusionContext } from "fusion:context";
+import React, { useState, useEffect } from "react";
 import { ENVIRONMENT } from "fusion:environment";
-import "./header.css"; // Optional: for custom CSS tweaks
-import logoImg from "../../../../resources/images/logo.png";
-import TBNWeeklyLogo from "../../../../resources/images/tbnweekly_logo.png";
-import StpeteLogo from "../../../../resources/images/stpete_logo.png";
-import FloridatrendLogo from "../../../../resources/images/floridatrend_logo.png";
+import { useFusionContext } from "fusion:context";
+import "./header.css";
+import countyData from "../global/county-navigation/county-publication-mapping.json";
 
-// Define logos for different sites
-
-const logos = {
-  tbnweekly: TBNWeeklyLogo,
-  suncoast: StpeteLogo,
-  default: logoImg,
-};
-
-// Function to generate correct path based on environment
-const generatePath = (path, query = "") => {
+const generatePath = (path) => {
   const basePath =
     ENVIRONMENT === "tbt-sandbox-1eb7f515" || ENVIRONMENT === "localhost"
-      ? "/pf"
+      ? ""
       : "";
-  return `${basePath}${path}/?_website=tampa-bay-projects&mxId=${
+  return `${basePath}${path}/?_website=beacon-media&mxId=${
     ENVIRONMENT === "localhost" ? "00000000" : "1eb7f515"
   }`;
 };
 
-// Function to get the appropriate site logo based on pathname
-const getSiteLogo = () => {
-  const pathname = window.location.pathname;
-  if (pathname.includes("tbnweekly")) return logos.tbnweekly;
-  if (pathname.includes("suncoast")) return logos.suncoast;
-  return logos.default;
-};
+const CountyHeader = () => {
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [selectedCounty, setSelectedCounty] = useState(null);
+  const [selectedPublication, setSelectedPublication] = useState(null);
+  const { customFields } = useFusionContext();
+  const secondaryBg = customFields?.secondaryBgColor || "#F8B038";
 
-// Function to determine background class based on pathname
-const getBgClass = () => {
-  const pathname = window.location.pathname;
-  if (pathname.includes("tbnweekly")) return "tbnweekly";
-  if (pathname.includes("suncoast")) return "suncoast";
-  return "";
-};
+  useEffect(() => {
+    if (!document.querySelector("#font-awesome-js")) {
+      const script = document.createElement("script");
+      script.src = "https://kit.fontawesome.com/c1fd2147f6.js";
+      script.crossOrigin = "anonymous";
+      script.id = "font-awesome-js";
+      document.body.appendChild(script);
+    }
+  }, []);
 
-const Header = () => {
-const { arcSite } = useFusionContext();
-  const navigationData = useContent({
-    source: 'navigation',
-    query: { arcSite },
-  });
+  const handleCountyClick = (countyName, event) => {
+    event.preventDefault();
+    const county = countyData.find(
+      (c) => c.county.toLowerCase() === countyName.toLowerCase()
+    );
+    if (county) {
+      setSelectedCounty(county);
+      setSelectedPublication(null);
+      setActiveDropdown(countyName);
+    }
+  };
 
-  if (!navigationData) return null;
+  const handlePublicationClick = (publication, event) => {
+    event.preventDefault();
+    setSelectedPublication(publication);
+  };
 
-console.log("Story Query:", navigationData);
+  const handleHomeClick = () => {
+    setSelectedCounty(null);
+    setSelectedPublication(null);
+  };
 
-  <div className="body_wrapper" style={{ position: "relative", zIndex: 100 }}>
-    <div className="center">
-      {/* Header Row 1 */}
-      <div className="header_area header_row_1">
-        <div className="logo floatleft">
-          <a href={generatePath("/")}>
-            <img src={getSiteLogo()} alt="logo" />
-          </a>
-        </div>
+  const closeDropdowns = () => {
+    setActiveDropdown(null);
+    setSelectedCounty(null);
+    setSelectedPublication(null);
+  };
 
-                  <div className={`top_menu main_menu center_menu ${getBgClass()}`}>
-          <ul>
-            <li>
-              <a href={generatePath("/live")}>Live</a>
+  // Add event listener to close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        !event.target.closest(".secondary-menu") &&
+        !event.target.closest(".dropdown-content")
+      ) {
+        closeDropdowns();
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div
+      className="secondary-navigation"
+      style={{ backgroundColor: secondaryBg }}
+    >
+      <div className="nav-container container">
+        <div className="menu-container">
+          <i className="fas fa-bars hamburger-icon"></i>
+
+          <ul className="secondary-menu">
+            {countyData.map((county) => (
+              <li
+                className={`secondary-item ${
+                  activeDropdown === county.county ? "active" : ""
+                }`}
+                key={county.county}
+              >
+                <div className="nav-item-group">
+                  <b className="nav-text">
+                    <a
+                      href={generatePath(county.url)}
+                      //   onClick={(e) => handleCountyClick(county.county, e)}
+                    >
+                      {county.county}
+                    </a>
+                  </b>
+                  <i className="fas fa-chevron-down dropdown-arrow"></i>
+                </div>
+
+                {/* County dropdown */}
+                {activeDropdown === county.county && (
+                  <div className="dropdown-content">
+                    {selectedCounty && !selectedPublication && (
+                      <div className="publication-list">
+                        <button
+                          className="home-button"
+                          onClick={handleHomeClick}
+                        >
+                          <i className="fas fa-home"></i> Home
+                        </button>
+                        {selectedCounty.publication.map((pub) => (
+                          <a
+                            key={pub.url}
+                            className="dropdown-item"
+                            href={generatePath(pub.url)}
+                            onClick={(e) => handlePublicationClick(pub, e)}
+                          >
+                            {pub.name}
+                            <i className="fas fa-chevron-right"></i>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+
+                    {selectedPublication && (
+                      <div className="category-list">
+                        <button
+                          className="home-button"
+                          onClick={handleHomeClick}
+                        >
+                          <i className="fas fa-home"></i> Home
+                        </button>
+                        <div className="breadcrumb">
+                          {selectedCounty.county} &gt;{" "}
+                          {selectedPublication.name}
+                        </div>
+                        {selectedPublication.category.map((cat) => (
+                          <a
+                            key={cat.url}
+                            className="dropdown-item"
+                            href={generatePath(cat.url)}
+                          >
+                            {cat.name}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+
+            {/* Static items */}
+            <li className="secondary-item">
+              <div className="nav-item-single">
+                <b className="nav-text">
+                  <a href={generatePath("/arts-entertainment")}>A&E</a>
+                </b>
+              </div>
             </li>
-            <li>
-              <a href={generatePath("/")}>Home</a>
-            </li>
-            <li>
-              <a href={generatePath("/economy")}>Economy</a>
-            </li>
-            <li>
-              <a href={generatePath("/about")}>About</a>
-            </li>
-            <li>
-              <a href={generatePath("/subscribe")}>Subscribe</a>
-            </li>
-            <li>
-              <a href={generatePath("/login")}>Login</a>
+            <li className="secondary-item">
+              <div className="nav-item-single">
+                <b className="nav-text">
+                  <a href={generatePath("/newsletters")}>Newsletters</a>
+                </b>
+              </div>
             </li>
           </ul>
-        </div>
 
-        <div className="social_plus_search floatright">
-          <div className="social">
-            <ul>
-              <li>
-                <a href="#" className="twitter"></a>
-              </li>
-              <li>
-                <a href="#" className="facebook"></a>
-              </li>
-              <li>
-                <a href="#" className="feed"></a>
-              </li>
-            </ul>
-          </div>
-          <div className="search">
-            <form
-              action={generatePath("/search")}
-              method="post"
-              id="search_form"
-            >
-              <input type="text" placeholder="Search news" id="s" />
-              <input type="submit" id="searchform" value="search" />
-              <input type="hidden" value="post" name="post_type" />
-            </form>
-          </div>
-        </div>
-      </div>
-
-      {/* Header Row 2: Subdomain menu */}
-      <div className="header_area header_row_2">
-        <div className={`subdomain_menu ${getBgClass()}`}>
-          <ul>
-            <li>
-              <a href={generatePath("/tbnweekly")}>TBN Weekly</a>
-            </li>
-            <li>
-              <a href={generatePath("/suncoast")}>Sun Coast</a>
-            </li>
-             <li>
-              <a href={generatePath("/setup-scroll")}>Big Story</a>
-            </li>
-          </ul>
+          <i className="fas fa-search search-icon"></i>
         </div>
       </div>
     </div>
-  </div>
-}
+  );
+};
 
-export default Header;
+export default CountyHeader;
