@@ -33,9 +33,14 @@ const Header = () => {
                 <img src={BMLogo} alt="Logo" />
               </a>
             </div>
-            <h2 className="btn-main-logo-header" style={{ margin: "0" }}>
-              BEACON MEDIA
-            </h2>
+            <a href={generatePath("/")} className="btn-main-logo">
+              <h2
+                className="btn-main-logo-header"
+                style={{ margin: "0", color: "white" }}
+              >
+                BEACON MEDIA
+              </h2>
+            </a>
           </div>
 
           <nav className="btn-primary-navigation">

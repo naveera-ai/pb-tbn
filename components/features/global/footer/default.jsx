@@ -1,8 +1,18 @@
 import "./footer.css";
 import image9 from "../../../../resources/images/BM.svg";
 import footerImg from "../../../../resources/images/footer-img.svg";
+import { ENVIRONMENT } from "fusion:environment";
 
 const Footer = () => {
+  const generatePath = (path, query = "") => {
+    const basePath =
+      ENVIRONMENT === "tbt-sandbox-1eb7f515" || ENVIRONMENT === "localhost"
+        ? "/pf"
+        : "";
+    return `${basePath}${path}/?_website=beacon-media&mxId=${
+      ENVIRONMENT === "localhost" ? "00000000" : "1eb7f515"
+    }`;
+  };
   return (
     <div className="beacon-footer footer">
       <div className="btn-news-footer newsFooter container">
@@ -11,8 +21,10 @@ const Footer = () => {
             <div className="logo1">
               <div className="rectangleParent">
                 <div className="frameChild" />
-                <b className="beaconMedia">Beacon Media</b>
-                <img className="bmIcon" alt="" src={image9} />
+                <a href={generatePath("/")}>
+                  <b className="beaconMedia">Beacon Media</b>
+                  <img className="bmIcon" alt="" src={image9} />{" "}
+                </a>
               </div>
             </div>
           </div>
