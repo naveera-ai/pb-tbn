@@ -52,7 +52,7 @@ const Header = () => {
                 </a>
               </li>
               <li className="nav-item">
-                <a href={generatePath("/delivery")}>Delivery</a>
+                <a href={generatePath("/beacon-delivery")}>Delivery</a>
               </li>
             </ul>
           </nav>
@@ -81,7 +81,7 @@ const Header = () => {
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>Delivery</a>
+                  <a href={generatePath("/beacon-delivery")}>Delivery</a>
                 </li>
 
                 <div
@@ -95,40 +95,40 @@ const Header = () => {
                 </div>
 
                 <li className="nav-item county-list">
-                  <a href={generatePath("/about")}>
-                    Pinellas{" "}
+                  <a href={generatePath("/")}>
+                    Pinellas
                     <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/contact")}>
+                  <a href={generatePath("/")}>
                     Pasco <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/e-edition")}>
+                  <a href={generatePath("/")}>
                     Hernando{" "}
                     <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>
+                  <a href={generatePath("/")}>
                     Hillsborough{" "}
                     <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
 
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>
+                  <a href={generatePath("/")}>
                     More <i className="fas fa-chevron-down dropdown-arrow"></i>{" "}
                   </a>
                 </li>
 
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>A&E</a>
+                  <a href={generatePath("/")}>A&E</a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>Newsletters</a>
+                  <a href={generatePath("/")}>Newsletters</a>
                 </li>
 
                 <button

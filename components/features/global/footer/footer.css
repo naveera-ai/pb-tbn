@@ -63,7 +63,6 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  padding: 24px var(--footer-padding-left-right);
 }
 
 .beacon-footer .newsFooter {
@@ -74,7 +73,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  font-family: "Product Sans";
 }
 
 .footerlinkcolumn .aboutUs,
@@ -195,7 +193,7 @@
   flex-direction: row;
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 24px var(--footer-padding-left-right);
+  padding: 25px 0 0;
   position: relative;
   gap: 48px;
   font-size: 14px;
@@ -210,7 +208,6 @@
   background-color: #fffbfa;
   display: flex;
   justify-content: space-between;
-  padding: 40px var(--footer-padding-left-right);
   font-size: 16px;
   width: 100%;
 }

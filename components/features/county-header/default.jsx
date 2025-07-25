@@ -6,11 +6,11 @@ import countyData from "../global/county-navigation/county-publication-mapping.j
 
 const generatePath = (path) => {
   const basePath =
-    ENVIRONMENT === "tbt-sandbox-1eb7f515" || ENVIRONMENT === "localhost"
+    ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
       ? ""
       : "";
   return `${basePath}${path}/?_website=beacon-media&mxId=${
-    ENVIRONMENT === "localhost" ? "00000000" : "1eb7f515"
+    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
   }`;
 };
 

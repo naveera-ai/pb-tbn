@@ -5,7 +5,7 @@ import footerImg from "../../../../resources/images/footer-img.svg";
 const Footer = () => {
   return (
     <div className="beacon-footer footer">
-      <div className="btn-news-footer newsFooter">
+      <div className="btn-news-footer newsFooter container">
         <div className="heading">
           <div className="logo">
             <div className="logo1">
