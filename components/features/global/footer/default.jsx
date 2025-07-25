@@ -75,7 +75,9 @@ const Footer = () => {
           </div>
         </div>
         <div className="allRightsReservedParent">
-          <div className="allRightsReserved">© 2025 All Rights Reserved</div>
+          <div className="allRightsReserved">
+            © {new Date().getFullYear()} All Rights Reserved
+          </div>
           <div className="allRightsReserved">Times Publishing Company</div>
           <div className="allRightsReserved">Privacy Policy</div>
         </div>

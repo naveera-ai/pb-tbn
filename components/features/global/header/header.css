@@ -241,6 +241,12 @@
   border-radius: 5px;
 }
 
+.btn-main-logo-header {
+  margin: 0;
+  color: white;
+  font-weight: 700;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .beacon-header .btn-primary-navigation .nav-menu {

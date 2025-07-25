@@ -211,6 +211,7 @@
   justify-content: space-between;
   font-size: 16px;
   width: 100%;
+  margin-bottom: 20px;
 }
 
 .footer {
@@ -284,6 +285,10 @@
   .ourStory,
   .contact1 {
     text-align: center;
+  }
+
+  .newsFooter {
+    margin: 0;
   }
 
   .btn-news-footer .allRightsReservedParent {

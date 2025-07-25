@@ -1,5 +1,7 @@
 import React from "react";
-import EditionPaper from "../../../resources/images/eEdition.svg";
+import EditionPaper from "../../../resources/images/eEdition.png";
+import EditionPaper1 from "../../../resources/images/eEdition1.png";
+import EditionPaper2 from "../../../resources/images/eEdition2.png";
 
 const data = [
   {
@@ -8,11 +10,11 @@ const data = [
   },
   {
     id: 2,
-    image: EditionPaper,
+    image: EditionPaper1,
   },
   {
     id: 3,
-    image: EditionPaper,
+    image: EditionPaper2,
   },
 ];
 
@@ -32,7 +34,7 @@ export default function Edition() {
             src={item.image}
             alt="Edition Paper"
             className="edition-image"
-            style={{ width: "100%", minHeight: "200px", objectFit: "fill" }}
+            style={{ width: "100%", minHeight: "200px", objectFit: "contain" }}
           />
         </div>
       ))}
