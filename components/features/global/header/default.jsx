@@ -30,7 +30,7 @@ const Header = () => {
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <div className="btn-logo-section">
               <a href={generatePath("/")} className="btn-main-logo">
-                <img src={BMLogo} alt="test" />
+                <img src={BMLogo} alt="Logo" />
               </a>
             </div>
             <h2 className="btn-main-logo-header" style={{ margin: "0" }}>

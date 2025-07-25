@@ -92,6 +92,7 @@
   align-self: stretch;
   position: relative;
   line-height: 24px;
+  cursor: pointer;
 }
 
 .contact1 {
