@@ -1,23 +1,23 @@
 :root {
   --footer-padding-left-right: 160px 40px;
 }
-.contact-us {
+.beacon-delivery {
   /* padding: 0 40px 0 var(--footer-padding-left-right); */
   padding: 0 px;
   margin-top: 40px;
 }
 
-.latest-news {
+.beacon-delivery .latest-news {
   flex: 1;
   position: relative;
   letter-spacing: -0.02em;
   line-height: 32px;
 }
-.divider-icon {
+.beacon-delivery .divider-icon {
   border-bottom: 2.5px solid #adadad;
   margin: 16px 0 25px;
 }
-.frame-parent {
+.beacon-delivery .frame-parent {
   width: 100%;
   position: relative;
   display: flex;
@@ -30,7 +30,7 @@
   color: #222;
 }
 
-.details {
+.beacon-delivery .details {
   overflow: hidden;
   color: #2e1914;
   text-overflow: ellipsis;
@@ -53,15 +53,15 @@ form input[type="text"],
   padding: 16px;
 }
 
-.col-md-6 {
+.beacon-delivery .col-md-6 {
   margin-bottom: 30px;
 }
 
-.contact-info {
+.beacon-delivery .contact-info {
   margin-top: 20px;
 }
 
-.text-area {
+.beacon-delivery .text-area {
   color: #292927;
   font-size: 16px;
   font-weight: 500;
@@ -75,20 +75,20 @@ form input[type="text"],
   resize: none;
 }
 
-.delivery-content {
+.beacon-delivery .delivery-content {
   font-weight: 600;
   font-size: 20px;
   color: #000;
 }
 
-.concern {
+.beacon-delivery .concern {
   font-size: 20px;
   font-style: normal;
   font-weight: 600;
   color: #000;
 }
 
-.additional-info {
+.beacon-delivery .additional-info {
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -96,7 +96,7 @@ form input[type="text"],
   margin: 8px 0 40px;
 }
 
-.additional-info-new {
+.beacon-delivery .additional-info-new {
   margin: 40px 0 24px;
   color: #292927;
   font-size: 16px;
@@ -105,7 +105,7 @@ form input[type="text"],
   font-weight: 500;
 }
 
-.submit-button {
+.beacon-delivery .submit-button {
   border-radius: 16px;
   border: 2px solid #1b62b7;
   background: #1b62b7;
@@ -117,23 +117,23 @@ form input[type="text"],
   font-weight: 700;
 }
 
-.custom-radio-group {
+.beacon-delivery .custom-radio-group {
   display: flex;
   gap: 2rem;
   align-items: center;
   padding: 1rem 0;
   margin-bottom: 40px;
 }
-.form-check {
+.beacon-delivery .form-check {
   display: flex;
   align-items: center;
 }
-.form-check-input:checked {
+.beacon-delivery .form-check-input:checked {
   background-color: #6c757d; /* Optional: change checked color */
   border-color: #6c757d;
 }
 
-.form-check-label {
+.beacon-delivery .form-check-label {
   font-size: 15px;
   color: #202020;
   font-weight: 400;
@@ -154,24 +154,24 @@ form input[type="text"],
 }
 
 @media screen and (max-width: 768px) {
-  .contact-us {
+  .beacon-delivery {
     padding: 0 16px;
   }
   :root {
     --footer-padding-left-right: 20px;
   }
-  .custom-radio-group {
+  .beacon-delivery .custom-radio-group {
     flex-direction: column;
     align-items: baseline;
   }
-  .submit-button {
+  .beacon-delivery .submit-button {
     height: 40px;
     padding: 0 30px;
   }
-  .latest-news {
+  .beacon-delivery .latest-news {
     font-size: 25px;
   }
-  .delivery-content {
+  .beacon-delivery .delivery-content {
     font-size: 19px;
   }
 }

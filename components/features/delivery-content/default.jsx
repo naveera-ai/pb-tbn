@@ -3,7 +3,7 @@ import "./delivery.css";
 const Delivery = () => {
   return (
     <div className="container">
-      <div className="contact-us">
+      <div className="beacon-delivery">
         <div className="frame-parent">
           <b className="latest-news">Delivery</b>
         </div>

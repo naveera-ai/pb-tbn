@@ -2,12 +2,12 @@ import "./contact.css";
 
 const About = () => {
   return (
-    <div className="contact-us">
+    <div className="beacon-contact-us">
       <div className="frame-parent">
         <b className="latest-news">Contact Us</b>
       </div>
       <div className="divider-icon"></div>
-      <div className="details">
+      <div className="contact-us-details">
         <div
           style={{
             color: "#2E1914",

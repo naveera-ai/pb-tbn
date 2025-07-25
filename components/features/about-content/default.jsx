@@ -2,12 +2,12 @@ import "./about.css";
 
 const About = () => {
   return (
-    <div className="about-us">
+    <div className="beacon-about-us">
       <div className="frame-parent">
         <b className="latest-news">About Us</b>
       </div>
       <div className="divider-icon"></div>
-      <div className="details">
+      <div className="about-us-details">
         <p className="the-tampa-beacon">
           The Tampa Beacon is a community-focused multimedia company dedicated
           to delivering hyper-local news and marketing services across the Tampa

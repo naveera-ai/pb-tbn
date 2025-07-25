@@ -4,22 +4,21 @@
 .common-header {
   padding: 0 !important;
 }
-.about-us {
-  /* padding: 0 40px 0 var(--footer-padding-left-right); */
+.beacon-about-us {
   margin-top: 40px;
   padding: 0px;
 }
-.latest-news {
+.beacon-about-us .latest-news {
   flex: 1;
   position: relative;
   letter-spacing: -0.02em;
   line-height: 32px;
 }
-.divider-icon {
+.beacon-about-us .divider-icon {
   border-bottom: 2.5px solid #adadad;
   margin: 16px 0 25px;
 }
-.frame-parent {
+.beacon-about-us .frame-parent {
   width: 100%;
   position: relative;
   display: flex;
@@ -33,10 +32,10 @@
   font-family: "Open Sans";
 }
 
-.the-tampa-beacon {
+.beacon-about-us .the-tampa-beacon {
   margin-bottom: 40px;
 }
-.details {
+.beacon-about-us .about-us-details {
   overflow: hidden;
   color: #2e1914;
   text-overflow: ellipsis;
@@ -62,7 +61,7 @@
   :root {
     --footer-padding-left-right: 20px;
   }
-  .about-us {
+  .beacon-about-us {
     padding: 0 20px;
   }
 }
