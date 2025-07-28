@@ -6,7 +6,7 @@
 }
 .beacon-about-us {
   margin-top: 40px;
-  padding: 0px;
+  padding: 0px 40px 0 0;
 }
 .beacon-about-us .latest-news {
   flex: 1;

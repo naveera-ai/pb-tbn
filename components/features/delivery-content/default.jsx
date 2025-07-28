@@ -45,10 +45,7 @@ const Delivery = () => {
               <div className="col-md-12">
                 <p className="concern">Concern</p>
                 <select className="select-box">
-                  <option value="select">Select</option>
-                  <option value="delivery">Delivery</option>
-                  <option value="pickup">Pickup</option>
-                  <option value="other">Other</option>
+                  <option value="select">Choose One</option>
                 </select>
                 <p className="additional-info">
                   Provide additional information and/or answers in the comment

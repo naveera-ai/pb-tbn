@@ -2,6 +2,7 @@
 .secondary-navigation {
   display: flex;
   background-color: #f8b038;
+  margin-top: 2px;
   min-height: 60px;
 }
 
@@ -73,7 +74,6 @@
 
 .nav-text a:hover {
   opacity: 0.8;
-  text-decoration: underline;
 }
 
 .dropdown-arrow {

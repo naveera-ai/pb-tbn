@@ -1,26 +1,30 @@
 import "./footer.css";
-import image9 from "../../../../resources/images/BM.svg";
 import footerImg from "../../../../resources/images/footer-img.svg";
+import { ENVIRONMENT } from "fusion:environment";
+import FooterLogo from "../../../../resources/images/footerLogo.png";
 
 const Footer = () => {
+  const generatePath = (path, query = "") => {
+    const basePath =
+      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
+        ? "/pf"
+        : "";
+    return `${basePath}${path}/?_website=beacon-media&mxId=${
+      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
+    }`;
+  };
   return (
     <div className="beacon-footer footer">
-      <div className="btn-news-footer newsFooter">
+      <div className="btn-news-footer newsFooter container">
         <div className="heading">
-          <div className="logo">
-            <div className="logo1">
-              <div className="rectangleParent">
-                <div className="frameChild" />
-                <b className="beaconMedia">Beacon Media</b>
-                <img className="bmIcon" alt="" src={image9} />
-              </div>
-            </div>
-          </div>
+          <a href={generatePath("/")}>
+            <img className="footer-media-logo" alt="" src={FooterLogo} />{" "}
+          </a>
         </div>
         <div className="footerlinkcolumnParent">
           <div className="footerlinkcolumn">
             <b className="aboutUs">SECTIONS</b>
-            <div className="ourStory">Opinions</div>
+            <div className="ourStory">Viewpoints</div>
             <div className="ourStory">Events</div>
             <div className="ourStory">Submit an Event</div>
             <div className="ourStory">Photo Galleries</div>
@@ -62,8 +66,10 @@ const Footer = () => {
             <img className="" alt="" src={footerImg} />
           </div>
         </div>
-        <div className="allRightsReservedParent">
-          <div className="allRightsReserved">© 2025 All Rights Reserved</div>
+        <div className="all-rights-reserved-parent">
+          <div className="allRightsReserved">
+            © {new Date().getFullYear()} All Rights Reserved
+          </div>
           <div className="allRightsReserved">Times Publishing Company</div>
           <div className="allRightsReserved">Privacy Policy</div>
         </div>

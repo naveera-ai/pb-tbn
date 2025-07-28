@@ -17,6 +17,10 @@
   z-index: 1;
   white-space: nowrap;
 }
+.btn-news-footer .heading .footer-media-logo {
+  height: 50px;
+  width: 250px;
+}
 
 .btn-news-footer .heading .bmIcon {
   width: 33px;
@@ -63,7 +67,6 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  padding: 24px var(--footer-padding-left-right);
 }
 
 .beacon-footer .newsFooter {
@@ -74,7 +77,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  font-family: "Product Sans";
 }
 
 .footerlinkcolumn .aboutUs,
@@ -94,6 +96,7 @@
   align-self: stretch;
   position: relative;
   line-height: 24px;
+  cursor: pointer;
 }
 
 .contact1 {
@@ -195,7 +198,7 @@
   flex-direction: row;
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 24px var(--footer-padding-left-right);
+  padding: 25px 0 0;
   position: relative;
   gap: 48px;
   font-size: 14px;
@@ -206,13 +209,13 @@
   position: relative;
 }
 
-.btn-news-footer .allRightsReservedParent {
+.btn-news-footer .all-rights-reserved-parent {
   background-color: #fffbfa;
   display: flex;
   justify-content: space-between;
-  padding: 40px var(--footer-padding-left-right);
   font-size: 16px;
   width: 100%;
+  padding: 40px 0;
 }
 
 .footer {
@@ -288,7 +291,11 @@
     text-align: center;
   }
 
-  .btn-news-footer .allRightsReservedParent {
+  .newsFooter {
+    margin: 0;
+  }
+
+  .btn-news-footer .all-rights-reserved-parent {
     flex-direction: column;
     gap: 10px;
     align-items: center;

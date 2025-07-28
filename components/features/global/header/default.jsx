@@ -2,16 +2,16 @@ import React from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
 import "./header.css"; // Optional: for custom CSS tweaks
-import BMLogo from "../../../../resources/images/BM.svg";
+import BMLogo from "../../../../resources/images/Logo.png";
 import Menu from "../../../../resources/images/listMenu.svg";
 // Function to generate correct path based on environment
 const generatePath = (path, query = "") => {
   const basePath =
-    ENVIRONMENT === "tbt-sandbox-1eb7f515" || ENVIRONMENT === "localhost"
+    ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
       ? "/pf"
       : "";
   return `${basePath}${path}/?_website=beacon-media&mxId=${
-    ENVIRONMENT === "localhost" ? "00000000" : "1eb7f515"
+    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
   }`;
 };
 
@@ -30,12 +30,9 @@ const Header = () => {
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <div className="btn-logo-section">
               <a href={generatePath("/")} className="btn-main-logo">
-                <img src={BMLogo} alt="test" />
+                <img src={BMLogo} alt="Logo" />
               </a>
             </div>
-            <h2 className="btn-main-logo-header" style={{ margin: "0" }}>
-              BEACON MEDIA
-            </h2>
           </div>
 
           <nav className="btn-primary-navigation">
@@ -52,7 +49,7 @@ const Header = () => {
                 </a>
               </li>
               <li className="nav-item">
-                <a href={generatePath("/delivery")}>Delivery</a>
+                <a href={generatePath("/beacon-delivery")}>Delivery</a>
               </li>
             </ul>
           </nav>
@@ -81,7 +78,7 @@ const Header = () => {
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>Delivery</a>
+                  <a href={generatePath("/beacon-delivery")}>Delivery</a>
                 </li>
 
                 <div
@@ -95,40 +92,40 @@ const Header = () => {
                 </div>
 
                 <li className="nav-item county-list">
-                  <a href={generatePath("/about")}>
-                    Pinellas{" "}
+                  <a href={generatePath("/")}>
+                    Pinellas
                     <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/contact")}>
+                  <a href={generatePath("/")}>
                     Pasco <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/e-edition")}>
+                  <a href={generatePath("/")}>
                     Hernando{" "}
                     <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>
+                  <a href={generatePath("/")}>
                     Hillsborough{" "}
                     <i className="fas fa-chevron-down dropdown-arrow"></i>
                   </a>
                 </li>
 
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>
+                  <a href={generatePath("/")}>
                     More <i className="fas fa-chevron-down dropdown-arrow"></i>{" "}
                   </a>
                 </li>
 
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>A&E</a>
+                  <a href={generatePath("/")}>A&E</a>
                 </li>
                 <li className="nav-item">
-                  <a href={generatePath("/delivery")}>Newsletters</a>
+                  <a href={generatePath("/")}>Newsletters</a>
                 </li>
 
                 <button

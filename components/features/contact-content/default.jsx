@@ -19,7 +19,9 @@ const About = () => {
         >
           The Beacon
           <br />
-          9911 Seminole Blvd., Seminole, FL 33772 ...
+          9911 Seminole Blvd., Seminole, FL 33772
+          <br />
+          Phone: (727) 397-5563
         </div>
         <div
           style={{
@@ -32,7 +34,7 @@ const About = () => {
         >
           <b>Advertising</b>
           <br />
-          To Place a Classified Ad...
+          To Place a Classified Ad
         </div>
         <div
           style={{

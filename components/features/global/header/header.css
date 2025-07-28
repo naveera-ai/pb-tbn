@@ -133,13 +133,12 @@
 /*logo section */
 .beacon-header .btn-logo-section {
   flex: 0 0 auto;
-  background: white;
-  padding: 5px;
+  padding: 0px;
   border-radius: 5px;
 }
 
 .beacon-header .btn-main-logo img {
-  height: 40px;
+  height: 50px;
   width: auto;
   transition: transform 0.2s ease;
 }
@@ -242,6 +241,12 @@
   border-radius: 5px;
 }
 
+.btn-main-logo-header {
+  margin: 0;
+  color: white;
+  font-weight: 700;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .beacon-header .btn-primary-navigation .nav-menu {
@@ -252,7 +257,7 @@
     font-size: 16px;
   }
   .beacon-header .btn-logo-section img {
-    height: 30px;
+    height: 45px;
   }
   .beacon-header .btn-main-logo-header {
     font-size: 20px;
@@ -264,7 +269,7 @@
     display: block;
   }
   .beacon-header .btn-logo-section img {
-    height: 25px;
+    height: 35px;
   }
 
   .btn-header-container::before,
