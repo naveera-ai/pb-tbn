@@ -7,11 +7,11 @@ import Menu from "../../../../resources/images/listMenu.svg";
 // Function to generate correct path based on environment
 const generatePath = (path, query = "") => {
   const basePath =
-    ENVIRONMENT === "tbt-sandbox-1eb7f515" || ENVIRONMENT === "localhost"
+    ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
       ? "/pf"
       : "";
   return `${basePath}${path}/?_website=beacon-media&mxId=${
-    ENVIRONMENT === "localhost" ? "00000000" : "1eb7f515"
+    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
   }`;
 };
 
@@ -33,14 +33,6 @@ const Header = () => {
                 <img src={BMLogo} alt="Logo" />
               </a>
             </div>
-            {/* <a href={generatePath("/")} className="btn-main-logo">
-              <h2
-                className="btn-main-logo-header"
-                style={{ margin: "0", color: "white" }}
-              >
-                BEACON MEDIA
-              </h2>
-            </a> */}
           </div>
 
           <nav className="btn-primary-navigation">

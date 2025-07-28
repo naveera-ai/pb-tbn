@@ -24,7 +24,7 @@ const Footer = () => {
         <div className="footerlinkcolumnParent">
           <div className="footerlinkcolumn">
             <b className="aboutUs">SECTIONS</b>
-            <div className="ourStory">Opinions</div>
+            <div className="ourStory">Viewpoints</div>
             <div className="ourStory">Events</div>
             <div className="ourStory">Submit an Event</div>
             <div className="ourStory">Photo Galleries</div>
@@ -67,7 +67,9 @@ const Footer = () => {
           </div>
         </div>
         <div className="all-rights-reserved-parent">
-          <div className="allRightsReserved">© 2025 All Rights Reserved</div>
+          <div className="allRightsReserved">
+            © {new Date().getFullYear()} All Rights Reserved
+          </div>
           <div className="allRightsReserved">Times Publishing Company</div>
           <div className="allRightsReserved">Privacy Policy</div>
         </div>
