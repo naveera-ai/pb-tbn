@@ -1,36 +1,22 @@
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
-import ProductImage from "../../../resources/images/subnews.png";
+import { useContent } from "fusion:content";
 import layouts from "./layouts.json";
 import "./style.css";
 
-const data = [
-  {
-    image: ProductImage,
-    title: "AI Innovations at Tech Expo",
-    category: "Technology",
-    time: "Today",
-  },
-  {
-    image: ProductImage,
-    title: "New Breakthrough in Cancer ",
-    category: "Health",
-    time: "Yesterday",
-  },
-  {
-    image: ProductImage,
-    title: "Champions League Highlights",
-    category: "Sports",
-    time: "One Week Ago",
-  },
-];
-
 const Story = ({ customFields }) => {
-  const { contentSource, layout, headingText } = customFields;
-  console.log("layout:", layouts[layout].classes);
+  const { contentSource, layout } = customFields;
+  const story = useContent({
+    source: "feature-post",
+    query: {
+      size: 3,
+      offset: 0,
+    },
+  });
+
   return (
     <div className="row">
-      {data.map((item, index) => (
+      {story?.content_elements.map((item, index) => (
         <div key={index} className={`${layouts[layout].classes}`}>
           {layouts[layout].image && <img src={item.image} alt={item.title} />}
           <h4>{item.title}</h4>
@@ -47,17 +33,17 @@ Story.propTypes = {
   customFields: PropTypes.shape({
     contentSource: PropTypes.contentConfig(["ans-feed", "ans-feed-custom"]).tag(
       {
+        label: "Content Format",
+      }
+    ),
+    contentSource: PropTypes.contentConfig(["ans-feed", "ans-feed-custom"]).tag(
+      {
         label: "Content Source",
       }
     ),
     layout: PropTypes.select(Object.keys(layouts)).tag({
       label: "Layout",
       defaultValue: Object.keys(layouts)[0],
-    }),
-    headingText: PropTypes.string.tag({
-      label: "Heading Text",
-      defaultValue: "Latest",
-      group: "Heading",
     }),
   }),
 };

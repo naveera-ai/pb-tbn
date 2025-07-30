@@ -1,50 +1,83 @@
-import React from "react";
 import BannerImage from "../../../resources/images/Banner.svg";
-import ProductImage from "../../../resources/images/subnews.png";
-import Layout from "./layouts.json";
+import Consumer from "fusion:consumer";
+import { useContent } from "fusion:content";
+import PropTypes from "prop-types";
+import { author, formatToDayLabel } from "../../../helpers/utils";
 
-const data = [
-  {
-    image: ProductImage,
-    title: "AI Innovations at Tech Expo",
-    category: "Technology",
-    time: "Today",
-  },
-  {
-    image: ProductImage,
-    title: "New Breakthrough in Cancer ",
-    category: "Health",
-    time: "Yesterday",
-  },
-  {
-    image: ProductImage,
-    title: "Champions League Highlights",
-    category: "Sports",
-    time: "One Week Ago",
-  },
-];
+const FeatureStory = ({ customFields }) => {
+  const { contentSource, size, offset } = customFields;
 
-export default function Banner() {
+  const postDetails = useContent({
+    source: "feature-post",
+    query: {
+      size: size,
+      offset: offset,
+    },
+  });
+
   return (
     <div className=" banner-news">
       <div className="banner-image-container">
-        <img src={BannerImage} alt="Banner" className="banner-image" />
-        <h1>Florida’s condo market is in crisis. Could a new law help?</h1>
+        <img
+          src={
+            postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+            BannerImage
+          }
+          alt="Banner"
+          className="banner-image"
+        />
+        <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
-          <p>St. Petersburg Beacon - East</p> |<p>Politics</p> |<p>Today</p>
+          <p>{author(postDetails)}</p>|
+          <p>
+            {
+              postDetails?.content_elements[0]?.websites?.["beacon-media"]
+                ?.website_section?.name
+            }
+          </p>
+          |
+          <p>
+            {formatToDayLabel(
+              postDetails?.content_elements[0]?.first_publish_date
+            )}
+          </p>
         </div>
       </div>
       <div className="row">
-        {data.map((item, index) => (
+        {postDetails?.content_elements.slice(1).map((item, index) => (
           <div className="col-xs-12 col-md-4 heading-xs-font" key={index}>
-            <img src={item.image} alt={item.title} />
-            <h4>{item.title}</h4>
+            <img src={item?.promo_items?.basic?.url} alt={item.title} />
+            <h4>{item?.headlines?.basic}</h4>
             <div className="banner-news-details">
-              <p>{item.category}</p> |<p>{item.time}</p>
+              <p>{item?.websites?.["beacon-media"]?.website_section?.name}</p> |
+              <p>{formatToDayLabel(item?.first_publish_date)}</p>
             </div>
           </div>
         ))}
       </div>
     </div>
   );
-}
+};
+
+FeatureStory.propTypes = {
+  customFields: PropTypes.shape({
+    contentFormat: PropTypes.contentConfig(["ans-feed", "ans-feed-custom"]).tag(
+      {
+        label: "Content Format",
+      }
+    ),
+    contentSource: PropTypes.contentConfig(["feature-post"]).tag({
+      label: "Content Source",
+    }),
+    size: PropTypes.string.tag({
+      label: "Size",
+    }).isRequired,
+    offset: PropTypes.string.tag({
+      label: "Offset",
+    }).isRequired,
+  }),
+};
+
+FeatureStory.label = "Feature Story";
+
+export default Consumer(FeatureStory);
