@@ -24,11 +24,13 @@ const data = [
   },
 ];
 
-const Story = () => {
+const Story = ({ customFields }) => {
+  const { contentSource, layout, headingText } = customFields;
+  console.log("layout:", layouts[layout].classes);
   return (
-    <div className="sub-news">
+    <div className="row">
       {data.map((item, index) => (
-        <div key={index} className="banner-sub-news">
+        <div key={index} className={`${layouts[layout].classes}`}>
           <img src={item.image} alt={item.title} />
           <h4>{item.title}</h4>
           <div className="banner-news-details">

@@ -1,20 +1,20 @@
 {
-  "one-row": {
-    "classes": "w-100 col-md-12"
+  "one-col": {
+    "classes": "col-md-12"
   },
-  "two-row": {
-    "classes": "w-100 col-md-6"
+  "two-col": {
+    "classes": "col-md-6"
   },
-  "three-row": {
-    "classes": "w-100 col-md-4"
+  "three-col": {
+    "classes": "col-md-4"
   },
-  "one-row-with-image": {
-    "classes": "w-100 col-md-12"
+  "one-col-with-image": {
+    "classes": "col-md-12"
   },
-  "two-row-with-image": {
-    "classes": "w-100 col-md-6"
+  "two-col-with-image": {
+    "classes": "col-md-6"
   },
-  "three-row-with-image": {
-    "classes": "w-100 col-md-4"
+  "three-col-with-image": {
+    "classes": "col-md-4"
   }
 }
