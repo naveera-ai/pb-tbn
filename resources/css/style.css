@@ -14,6 +14,20 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
   padding: 0;
   font-family: "Open Sans";
 }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: "Open Sans";
+}
 body {
   font-family: "Open Sans";
   font-size: 12px;
@@ -533,6 +547,9 @@ div {
 }
 
 /* Banner Component Styles */
+.banner-news {
+  margin-top: 40px;
+}
 .banner-news h1,
 p {
   margin: 0;
