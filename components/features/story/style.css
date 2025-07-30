@@ -1,0 +1,73 @@
+.heading-lg-font,
+.heading-md-font,
+.heading-xs-font {
+  margin: 10px 0;
+}
+.heading-lg-font h4 {
+  font-size: 36px;
+}
+
+.heading-md-font h4 {
+  font-size: 20px;
+}
+
+.heading-xs-font h4 {
+  font-size: 15px;
+}
+
+.heading-lg-font p {
+  font-size: 16px;
+}
+
+.heading-md-font p {
+  font-size: 15px;
+}
+.heading-xs-font p {
+  font-size: 13px;
+}
+
+.heading-lg-font h4,
+.heading-md-font h4,
+.heading-xs-font h4 {
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+@media only screen and (max-width: 1024px) {
+  .heading-md-font h4 {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+  .heading-lg-font p,
+  .heading-md-font p,
+  .heading-xs-font p {
+    font-size: 14px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .heading-lg-font h4,
+  .heading-md-font h4,
+  .heading-xs-font h4 {
+    font-size: 19px;
+    margin-top: 10px;
+  }
+  .banner-news-details {
+    margin: 0;
+  }
+}
+
+@media only screen and (max-width: 520px) {
+  .heading-lg-font h4,
+  .heading-md-font h4,
+  .heading-xs-font h4 {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+
+  .heading-lg-font p,
+  .heading-md-font p,
+  .heading-xs-font p {
+    font-size: 13px;
+  }
+}

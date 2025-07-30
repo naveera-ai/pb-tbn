@@ -1,20 +1,26 @@
 {
   "one-col": {
-    "classes": "col-md-12"
+    "classes": "col-xs-12 col-md-12 heading-lg-font",
+    "image": false
   },
   "two-col": {
-    "classes": "col-md-6"
+    "classes": "col-xs-12 col-md-6 heading-md-font",
+    "image": false
   },
   "three-col": {
-    "classes": "col-md-4"
+    "classes": "col-xs-12 col-md-4 heading-xs-font",
+    "image": false
   },
   "one-col-with-image": {
-    "classes": "col-md-12"
+    "classes": "col-xs-12 col-sm-6 col-md-12 heading-lg-font",
+    "image": true
   },
   "two-col-with-image": {
-    "classes": "col-md-6"
+    "classes": "col-xs-12 col-sm-6 col-md-6 heading-md-font",
+    "image": true
   },
   "three-col-with-image": {
-    "classes": "col-md-4"
+    "classes": "col-xs-12  col-sm-6 col-md-4 heading-xs-font",
+    "image": true
   }
 }

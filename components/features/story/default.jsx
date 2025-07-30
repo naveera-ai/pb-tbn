@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import ProductImage from "../../../resources/images/subnews.png";
 import layouts from "./layouts.json";
+import "./style.css";
 
 const data = [
   {
@@ -31,7 +32,7 @@ const Story = ({ customFields }) => {
     <div className="row">
       {data.map((item, index) => (
         <div key={index} className={`${layouts[layout].classes}`}>
-          <img src={item.image} alt={item.title} />
+          {layouts[layout].image && <img src={item.image} alt={item.title} />}
           <h4>{item.title}</h4>
           <div className="banner-news-details">
             <p>{item.category}</p> |<p>{item.time}</p>
