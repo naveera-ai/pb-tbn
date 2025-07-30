@@ -1,0 +1,50 @@
+import React from "react";
+import PropTypes from "prop-types";
+import Consumer from "fusion:consumer";
+import ArrowRight from "../../../resources/images/arrow-right.svg";
+import "./default.scss";
+
+const NewsHeader = ({ customFields }) => {
+  const { newsHeader, newsUrl } = customFields;
+
+  return (
+    <div className="container">
+      <div className="row news-details-header">
+        <div className="col-md-10">
+          <h2 className="news-details-header">
+            <b>{newsHeader}</b>
+          </h2>
+        </div>
+        <div className="col-md-2 see-all-link">
+          <a href={newsUrl}>
+            See all <img src={ArrowRight} alt="Arrow Right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+NewsHeader.propTypes = {
+  customFields: PropTypes.shape({
+    contentSource: PropTypes.contentConfig(["ans-feed", "ans-feed-custom"]).tag(
+      {
+        label: "Content Source",
+      }
+    ),
+    newsHeader: PropTypes.string.tag({
+      label: "Heading Text",
+      defaultValue: "Pinellas",
+      group: "Heading",
+    }),
+    newsUrl: PropTypes.string.tag({
+      label: "News URL",
+      defaultValue: "newsUrl",
+      group: "newsUrl",
+    }),
+  }),
+};
+
+NewsHeader.label = "News Header";
+
+export default Consumer(NewsHeader);
