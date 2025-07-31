@@ -9,7 +9,7 @@ const Story = ({ customFields }) => {
   const { contentFormat, layout, size, offset, sectionId } = customFields;
 
   const story = useContent({
-    source: contentFormat,
+    source: "stories-by-section",
     query: {
       section: sectionId,
       size: size,
