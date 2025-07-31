@@ -25,3 +25,13 @@
     }
   }
 }
+
+@media only screen and (max-width: 768px) {
+  .news-details-header {
+    .news-details-header-title {
+      h2 {
+        font-size: 20px;
+      }
+    }
+  }
+}

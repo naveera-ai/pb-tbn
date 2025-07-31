@@ -6,6 +6,9 @@
 .heading-lg-font h4 {
   font-size: 36px;
 }
+.banner-news-details p {
+  margin: 0;
+}
 .vertical-news-header,
 .vertical-news-description,
 .vertical-news-details {
@@ -27,7 +30,8 @@
 }
 
 .heading-md-font h4 {
-  font-size: 20px;
+  font-size: 16px;
+  line-height: 25px;
 }
 
 .heading-xs-font h4 {
@@ -40,10 +44,12 @@
 }
 
 .heading-md-font p {
-  font-size: 15px;
+  font-size: 14px;
+  margin: 0;
 }
 .heading-xs-font p {
   font-size: 13px;
+  margin: 0;
 }
 
 .heading-lg-font h4,
@@ -52,10 +58,15 @@
   font-weight: 600;
   margin: 10px 0;
 }
-
+@media only screen and (max-width: 1440px) {
+  .heading-md-font h4 {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+}
 @media only screen and (max-width: 1024px) {
   .heading-md-font h4 {
-    font-size: 18px;
+    font-size: 15px;
     margin-top: 10px;
   }
   .heading-lg-font p,
@@ -80,7 +91,7 @@
   .heading-lg-font h4,
   .heading-md-font h4,
   .heading-xs-font h4 {
-    font-size: 19px;
+    font-size: 15px;
     margin-top: 10px;
   }
   .banner-news-details {
@@ -97,7 +108,7 @@
   .heading-lg-font h4,
   .heading-md-font h4,
   .heading-xs-font h4 {
-    font-size: 18px;
+    font-size: 14px;
     margin-top: 10px;
   }
 

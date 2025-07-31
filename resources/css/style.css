@@ -556,14 +556,13 @@ div {
 .banner-news > div {
   margin: 10px 0 30px 0;
 }
-.banner-news h1,
-p {
-  margin: 0;
+.banner-news h1 {
+  margin-top: 10px;
   padding: 0;
 }
 .banner-news h1 {
   font-size: 36px;
-  line-height: 75px;
+  line-height: 65px;
   font-weight: 600;
 }
 .banner-image {
@@ -572,6 +571,7 @@ p {
 }
 .banner-news-details {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   color: #787878;
   align-items: center;
@@ -812,7 +812,7 @@ p {
 /* responsive styles */
 @media only screen and (max-width: 1440px) {
   .banner-news h1 {
-    font-size: 45px;
+    font-size: 33px;
     line-height: 55px;
   }
   .around-web-wrapper {
@@ -848,6 +848,7 @@ p {
   }
   .banner-news-details p {
     font-size: 15px;
+    margin: 0;
   }
   .banner-sub-news {
     width: 100%;
@@ -877,7 +878,7 @@ p {
 
 @media only screen and (max-width: 768px) {
   .banner-news h1 {
-    font-size: 40px;
+    font-size: 30px;
     line-height: 50px;
   }
   .section-content {
