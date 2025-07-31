@@ -21,6 +21,7 @@ const NewsHeader = ({ customFields }) => {
           </a>
         </div>
       </div>
+      <div className="beacon-divider-icon"></div>
     </div>
   );
 };

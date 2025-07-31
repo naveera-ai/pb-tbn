@@ -18,6 +18,10 @@
   border-bottom: 1.5px solid #adadad;
   margin: 16px 0 25px;
 }
+.beacon-divider-icon {
+  border-bottom: 1.5px solid #adadad;
+  margin: 16px 0 25px;
+}
 .beacon-about-us .frame-parent {
   width: 100%;
   position: relative;
