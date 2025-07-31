@@ -7,6 +7,13 @@ import { author, formatToDayLabel } from "../../../helpers/utils";
 const FeatureStory = ({ customFields }) => {
   const { contentSource, size, offset } = customFields;
 
+  const truncateByWords = (text, wordLimit) => {
+    const words = text.split(" ");
+    return words.length > wordLimit
+      ? words.slice(0, wordLimit).join(" ") + "..."
+      : text;
+  };
+
   const postDetails = useContent({
     source: "feature-post",
     query: {
@@ -47,7 +54,7 @@ const FeatureStory = ({ customFields }) => {
         {postDetails?.content_elements.slice(1).map((item, index) => (
           <div className="col-xs-12 col-md-4 heading-xs-font" key={index}>
             <img src={item?.promo_items?.basic?.url} alt={item.title} />
-            <h4>{item?.headlines?.basic}</h4>
+            <h4>{truncateByWords(item?.headlines?.basic, 10)}</h4>
             <div className="banner-news-details">
               <p>{item?.websites?.["beacon-media"]?.website_section?.name}</p> |
               <p>{formatToDayLabel(item?.first_publish_date)}</p>

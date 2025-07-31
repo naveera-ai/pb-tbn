@@ -6,6 +6,12 @@
 .heading-lg-font h4 {
   font-size: 36px;
 }
+.vertical-news-header,
+.vertical-news-description,
+.vertical-news-details {
+  margin: 0;
+  font-weight: 600;
+}
 
 .heading-xs-font img {
   height: 230px;
@@ -26,6 +32,7 @@
 
 .heading-xs-font h4 {
   font-size: 15px;
+  line-height: 25px;
 }
 
 .heading-lg-font p {

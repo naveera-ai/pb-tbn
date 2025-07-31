@@ -1,20 +1,27 @@
 .news-details-header {
   display: flex;
   align-items: center;
-  .news-details-header {
-    margin: 0;
+  margin: 25px 0;
+  .news-details-header-title {
+    padding: 0;
+    h2 {
+      margin: 0;
+    }
   }
-  .see-all-link a {
-    display: flex;
-    align-items: center;
-    justify-content: end;
-    gap: 10px;
-    font-size: 14px;
-    color: #787878;
-    font-weight: 400;
-    img {
-      height: 20px;
-      width: 20px;
+  .see-all-link {
+    padding: 0;
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      gap: 10px;
+      font-size: 14px;
+      color: #787878;
+      font-weight: 400;
+      img {
+        height: 20px;
+        width: 20px;
+      }
     }
   }
 }

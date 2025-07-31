@@ -10,8 +10,8 @@ const NewsHeader = ({ customFields }) => {
   return (
     <div className="container">
       <div className="row news-details-header">
-        <div className="col-md-10">
-          <h2 className="news-details-header">
+        <div className="col-md-10 news-details-header-title">
+          <h2 className="">
             <b>{newsHeader}</b>
           </h2>
         </div>

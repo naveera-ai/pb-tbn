@@ -20,18 +20,42 @@ const Story = ({ customFields }) => {
   return (
     <div className="container">
       <div className="row">
-        {story?.content_elements.map((item, index) => (
-          <div key={index} className={`${layouts[layout].classes}`}>
-            {layouts[layout].image && (
-              <img src={item?.promo_items?.basic?.url} alt="image" />
-            )}
-            <h4>{item?.headlines?.basic}</h4>
-            <div className="banner-news-details">
-              <p>{item?.websites?.["beacon-media"]?.website_section?.name}</p> |
-              <p>{formatToDayLabel(item?.first_publish_date)}</p>
-            </div>
-          </div>
-        ))}
+        {layouts[layout].classes !==
+        "col-xs-12 col-md-12 news-description-vertical"
+          ? story?.content_elements.map((item, index) => (
+              <div key={index} className={`${layouts[layout].classes}`}>
+                {layouts[layout].image && (
+                  <img src={item?.promo_items?.basic?.url} alt="image" />
+                )}
+                <h4 className="check">{item?.headlines?.basic}</h4>
+                <div className="banner-news-details">
+                  <p>
+                    {item?.websites?.["beacon-media"]?.website_section?.name}
+                  </p>{" "}
+                  |<p>{formatToDayLabel(item?.first_publish_date)}</p>
+                </div>
+              </div>
+            ))
+          : story?.content_elements.map((item, index) => (
+              <div key={index} className="btn-most-popular-news-item row">
+                <div className="col-xs-12 col-md-2">
+                  {layouts[layout].image && (
+                    <img src={item.image} alt={item.title} />
+                  )}
+                </div>
+                <div className="col-xs-12 col-md-10">
+                  <h4 className="vertical-news-header">{item.title}</h4>
+                  {layouts[layout].category && (
+                    <div className="banner-news-details vertical-news-details">
+                      <p className="vertical-news-description">
+                        {item.category}
+                      </p>{" "}
+                      | <p className="vertical-news-description">{item.time}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
       </div>
     </div>
   );

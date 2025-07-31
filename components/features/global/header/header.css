@@ -123,7 +123,12 @@
   color: white;
   align-items: center;
 }
-
+.btn-header-container .tbn-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 15px;
+}
 .btn-header-container {
   display: flex;
   width: 100%;

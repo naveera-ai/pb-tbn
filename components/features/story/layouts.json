@@ -22,5 +22,10 @@
   "three-col-with-image": {
     "classes": "col-xs-12  col-sm-6 col-md-4 heading-xs-font",
     "image": true
+  },
+  "news-description-vertical": {
+    "classes": "col-xs-12 col-md-12 news-description-vertical",
+    "image": true,
+    "category": true
   }
 }

@@ -27,7 +27,7 @@ const Header = () => {
         style={{ backgroundColor: headerBg, minHeight: "80px" }}
       >
         <div className="btn-header-container container">
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div className="tbn-header-left">
             <div className="btn-logo-section">
               <a href={generatePath("/")} className="btn-main-logo">
                 <img src={BMLogo} alt="Logo" />
