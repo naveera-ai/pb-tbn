@@ -2,17 +2,14 @@ import BannerImage from "../../../resources/images/Banner.svg";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
-import { author, formatToDayLabel } from "../../../helpers/utils";
+import {
+  author,
+  formatToDayLabel,
+  truncateByWords,
+} from "../../../helpers/utils";
 
 const FeatureStory = ({ customFields }) => {
   const { contentSource, size, offset } = customFields;
-
-  const truncateByWords = (text, wordLimit) => {
-    const words = text.split(" ");
-    return words.length > wordLimit
-      ? words.slice(0, wordLimit).join(" ") + "..."
-      : text;
-  };
 
   const postDetails = useContent({
     source: "feature-post",

@@ -1,16 +1,19 @@
 export const formatToDayLabel = (isoDate) => {
   const date = new Date(isoDate);
   const today = new Date();
-  const yesterday = new Date();
-  yesterday.setDate(today.getDate() - 1);
 
-  const isSameDay = (d1, d2) =>
-    d1.getDate() === d2.getDate() &&
-    d1.getMonth() === d2.getMonth() &&
-    d1.getFullYear() === d2.getFullYear();
+  // Normalize time (ignore hours/minutes/seconds)
+  date.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
 
-  if (isSameDay(date, today)) return "Today";
-  if (isSameDay(date, yesterday)) return "Yesterday";
+  // Calculate difference in days
+  const msInOneDay = 1000 * 60 * 60 * 24;
+  const diffInDays = Math.round((today - date) / msInOneDay);
+
+  if (diffInDays === 0) return "Today";
+  if (diffInDays === 1) return "Yesterday";
+  if (diffInDays === 7) return "One week ago";
+  if (diffInDays > 1 && diffInDays < 7) return `${diffInDays} days ago`;
 
   return date.toLocaleDateString("en-US", { weekday: "long" });
 };
@@ -19,4 +22,11 @@ export const author = (data) => {
   return data?.content_elements[0]?.credits?.by
     ?.map((author) => author?.additional_properties?.original?.byline)
     .filter(Boolean);
+};
+
+export const truncateByWords = (text, wordLimit) => {
+  const words = text.split(" ");
+  return words.length > wordLimit
+    ? words.slice(0, wordLimit).join(" ") + "..."
+    : text;
 };

@@ -585,12 +585,15 @@ div {
 .beacon-most-popular-news h2 {
   margin-bottom: 16px;
 }
-.btn-most-popular-news-item {
+.btn-most-popular-news-item,
+.with-divider {
   display: flex;
   gap: 20px;
   margin: 15px 0;
   align-items: center;
   font-size: 14px;
+}
+.with-divider {
   border-top: 1.5px solid #adadad;
 }
 .btn-most-popular-news-item img {
