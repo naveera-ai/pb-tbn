@@ -30,7 +30,7 @@ const Header = () => {
           <div className="tbn-header-left">
             <div className="btn-logo-section">
               <a href={generatePath("/")} className="btn-main-logo">
-                <BeaconLogo/>
+                <BeaconLogo />
               </a>
             </div>
           </div>
@@ -87,46 +87,7 @@ const Header = () => {
                     backgroundColor: "white",
                     marginBottom: "20px",
                   }}
-                >
-                  {" "}
-                </div>
-
-                <li className="nav-item county-list">
-                  <a href={generatePath("/")}>
-                    Pinellas
-                    <i className="fas fa-chevron-down dropdown-arrow"></i>
-                  </a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/")}>
-                    Pasco <i className="fas fa-chevron-down dropdown-arrow"></i>
-                  </a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/")}>
-                    Hernando{" "}
-                    <i className="fas fa-chevron-down dropdown-arrow"></i>
-                  </a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/")}>
-                    Hillsborough{" "}
-                    <i className="fas fa-chevron-down dropdown-arrow"></i>
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a href={generatePath("/")}>
-                    More <i className="fas fa-chevron-down dropdown-arrow"></i>{" "}
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a href={generatePath("/")}>A&E</a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/")}>Newsletters</a>
-                </li>
+                ></div>
 
                 <button
                   className="menu-close"

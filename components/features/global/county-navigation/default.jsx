@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigation } from './NavigationContext';
-import { COUNTY_DATA } from '../../../../config/county-mapping/countyPublicationMapping';
+import { useNavigation } from "./NavigationContext";
+import { sections } from "../../../../config/section-data";
 import "./styles.scss";
 import { ENVIRONMENT } from "fusion:environment";
 
@@ -10,7 +10,7 @@ export default function CountyNavigation() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   useEffect(() => {
-    console.log("COUNTY_DATA:", COUNTY_DATA); // Debug log
+    console.log("sections:", sections); // Debug log
   }, []);
 
   const generatePath = (path) => {
@@ -29,7 +29,7 @@ export default function CountyNavigation() {
     setIsPopupOpen(newState);
   };
 
-   const staticItems = [
+  const staticItems = [
     { id: "1", name: "A&E", href: "/arts-entertainment" },
     { id: "2", name: "Newsletter", href: "/newsletter/" },
   ];
@@ -47,10 +47,10 @@ export default function CountyNavigation() {
         </button>
 
         <ul className="secondary-menu">
-          {COUNTY_DATA.map((c) => (
+          {sections.map((c) => (
             <li
               key={c.id || c.url}
-              className={`secondary-item ${county === c.url ? 'active' : ''}`}
+              className={`secondary-item ${county === c.url ? "active" : ""}`}
             >
               <div className="nav-parent-menu">
                 <a href={generatePath(c.url)} className="nav-text">
@@ -97,7 +97,7 @@ export default function CountyNavigation() {
             <i className="fas fa-times"></i>
           </button>
           <ul className="popup-menu-list">
-            {COUNTY_DATA.map((c) => (
+            {sections.map((c) => (
               <li key={c.id || c.url} className="popup-menu-item">
                 <a href={generatePath(c.url)} className="popup-nav-text">
                   {c.county}

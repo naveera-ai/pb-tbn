@@ -1,4 +1,3 @@
-import BannerImage from "../../../resources/images/Banner.svg";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
@@ -23,11 +22,8 @@ const FeatureStory = ({ customFields }) => {
     <div className=" banner-news">
       <div className="banner-image-container">
         <img
-          src={
-            postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-            BannerImage
-          }
-          alt="Banner"
+          src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
+          alt="image"
           className="banner-image"
         />
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>

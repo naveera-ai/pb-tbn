@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigation } from '../county-navigation/NavigationContext';
-import { COUNTY_DATA } from '../../../../config/county-mapping/countyPublicationMapping';
+import { useNavigation } from "../county-navigation/NavigationContext";
+import { sections } from "../../../../config/section-data";
 // import "./CategoryHeader.scss";
 import { ENVIRONMENT } from "fusion:environment";
 
@@ -10,13 +10,14 @@ export default function CategoryHeader() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
   // Find the current county and publication
-  const currentCounty = COUNTY_DATA.find((c) => c.url === `/${county}`) || {};
-  const currentPublication = currentCounty.publication?.find((p) => p.url === `/${county}/${publication}`) || {};
+  const currentCounty = sections.find((c) => c.url === `/${county}`) || {};
+  const currentPublication =
+    currentCounty.publication?.find(
+      (p) => p.url === `/${county}/${publication}`
+    ) || {};
   const categories = currentPublication.category || [];
 
-  useEffect(() => {
-    
-  }, []);
+  useEffect(() => {}, []);
 
   const generatePath = (path) => {
     const basePath =
@@ -29,7 +30,7 @@ export default function CategoryHeader() {
   };
 
   const staticItems = [
-    { id: "1", name: "A&E", href: "/arts-entertainment" }
+    { id: "1", name: "A&E", href: "/arts-entertainment" },
     // { id: "2", name: "Newsletter", href: "/newsletter/" },
   ];
 
@@ -65,11 +66,13 @@ export default function CategoryHeader() {
                 >
                   More <i className="fas fa-chevron-down"></i>
                 </button>
-                <div className={`dropdown-wrapper ${isMoreOpen ? 'open' : ''}`}>
+                <div className={`dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
                   <ul className="sub-links-dropdown">
                     {moreCategories.map((cat) => (
                       <li key={cat.url}>
-                        <a href={generatePath(cat.url)} className="nav-text">{cat.name}</a>
+                        <a href={generatePath(cat.url)} className="nav-text">
+                          {cat.name}
+                        </a>
                       </li>
                     ))}
                   </ul>

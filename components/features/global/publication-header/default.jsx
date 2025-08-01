@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigation } from '../county-navigation/NavigationContext';
-import { COUNTY_DATA } from '../../../../config/county-mapping/countyPublicationMapping';
+import { useNavigation } from "../county-navigation/NavigationContext";
+import { sections } from "../../../../config/section-data";
 import "../county-navigation/styles.scss";
 import { ENVIRONMENT } from "fusion:environment";
 
@@ -9,7 +9,7 @@ export default function PublicationHeader() {
   const { county } = parsePath();
   const [isMoreHovered, setIsMoreHovered] = useState(false);
 
-  const currentCounty = COUNTY_DATA.find((c) => c.url === `/${county}`) || {};
+  const currentCounty = sections.find((c) => c.url === `/${county}`) || {};
   const publications = currentCounty.publication || [];
 
   const generatePath = (path) => {
@@ -51,7 +51,9 @@ export default function PublicationHeader() {
               <span className="nav-text">
                 More <i className="fas fa-chevron-down"></i>
               </span>
-              <div className={`dropdown-wrapper ${isMoreHovered ? "open" : ""}`}>
+              <div
+                className={`dropdown-wrapper ${isMoreHovered ? "open" : ""}`}
+              >
                 <ul className="sub-links-dropdown">
                   {morePublications.map((pub) => (
                     <li key={pub.url}>
