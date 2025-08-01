@@ -1,5 +1,5 @@
 import React from "react";
-
+import Favicons from "./../features/favicons";
 export default ({
   children,
   contextPath,
@@ -7,22 +7,24 @@ export default ({
   CssLinks,
   Fusion,
   Libs,
+  metaValue,
   MetaTags,
 }) => (
   <html>
     <head>
-      <title>Fusion Article</title>
+      <title>Beacon Media</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
       <MetaTags />
       <Libs />
       <CssLinks />
-      <link
-        rel="icon"
-        type="image/x-icon"
-        href={deployment(`${contextPath}/resources/favicon.ico`)}
-      />
+      <Favicons
+          contextPath={contextPath}
+          deployment={deployment}
+          alternate={metaValue("favicon")}
+        />
     </head>
     <body>
-      <div id="fusion-app">{children}</div>
+      <div id="fusion-app" className="output-type--default">{children}</div>
       <Fusion />
     </body>
   </html>
