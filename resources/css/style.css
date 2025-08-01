@@ -660,7 +660,7 @@ div {
 
 /* Blogs styles */
 
-.section-header {
+/* .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -741,7 +741,7 @@ div {
 .side-articles .meta {
   color: #888;
   line-height: 35px;
-}
+} */
 
 /* Opinion Section */
 .opinions-header {
@@ -847,8 +847,7 @@ div {
     line-height: 35px;
   }
   .banner-news-details p {
-    font-size: 15px;
-    margin: 0;
+    font-size: 14px;
   }
   .banner-sub-news {
     width: 100%;
@@ -878,7 +877,7 @@ div {
 
 @media only screen and (max-width: 768px) {
   .banner-news h1 {
-    font-size: 30px;
+    font-size: 26px;
     line-height: 50px;
   }
   .section-content {
@@ -916,8 +915,8 @@ div {
     width: 100%;
   }
   .banner-news h1 {
-    font-size: 21px;
-    line-height: 32px;
+    font-size: 18px;
+    line-height: 27px;
   }
   .banner-news p {
     font-size: 12px;

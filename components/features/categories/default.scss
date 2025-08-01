@@ -1,0 +1,42 @@
+.beacon-article-blogs {
+  .tbn-section-content {
+    .tbn-featured-article {
+      .tbn-side-articles {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .tbn-featured-article-img {
+      }
+      .tbn-featured-article-header {
+        font-size: 17px;
+        line-height: 25px;
+      }
+      .tbn-featured-article-meta {
+        color: #828282;
+        font-size: 14px;
+      }
+      .tbn-featured-article-description {
+        font-size: 15px;
+        line-height: 23px;
+        margin: 10px 0;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .beacon-article-blogs {
+    .tbn-section-content {
+      .tbn-featured-article {
+        margin-top: 10px;
+        .tbn-featured-article-img {
+        }
+        .tbn-featured-article-header {
+          font-size: 16px;
+          line-height: 25px;
+        }
+      }
+    }
+  }
+}
