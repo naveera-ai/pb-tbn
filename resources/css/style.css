@@ -963,3 +963,6 @@ div {
     grid-template-columns: 1fr;
   }
 }
+.output-type--default {
+  min-height: 100%;
+}

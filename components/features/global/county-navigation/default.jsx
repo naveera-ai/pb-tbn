@@ -1,182 +1,121 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useNavigation } from './NavigationContext';
+import { COUNTY_DATA } from '../../../../config/county-mapping/countyPublicationMapping';
+import "./styles.scss";
 import { ENVIRONMENT } from "fusion:environment";
-import { useFusionContext } from "fusion:context";
-import "./CountyHeader.css";
-import countyData from "./county-publication-mapping";
 
-const generatePath = (path) => {
-  const basePath =
-    ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
-      ? ""
-      : "";
-  return `${basePath}${path}/?_website=beacon-media&mxId=${
-    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-  }`;
-};
-
-const CountyHeader = () => {
-  const [activeDropdown, setActiveDropdown] = useState(null);
-  const [selectedCounty, setSelectedCounty] = useState(null);
-  const [selectedPublication, setSelectedPublication] = useState(null);
-  const { customFields } = useFusionContext();
-  const secondaryBg = customFields?.secondaryBgColor || "#F8B038";
+export default function CountyNavigation() {
+  const { parsePath } = useNavigation();
+  const { county } = parsePath();
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   useEffect(() => {
-    if (!document.querySelector("#font-awesome-js")) {
-      const script = document.createElement("script");
-      script.src = "https://kit.fontawesome.com/c1fd2147f6.js";
-      script.crossOrigin = "anonymous";
-      script.id = "font-awesome-js";
-      document.body.appendChild(script);
-    }
+    console.log("COUNTY_DATA:", COUNTY_DATA); // Debug log
   }, []);
 
-  const handleCountyClick = (countyName, event) => {
-    event.preventDefault();
-    const county = countyData.find(
-      (c) => c.county.toLowerCase() === countyName.toLowerCase()
-    );
-    if (county) {
-      setSelectedCounty(county);
-      setSelectedPublication(null);
-      setActiveDropdown(countyName);
-    }
+  const generatePath = (path) => {
+    const basePath =
+      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
+        ? "/pf"
+        : "";
+    return `${basePath}${path}/?_website=beacon-media&mxId=${
+      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
+    }`;
   };
 
-  const handlePublicationClick = (publication, event) => {
-    event.preventDefault();
-    setSelectedPublication(publication);
+  const handleToggle = () => {
+    const newState = !isPopupOpen;
+    console.log("Toggled isPopupOpen to:", newState); // Debug log
+    setIsPopupOpen(newState);
   };
 
-  const handleHomeClick = () => {
-    setSelectedCounty(null);
-    setSelectedPublication(null);
-  };
-
-  const closeDropdowns = () => {
-    setActiveDropdown(null);
-    setSelectedCounty(null);
-    setSelectedPublication(null);
-  };
-
-  // Add event listener to close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        !event.target.closest(".secondary-menu") &&
-        !event.target.closest(".dropdown-content")
-      ) {
-        closeDropdowns();
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+   const staticItems = [
+    { id: "1", name: "A&E", href: "/arts-entertainment" },
+    { id: "2", name: "Newsletter", href: "/newsletter/" },
+  ];
 
   return (
-    <div
-      className="secondary-navigation"
-      style={{ backgroundColor: secondaryBg }}
-    >
-      <div className="nav-container">
-        <div className="menu-container">
-          <i className="fas fa-bars hamburger-icon"></i>
+    <div className="secondary-navigation">
+      <div className="menu-container">
+        <button
+          className="hamburger-icon"
+          onClick={handleToggle}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isPopupOpen}
+        >
+          <i className="fas fa-bars"></i>
+        </button>
 
-          <ul className="secondary-menu">
-            {countyData.map((county) => (
-              <li
-                className={`secondary-item ${
-                  activeDropdown === county.county ? "active" : ""
-                }`}
-                key={county.county}
-              >
-                <div className="nav-item-group">
-                  <b className="nav-text">
-                    <a
-                      href={generatePath(county.url)}
-                      //   onClick={(e) => handleCountyClick(county.county, e)}
-                    >
-                      {county.county}
-                    </a>
-                  </b>
-                  <i className="fas fa-chevron-down dropdown-arrow"></i>
-                </div>
-
-                {/* County dropdown */}
-                {activeDropdown === county.county && (
-                  <div className="dropdown-content">
-                    {selectedCounty && !selectedPublication && (
-                      <div className="publication-list">
-                        <button
-                          className="home-button"
-                          onClick={handleHomeClick}
-                        >
-                          <i className="fas fa-home"></i> Home
-                        </button>
-                        {selectedCounty.publication.map((pub) => (
-                          <a
-                            key={pub.url}
-                            className="dropdown-item"
-                            href={generatePath(pub.url)}
-                            onClick={(e) => handlePublicationClick(pub, e)}
-                          >
-                            {pub.name}
-                            <i className="fas fa-chevron-right"></i>
-                          </a>
-                        ))}
-                      </div>
-                    )}
-
-                    {selectedPublication && (
-                      <div className="category-list">
-                        <button
-                          className="home-button"
-                          onClick={handleHomeClick}
-                        >
-                          <i className="fas fa-home"></i> Home
-                        </button>
-                        <div className="breadcrumb">
-                          {selectedCounty.county} &gt;{" "}
-                          {selectedPublication.name}
-                        </div>
-                        {selectedPublication.category.map((cat) => (
-                          <a
-                            key={cat.url}
-                            className="dropdown-item"
-                            href={generatePath(cat.url)}
-                          >
-                            {cat.name}
-                          </a>
-                        ))}
-                      </div>
-                    )}
+        <ul className="secondary-menu">
+          {COUNTY_DATA.map((c) => (
+            <li
+              key={c.id || c.url}
+              className={`secondary-item ${county === c.url ? 'active' : ''}`}
+            >
+              <div className="nav-parent-menu">
+                <a href={generatePath(c.url)} className="nav-text">
+                  {c.county}
+                </a>
+                {c.publication?.length > 0 && (
+                  <div className="dropdown-wrapper">
+                    <i className="fas fa-chevron-down dropdown-arrow"></i>
+                    <ul className="sub-links-dropdown">
+                      {c.publication.map((pub) => (
+                        <li key={pub.id || pub.url}>
+                          <a href={generatePath(pub.url)}>{pub.name}</a>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                )}
+              </div>
+            </li>
+          ))}
+          {staticItems.map((item) => (
+            <li key={item.id} className="secondary-item">
+              <div className="nav-parent-menu">
+                <a href={generatePath(item.href)} className="nav-text">
+                  {item.name}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <button className="search-icon" aria-label="Search">
+          <i className="fas fa-search"></i>
+        </button>
+      </div>
+
+      {/* <div className={`popup-overlay ${isPopupOpen ? 'open' : ''}`} onClick={() => setIsPopupOpen(false)}>
+        <div className="popup-menu" onClick={(e) => e.stopPropagation()}>
+          <button
+            className="close-button"
+            onClick={() => setIsPopupOpen(false)}
+            aria-label="Close menu"
+          >
+            <i className="fas fa-times"></i>
+          </button>
+          <ul className="popup-menu-list">
+            {COUNTY_DATA.map((c) => (
+              <li key={c.id || c.url} className="popup-menu-item">
+                <a href={generatePath(c.url)} className="popup-nav-text">
+                  {c.county}
+                </a>
+                {c.publication?.length > 0 && (
+                  <ul className="popup-sub-links">
+                    {c.publication.map((pub) => (
+                      <li key={pub.id || pub.url}>
+                        <a href={generatePath(pub.url)}>{pub.name}</a>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </li>
             ))}
-
-            {/* Static items */}
-            <li className="secondary-item">
-              <div className="nav-item-single">
-                <b className="nav-text">
-                  <a href={generatePath("/arts-entertainment")}>A&E</a>
-                </b>
-              </div>
-            </li>
-            <li className="secondary-item">
-              <div className="nav-item-single">
-                <b className="nav-text">
-                  <a href={generatePath("/newsletters")}>Newsletters</a>
-                </b>
-              </div>
-            </li>
           </ul>
-
-          <i className="fas fa-search search-icon"></i>
         </div>
-      </div>
+      </div> */}
     </div>
   );
-};
-
-export default CountyHeader;
+}

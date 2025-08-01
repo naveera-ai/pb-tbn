@@ -1,5 +1,5 @@
 {
-  "name": "arcxpdev",
+  "name": "beaconmedia",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -13,7 +13,7 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@arc-fusion/cli": "^2.3.0"
+   "@arc-fusion/cli": "^3.0.0"
   },
   "dependencies": {
     "prop-types": "^15.8.1"
