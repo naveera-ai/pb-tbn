@@ -41,7 +41,11 @@ const Story = ({ customFields }) => {
               <div className={`${layouts[layout].classes}`}>
                 <div
                   key={index}
-                  className="btn-most-popular-news-item with-divider row"
+                  className={`${
+                    layouts[layout].divider
+                      ? "btn-most-popular-news-item with-divider row"
+                      : "btn-most-popular-news-item row"
+                  }`}
                 >
                   <div className="col-xs-12 col-md-2">
                     {layouts[layout].image && (
