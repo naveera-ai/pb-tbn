@@ -47,12 +47,12 @@ const Story = ({ customFields }) => {
                       : "btn-most-popular-news-item row"
                   }`}
                 >
-                  <div className="col-xs-12 col-md-2">
+                  <div className="col-xs-12 col-sm-2 col-md-2 viewpoint-images">
                     {layouts[layout].image && (
                       <img src={item?.promo_items?.basic?.url} alt={"image"} />
                     )}
                   </div>
-                  <div className="col-xs-12 col-md-10">
+                  <div className="col-xs-12 col-sm-10 col-md-10 vertical-section-content">
                     <h4 className="vertical-news-header">
                       {truncateByWords(item?.headlines?.basic, 10)}
                     </h4>

@@ -19,7 +19,7 @@ const FeatureStory = ({ customFields }) => {
   });
 
   return (
-    <div className=" banner-news">
+    <div className="banner-news">
       <div className="banner-image-container">
         <img
           src={postDetails?.content_elements[0]?.promo_items?.basic?.url}

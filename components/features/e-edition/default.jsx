@@ -24,18 +24,25 @@ export default function Edition() {
       <h2>
         <b>Last Week’s e-Edition </b>{" "}
       </h2>
+
       {data.map((item, index) => (
-        <div
-          key={index}
-          className="btn-most-popular-news-item"
-          style={{ justifyContent: "center" }}
-        >
-          <img
-            src={item.image}
-            alt="Edition Paper"
-            className="edition-image"
-            style={{ width: "100%", minHeight: "200px", objectFit: "contain" }}
-          />
+        <div className="container">
+          <div
+            key={index}
+            className="btn-most-popular-news-item"
+            style={{ justifyContent: "center" }}
+          >
+            <img
+              src={item.image}
+              alt="Edition Paper"
+              className="edition-image"
+              style={{
+                width: "100%",
+                minHeight: "200px",
+                objectFit: "contain",
+              }}
+            />
+          </div>
         </div>
       ))}
     </div>

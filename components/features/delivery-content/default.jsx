@@ -1,4 +1,4 @@
-import "./delivery.css";
+import "./delivery.scss";
 
 const Delivery = () => {
   return (

@@ -5,12 +5,16 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        list-style-type: none;
       }
       .tbn-featured-article-img {
+        width: 100%;
+        border-radius: 10px;
       }
       .tbn-featured-article-header {
-        font-size: 17px;
+        font-size: 16px;
         line-height: 25px;
+        font-weight: 600;
       }
       .tbn-featured-article-meta {
         color: #828282;
@@ -30,8 +34,7 @@
     .tbn-section-content {
       .tbn-featured-article {
         margin-top: 10px;
-        .tbn-featured-article-img {
-        }
+
         .tbn-featured-article-header {
           font-size: 16px;
           line-height: 25px;

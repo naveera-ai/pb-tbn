@@ -39,10 +39,10 @@ export default function LatestNews() {
       </h2>
       {data.map((item, index) => (
         <div key={index} className="btn-most-popular-news-item row">
-          <div className="col-xs-12 col-md-3">
+          <div className="col-xs-1 col-md-1">
             <h1>{item.id}</h1>
           </div>
-          <div className="col-xs-12 col-md-9">
+          <div className="col-xs-11 col-md-11">
             <p>{item.title}</p>
           </div>
         </div>
