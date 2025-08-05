@@ -58,6 +58,9 @@ const Story = ({ customFields }) => {
                     <h4 className="vertical-news-header">
                       {truncateByWords(item?.headlines?.basic, 10)}
                     </h4>
+                    <p>
+                      {truncateByWords(item?.promo_items?.basic?.subtitle, 50)}
+                    </p>
                     {layouts[layout].category && (
                       <div className="banner-news-details vertical-news-details">
                         <p className="vertical-news-description">
