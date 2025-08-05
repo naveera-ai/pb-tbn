@@ -1,0 +1,67 @@
+import { useState } from "react";
+import { staticItems } from "../../../../config/section-data";
+import { generatePath } from "../../../../helpers/utils";
+
+export default function CategoryHeader({ headerMenus, url }) {
+
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+
+  const visibleCategories = headerMenus.slice(0, 7);
+  const moreCategories = headerMenus.slice(7);
+
+  const handleMoreToggle = () => {
+    const newState = !isMoreOpen;
+    setIsMoreOpen(newState);
+  };
+
+  return (
+    <div className="secondary-navigation">
+      <div className="menu-container">
+        <ul className="secondary-menu">
+          {visibleCategories.map((cat) => (
+            <li key={cat.url} className="nav-parent-menu">
+              <a href={generatePath(cat.url)} className="nav-text">
+                {cat.name}
+              </a>
+            </li>
+          ))}
+          {moreCategories.length > 0 && (
+            <li className="publication-item more-item">
+              <div className="nav-parent-menu">
+                <button
+                  className="more-link"
+                  onClick={handleMoreToggle}
+                  aria-label="Toggle more categories"
+                  aria-expanded={isMoreOpen}
+                >
+                  More <i className="fas fa-chevron-down"></i>
+                </button>
+                <div className={`dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
+                  <ul className="sub-links-dropdown">
+                    {moreCategories.map((cat) => (
+                      <li key={cat.url}>
+                        <a href={generatePath(cat.url)} className="nav-text">
+                          {cat.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          )}
+          {/* Static Items */}
+          {staticItems.map((item) => (
+            <li key={item.id} className="secondary-item">
+              <div className="nav-parent-menu">
+                <a href={generatePath(item.href)} className="nav-text">
+                  {item.name}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}

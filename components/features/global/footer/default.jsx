@@ -1,7 +1,7 @@
-import "./footer.css";
-import footerImg from "../../../../resources/images/footer-img.svg";
+import "./footer.scss";
+import footerImg from "~/resources/images/footer-img.svg";
 import { ENVIRONMENT } from "fusion:environment";
-import FooterLogo from "../../../../resources/images/footerLogo.png";
+import BeaconLogo from "~/resources/icons/BeaconLogoBlack";
 
 const Footer = () => {
   const generatePath = (path, query = "") => {
@@ -18,7 +18,7 @@ const Footer = () => {
       <div className="btn-news-footer newsFooter container">
         <div className="heading">
           <a href={generatePath("/")}>
-            <img className="footer-media-logo" alt="" src={FooterLogo} />{" "}
+            <BeaconLogo />{" "}
           </a>
         </div>
         <div className="footerlinkcolumnParent">
@@ -28,7 +28,7 @@ const Footer = () => {
             <div className="ourStory">Events</div>
             <div className="ourStory">Submit an Event</div>
             <div className="ourStory">Photo Galleries</div>
-            <div className="contact1">Public Notices</div>
+            <div className="ourStory">Public Notices</div>
             <div className="ourStory">Obituaries</div>
           </div>
           <div className="footerlinkcolumn1">

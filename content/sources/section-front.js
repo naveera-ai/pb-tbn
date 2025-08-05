@@ -1,15 +1,19 @@
-import { CONTENT_BASE } from "fusion:environment";
-
-const resolve = ({ section, size = 10, offset = 0 }) => {
-  const storySection = section && section !== "banditov2apitests" ? section : "news";
-  return `${CONTENT_BASE}/content/v4/search/published?website=florida-trend&q=type:story+AND+taxonomy.primary_section._id:"/${storySection}"&sort=display_date:desc&size=${size}&published=true&from=${offset}`;
+const params = {
+  section: "text",
 };
 
-export default {
-  resolve,
-  params: [
-    { name: "section", displayName: "Section", type: "text" },
-    { name: "size", displayName: "Size", type: "number" },
-    { name: "offset", displayName: "Offset", type: "number" },
-  ],
+const resolve = (query) => {
+  const _id = query.section;
+  return `/site/v3/website/beacon-media/section/?_id=${_id}`;
 };
+
+const transform = (data) => {
+  if (data && data.inactive) {
+    const error = new Error("Section is inactive.");
+    error.statusCode = 404;
+    throw error;
+  }
+  return data;
+};
+
+export default { resolve, params, transform };

@@ -37,12 +37,21 @@ export default function LatestNews() {
       <h2>
         <b>Latest News</b>{" "}
       </h2>
-      {data.map((item, index) => (
-        <div key={index} className="btn-most-popular-news-item">
-          <h1>{item.id}</h1>
-          <p>{item.title}</p>
-        </div>
-      ))}
+      <div className=" divider-icon"></div>
+
+      <div className="container">
+        {data.map((item, index) => (
+          <div key={index} className="btn-most-popular-news-item row">
+            <div className="col-xs-1 col-md-1">
+              <h1>{item.id}</h1>
+            </div>
+            <div className="col-xs-11 col-md-11">
+              <p>{item.title}</p>
+            </div>
+            <div className="col-xs-12 col-md-12 divider-icon"></div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

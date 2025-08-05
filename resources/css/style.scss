@@ -1,0 +1,344 @@
+/*
+Template Name: The News Reporter
+Template URI: http://www.wpfreeware.com/news-reporter-wordpress-magazine-themes/
+Author: WpFreeware
+Author URI: http://www.wpfreeware.com
+Description: A Pro responsive magazine website template
+Version: 1.0 
+License: GPL
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Open Sans";
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: "Open Sans";
+}
+body {
+  font-family: "Open Sans";
+  font-size: 12px;
+  line-height: 13px;
+  line-height: normal;
+  /* background:url("../css/images/site_bg.png") top center no-repeat fixed #000 */
+}
+
+.divider-icon {
+  border-bottom: 1.5px solid #adadad !important;
+  margin: 10px 0;
+}
+
+/* Banner Component Styles */
+.banner-news-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #787878;
+  align-items: center;
+  font-size: 16px;
+}
+
+.banner-news {
+  margin-top: 40px;
+
+  h1 {
+    margin-top: 10px;
+    padding: 0;
+    font-size: 33px;
+    line-height: 60px;
+    font-weight: 600;
+  }
+  div {
+    margin: 10px 0 30px 0;
+  }
+  .banner-image-container {
+    padding: 0 15px;
+    .banner-image {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 500px;
+    }
+  }
+}
+
+/* Most Popular Component */
+.beacon-most-popular-news {
+  margin-top: 40px;
+  .with-divider {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+  }
+  h2 {
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
+  .btn-most-popular-news-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    p {
+      margin: 0;
+    }
+    .most-popular-image {
+      border-radius: 10px;
+    }
+    h1 {
+      margin: 12px 0;
+      font-size: 40px;
+      font-weight: bold;
+    }
+  }
+}
+.news-description-vertical {
+  .btn-most-popular-news-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .viewpoint-images {
+    img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  }
+}
+// .vertical-section-content {
+//   padding-left: 25px;
+// }
+
+.with-divider {
+  border-top: 1.5px solid #adadad;
+}
+.btn-most-popular-news-item p {
+  line-height: 22px;
+  font-size: 14px;
+}
+
+/* Opinion Section */
+.opinions-wrapper {
+  .opinions-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #787878;
+    .see-all {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #787878;
+    }
+  }
+  .opinions-cards {
+    .opinion-card {
+      display: flex;
+      gap: 10px;
+      .opinion-content {
+        font-size: 18px;
+        .opinion-title {
+          margin: 13px 0;
+        }
+        .opinion-description {
+          line-height: 22px;
+          color: #313131;
+          font-size: 16px;
+        }
+        .opinion-meta {
+          span {
+            font-size: 16px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Around the Web Styles */
+.around-web-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+/* responsive styles */
+@media only screen and (max-width: 1440px) {
+  .banner-news {
+    h1 {
+      font-size: 33px;
+      line-height: 50px;
+    }
+  }
+  .around-web-wrapper {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+@media only screen and (max-width: 1200px) {
+  .banner-news {
+    h1 {
+      font-size: 40px;
+      line-height: 50px;
+    }
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .sub-news,
+  .opinions-cards {
+    flex-direction: column;
+  }
+  .section-content {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-news {
+    h1 {
+      font-size: 25px;
+      line-height: 35px;
+    }
+    .banner-news-details {
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .banner-sub-news {
+    width: 100%;
+  }
+  .around-web-wrapper {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .banner-sub-news h4 {
+    margin: 10px 0;
+    font-size: 20px;
+  }
+  .article-grid .article-item .title {
+    line-height: 23px;
+  }
+  .btn-most-popular-news-item {
+    img {
+      height: 70px;
+      width: 70px;
+    }
+    p {
+      line-height: 20px;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: 45px;
+    }
+    .vertical-news-header {
+      font-size: 14px;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .banner-news {
+    h1 {
+      font-size: 26px;
+      line-height: 50px;
+    }
+  }
+  .section-content {
+    gap: 1rem;
+  }
+  .around-web-wrapper {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .banner-adds-media,
+  .beacon-most-popular-news {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .news-description-vertical {
+    .btn-most-popular-news-item {
+      flex-direction: column;
+    }
+    .viewpoint-images {
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+  .beacon-most-popular-news {
+    h2 {
+      font-size: 20px;
+    }
+    p {
+      line-height: 20px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 40px;
+    }
+    img {
+      height: 60px;
+      width: 60px;
+    }
+  }
+
+  .banner-sub-news {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .banner-news {
+    h1 {
+      font-size: 18px;
+      line-height: 27px;
+    }
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .article-item .meta {
+    font-size: 15px;
+  }
+
+  .section-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .side-articles li {
+    margin-bottom: 0;
+  }
+  .most-popular-news h2 {
+    font-size: 20px;
+  }
+  .btn-most-popular-news-item {
+    gap: 10px;
+    margin: 0 0 10px 0;
+  }
+
+  .around-web-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+.output-type--default {
+  min-height: 100%;
+}

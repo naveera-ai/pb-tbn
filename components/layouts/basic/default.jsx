@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import "./default.scss";
 
-const AboutLayout = (props) => {
+const HomeLayout = (props) => {
   const [top, main, rail, bottom] = props.children;
 
   return (
@@ -26,10 +26,10 @@ const AboutLayout = (props) => {
   );
 };
 
-AboutLayout.propTypes = {
+HomeLayout.propTypes = {
   children: PropTypes.node,
 };
 
-AboutLayout.sections = ["Top", "Main", "Rail", "Bottom"];
+HomeLayout.sections = ["Top", "Main", "Rail", "Bottom"];
 
-export default AboutLayout;
+export default HomeLayout;

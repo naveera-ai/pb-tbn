@@ -31,15 +31,27 @@ const data = [
 export default function MostPopular() {
   return (
     <div className="beacon-most-popular-news">
-      <h2>
-        <b>Most Popular</b>{" "}
-      </h2>
-      {data.map((item, index) => (
-        <div key={index} className="btn-most-popular-news-item">
-          <img src={item.image} alt={item.description} />
-          <p>{item.description}</p>
-        </div>
-      ))}
+      <div className="conatiner">
+        <h2>
+          <b>Most Popular</b>{" "}
+        </h2>
+        <div className="divider-icon"></div>
+        {data.map((item, index) => (
+          <div key={index} className="btn-most-popular-news-item ">
+            <div className="col-xs-1 col-md-3">
+              <img
+                src={item.image}
+                alt={item.description}
+                className="most-popular-image"
+              />
+            </div>
+            <div className="col-xs-11 col-md-9">
+              <p>{item.description}</p>
+            </div>
+            <div className="col-xs-12 col-md-12 divider-icon"></div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

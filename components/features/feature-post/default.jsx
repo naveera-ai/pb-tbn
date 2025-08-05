@@ -1,0 +1,79 @@
+import Consumer from "fusion:consumer";
+import { useContent } from "fusion:content";
+import PropTypes from "prop-types";
+import {
+  author,
+  findCategory,
+  formatToDayLabel,
+  truncateByWords,
+} from "../../../helpers/utils";
+
+const FeatureStory = ({ customFields }) => {
+  const { contentSource, size, offset, sectionId, collectionId } = customFields;
+
+  const postDetails = useContent({
+    source: contentSource,
+    query: {
+      section: sectionId,
+      collectionId: collectionId,
+      size: size,
+      offset: offset,
+    },
+  });
+
+  return (
+    <div className="banner-news">
+      <div className="banner-image-container">
+        <img
+          src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
+          alt="image"
+          className="banner-image"
+        />
+        <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
+        <div className="banner-news-details">
+          <p>{author(postDetails?.content_elements[0])}</p>|
+          <p>{findCategory(postDetails?.content_elements[0])}</p>|
+          <p>
+            {formatToDayLabel(postDetails?.content_elements[0]?.display_date)}
+          </p>
+        </div>
+      </div>
+      <div className="row">
+        {postDetails?.content_elements.slice(1).map((item, index) => (
+          <div className="col-xs-12 col-md-4 heading-xs-font" key={index}>
+            <img src={item?.promo_items?.basic?.url} alt={item.title} />
+            <h4>{truncateByWords(item?.headlines?.basic, 10)}</h4>
+            <div className="banner-news-details">
+              <p>{findCategory(item)}</p> |
+              <p>{formatToDayLabel(item?.display_date)}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+FeatureStory.propTypes = {
+  customFields: PropTypes.shape({
+    contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
+      label: "Content Source",
+    }),
+    sectionId: PropTypes.string.tag({
+      label: "Section ID",
+    }),
+    collectionId: PropTypes.string.tag({
+      label: "Collection ID",
+    }),
+    size: PropTypes.string.tag({
+      label: "Size",
+    }).isRequired,
+    offset: PropTypes.string.tag({
+      label: "Offset",
+    }).isRequired,
+  }),
+};
+
+FeatureStory.label = "Feature Story";
+
+export default Consumer(FeatureStory);
