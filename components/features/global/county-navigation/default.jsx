@@ -9,10 +9,6 @@ export default function CountyNavigation() {
   const { county } = parsePath();
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
-  useEffect(() => {
-    console.log("sections:", sections); // Debug log
-  }, []);
-
   const generatePath = (path) => {
     const basePath =
       ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"

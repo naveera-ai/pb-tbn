@@ -1,9 +1,9 @@
 import { CONTENT_BASE } from "fusion:environment";
 
 const resolve = (query) => {
-  const { size, offset, website } = query;
- const requestUri = `${CONTENT_BASE}/content/v4/search/published?website=${website}&q=type%3Astory&sort=display_date%3Adesc&size=${size}&from=${offset}&published=true`;
- return `${requestUri}`;
+  const { size, offset, collectionId } = query;
+  const requestUri = `${CONTENT_BASE}/content/v4/collections/?website=beacon-media&_id=${collectionId}&published=true&size=${size}&from=${offset}`;
+  return `${requestUri}`;
 };
 
 export default {
@@ -20,10 +20,10 @@ export default {
       type: "number",
     },
     {
-      name: "website",
-      displayName: "Website",
+      name: "collectionId",
+      displayName: "Collection ID",
       type: "text",
-      defaultValue: "projecttampabaycom",
+      defaultValue: "",
     },
   ],
 };

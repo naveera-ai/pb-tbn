@@ -6,12 +6,14 @@ import "./style.css";
 import { formatToDayLabel, truncateByWords } from "../../../helpers/utils";
 
 const Story = ({ customFields }) => {
-  const { contentSource, layout, size, offset, sectionId } = customFields;
+  const { contentSource, layout, size, offset, sectionId, collectionId } =
+    customFields;
 
   const story = useContent({
     source: contentSource,
     query: {
       section: sectionId,
+      collectionId: collectionId,
       size: size,
       offset: offset,
     },
@@ -81,7 +83,7 @@ const Story = ({ customFields }) => {
 
 Story.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.select(["stories-by-section"]).tag({
+    contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
       label: "Content Source",
     }),
     layout: PropTypes.select(Object.keys(layouts)).tag({
@@ -90,7 +92,10 @@ Story.propTypes = {
     }),
     sectionId: PropTypes.string.tag({
       label: "Section ID",
-    }).isRequired,
+    }),
+    collectionId: PropTypes.string.tag({
+      label: "Collection ID",
+    }),
     size: PropTypes.string.tag({
       label: "Size",
     }).isRequired,
