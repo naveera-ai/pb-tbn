@@ -21,30 +21,40 @@ const data = [
 export default function Edition() {
   return (
     <div className="beacon-most-popular-news">
-      <h2>
-        <b>Last Week’s e-Edition </b>{" "}
-      </h2>
+      <div className="container">
+        <h2>
+          <b>Last Week’s e-Edition </b>{" "}
+        </h2>
+        <div className="divider-icon"></div>
 
-      {data.map((item, index) => (
-        <div className="container">
-          <div
-            key={index}
-            className="btn-most-popular-news-item"
-            style={{ justifyContent: "center" }}
-          >
-            <img
-              src={item.image}
-              alt="Edition Paper"
-              className="edition-image"
-              style={{
-                width: "100%",
-                minHeight: "200px",
-                objectFit: "contain",
-              }}
-            />
+        {data.map((item, index) => (
+          <div className="container">
+            <div
+              key={index}
+              className="btn-most-popular-news-item"
+              style={{ justifyContent: "center" }}
+            >
+              <div className="container">
+                <div className="row">
+                  <div className="col-xs-12 col-md-12">
+                    <img
+                      src={item.image}
+                      alt="Edition Paper"
+                      className="edition-image"
+                      style={{
+                        width: "100%",
+                        minHeight: "200px",
+                        objectFit: "contain",
+                      }}
+                    />
+                  </div>
+                  <div className="col-xs-12 col-md-12 divider-icon"></div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

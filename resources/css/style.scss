@@ -13,6 +13,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
   margin: 0;
   padding: 0;
   font-family: "Open Sans";
+  box-sizing: border-box;
 }
 h1,
 h2,
@@ -34,6 +35,11 @@ body {
   line-height: 13px;
   line-height: normal;
   /* background:url("../css/images/site_bg.png") top center no-repeat fixed #000 */
+}
+
+.divider-icon {
+  border-bottom: 1.5px solid #adadad;
+  margin: 10px 0;
 }
 
 /* Banner Component Styles */
@@ -78,11 +84,19 @@ body {
     align-items: center;
     font-size: 14px;
   }
+  h2 {
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
   .btn-most-popular-news-item {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     p {
       margin: 0;
+    }
+    .most-popular-image {
+      border-radius: 10px;
     }
     h1 {
       margin: 12px 0;
@@ -111,9 +125,6 @@ body {
 }
 .vertical-section-content {
   padding-left: 25px;
-}
-.beacon-most-popular-news h2 {
-  margin-bottom: 16px;
 }
 
 .with-divider {
@@ -157,31 +168,6 @@ body {
           }
         }
       }
-    }
-  }
-}
-
-/* Multimedia styles */
-.multi-media-items-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  .multi-media-items {
-    position: relative;
-    .multimedia-img {
-      border-radius: 10px;
-      width: 100%;
-    }
-    .count-list {
-      display: flex;
-      gap: 10px;
-      padding: 5px 10px;
-      background: white;
-      border-radius: 10px;
-      align-items: center;
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
     }
   }
 }
@@ -348,12 +334,7 @@ body {
     gap: 10px;
     margin: 0 0 10px 0;
   }
-  .multi-media-items {
-    width: 100%;
-    img {
-      width: 100%;
-    }
-  }
+
   .around-web-wrapper {
     grid-template-columns: 1fr;
   }

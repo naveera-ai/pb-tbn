@@ -18,7 +18,7 @@ const Footer = () => {
       <div className="btn-news-footer newsFooter container">
         <div className="heading">
           <a href={generatePath("/")}>
-            <BeaconLogo/>{" "}
+            <BeaconLogo />{" "}
           </a>
         </div>
         <div className="footerlinkcolumnParent">

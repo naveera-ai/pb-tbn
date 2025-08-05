@@ -23,7 +23,7 @@ const Header = () => {
   return (
     <header className="beacon-header">
       <div
-        className="tbn-main-header "
+        className="btn-main-header "
         style={{ backgroundColor: headerBg, minHeight: "80px" }}
       >
         <div className="btn-header-container container">
@@ -93,7 +93,7 @@ const Header = () => {
                   className="menu-close"
                   onClick={() => setMenuOpen(false)}
                 >
-                  X
+                  &#x2716;
                 </button>
               </ul>
             </div>

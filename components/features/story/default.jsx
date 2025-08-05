@@ -33,7 +33,7 @@ const Story = ({ customFields }) => {
 
   return (
     <div className="container">
-      <div className="row">
+      <div className="row container news-section ">
         {layouts[layout].vertical == false
           ? story?.content_elements.map((item, index) => (
               <div key={index} className={`${layouts[layout].classes}`}>
@@ -59,7 +59,7 @@ const Story = ({ customFields }) => {
                   key={index}
                   className={`${
                     layouts[layout].divider
-                      ? "btn-most-popular-news-item with-divider row"
+                      ? "btn-most-popular-news-item  row"
                       : "btn-most-popular-news-item row"
                   }`}
                 >
@@ -67,14 +67,12 @@ const Story = ({ customFields }) => {
                     {layouts[layout].image && (
                       <img src={item?.promo_items?.basic?.url} alt={"image"} />
                     )}
+                    {layouts[layout].number && <h2>{index + 1}</h2>}
                   </div>
                   <div className="col-xs-12 col-sm-10 col-md-10 vertical-section-content">
                     <h4 className="vertical-news-header">
                       {truncateByWords(item?.headlines?.basic, 10)}
                     </h4>
-                    <p>
-                      {truncateByWords(item?.promo_items?.basic?.subtitle, 50)}
-                    </p>
                     {layouts[layout].category && (
                       <div className="banner-news-details vertical-news-details">
                         <p className="vertical-news-description">

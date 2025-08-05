@@ -10,12 +10,12 @@ const NewsHeader = ({ customFields }) => {
   return (
     <div className="container">
       <div className="row news-details-header">
-        <div className="col-xs-8 col-md-10 news-details-header-title">
+        <div className="col-xs-6 col-md-10 news-details-header-title">
           <h2 className="">
             <b>{newsHeader}</b>
           </h2>
         </div>
-        <div className="col-xs-4 col-md-2 see-all-link">
+        <div className="col-xs-6 col-md-2 see-all-link">
           {newsUrl && (
             <a href={newsUrl}>
               See all <img src={ArrowRight} alt="Arrow Right" />

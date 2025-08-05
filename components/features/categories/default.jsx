@@ -20,47 +20,54 @@ const Categories = ({ customFields }) => {
 
   return (
     <div className="beacon-article-blogs">
-      <div className="section">
-        <div className="tbn-section-content row">
-          <div className="col-xs-12 col-md-6 tbn-featured-article">
-            <img
-              src={story.content_elements[0]?.promo_items?.basic?.url}
-              alt={"image"}
-              className="tbn-featured-article-img"
-            />
-            <h3 className="tbn-featured-article-header">
-              {truncateByWords(story?.content_elements[0]?.headlines?.basic, 9)}
-            </h3>
-            <p className="tbn-featured-article-description">
-              {truncateByWords(
-                story?.content_elements[0]?.headlines?.basic,
-                15
-              )}
-            </p>
-            <span className="tbn-featured-article-meta">
-              {
-                story?.content_elements[0]?.websites?.["beacon-media"]
-                  ?.website_section?.name
-              }
-              |
-              {formatToDayLabel(story?.content_elements[0]?.first_publish_date)}
-            </span>
-          </div>
-          {/* Side List */}
-          <div className="col-xs-12 col-md-6 tbn-featured-article">
-            <ul className="tbn-side-articles">
-              {story?.content_elements.map((item, index) => (
-                <li key={index}>
-                  <p className="tbn-featured-article-header">
-                    {truncateByWords(item?.headlines?.basic, 10)}
-                  </p>
-                  <span className="tbn-featured-article-meta">
-                    {item?.websites?.["beacon-media"]?.website_section?.name} |
-                    {formatToDayLabel(item?.first_publish_date)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+      <div className="container">
+        <div className="section">
+          <div className="tbn-section-content row">
+            <div className="col-xs-12 col-md-6 tbn-featured-article">
+              <img
+                src={story.content_elements[0]?.promo_items?.basic?.url}
+                alt={"image"}
+                className="tbn-featured-article-img"
+              />
+              <h3 className="tbn-featured-article-header">
+                {truncateByWords(
+                  story?.content_elements[0]?.headlines?.basic,
+                  9
+                )}
+              </h3>
+              <p className="tbn-featured-article-description">
+                {truncateByWords(
+                  story?.content_elements[0]?.headlines?.basic,
+                  15
+                )}
+              </p>
+              <span className="tbn-featured-article-meta">
+                {
+                  story?.content_elements[0]?.websites?.["beacon-media"]
+                    ?.website_section?.name
+                }
+                |
+                {formatToDayLabel(
+                  story?.content_elements[0]?.first_publish_date
+                )}
+              </span>
+            </div>
+            {/* Side List */}
+            <div className="col-xs-12 col-md-6 tbn-featured-article">
+              <ul className="tbn-side-articles">
+                {story?.content_elements.map((item, index) => (
+                  <li key={index}>
+                    <p className="tbn-featured-article-header">
+                      {truncateByWords(item?.headlines?.basic, 10)}
+                    </p>
+                    <span className="tbn-featured-article-meta">
+                      {item?.websites?.["beacon-media"]?.website_section?.name}{" "}
+                      |{formatToDayLabel(item?.first_publish_date)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

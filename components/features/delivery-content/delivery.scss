@@ -4,7 +4,8 @@
 
 .beacon-delivery {
   // Responsive padding using variable
-  padding: 0 var(--footer-padding-left-right);
+  // padding: 0 var(--footer-padding-left-right);
+  padding: 0;
   margin-top: 40px;
 
   .latest-news {
