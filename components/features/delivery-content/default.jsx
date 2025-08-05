@@ -4,11 +4,11 @@ const Delivery = () => {
   return (
     <div className="container">
       <div className="beacon-delivery">
-        <div className="frame-parent">
-          <b className="latest-news">Delivery</b>
+        <div className="tbn-frame-parent">
+          <b className="tbn-latest-news">Delivery</b>
         </div>
-        <div className="divider-icon"></div>
-        <div className="delivery-content">Contact Information</div>
+        <div className="tbn-divider-icon"></div>
+        <div className="tbn-delivery-content">Contact Information</div>
         <div className="contact-info">
           <form>
             <div className="row">
@@ -43,11 +43,11 @@ const Delivery = () => {
                 <input type="text" placeholder="Email" />
               </div>
               <div className="col-md-12">
-                <p className="concern">Concern</p>
-                <select className="select-box">
+                <p className="tbn-concern">Concern</p>
+                <select className="tbn-select-box">
                   <option value="select">Choose One</option>
                 </select>
-                <p className="additional-info">
+                <p className="tbn-additional-info">
                   Provide additional information and/or answers in the comment
                   field below.
                 </p>
@@ -57,47 +57,47 @@ const Delivery = () => {
                   placeholder="Comment"
                   className="text-area"
                 ></textarea>
-                <p className="additional-info-new">
+                <p className="tbn-additional-info-new">
                   What action would you like to take ? *
                 </p>
               </div>
               <div className="col-md-12">
                 <div class="custom-radio-group">
-                  <div class="form-check">
+                  <div class="tbn-form-check">
                     <input
-                      class="form-check-input"
+                      class="tbn-form-check-input"
                       type="radio"
                       name="deliveryOption"
                       id="option1"
                       value="no-action"
                     />
-                    <label class="form-check-label" for="option1">
+                    <label class="tbn-form-check-label" for="option1">
                       No action needed
                     </label>
                   </div>
 
-                  <div class="form-check">
+                  <div class="tbn-form-check">
                     <input
-                      class="form-check-input"
+                      class="tbn-form-check-input"
                       type="radio"
                       name="deliveryOption"
                       id="option2"
                       value="re-deliver"
                     />
-                    <label class="form-check-label" for="option2">
+                    <label class="tbn-form-check-label" for="option2">
                       I want it re-delivered
                     </label>
                   </div>
 
-                  <div class="form-check">
+                  <div class="tbn-form-check">
                     <input
-                      class="form-check-input"
+                      class="tbn-form-check-input"
                       type="radio"
                       name="deliveryOption"
                       id="option3"
                       value="stop-delivery"
                     />
-                    <label class="form-check-label" for="option3">
+                    <label class="tbn-form-check-label" for="option3">
                       Stop delivery
                     </label>
                   </div>

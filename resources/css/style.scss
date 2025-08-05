@@ -38,7 +38,7 @@ body {
 }
 
 .divider-icon {
-  border-bottom: 1.5px solid #adadad;
+  border-bottom: 1.5px solid #adadad !important;
   margin: 10px 0;
 }
 
@@ -70,7 +70,7 @@ body {
     .banner-image {
       width: 100%;
       border-radius: 10px;
-      height: 500px;
+      max-height: 500px;
     }
   }
 }
@@ -106,12 +106,12 @@ body {
   }
 }
 .news-description-vertical {
-  padding: 0;
   .btn-most-popular-news-item {
     display: flex;
     gap: 10px;
     align-items: center;
     font-size: 14px;
+    flex-wrap: wrap;
   }
   .viewpoint-images {
     img {
@@ -123,9 +123,9 @@ body {
     }
   }
 }
-.vertical-section-content {
-  padding-left: 25px;
-}
+// .vertical-section-content {
+//   padding-left: 25px;
+// }
 
 .with-divider {
   border-top: 1.5px solid #adadad;
@@ -286,7 +286,7 @@ body {
   }
   .beacon-most-popular-news {
     h2 {
-      font-size: 23px;
+      font-size: 20px;
     }
     p {
       line-height: 20px;

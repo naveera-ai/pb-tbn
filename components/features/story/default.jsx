@@ -31,12 +31,16 @@ const Story = ({ customFields }) => {
     },
   });
 
+  if (!story || !story.content_elements) {
+    return null;
+  }
+
   return (
     <div className="container">
-      <div className="row container news-section ">
-        {layouts[layout].vertical == false
-          ? story?.content_elements.map((item, index) => (
-              <div key={index} className={`${layouts[layout].classes}`}>
+      <div className="row news-section">
+        {layouts[layout].vertical === false
+          ? story.content_elements.map((item, index) => (
+              <div key={index} className={layouts[layout].classes}>
                 {layouts[layout].image && (
                   <img src={item?.promo_items?.basic?.url} alt="image" />
                 )}
@@ -53,23 +57,30 @@ const Story = ({ customFields }) => {
                 </div>
               </div>
             ))
-          : story?.content_elements.map((item, index) => (
-              <div className={`${layouts[layout].classes}`}>
+          : story.content_elements.map((item, index) => (
+              <div key={index} className={layouts[layout].classes}>
                 <div
-                  key={index}
-                  className={`${
+                  className={
                     layouts[layout].divider
-                      ? "btn-most-popular-news-item  row"
+                      ? "btn-most-popular-news-item row"
                       : "btn-most-popular-news-item row"
-                  }`}
+                  }
                 >
-                  <div className="col-xs-12 col-sm-2 col-md-2 viewpoint-images">
-                    {layouts[layout].image && (
-                      <img src={item?.promo_items?.basic?.url} alt={"image"} />
-                    )}
+                  {layouts[layout].number === false && (
+                    <div className="col-xs-12 col-sm-2 col-md-2 viewpoint-images">
+                      {layouts[layout].image && (
+                        <img src={item?.promo_items?.basic?.url} alt="image" />
+                      )}
+                    </div>
+                  )}
+                  <div
+                    className={
+                      layouts[layout].number
+                        ? "col-md-12 vertical-section-content latest-news-index"
+                        : "col-xs-12 col-sm-10 col-md-10 vertical-section-content"
+                    }
+                  >
                     {layouts[layout].number && <h2>{index + 1}</h2>}
-                  </div>
-                  <div className="col-xs-12 col-sm-10 col-md-10 vertical-section-content">
                     <h4 className="vertical-news-header">
                       {truncateByWords(item?.headlines?.basic, 10)}
                     </h4>
@@ -85,6 +96,11 @@ const Story = ({ customFields }) => {
                           )}
                         </p>
                       </div>
+                    )}
+                  </div>
+                  <div className="col-xs-12 col-md-12">
+                    {layouts[layout].number && (
+                      <div className="divider-icon"></div>
                     )}
                   </div>
                 </div>

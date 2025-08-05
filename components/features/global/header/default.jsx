@@ -1,7 +1,7 @@
 import React from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
-import "./header.css"; // Optional: for custom CSS tweaks
+import "./header.scss"; // Optional: for custom CSS tweaks
 import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
 import Menu from "~/resources/images/listMenu.svg";
 // Function to generate correct path based on environment
@@ -22,10 +22,7 @@ const Header = () => {
   const headerBg = customFields?.headerBgColor || "#1B62B7";
   return (
     <header className="beacon-header">
-      <div
-        className="btn-main-header "
-        style={{ backgroundColor: headerBg, minHeight: "80px" }}
-      >
+      <div className="btn-main-header " style={{ backgroundColor: headerBg }}>
         <div className="btn-header-container container">
           <div className="tbn-header-left">
             <div className="btn-logo-section">

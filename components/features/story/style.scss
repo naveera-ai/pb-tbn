@@ -68,8 +68,6 @@
 }
 
 .vertical-news {
-  border-bottom: 1px solid #adadad;
-
   .btn-most-popular-news-item {
     gap: 0 !important;
     padding: 5px 0;
@@ -81,6 +79,16 @@
     }
   }
 }
+
+.latest-news-index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  h2 {
+    margin: 0;
+  }
+}
+
 .news-section {
   :last-child {
     border-bottom: none;
@@ -130,6 +138,9 @@
   .heading-lg-font img,
   .heading-md-font img {
     height: 400px;
+  }
+  .latest-news-index {
+    padding: 0 !important;
   }
 }
 
