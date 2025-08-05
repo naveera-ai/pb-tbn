@@ -2,15 +2,13 @@
   display: flex;
   align-items: center;
   margin: 25px 0;
-  border-bottom: 1px solid #adadad;
+  flex-wrap: wrap;
   .news-details-header-title {
-    padding: 0;
     h2 {
       margin: 15px 0;
     }
   }
   .see-all-link {
-    padding: 0;
     a {
       display: flex;
       align-items: center;
@@ -25,6 +23,10 @@
       }
     }
   }
+}
+
+.beacon-divider-icon {
+  border-bottom: 1px solid #adadad;
 }
 
 @media only screen and (max-width: 768px) {
