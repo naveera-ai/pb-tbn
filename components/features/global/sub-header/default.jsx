@@ -1,41 +1,41 @@
-import React from 'react';
-import { NavigationProvider } from '../county-navigation/NavigationContext';
-import CountyNavigation from '../county-navigation/default';
-import PublicationHeader from '../publication-header/default';
-import CategoryHeader from '../category-header/default';
-import { useFusionContext } from 'fusion:context';
+import { useFusionContext } from "fusion:context";
+import CountyHeader from "../county-header/default";
+import PublicationHeader from "../publication-header/default";
+import CategoryHeader from "../category-header/default";
+import { sections } from "../../../../config/section-data";
 
-export default function CountyHeader() {
+export default function SubHeader() {
+  
   const { requestUri } = useFusionContext();
 
-  let pathSegments = [];
-  let isDynamicPath = false;
+  const path = requestUri?.split("?")[0] || "/";
+  const segments = path.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+  const checkHeaderType = segments.length;
 
-  if (requestUri) {
-    // Remove query params
-    const cleanPath = requestUri.split('?')[0];
+  const countyName = segments[0] || "";
+  const publicationName = segments[1] || "";
 
-    // Remove everything before and including `/pf/`, if present
-    const pathAfterPf = cleanPath.includes('/pf/')
-      ? cleanPath.split('/pf/')[1]
-      : cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath;
 
-    pathSegments = pathAfterPf.split('/').filter(Boolean);
-    isDynamicPath = pathSegments.length > 0;
+  let headerMenus = [];
+
+  if (checkHeaderType === 0) {
+    headerMenus = sections;
+  } else if (checkHeaderType === 1) {
+    const currentCounty = sections.find((c) => c.url === `/${countyName}`) || {};
+    headerMenus = currentCounty.publication || [];
+  } else if (checkHeaderType === 2) {
+    const currentCounty = sections.find((c) => c.url === `/${countyName}`) || {};
+    const currentPublication = currentCounty.publication?.find(
+      (p) => p.url === `/${countyName}/${publicationName}`
+    );
+    headerMenus = currentPublication?.category || [];
   }
 
   return (
-    <NavigationProvider>
-      <div className="nav-container">
-        {/* Show CountyNavigation only at root level */}
-        {!isDynamicPath && <CountyNavigation />}
-
-        {/* Show PublicationHeader when we have a county (first segment) */}
-        {isDynamicPath && pathSegments.length === 1 && <PublicationHeader />}
-
-        {/* Show CategoryHeader when we have a publication (second segment) */}
-        {isDynamicPath && pathSegments.length >= 2 && <CategoryHeader />}
-      </div>
-    </NavigationProvider>
+    <div className="nav-container">
+      {checkHeaderType === 0 && <CountyHeader headerMenus={headerMenus} url={`/${countyName}`} />}
+      {checkHeaderType === 1 && <PublicationHeader headerMenus={headerMenus} url={`/${countyName}`} />}
+      {checkHeaderType >= 2 && <CategoryHeader headerMenus={headerMenus} url={`/${countyName}/${publicationName}`} />}
+    </div>
   );
 }
