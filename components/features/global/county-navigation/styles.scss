@@ -8,7 +8,7 @@ $tablet-breakpoint: 1024px;
 $small-mobile-breakpoint: 600px;
 
 // Secondary Navigation
-.secondary-navigation {
+.beacon-secondary-navigation {
   display: flex;
   padding: 12px 160px;
   background-color: $secondary-nav-bg;
@@ -28,7 +28,7 @@ $small-mobile-breakpoint: 600px;
   }
 }
 
-.menu-container {
+.beacon-menu-container {
   display: flex;
   width: 100%;
   align-items: center;
@@ -59,7 +59,7 @@ $small-mobile-breakpoint: 600px;
   }
 }
 
-.close-button {
+.beacon-close-button {
   background: none;
   border: none;
   color: $text-color;
@@ -75,7 +75,7 @@ $small-mobile-breakpoint: 600px;
 }
 
 // Desktop Menu Structure
-.secondary-menu {
+.beacon-secondary-menu {
   display: flex;
   flex-grow: 1;
   gap: 25px;
@@ -94,10 +94,10 @@ $small-mobile-breakpoint: 600px;
 }
 
 // Nav Items (Desktop)
-.secondary-item {
+.beacon-secondary-item {
   position: relative;
 
-  &.active .nav-text {
+  &.active .beacon-nav-text {
     font-weight: 800;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -110,18 +110,22 @@ $small-mobile-breakpoint: 600px;
   }
 }
 
-.nav-parent-menu {
+.beacon-nav-parent-menu {
   display: flex;
   align-items: center;
   gap: 5px;
+  position: relative;
 
-  .nav-text {
+  .beacon-nav-text {
     font-size: 15px;
     font-weight: 700;
     color: $text-color;
     text-decoration: none;
     padding: 0.5rem 1rem;
     transition: opacity $transition-speed ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 
     @media (max-width: $small-mobile-breakpoint) {
       font-size: 14px;
@@ -134,38 +138,47 @@ $small-mobile-breakpoint: 600px;
     }
   }
 
-  .dropdown-wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-
-    .dropdown-arrow {
+    .beacon-dropdown-arrow {
       color: $text-color;
       width: 12px;
       height: 12px;
       margin-left: 0.25rem;
       transition: transform 0.3s ease;
+
+      &.rotate {
+        transform: rotate(180deg);
+      }
     }
 
-    .sub-links-dropdown {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      z-index: 1000;
-      min-width: 180px;
-      margin-top: 0.5rem;
-      padding: 0.75rem;
-      background: rgba(0, 0, 0, 0.8);
-      color: $text-color;
-      border-radius: 8px;
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity $transition-speed ease, visibility $transition-speed ease;
+    .beacon-dropdown-wrapper{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 180px;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(0, 0, 0, 0.8);
+    color: $text-color;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity $transition-speed ease, visibility $transition-speed ease;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .beacon-sub-links-dropdown {
+      list-style: none;
+      padding: 0; 
+      margin: 0;
 
       li {
-        list-style: none;
         margin: 0.25rem 0;
 
         a {
@@ -175,6 +188,7 @@ $small-mobile-breakpoint: 600px;
           display: block;
           padding: 4px 8px;
           border-radius: 4px;
+          transition: background-color $transition-speed ease;
 
           &:hover,
           &:focus {
@@ -183,14 +197,13 @@ $small-mobile-breakpoint: 600px;
         }
       }
     }
-  }
+  };
 
-  &:hover,
-  &:focus-within {
-    .dropdown-arrow {
+  &:hover{
+    .beacon-dropdown-arrow {
       transform: rotate(180deg);
     }
-    .sub-links-dropdown {
+    .beacon-dropdown-wrapper {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -318,11 +331,11 @@ $small-mobile-breakpoint: 600px;
 //     margin: 0;
 //     padding: 0;
 
-    .publication-item {
+    .beacon-publication-item {
       margin: 0 15px;
       position: relative;
 
-      .nav-text {
+      .beacon-nav-text {
         text-decoration: none;
         color: #333;
         font-weight: 500;
@@ -352,7 +365,7 @@ $small-mobile-breakpoint: 600px;
         }
       }
 
-      .dropdown-wrapper {
+      .beacon-dropdown-wrapper {
         display: none;
         position: absolute;
         top: 100%;
@@ -367,7 +380,7 @@ $small-mobile-breakpoint: 600px;
           display: block;
         }
 
-        .sub-links-dropdown {
+        .beacon-sub-links-dropdown {
           list-style: none;
           padding: 10px 0;
           margin: 0;

@@ -3,6 +3,9 @@ import { useNavigation } from './NavigationContext';
 import { COUNTY_DATA } from '../../../../config/county-mapping/countyPublicationMapping';
 import "./styles.scss";
 import { ENVIRONMENT } from "fusion:environment";
+import SvgHamburgerMenu from '../../../../resources/icons/SvgHamburgerMenu';
+import SvgSearchIcon from "../../../../resources/icons/SvgSearchIcon";
+import SvgDropdownArrow from "../../../../resources/icons/SvgDropdownArrow"; 
 
 export default function CountyNavigation() {
   const { parsePath } = useNavigation();
@@ -35,31 +38,31 @@ export default function CountyNavigation() {
   ];
 
   return (
-    <div className="secondary-navigation">
-      <div className="menu-container">
+    <div className="beacon-secondary-navigation">
+      <div className="beacon-menu-container">
         <button
           className="hamburger-icon"
           onClick={handleToggle}
           aria-label="Toggle navigation menu"
           aria-expanded={isPopupOpen}
         >
-          <i className="fas fa-bars"></i>
+          <SvgHamburgerMenu className="beacon-hamburger-svg" />
         </button>
 
-        <ul className="secondary-menu">
+        <ul className="beacon-secondary-menu">
           {COUNTY_DATA.map((c) => (
             <li
               key={c.id || c.url}
-              className={`secondary-item ${county === c.url ? 'active' : ''}`}
+              className={`beacon-secondary-item ${county === c.url ? 'active' : ''}`}
             >
-              <div className="nav-parent-menu">
-                <a href={generatePath(c.url)} className="nav-text">
+              <div className="beacon-nav-parent-menu">
+                <a href={generatePath(c.url)} className="beacon-nav-text">
                   {c.county}
+                  <SvgDropdownArrow className="beacon-dropdown-arrow" />
                 </a>
                 {c.publication?.length > 0 && (
-                  <div className="dropdown-wrapper">
-                    <i className="fas fa-chevron-down dropdown-arrow"></i>
-                    <ul className="sub-links-dropdown">
+                  <div className="beacon-dropdown-wrapper">
+                    <ul className="beacon-sub-links-dropdown">
                       {c.publication.map((pub) => (
                         <li key={pub.id || pub.url}>
                           <a href={generatePath(pub.url)}>{pub.name}</a>
@@ -72,9 +75,9 @@ export default function CountyNavigation() {
             </li>
           ))}
           {staticItems.map((item) => (
-            <li key={item.id} className="secondary-item">
-              <div className="nav-parent-menu">
-                <a href={generatePath(item.href)} className="nav-text">
+            <li key={item.id} className="beacon-secondary-item">
+              <div className="beacon-nav-parent-menu">
+                <a href={generatePath(item.href)} className="beacon-nav-text">
                   {item.name}
                 </a>
               </div>
@@ -83,7 +86,7 @@ export default function CountyNavigation() {
         </ul>
 
         <button className="search-icon" aria-label="Search">
-          <i className="fas fa-search"></i>
+          <SvgSearchIcon className="search-svg" />
         </button>
       </div>
 

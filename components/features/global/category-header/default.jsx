@@ -3,6 +3,9 @@ import { useNavigation } from '../county-navigation/NavigationContext';
 import { COUNTY_DATA } from '../../../../config/county-mapping/countyPublicationMapping';
 // import "./CategoryHeader.scss";
 import { ENVIRONMENT } from "fusion:environment";
+import SvgHamburgerMenu from '../../../../resources/icons/SvgHamburgerMenu';
+import SvgSearchIcon from "../../../../resources/icons/SvgSearchIcon";
+import SvgDropdownArrow from "../../../../resources/icons/SvgDropdownArrow"; 
 
 export default function CategoryHeader() {
   const { parsePath } = useNavigation();
@@ -44,32 +47,41 @@ export default function CategoryHeader() {
   const moreCategories = categories.slice(7);
 
   return (
-    <div className="secondary-navigation">
-      <div className="menu-container">
-        <ul className="secondary-menu">
+    <div className="beacon-secondary-navigation">
+      <div className="beacon-menu-container">
+        <button
+          className="hamburger-icon"
+          onClick={handleMoreToggle}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMoreOpen}
+        >
+          <SvgHamburgerMenu className={isMoreOpen ? "open" : ""} />
+        </button>
+        <ul className="beacon-secondary-menu">
           {visibleCategories.map((cat) => (
-            <li key={cat.url} className="nav-parent-menu">
-              <a href={generatePath(cat.url)} className="nav-text">
+            <li key={cat.url} className="beacon-nav-parent-menu">
+              <a href={generatePath(cat.url)} className="beacon-nav-text">
                 {cat.name}
               </a>
+                <SvgDropdownArrow className="dropdown-arrow" />
             </li>
           ))}
           {moreCategories.length > 0 && (
-            <li className="publication-item more-item">
-              <div className="nav-parent-menu">
+            <li className="beacon-publication-item more-item">
+              <div className="beacon-nav-parent-menu">
                 <button
                   className="more-link"
                   onClick={handleMoreToggle}
                   aria-label="Toggle more categories"
                   aria-expanded={isMoreOpen}
                 >
-                  More <i className="fas fa-chevron-down"></i>
+                  More <SvgDropdownArrow className="dropdown-arrow" />
                 </button>
-                <div className={`dropdown-wrapper ${isMoreOpen ? 'open' : ''}`}>
-                  <ul className="sub-links-dropdown">
+                <div className={`beacon-dropdown-wrapper ${isMoreOpen ? 'open' : ''}`}>
+                  <ul className="beacon-sub-links-dropdown">
                     {moreCategories.map((cat) => (
                       <li key={cat.url}>
-                        <a href={generatePath(cat.url)} className="nav-text">{cat.name}</a>
+                        <a href={generatePath(cat.url)} className="beacon-nav-text">{cat.name}</a>
                       </li>
                     ))}
                   </ul>
@@ -79,15 +91,18 @@ export default function CategoryHeader() {
           )}
           {/* Static Items */}
           {staticItems.map((item) => (
-            <li key={item.id} className="secondary-item">
-              <div className="nav-parent-menu">
-                <a href={generatePath(item.href)} className="nav-text">
+            <li key={item.id} className="beacon-secondary-item">
+              <div className="beacon-nav-parent-menu">
+                <a href={generatePath(item.href)} className="beacon-nav-text">
                   {item.name}
                 </a>
               </div>
             </li>
           ))}
         </ul>
+        <button className="search-icon" aria-label="Search">
+          <SvgSearchIcon className="search-svg" />{" "}
+        </button>
       </div>
     </div>
   );
