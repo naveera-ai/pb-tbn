@@ -3,17 +3,29 @@ import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import layouts from "./layouts.json";
 import "./style.css";
-import { formatToDayLabel, truncateByWords } from "../../../helpers/utils";
+import {
+  findCategory,
+  formatToDayLabel,
+  truncateByWords,
+} from "../../../helpers/utils";
 
 const Story = ({ customFields }) => {
-  const { contentSource, layout, size, offset, sectionId, collectionId } =
-    customFields;
+  const {
+    contentSource,
+    layout,
+    size,
+    offset,
+    sectionId,
+    collectionId,
+    excludeSections,
+  } = customFields;
 
   const story = useContent({
     source: contentSource,
     query: {
       section: sectionId,
       collectionId: collectionId,
+      excludeSections: excludeSections,
       size: size,
       offset: offset,
     },
@@ -32,10 +44,12 @@ const Story = ({ customFields }) => {
                   {truncateByWords(item?.headlines?.basic, 10)}
                 </h4>
                 <div className="banner-news-details">
+                  <p>{findCategory(item)}</p>|
                   <p>
-                    {item?.websites?.["beacon-media"]?.website_section?.name}
+                    {formatToDayLabel(
+                      item?.first_publish_date || item?.display_date
+                    )}
                   </p>
-                  |<p>{formatToDayLabel(item?.first_publish_date)}</p>
                 </div>
               </div>
             ))
@@ -64,14 +78,13 @@ const Story = ({ customFields }) => {
                     {layouts[layout].category && (
                       <div className="banner-news-details vertical-news-details">
                         <p className="vertical-news-description">
-                          {
-                            item?.websites?.["beacon-media"]?.website_section
-                              ?.name
-                          }
+                          {findCategory(item)}
                         </p>
                         |
                         <p className="vertical-news-description">
-                          {formatToDayLabel(item?.first_publish_date)}
+                          {formatToDayLabel(
+                            item?.first_publish_date || item?.display_date
+                          )}
                         </p>
                       </div>
                     )}
@@ -86,7 +99,11 @@ const Story = ({ customFields }) => {
 
 Story.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
+    contentSource: PropTypes.select([
+      "collections",
+      "stories-by-section",
+      "latest-post",
+    ]).tag({
       label: "Content Source",
     }),
     layout: PropTypes.select(Object.keys(layouts)).tag({
@@ -98,6 +115,9 @@ Story.propTypes = {
     }),
     collectionId: PropTypes.string.tag({
       label: "Collection ID",
+    }),
+    excludeSections: PropTypes.string.tag({
+      label: "Exclude Sections",
     }),
     size: PropTypes.string.tag({
       label: "Size",

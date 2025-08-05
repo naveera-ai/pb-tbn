@@ -3,16 +3,19 @@ import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import {
   author,
+  findCategory,
   formatToDayLabel,
   truncateByWords,
 } from "../../../helpers/utils";
 
 const FeatureStory = ({ customFields }) => {
-  const { contentSource, size, offset } = customFields;
+  const { contentSource, size, offset, sectionId, collectionId } = customFields;
 
   const postDetails = useContent({
-    source: "feature-post",
+    source: contentSource,
     query: {
+      section: sectionId,
+      collectionId: collectionId,
       size: size,
       offset: offset,
     },
@@ -28,18 +31,10 @@ const FeatureStory = ({ customFields }) => {
         />
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
-          <p>{author(postDetails)}</p>|
+          <p>{author(postDetails?.content_elements[0])}</p>|
+          <p>{findCategory(postDetails?.content_elements[0])}</p>|
           <p>
-            {
-              postDetails?.content_elements[0]?.websites?.["beacon-media"]
-                ?.website_section?.name
-            }
-          </p>
-          |
-          <p>
-            {formatToDayLabel(
-              postDetails?.content_elements[0]?.first_publish_date
-            )}
+            {formatToDayLabel(postDetails?.content_elements[0]?.display_date)}
           </p>
         </div>
       </div>
@@ -49,8 +44,8 @@ const FeatureStory = ({ customFields }) => {
             <img src={item?.promo_items?.basic?.url} alt={item.title} />
             <h4>{truncateByWords(item?.headlines?.basic, 10)}</h4>
             <div className="banner-news-details">
-              <p>{item?.websites?.["beacon-media"]?.website_section?.name}</p> |
-              <p>{formatToDayLabel(item?.first_publish_date)}</p>
+              <p>{findCategory(item)}</p> |
+              <p>{formatToDayLabel(item?.display_date)}</p>
             </div>
           </div>
         ))}
@@ -61,13 +56,14 @@ const FeatureStory = ({ customFields }) => {
 
 FeatureStory.propTypes = {
   customFields: PropTypes.shape({
-    contentFormat: PropTypes.contentConfig(["ans-feed", "ans-feed-custom"]).tag(
-      {
-        label: "Content Format",
-      }
-    ),
-    contentSource: PropTypes.contentConfig(["feature-post"]).tag({
+    contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
       label: "Content Source",
+    }),
+    sectionId: PropTypes.string.tag({
+      label: "Section ID",
+    }),
+    collectionId: PropTypes.string.tag({
+      label: "Collection ID",
     }),
     size: PropTypes.string.tag({
       label: "Size",
