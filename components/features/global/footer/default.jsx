@@ -1,4 +1,4 @@
-import "./footer.css";
+import "./footer.scss";
 import footerImg from "~/resources/images/footer-img.svg";
 import { ENVIRONMENT } from "fusion:environment";
 import BeaconLogo from "~/resources/icons/BeaconLogoBlack";

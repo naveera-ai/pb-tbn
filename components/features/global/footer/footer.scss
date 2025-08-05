@@ -1,0 +1,284 @@
+// Converted from CSS to SCSS
+:root {
+  --footer-padding-left-right: 160px;
+}
+
+.btn-news-footer {
+  .heading {
+    .frameChild {
+      width: 46px;
+      position: relative;
+      border-radius: 6px;
+      background-color: #fff;
+      height: 46px;
+      z-index: 0;
+    }
+    .beaconMedia {
+      position: relative;
+      text-transform: uppercase;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    .footer-media-logo {
+      height: 50px;
+      width: 250px;
+    }
+    .bmIcon {
+      width: 33px;
+      position: absolute;
+      margin: 0 !important;
+      top: calc(50% - 11px);
+      left: 7px;
+      height: 22px;
+      z-index: 2;
+    }
+    .rectangleParent {
+      width: 248px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      gap: 16px;
+    }
+    .logo1 {
+      align-self: stretch;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .logo {
+      width: 268px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    align-self: stretch;
+    border-bottom: 1.5px solid #adadad;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .footerlinkcolumnParent {
+    align-self: stretch;
+    background-color: #fffbfa;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 25px 15px 0;
+    position: relative;
+    gap: 48px;
+    font-size: 14px;
+    color: #4f4f4f;
+  }
+  .all-rights-reserved-parent {
+    background-color: #fffbfa;
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    width: 100%;
+    padding: 40px 0;
+  }
+}
+
+.beacon-footer {
+  .newsFooter {
+    align-self: stretch;
+    background-color: #fffbfa;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 40px;
+  }
+}
+
+.footerlinkcolumn,
+.footerlinkcolumn1,
+.footerlinkcolumn2,
+.footerlinkcolumn3 {
+  .aboutUs {
+    align-self: stretch;
+    position: relative;
+    font-size: 16px;
+    color: #000;
+  }
+  .ourStory {
+    align-self: stretch;
+    position: relative;
+    line-height: 24px;
+    cursor: pointer;
+  }
+}
+
+.footerlinkcolumn {
+  width: 126px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  z-index: 0;
+}
+
+.footerlinkcolumn1 {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  z-index: 1;
+}
+
+.footerlinkcolumn2 {
+  width: 325px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  z-index: 2;
+}
+
+.footerlinkcolumn3 {
+  margin-top: 42px;
+  width: 334px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 23px;
+  z-index: 3;
+}
+
+.footerlinkcolumn4 {
+  margin-top: 45px;
+}
+
+.followUs {
+  align-self: stretch;
+  position: relative;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.frameItem {
+  width: 42.9px;
+  position: relative;
+  background-color: #fff;
+  height: 8.3px;
+}
+
+.rectangleWrapper {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 109px;
+  height: 109px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 23.1px 33px;
+  box-sizing: border-box;
+  background-image: url("../../../../resources/images/footer-img.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top;
+}
+
+.frameWrapper {
+  width: 109px;
+  position: absolute;
+  margin: 0 !important;
+  top: calc(50% - 53.5px);
+  left: 1270px;
+  background-color: #fff;
+  height: 109px;
+  z-index: 4;
+}
+
+.allRightsReserved {
+  position: relative;
+}
+
+.footer {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 24px;
+  color: #000;
+  font-family: "Open Sans";
+}
+
+@media screen and (max-width: 1440px) {
+  :root {
+    --footer-padding-left-right: 160px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  :root {
+    --footer-padding-left-right: 60px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --footer-padding-left-right: 20px;
+  }
+  .btn-news-footer {
+    .heading {
+      justify-content: center;
+      color: green;
+    }
+    .footerlinkcolumnParent {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .footerlinkcolumn,
+  .footerlinkcolumn1,
+  .footerlinkcolumn2,
+  .footerlinkcolumn3 {
+    .aboutUs {
+      text-align: center;
+    }
+    gap: 15px;
+  }
+  .footerlinkcolumn3,
+  .footerlinkcolumn4 {
+    margin-top: 0;
+  }
+  .footerlinkcolumn1 {
+    width: auto;
+  }
+  .ourStory,
+  .contact1 {
+    text-align: center;
+  }
+  .newsFooter {
+    margin: 0;
+  }
+  .btn-news-footer {
+    .all-rights-reserved-parent {
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+  }
+}

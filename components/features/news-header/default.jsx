@@ -15,13 +15,13 @@ const NewsHeader = ({ customFields }) => {
             <b>{newsHeader}</b>
           </h2>
         </div>
-        <div className="col-xs-6 col-md-2 see-all-link">
-          {newsUrl && (
+        {newsUrl && (
+          <div className="col-xs-6 col-md-2 see-all-link">
             <a href={newsUrl}>
               See all <img src={ArrowRight} alt="Arrow Right" />
             </a>
-          )}
-        </div>
+          </div>
+        )}
         <div className="col-md-12">
           <div className="beacon-divider-icon"></div>
         </div>
