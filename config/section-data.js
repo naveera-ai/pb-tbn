@@ -669,3 +669,8 @@ export const sections = [
     ],
   },
 ];
+
+export const staticItems = [
+    { id: "1", name: "A&E", href: "/arts-entertainment" },
+    { id: "2", name: "Newsletter", href: "/newsletter/" },
+  ];

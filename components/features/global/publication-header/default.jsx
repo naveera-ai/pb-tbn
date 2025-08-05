@@ -1,34 +1,13 @@
 import { useState } from "react";
-import { useNavigation } from "../county-navigation/NavigationContext";
-import { sections } from "../../../../config/section-data";
-import "../county-navigation/styles.scss";
-import { ENVIRONMENT } from "fusion:environment";
+import "../county-header/styles.scss";
+import {staticItems} from "../../../../config/section-data";
+import { generatePath } from "../../../../helpers/utils";
 
-export default function PublicationHeader() {
-  const { parsePath } = useNavigation();
-  const { county } = parsePath();
+export default function PublicationHeader({ headerMenus ,url }) {
   const [isMoreHovered, setIsMoreHovered] = useState(false);
 
-  const currentCounty = sections.find((c) => c.url === `/${county}`) || {};
-  const publications = currentCounty.publication || [];
-
-  const generatePath = (path) => {
-    const basePath =
-      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
-        ? "/pf"
-        : "";
-    return `${basePath}${path}/?_website=beacon-media&mxId=${
-      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-    }`;
-  };
-
-  const staticItems = [
-    { id: "1", name: "A&E", href: "/arts-entertainment" },
-    { id: "2", name: "Newsletter", href: "/newsletter/" },
-  ];
-
-  const visiblePublications = publications.slice(0, 3);
-  const morePublications = publications.slice(3);
+  const visiblePublications = headerMenus.slice(0, 3);
+  const morePublications = headerMenus.slice(3);
 
   return (
     <div className="secondary-navigation">

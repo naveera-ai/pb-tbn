@@ -1,3 +1,5 @@
+import { ENVIRONMENT } from "fusion:environment";
+
 export const formatToDayLabel = (isoDate) => {
   const date = new Date(isoDate);
   const today = new Date();
@@ -90,3 +92,12 @@ export const itemsToArray = (itemString = "") => {
     return item.replace(/"/g, "");
   });
 };
+export const generatePath = (path) => {
+    const basePath =
+      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
+        ? "/pf"
+        : "";
+    return `${basePath}${path}/?_website=beacon-media&mxId=${
+      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
+    }`;
+  };

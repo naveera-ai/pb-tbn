@@ -1,48 +1,18 @@
-import { useEffect, useState } from "react";
-import { useNavigation } from "../county-navigation/NavigationContext";
-import { sections } from "../../../../config/section-data";
-// import "./CategoryHeader.scss";
-import { ENVIRONMENT } from "fusion:environment";
+import { useState } from "react";
+import { staticItems } from "../../../../config/section-data";
+import { generatePath } from "../../../../helpers/utils";
 
-export default function CategoryHeader() {
-  const { parsePath } = useNavigation();
-  const { county, publication } = parsePath();
+export default function CategoryHeader({ headerMenus, url }) {
+
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
-  // Find the current county and publication
-  const currentCounty = sections.find((c) => c.url === `/${county}`) || {};
-  const currentPublication =
-    currentCounty.publication?.find(
-      (p) => p.url === `/${county}/${publication}`
-    ) || {};
-  const categories = currentPublication.category || [];
-
-  useEffect(() => {}, []);
-
-  const generatePath = (path) => {
-    const basePath =
-      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
-        ? "/pf"
-        : "";
-    return `${basePath}${path}/?_website=beacon-media&mxId=${
-      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-    }`;
-  };
-
-  const staticItems = [
-    { id: "1", name: "A&E", href: "/arts-entertainment" },
-    // { id: "2", name: "Newsletter", href: "/newsletter/" },
-  ];
+  const visibleCategories = headerMenus.slice(0, 7);
+  const moreCategories = headerMenus.slice(7);
 
   const handleMoreToggle = () => {
     const newState = !isMoreOpen;
-    console.log("Toggled isMoreOpen to:", newState); // Debug log
     setIsMoreOpen(newState);
   };
-
-  // Split categories into first seven and the rest
-  const visibleCategories = categories.slice(0, 7);
-  const moreCategories = categories.slice(7);
 
   return (
     <div className="secondary-navigation">
