@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import layouts from "./layouts.json";
-import "./style.css";
+import "./style.scss";
 import {
   findCategory,
   formatToDayLabel,
