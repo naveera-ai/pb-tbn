@@ -1,5 +1,5 @@
 import React from "react";
-import AddImage from "../../../resources/images/adds.svg";
+import AddImage from "~/resources/images/add1.png";
 import "./default.scss";
 
 export default function HomeAdd() {
