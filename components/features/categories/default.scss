@@ -5,8 +5,13 @@
       .tbn-side-articles {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 29px;
         list-style-type: none;
+        li {
+          p {
+            margin-bottom: 5px;
+          }
+        }
       }
       .tbn-featured-article-img {
         width: 100%;

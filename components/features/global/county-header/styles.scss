@@ -7,16 +7,19 @@ $mobile-breakpoint: 768px;
 $tablet-breakpoint: 1024px;
 $small-mobile-breakpoint: 600px;
 
+.main-county-header {
+  background: #f8b038;
+}
 // Secondary Navigation
 .secondary-navigation {
   display: flex;
-  padding: 12px 160px;
+  padding: 12px 20px;
   background-color: $secondary-nav-bg;
   position: relative;
   z-index: 1; // Ensure parent doesn't clip
   margin-top: 3px;
   @media (max-width: $tablet-breakpoint) {
-    padding: 12px 80px;
+    // padding: 12px 80px;
   }
 
   @media (max-width: $mobile-breakpoint) {
