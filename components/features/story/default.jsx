@@ -67,7 +67,7 @@ const Story = ({ customFields }) => {
                   }
                 >
                   {layouts[layout].number === false && (
-                    <div className="col-xs-12 col-sm-2 col-md-2 viewpoint-images">
+                    <div className="col-xs-12 col-sm-2 col-md-3 viewpoint-images">
                       {layouts[layout].image && (
                         <img src={item?.promo_items?.basic?.url} alt="image" />
                       )}
@@ -77,10 +77,12 @@ const Story = ({ customFields }) => {
                     className={
                       layouts[layout].number
                         ? "col-md-12 vertical-section-content latest-news-index"
-                        : "col-xs-12 col-sm-10 col-md-10 vertical-section-content"
+                        : "col-xs-12 col-sm-10 col-md-9 vertical-section-content"
                     }
                   >
-                    {layouts[layout].number && <h2>{index + 1}</h2>}
+                    {layouts[layout].number && (
+                      <h2 className="latest-news-id">{index + 1}</h2>
+                    )}
                     <h4 className="vertical-news-header">
                       {truncateByWords(item?.headlines?.basic, 10)}
                     </h4>
@@ -98,7 +100,7 @@ const Story = ({ customFields }) => {
                       </div>
                     )}
                   </div>
-                  <div className="col-xs-12 col-md-12">
+                  <div className="col-xs-12 col-md-12 full-width-divider">
                     {layouts[layout].number && (
                       <div className="divider-icon"></div>
                     )}
