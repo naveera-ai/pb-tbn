@@ -1,0 +1,154 @@
+// Variables
+$menu-width: 300px;
+$transition-speed: 0.3s;
+$dark-bg: #1a252f;
+$darker-bg: #000000;
+$highlight-bg: #3d566e;
+$border-color: #fff;
+$text-color: white;
+$text-secondary: rgba(255, 255, 255, 0.7);
+
+// Mixins
+@mixin flex-space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin menu-item-base {
+  padding: 12px 20px;
+  color: $text-color;
+  transition: background-color $transition-speed ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $highlight-bg;
+  }
+}
+
+// Main Navigation Styles
+.global-slide-out-nav {
+  position: fixed;
+  top: 0;
+  left: -$menu-width;
+  width: $menu-width;
+  height: 100vh;
+  background-color: $darker-bg;
+  transition: left $transition-speed ease;
+  z-index: 1000;
+  font-family: 'Open Sans';
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+
+  &.open {
+    left: 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    border-bottom: 1px solid $border-color;
+    position: relative;
+  }
+}
+
+// Overlay
+.global-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+// Menu Header
+.menu-header {
+  @include flex-space-between;
+  padding: 20px;
+  font-weight: bold;
+  font-size: 24px;
+  color: $text-color;
+  background-color: $dark-bg;
+  text-transform: uppercase;
+}
+
+// Buttons
+.close-btn,
+.back-button {
+  background: none;
+  border: none;
+  color: $text-color;
+  cursor: pointer;
+  padding: 0 5px;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.close-btn {
+  font-size: 20px;
+}
+
+.back-button {
+  font-size: 24px;
+  padding: 10px 15px;
+  margin-right: 10px;
+}
+
+// Menu Items
+.menu-item {
+  @include flex-space-between;
+  @include menu-item-base;
+
+  .chevron {
+    font-size: 18px;
+    opacity: 0.7;
+  }
+}
+
+// Publication Links
+.publication-link {
+  display: block;
+  padding: 10px 15px;
+  color: $text-color;
+  text-decoration: none;
+  transition: background-color $transition-speed;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// Menu Sections
+.menu-section {
+  padding: 15px;
+
+  h1 {
+    display: inline-block;
+    font-size: 22px;
+    margin: 0 0 15px;
+    color: $text-color;
+  }
+
+  li {
+    margin-bottom: 8px;
+    border-bottom: 1px solid $border-color;
+  }
+}
+
+// Category Style (unused in current JSX but kept for reference)
+.menu-category {
+  font-weight: 600;
+  background-color: $border-color;
+  text-transform: uppercase;
+  font-size: 15px;
+  padding: 12px 20px;
+  color: #ecf0f1;
+}
