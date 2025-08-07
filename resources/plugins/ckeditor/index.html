@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>CKEditor Plugin</title>
+  <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/46.0.0/ckeditor5.css">
+  <style>
+    /* Add some basic styling for the editor container */
+    #editor-container {
+      width: 800px;
+      /* Use your desired width */
+      height: 450px;
+    }
+
+    #editor {
+      /* CKEditor 5 automatically sets height based on content or configuration */
+      /* If you need a min-height, you can set it here */
+      min-height: 450px;
+      /* Use your desired height */
+    }
+
+    .ck.ck-content span.ckeditor-category {
+      font-style: italic;
+    }
+
+    .ck.ck-content p.ckeditor-info-box {
+      background: #eeeeee;
+      border: 1px solid #cccccc;
+      padding: 5px 10px;
+    }
+
+    .ck.ck-content span.ckeditor-marker {
+      background-color: yellow;
+    }
+
+    .ck.ck-content .ckeditor-block-diplay {
+      display: block;
+    }
+    .actions {
+      position: relative;
+      top:'5%'
+    }
+  </style>
+</head>
+
+<body>
+  <div id="editor-container">
+    <textarea name="editor" id="editor" rows="10" cols="80">
+  </textarea>
+
+  <div class="actions">
+    <button id="save">Save</button>
+    <button id="close">Close</button>
+  </div>
+  </div>
+
+
+  <script type="importmap">
+{
+    "imports": {
+        "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/46.0.0/ckeditor5.js"
+    }
+}
+</script>
+
+  <script type='module'>
+    let editorInstance;
+
+    import {
+      ClassicEditor, Essentials, Bold, Italic, Font,
+      Paragraph, Link, List, BlockQuote, Heading, Alignment, Clipboard,
+      PastePlainText, Strikethrough, UnlinkCommand, RemoveFormat, Indent, IndentBlock, Image,
+      ImageToolbar, ImageCaption, ImageStyle, ImageResize, Table, TableToolbar, MediaEmbed,
+      HorizontalLine, SpecialCharacters, SpecialCharactersEssentials, Fullscreen, SourceEditing,
+      PasteFromOffice, Style, GeneralHtmlSupport, Highlight, FontSize, FontFamily, FontColor, FontBackgroundColor, Subscript, Superscript, ImageInsert, AutoImage, Base64UploadAdapter,
+      TableProperties,TableCellProperties,TableColumnResize,TableCaption,HtmlEmbed
+    } from 'ckeditor5';  // Importing CKEditor 5 modules
+
+    window.pluginOptions = {
+      height: "450px", // CKEditor 5 handles height differently
+      width: "800px"   // CKEditor 5 handles width differently, often via CSS
+    };
+    window.initializePlugin = function ({ field, initVal, onClose, onSave }) {
+      const CKEDITOR_5_LICENSE = 'eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3ODQ4NTExOTksImp0aSI6Ijc4N2JjMDg5LTAyNmYtNDVlNi1iN2RkLWMzYTA1ZTk0NWIyMSIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCIsIkUyUCIsIkUyVyJdLCJ2YyI6IjU4YTk1MGZmIn0.yLhO4FpWvLxImW_YpCGgg-KwL61oi-GQFN3gftfgf-D1eEe-vlZMcEMe95pr3tRZrq9Hjs93laAcFMtwhX-K8g' // Replace with your actual license key
+      ClassicEditor
+        .create(document.querySelector('#editor'), {
+          licenseKey: CKEDITOR_5_LICENSE, // Keep this empty if you don't have one for testing, or fill it
+          plugins: [   // List of plugins to include in the editor
+            Essentials, Paragraph, Bold, Italic, Link, List, BlockQuote, Heading, Alignment, Clipboard, PastePlainText, PasteFromOffice, Strikethrough, RemoveFormat, Indent, UnlinkCommand,
+            Image, ImageToolbar, ImageCaption, ImageStyle, ImageResize, Table, TableToolbar, MediaEmbed, HorizontalLine,
+            SpecialCharacters, SpecialCharactersEssentials, Fullscreen, SourceEditing, Style, GeneralHtmlSupport, AutoImage, Highlight,
+            FontSize, FontFamily, FontColor, FontBackgroundColor, Subscript, Superscript, ImageInsert, Base64UploadAdapter,
+           TableProperties,TableCellProperties,TableColumnResize,TableCaption,HtmlEmbed
+          ],
+          toolbar: {
+            items: [            // Toolbar med
+              'PasteFromOffice', 'pastePlainText', '|', 'undo', 'redo', '|', 'link', 'unlink', '|', 'insertImage', 'insertTable', 'mediaEmbed','htmlEmbed', 'horizontalLine', 'specialCharacters', '|',
+              'fullscreen', '|', 'sourceEditing', '|', 'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', '-', 'bold', 'italic', 'strikethrough', 'subscript', 'superscript', '|', 'removeFormat', '|',
+              'bulletedList', 'numberedList', '|', 'outdent', 'indent', '|', 'blockQuote', 'style', 'heading', '|', 'alignment', 'highlight', '|', '-',
+            ], shouldNotGroupWhenFull: true
+          },
+          image: {
+            toolbar: [
+              'imageStyle:block',
+              'imageStyle:side',
+              '|',
+              'toggleImageCaption',
+              'imageTextAlternative',
+              '|',
+              'linkImage'
+            ],
+          },
+          htmlSupport: {
+            allow: [
+              {
+                name: /.*/,
+                attributes: true,
+                classes: true,
+                styles: true
+              }
+            ]
+          },
+          table: {
+
+            tableProperties: {
+              defaultProperties: {
+                borderWidth: '3px',
+                alignment: 'left',
+                width: '100px',
+                height: '100px'
+              },
+
+            },
+            tableCellProperties: {
+              defaultProperties: {
+                padding: '10px',
+                height: '20px',
+                width: '20px',
+              }
+            }, contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties',
+              'tableCellProperties'],
+          },
+          style: {                    // style plugin configuration 
+            definitions: [
+              {
+                name: 'Type writter',
+                element: 'tt',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Computer Code',
+                element: 'code',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Big',
+                element: 'big',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Small',
+                element: 'small',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Sample Text',
+                element: 'samp',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Variable',
+                element: 'var',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Keyboard Phrase',
+                element: 'kbd',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Inline Quotation',
+                element: 'q',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Inserted Text',
+                element: 'ins',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Deleted Text',
+                element: 'del',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Special Container',
+                element: 'p',
+                classes: ['ckeditor-info-box']
+              },
+              {
+                name: 'Cited Work',
+                element: 'cite',
+                classes: ['ckeditor-block-display']
+              },
+              {
+                name: 'Marker',
+                element: 'span',
+                classes: ['ckeditor-marker']
+              },
+            ]
+          },
+          mediaEmbed: { previewsInData: true }
+        })
+        .then(editor => {
+          editorInstance = editor;
+          window.editor = editor; // Expose to window for debugging if needed
+
+          // Set initial data
+          editorInstance.setData(initVal || '');
+
+          // Attach event listeners after the editor is ready
+          document.getElementById('save').addEventListener('click', () => {
+            onSave(editorInstance.getData());
+          });
+
+          document.getElementById('close').addEventListener('click', onClose);
+        })
+        .catch(error => {
+          console.error('There was an error initializing the CKEditor 5:', error);
+        });
+    };
+  </script>
+</body>
+
+</html>
