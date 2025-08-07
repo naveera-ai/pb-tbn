@@ -21,10 +21,10 @@ export const formatToDayLabel = (isoDate) => {
 
 export const findParent = (data) => {
   let details = data?.taxonomy?.primary_section?.parent?.default;
-  const segment = details.split("/").pop(); // "seminole-beaches"
+  const segment = details?.split("/").pop();
 
   const formatted = segment
-    .split("-")
+    ?.split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
