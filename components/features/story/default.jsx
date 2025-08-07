@@ -5,8 +5,9 @@ import layouts from "./layouts.json";
 import "./style.scss";
 import {
   findCategory,
+  findParent,
   formatToDayLabel,
-  truncateByWords,
+  truncateByCharacters,
 } from "../../../helpers/utils";
 
 const Story = ({ customFields }) => {
@@ -45,10 +46,10 @@ const Story = ({ customFields }) => {
                   <img src={item?.promo_items?.basic?.url} alt="image" />
                 )}
                 <h4 className="check">
-                  {truncateByWords(item?.headlines?.basic, 10)}
+                  {truncateByCharacters(item?.headlines?.basic, 70)}
                 </h4>
                 <div className="banner-news-details">
-                  <p>{findCategory(item)}</p>|
+                  <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                   <p>
                     {formatToDayLabel(
                       item?.first_publish_date || item?.display_date
@@ -67,7 +68,7 @@ const Story = ({ customFields }) => {
                   }
                 >
                   {layouts[layout].number === false && (
-                    <div className="col-xs-12 col-sm-2 col-md-2 viewpoint-images">
+                    <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
                       {layouts[layout].image && (
                         <img src={item?.promo_items?.basic?.url} alt="image" />
                       )}
@@ -77,20 +78,33 @@ const Story = ({ customFields }) => {
                     className={
                       layouts[layout].number
                         ? "col-md-12 vertical-section-content latest-news-index"
-                        : "col-xs-12 col-sm-10 col-md-10 vertical-section-content"
+                        : "col-xs-12 col-sm-10 col-md-7 vertical-section-content"
                     }
                   >
-                    {layouts[layout].number && <h2>{index + 1}</h2>}
-                    <h4 className="vertical-news-header">
-                      {truncateByWords(item?.headlines?.basic, 10)}
+                    {layouts[layout].number && (
+                      <h2 className="latest-news-id">{index + 1}</h2>
+                    )}
+                    <h4
+                      className={`${
+                        layouts[layout].number
+                          ? "vertical-news-header headline-unboned"
+                          : "vertical-news-header "
+                      }`}
+                    >
+                      {truncateByCharacters(item?.headlines?.basic, 70)}
                     </h4>
+                    {layouts[layout].number === false && (
+                      <p>
+                        {truncateByCharacters(
+                          item?.promo_items?.basic?.subtitle,
+                          50
+                        )}
+                      </p>
+                    )}
                     {layouts[layout].category && (
                       <div className="banner-news-details vertical-news-details">
-                        <p className="vertical-news-description">
-                          {findCategory(item)}
-                        </p>
-                        |
-                        <p className="vertical-news-description">
+                        <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
+                        <p>
                           {formatToDayLabel(
                             item?.first_publish_date || item?.display_date
                           )}
@@ -98,7 +112,7 @@ const Story = ({ customFields }) => {
                       </div>
                     )}
                   </div>
-                  <div className="col-xs-12 col-md-12">
+                  <div className="col-xs-12 col-md-12 full-width-divider">
                     {layouts[layout].number && (
                       <div className="divider-icon"></div>
                     )}

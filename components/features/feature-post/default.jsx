@@ -2,10 +2,10 @@ import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import {
-  author,
   findCategory,
+  findParent,
   formatToDayLabel,
-  truncateByWords,
+  truncateByCharacters,
 } from "../../../helpers/utils";
 
 const FeatureStory = ({ customFields }) => {
@@ -21,6 +21,8 @@ const FeatureStory = ({ customFields }) => {
     },
   });
 
+  console.log("Post Details:", postDetails);
+
   return (
     <div className="banner-news">
       <div className="banner-image-container">
@@ -31,7 +33,7 @@ const FeatureStory = ({ customFields }) => {
         />
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
-          <p>{author(postDetails?.content_elements[0])}</p>|
+          <p>{findParent(postDetails?.content_elements[0])}</p>|
           <p>{findCategory(postDetails?.content_elements[0])}</p>|
           <p>
             {formatToDayLabel(postDetails?.content_elements[0]?.display_date)}
@@ -42,9 +44,9 @@ const FeatureStory = ({ customFields }) => {
         {postDetails?.content_elements.slice(1).map((item, index) => (
           <div className="col-xs-12 col-md-4 heading-xs-font" key={index}>
             <img src={item?.promo_items?.basic?.url} alt={item.title} />
-            <h4>{truncateByWords(item?.headlines?.basic, 10)}</h4>
+            <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
             <div className="banner-news-details">
-              <p>{findCategory(item)}</p> |
+              <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
               <p>{formatToDayLabel(item?.display_date)}</p>
             </div>
           </div>
