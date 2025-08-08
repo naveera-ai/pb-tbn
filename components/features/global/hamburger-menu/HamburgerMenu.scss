@@ -1,5 +1,7 @@
+// =========================
 // Variables
-$menu-width: 300px;
+// =========================
+$menu-width: 350px;
 $transition-speed: 0.3s;
 $dark-bg: #1a252f;
 $darker-bg: #000000;
@@ -8,30 +10,50 @@ $border-color: #fff;
 $text-color: white;
 $text-secondary: rgba(255, 255, 255, 0.7);
 
-// Mixins
+// =========================
+// Mixins & Placeholders
+// =========================
 @mixin flex-space-between {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-@mixin menu-item-base {
+@mixin transition-bg {
+  transition: background-color $transition-speed ease;
+}
+
+%menu-link-base {
   padding: 12px 20px;
   color: $text-color;
-  transition: background-color $transition-speed ease;
   cursor: pointer;
+  @include transition-bg;
 
   &:hover {
     background-color: $highlight-bg;
   }
 }
 
-// Main Navigation Styles
+%button-base {
+  background: none;
+  border: none;
+  color: $text-color;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// =========================
+// Navigation Container
+// =========================
 .global-slide-out-nav {
   position: fixed;
   top: 0;
   left: -$menu-width;
-  width: $menu-width;
+  width: 100%;
+  max-width: $menu-width;
   height: 100vh;
   background-color: $darker-bg;
   transition: left $transition-speed ease;
@@ -39,6 +61,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   font-family: 'Open Sans';
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
   overflow-y: auto;
+  color: $text-color;
 
   &.open {
     left: 0;
@@ -56,7 +79,9 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   }
 }
 
+// =========================
 // Overlay
+// =========================
 .global-nav-overlay {
   position: fixed;
   top: 0;
@@ -67,7 +92,9 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   z-index: 999;
 }
 
-// Menu Header
+// =========================
+// Header
+// =========================
 .menu-header {
   @include flex-space-between;
   padding: 20px;
@@ -78,77 +105,86 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   text-transform: uppercase;
 }
 
+// =========================
 // Buttons
+// =========================
 .close-btn,
 .back-button {
-  background: none;
-  border: none;
-  color: $text-color;
-  cursor: pointer;
-  padding: 0 5px;
+  @extend %button-base;
+}
+  // padding: 0 5px;
 
-  &:hover {
-    opacity: 0.8;
+  .close-btn {
+    font-size: 15px;
+    width: 20px;
+    height: 20px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    padding: 0;
+    margin-left: auto;
+    color: $text-secondary;
+
+    &:hover {
+      color: $text-color;
+    }
   }
-}
 
-.close-btn {
-  font-size: 20px;
-}
+  .back-button {
+    font-size: 24px;
+    padding: 10px 15px;
+    margin-right: 10px;
+  }
 
-.back-button {
-  font-size: 24px;
-  padding: 10px 15px;
-  margin-right: 10px;
-}
-
+// =========================
 // Menu Items
+// =========================
 .menu-item {
   @include flex-space-between;
-  @include menu-item-base;
+  @extend %menu-link-base;
 
   .chevron {
-    font-size: 18px;
+    font-size: 25px;
     opacity: 0.7;
   }
 }
 
+// =========================
 // Publication Links
+// =========================
 .publication-link {
   display: block;
-  padding: 10px 15px;
-  color: $text-color;
+  @extend %menu-link-base;
   text-decoration: none;
-  transition: background-color $transition-speed;
-
-  &:hover {
-    background-color: $highlight-bg;
-  }
 }
 
+// =========================
 // Menu Sections
+// =========================
 .menu-section {
-  padding: 15px;
-
   h1 {
     display: inline-block;
     font-size: 22px;
-    margin: 0 0 15px;
+    margin: 0 25px 0 0;
     color: $text-color;
   }
 
   li {
-    margin-bottom: 8px;
     border-bottom: 1px solid $border-color;
   }
 
-  a{
-    color:#fff;
+  a {
+    color: #fff;
     text-decoration: none;
   }
 }
 
-// Category Style (unused in current JSX but kept for reference)
+// =========================
+// Category (Unused)
+// =========================
 .menu-category {
   font-weight: 600;
   background-color: $border-color;
@@ -156,4 +192,77 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   font-size: 15px;
   padding: 12px 20px;
   color: #ecf0f1;
+}
+
+
+// =========================
+// Responsive Styles
+// =========================
+
+@media (max-width: 768px) {
+  $menu-width: 100vw;
+
+  .global-slide-out-nav {
+    width: 100vw;
+    left: -100vw;
+
+    &.open {
+      left: 0;
+    }
+
+    .menu-header {
+      font-size: 20px;
+      padding: 15px;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+    }
+
+    .back-button {
+      font-size: 20px;
+      padding: 8px 12px;
+    }
+
+    .menu-item {
+      font-size: 16px;
+    }
+
+    .chevron {
+      font-size: 20px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-header {
+    font-size: 18px;
+    padding: 12px;
+  }
+
+  .menu-item {
+    padding: 10px 15px;
+    font-size: 15px;
+  }
+
+  .menu-section h1 {
+    font-size: 18px;
+  }
+
+  .close-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+}
+.back-button {
+    font-size: 18px;
+    padding: 8px 12px;
+  }
+
+.menu-item {
+    padding: 10px 15px;
+    font-size: 16px;
 }

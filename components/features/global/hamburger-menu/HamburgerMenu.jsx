@@ -7,15 +7,27 @@ const PublicationList = ({ publications }) => (
   <ul>
     {publications.map(pub => (
       <li key={pub.url}>
+        <div
+        className="menu-item"
+        tabIndex={0}
+        role="button"
+        onClick={() => window.location.href = pub.url}
+        onKeyDown={(e) => {
+    if (e.key === 'Enter') {
+      window.location.href = pub.url;
+    }
+  }}
+>
         <a href={pub.url} className="publication-link">
           {pub.name}
         </a>
+        </div>
       </li>
     ))}
   </ul>
 );
 
-const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack }) => {
+const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }) => {
   // Combine and sort menu data by order
   const combinedMenu = [...sections, ...hamburgerAdditionalData];
   const sortedMenu = combinedMenu.slice().sort((a, b) => a.order - b.order);
@@ -38,8 +50,12 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack }) => {
   if (menuData) {
     return (
       <div className="menu-section">
+        <div className="menu-header">
         <button onClick={onBack} className="back-button">‹</button>
-        <h1>{title}</h1>
+        <span className="menu-title">{title}</span>
+        <button className="close-btn" onClick={onClose}>✕</button>
+        </div>
+
         <PublicationList publications={menuData.publication} />
       </div>
     );
@@ -50,7 +66,7 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack }) => {
     <ul>
       <li className="menu-header">
         News
-        <button className="close-btn" onClick={onBack}>✕</button>
+        <button className="close-btn" onClick={onClose}>✕</button>
       </li>
 
       {sortedMenu.map(section => (
@@ -91,16 +107,19 @@ const HamburgerMenu = ({ isOpen, onClose, currentView = 'main', selectedCounty =
         selectedCounty={selectedCounty}
         onBack={() => onViewChange('main')}
         onViewChange={onViewChange}
+        onClose={onClose}
       />
     </nav>
     {isOpen && <div className="global-nav-overlay" onClick={onClose} />}
   </>
 );
 
+const currentViewOptions = ['main', ...sections.map(s => s.name.toLowerCase()), ...hamburgerAdditionalData.map(a => a.name.toLowerCase()), 'county'];
+
 HamburgerMenu.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
-  currentView: PropTypes.oneOf(['main', 'county', 'topics', 'special sections', 'e-editions', 'advertise']),
+  currentView: PropTypes.oneOf(currentViewOptions),
   selectedCounty: PropTypes.string,
   onViewChange: PropTypes.func.isRequired,
 };

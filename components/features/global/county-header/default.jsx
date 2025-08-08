@@ -1,12 +1,12 @@
 import { useState } from "react";
 import "./styles.scss";
-import { generatePath } from "../../../../helpers/utils";
-import { staticItems } from "../../../../config/section-data";
-import BeaconHamburgerMenu from "../../../../resources/icons/BeaconHamburgerMenu";
-import BeaconDropdownArrow from "../../../../resources/icons/BeaconDropdownArrow";
-import BeaconSearchIcon from "../../../../resources/icons/BeaconSearchIcon";
+import { generatePath } from "~/helpers/utils";
+import { staticItems } from "~/config/section-data";
+import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
+import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
+import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import HamburgerMenu from "../hamburger-menu/hamburgerMenu";
-import useSlideOutNav from "../../../../hooks/useSlideOutNav";
+import useSlideOutNav from "~/hooks/useSlideOutNav";
 
 export default function CountyHeader({ headerMenus ,url}) {
 
@@ -59,7 +59,7 @@ export default function CountyHeader({ headerMenus ,url}) {
                   </a>
                   {c.publication?.length > 0 && (
                     <div className="dropdown-wrapper">
-                      <BeaconDropdownArrow className="dropdown-icon" />
+                      <BeaconDropdownArrow className="dropdown-arrow" />
                       <ul className="sub-links-dropdown">
                         {c.publication.map((pub) => (
                           <li key={pub.id || pub.url}>
@@ -83,7 +83,7 @@ export default function CountyHeader({ headerMenus ,url}) {
             ))}
           </ul>
           <button className="search-icon" aria-label="Search">
-            <BeaconSearchIcon className="search-icon-svg" />
+            <BeaconSearchIcon className="search-icon" />
           </button>
         </div>
       </div>
