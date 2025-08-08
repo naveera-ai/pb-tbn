@@ -1,4 +1,4 @@
-import {useState } from "react";
+import { useState } from "react";
 import "./styles.scss";
 import { generatePath } from "../../../../helpers/utils";
 import { staticItems } from "../../../../config/section-data";

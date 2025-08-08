@@ -2,7 +2,12 @@ import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import "./default.scss";
-import { formatToDayLabel, truncateByWords } from "../../../helpers/utils";
+import {
+  findCategory,
+  findParent,
+  formatToDayLabel,
+  truncateByCharacters,
+} from "../../../helpers/utils";
 
 const Categories = ({ customFields }) => {
   const { contentSource, size, offset, sectionId } = customFields;
@@ -16,8 +21,6 @@ const Categories = ({ customFields }) => {
     },
   });
 
-  console.log("Story Data:", story);
-
   return (
     <div className="beacon-article-blogs">
       <div className="container">
@@ -30,39 +33,43 @@ const Categories = ({ customFields }) => {
                 className="tbn-featured-article-img"
               />
               <h3 className="tbn-featured-article-header">
-                {truncateByWords(
+                {truncateByCharacters(
                   story?.content_elements[0]?.headlines?.basic,
-                  9
+                  70
                 )}
               </h3>
               <p className="tbn-featured-article-description">
-                {truncateByWords(
-                  story?.content_elements[0]?.headlines?.basic,
-                  15
+                {truncateByCharacters(
+                  story?.content_elements[0]?.promo_items?.basic?.subtitle,
+                  70
                 )}
               </p>
               <span className="tbn-featured-article-meta">
-                {
-                  story?.content_elements[0]?.websites?.["beacon-media"]
-                    ?.website_section?.name
-                }
-                |
-                {formatToDayLabel(
-                  story?.content_elements[0]?.first_publish_date
-                )}
+                <p>{findParent(story?.content_elements[0])}</p>|
+                <p>{findCategory(story?.content_elements[0])}</p>|
+                <p>
+                  {formatToDayLabel(
+                    story?.content_elements[0]?.first_publish_date
+                  )}
+                </p>
               </span>
             </div>
             {/* Side List */}
             <div className="col-xs-12 col-md-6 tbn-featured-article">
               <ul className="tbn-side-articles">
-                {story?.content_elements.map((item, index) => (
+                {story.content_elements?.slice(1).map((item, index) => (
                   <li key={index}>
                     <p className="tbn-featured-article-header">
-                      {truncateByWords(item?.headlines?.basic, 10)}
+                      {truncateByCharacters(item?.headlines?.basic, 70)}
                     </p>
                     <span className="tbn-featured-article-meta">
-                      {item?.websites?.["beacon-media"]?.website_section?.name}{" "}
-                      |{formatToDayLabel(item?.first_publish_date)}
+                      <p>{findParent(story?.content_elements[0])}</p>|
+                      <p>{findCategory(story?.content_elements[0])}</p>|
+                      <p>
+                        {formatToDayLabel(
+                          story?.content_elements[0]?.first_publish_date
+                        )}
+                      </p>
                     </span>
                   </li>
                 ))}

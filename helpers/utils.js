@@ -19,8 +19,16 @@ export const formatToDayLabel = (isoDate) => {
   return date.toLocaleDateString("en-US", { weekday: "long" });
 };
 
-export const author = (data) => {
-  return data?.credits?.by?.map((author) => author.name).join(", ");
+export const findParent = (data) => {
+  let details = data?.taxonomy?.primary_section?.parent?.default;
+  const segment = details?.split("/").pop();
+
+  const formatted = segment
+    ?.split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+  return formatted;
 };
 
 export const notLodashGet = (obj, path, defValue) => {
@@ -32,12 +40,10 @@ export const notLodashGet = (obj, path, defValue) => {
   return result === undefined ? defValue : result;
 };
 
-export const truncateByWords = (text, wordLimit) => {
-  const words = text?.split(" ");
-  return words?.length > wordLimit
-    ? words?.slice(0, wordLimit).join(" ") + "..."
-    : text;
-};
+export function truncateByCharacters(text, charLimit) {
+  if (!text || typeof text !== "string") return "";
+  return text.length > charLimit ? text.slice(0, charLimit) + "..." : text;
+}
 
 export const findCategory = (item) => {
   return item?.websites?.["beacon-media"]?.website_section?.name
@@ -93,11 +99,11 @@ export const itemsToArray = (itemString = "") => {
   });
 };
 export const generatePath = (path) => {
-    const basePath =
-      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
-        ? "/pf"
-        : "";
-    return `${basePath}${path}/?_website=beacon-media&mxId=${
-      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-    }`;
-  };
+  const basePath =
+    ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
+      ? "/pf"
+      : "";
+  return `${basePath}${path}/?_website=beacon-media&mxId=${
+    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
+  }`;
+};

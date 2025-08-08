@@ -1,11 +1,17 @@
 .beacon-article-blogs {
+  margin-top: 20px;
   .tbn-section-content {
     .tbn-featured-article {
       .tbn-side-articles {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 29px;
         list-style-type: none;
+        li {
+          p {
+            margin-bottom: 5px;
+          }
+        }
       }
       .tbn-featured-article-img {
         width: 100%;
@@ -19,9 +25,11 @@
       .tbn-featured-article-meta {
         color: #828282;
         font-size: 14px;
+        display: flex;
+        gap: 10px;
       }
       .tbn-featured-article-description {
-        font-size: 15px;
+        font-size: 13px;
         line-height: 23px;
         margin: 10px 0;
       }
