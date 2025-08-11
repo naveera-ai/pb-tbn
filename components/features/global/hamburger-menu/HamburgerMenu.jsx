@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { sections, hamburgerAdditionalData } from '../../../../config/section-data';
+import { sections, hamburgerAdditionalData } from '~/config/section-data';
+import { generatePath } from '~/helpers/utils';
 import './HamburgerMenu.scss';
 
 const PublicationList = ({ publications }) => (
@@ -11,14 +12,14 @@ const PublicationList = ({ publications }) => (
         className="menu-item"
         tabIndex={0}
         role="button"
-        onClick={() => window.location.href = pub.url}
+        onClick={() => window.location.href = generatePath(pub.url)}
         onKeyDown={(e) => {
     if (e.key === 'Enter') {
-      window.location.href = pub.url;
+      window.location.href = generatePath(pub.url);
     }
   }}
 >
-        <a href={pub.url} className="publication-link">
+        <a href={generatePath(pub.url)} className="publication-link">
           {pub.name}
         </a>
         </div>
