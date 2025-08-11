@@ -24,7 +24,7 @@ const Header = () => {
     <header className="beacon-header">
       <div
         className="btn-main-header "
-        style={{ backgroundColor: headerBg, marginBottom: "3px" }}
+        style={{ backgroundColor: headerBg }}
       >
         <div className="btn-header-container container">
           <div className="tbn-header-left">

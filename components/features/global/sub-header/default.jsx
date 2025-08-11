@@ -3,6 +3,7 @@ import CountyHeader from "../county-header/default";
 import PublicationHeader from "../publication-header/default";
 import CategoryHeader from "../category-header/default";
 import { sections } from "../../../../config/section-data";
+import "./header.scss"
 
 export default function SubHeader() {
   
@@ -32,10 +33,12 @@ export default function SubHeader() {
   }
 
   return (
-    <div className="nav-container">
-      {checkHeaderType === 0 && <CountyHeader headerMenus={headerMenus} url={`/${countyName}`} />}
-      {checkHeaderType === 1 && <PublicationHeader headerMenus={headerMenus} url={`/${countyName}`} />}
-      {checkHeaderType >= 2 && <CategoryHeader headerMenus={headerMenus} url={`/${countyName}/${publicationName}`} />}
+    <div className="beacon-sub-header">
+      <div className="container nav-container sub-header-bg">
+        {checkHeaderType === 0 && <CountyHeader headerMenus={headerMenus} url={`/${countyName}`} />}
+        {checkHeaderType === 1 && <PublicationHeader headerMenus={headerMenus} url={`/${countyName}`} />}
+        {checkHeaderType >= 2 && <CategoryHeader headerMenus={headerMenus} url={`/${countyName}/${publicationName}`} />}
+      </div>
     </div>
   );
 }
