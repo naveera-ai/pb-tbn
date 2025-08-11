@@ -23,10 +23,11 @@ export const findParent = (data) => {
   let details = data?.taxonomy?.primary_section?.parent?.default;
   const segment = details?.split("/").pop();
 
-  const formatted = segment
+  let formatted = segment
     ?.split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
+  formatted = formatted == "Ae" ? "A&E" : formatted;
 
   return formatted;
 };
