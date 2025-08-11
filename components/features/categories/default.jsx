@@ -63,13 +63,8 @@ const Categories = ({ customFields }) => {
                       {truncateByCharacters(item?.headlines?.basic, 70)}
                     </p>
                     <span className="tbn-featured-article-meta">
-                      <p>{findParent(story?.content_elements[0])}</p>|
-                      <p>{findCategory(story?.content_elements[0])}</p>|
-                      <p>
-                        {formatToDayLabel(
-                          story?.content_elements[0]?.first_publish_date
-                        )}
-                      </p>
+                      <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
+                      <p>{formatToDayLabel(item?.first_publish_date)}</p>
                     </span>
                   </li>
                 ))}
