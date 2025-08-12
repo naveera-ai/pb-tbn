@@ -18,7 +18,7 @@
     "date": true
   },
   "three-col": {
-    "classes": "col-xs-12 col-md-4 heading-xs-font",
+    "classes": "col-xs-12 col-md-4 heading-xs-font three-col",
     "image": false,
     "vertical": false,
     "divider": false,

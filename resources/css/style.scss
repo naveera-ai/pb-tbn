@@ -45,9 +45,38 @@ body {
   /* background:url("../css/images/site_bg.png") top center no-repeat fixed #000 */
 }
 
+// Common styles
+
 .divider-icon {
   border-bottom: 1.5px solid #adadad !important;
   margin: 10px 0;
+}
+.w-100 {
+  width: 100%;
+}
+.d-flex {
+  display: flex;
+}
+.margin-top {
+  margin-top: 10px;
+}
+.align-center {
+  align-items: center;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.gap {
+  gap: 10px;
+}
+.common-description {
+  color: #787878;
+}
+.justify-end {
+  justify-content: end;
+}
+.justify-center {
+  justify-content: center;
 }
 
 /* Banner Component Styles */
@@ -57,7 +86,7 @@ body {
   gap: 10px;
   color: #787878;
   align-items: center;
-  font-size: 16px;
+  font-size: 13px;
 }
 
 .banner-news {
@@ -124,6 +153,8 @@ body {
   .vertical-section-content {
     h4 {
       margin-top: 10px;
+      display: flex;
+      align-items: center;
     }
   }
   .viewpoint-images {
@@ -201,12 +232,17 @@ body {
   .around-web-wrapper {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
+  .beacon-most-popular-news {
+    h2 {
+      font-size: 25px;
+    }
+  }
 }
 
 @media only screen and (max-width: 1200px) {
   .banner-news {
     h1 {
-      font-size: 40px;
+      font-size: 35px;
       line-height: 50px;
     }
   }
