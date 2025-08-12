@@ -1,24 +1,16 @@
 import "./footer.scss";
 import footerImg from "~/resources/images/footer-img.svg";
-import { ENVIRONMENT } from "fusion:environment";
+import { staticLinks } from "~/config/static-links";
 import BeaconLogo from "~/resources/icons/BeaconLogoBlack";
+import { generatePath } from "~/helpers/utils";
 
 const Footer = () => {
-  const generatePath = (path, query = "") => {
-    const basePath =
-      ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
-        ? "/pf"
-        : "";
-    return `${basePath}${path}/?_website=beacon-media&mxId=${
-      ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-    }`;
-  };
   return (
     <div className="beacon-footer footer">
       <div className="btn-news-footer newsFooter container">
         <div className="heading">
           <a href={generatePath("/")}>
-            <BeaconLogo />{" "}
+            <BeaconLogo/>{" "}
           </a>
         </div>
         <div className="footerlinkcolumnParent">
@@ -33,10 +25,10 @@ const Footer = () => {
           </div>
           <div className="footerlinkcolumn1">
             <b className="aboutUs">CONTACT</b>
-            <div className="ourStory">Help Chat</div>
-            <div className="ourStory">Customer Service</div>
-            <div className="ourStory">Submit a News Tip</div>
-            <div className="ourStory">Contact</div>
+            <a href={staticLinks.helpChatLink} target="_blank" className="ourStory">Help Chat</a>
+            <a href={generatePath("/custserv")} className="ourStory">Customer Service</a>
+            <a href={generatePath("/newstips")} className="ourStory">Submit a News Tip</a>
+            <a href={generatePath("/contact")} className="ourStory">Contact</a>
           </div>
           <div className="footerlinkcolumn2">
             <b className="aboutUs">PUBLICATIONS</b>
@@ -71,7 +63,7 @@ const Footer = () => {
             © {new Date().getFullYear()} All Rights Reserved
           </div>
           <div className="allRightsReserved">Times Publishing Company</div>
-          <div className="allRightsReserved">Privacy Policy</div>
+          <a href={generatePath("/privacy-policy")} className="allRightsReserved">Privacy Policy</a>
         </div>
       </div>
     </div>
