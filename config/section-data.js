@@ -293,3 +293,10 @@ export const hamburgerAdditionalData  = [
 export const staticItems = [
   { "id": "A&E", "name": "A&E", "url": "/arts-entertainment" },
   { "id": "Newsletter", "name": "Newsletter", "url": "/newsletter" }]
+
+export const staticItemspub = [
+  { "id": "A&E", "name": "A&E", "url": "/arts-entertainment" },
+  { "id": "Newsletter", "name": "Classifieds", "url": "/classifieds" }]
+
+export const staticItemscat = [
+  { "id": "A&E", "name": "A&E", "url": "/arts-entertainment" }]

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "../county-header/styles.scss";
-import {staticItems} from "~/config/section-data";
+import {staticItemspub} from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
@@ -38,8 +38,9 @@ export default function PublicationHeader({ headerMenus ,url }) {
               onMouseEnter={() => setIsMoreHovered(true)}
               onMouseLeave={() => setIsMoreHovered(false)}
             >
-              <span className="nav-text">
-                More <BeaconDropdownArrow className="dropdown-icon" />
+              <span className="nav-text more-link">
+                More 
+                <BeaconDropdownArrow className="dropdown-arrow" />
               </span>
               <div
                 className={`dropdown-wrapper ${isMoreHovered ? "open" : ""}`}
@@ -55,7 +56,7 @@ export default function PublicationHeader({ headerMenus ,url }) {
             </li>
           )}
 
-          {staticItems.map((item) => (
+          {staticItemspub.map((item) => (
             <li key={item.id} className="secondary-item">
               <div className="nav-parent-menu">
                 <a href={generatePath(item.href)} className="nav-text">
