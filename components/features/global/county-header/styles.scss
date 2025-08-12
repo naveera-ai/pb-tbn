@@ -355,7 +355,7 @@ $small-mobile-breakpoint: 600px;
   .more-link {
     background: none;
     border: none;
-    color: #333;
+    color: $text-color;
     font-weight: 500;
     font-size: 16px;
     cursor: pointer;
@@ -395,7 +395,7 @@ $small-mobile-breakpoint: 600px;
           display: block;
           padding: 8px 20px;
           text-decoration: none;
-          color: #333;
+          color: $text-color;
           font-size: 14px;
           &:hover {
             background-color: #f0f0f0;

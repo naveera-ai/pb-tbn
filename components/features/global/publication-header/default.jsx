@@ -1,7 +1,10 @@
 import { useState } from "react";
 import "../county-header/styles.scss";
-import {staticItems} from "../../../../config/section-data";
-import { generatePath } from "../../../../helpers/utils";
+import {staticItems} from "~/config/section-data";
+import { generatePath } from "~/helpers/utils";
+import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
+import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
+import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 
 export default function PublicationHeader({ headerMenus ,url }) {
   const [isMoreHovered, setIsMoreHovered] = useState(false);
@@ -12,6 +15,14 @@ export default function PublicationHeader({ headerMenus ,url }) {
   return (
     <div className="secondary-navigation">
       <div className="menu-container">
+        <button
+          className="hamburger-icon"
+          onClick={() => setIsMoreHovered(!isMoreHovered)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMoreHovered}
+        >
+          <BeaconHamburgerMenu className="hamburger-icon" />
+        </button>
         <ul className="secondary-menu">
           {visiblePublications.map((pub) => (
             <li key={pub.url} className="nav-parent-menu">
@@ -28,7 +39,7 @@ export default function PublicationHeader({ headerMenus ,url }) {
               onMouseLeave={() => setIsMoreHovered(false)}
             >
               <span className="nav-text">
-                More <i className="fas fa-chevron-down"></i>
+                More <BeaconDropdownArrow className="dropdown-icon" />
               </span>
               <div
                 className={`dropdown-wrapper ${isMoreHovered ? "open" : ""}`}
@@ -54,6 +65,9 @@ export default function PublicationHeader({ headerMenus ,url }) {
             </li>
           ))}
         </ul>
+        <button className="search-icon" aria-label="Search">
+          <BeaconSearchIcon className="search-icon" />
+        </button>
       </div>
     </div>
   );

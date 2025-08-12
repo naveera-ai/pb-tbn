@@ -5,7 +5,7 @@ import { staticItems } from "~/config/section-data";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
-import HamburgerMenu from "./../hamburger-menu/hamburgerMenu";
+import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
 import useSlideOutNav from "~/hooks/useSlideOutNav";
 
 export default function CountyHeader({ headerMenus ,url}) {
