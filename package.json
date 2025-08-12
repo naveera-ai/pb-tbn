@@ -6,6 +6,7 @@
     "fusion": "fusion",
     "start": "fusion start",
     "build": "fusion build",
+    "zip": "mkdir dist; zip bundle.zip -r . -x .git/\\* node_modules/\\* coverage/\\* .github/\\* .fusion/\\* mocks/\\* dist/\\* data/\\* README.md .env .npmrc",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

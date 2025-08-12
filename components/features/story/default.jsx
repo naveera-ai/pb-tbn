@@ -45,9 +45,7 @@ const Story = ({ customFields }) => {
                 {layouts[layout].image && (
                   <img src={item?.promo_items?.basic?.url} alt="image" />
                 )}
-                <h4 className="check">
-                  {truncateByCharacters(item?.headlines?.basic, 70)}
-                </h4>
+                <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
                 <div className="banner-news-details">
                   <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                   <p>
@@ -88,7 +86,7 @@ const Story = ({ customFields }) => {
                       className={`${
                         layouts[layout].number
                           ? "vertical-news-header headline-unboned"
-                          : "vertical-news-header "
+                          : "vertical-news-header"
                       }`}
                     >
                       {truncateByCharacters(item?.headlines?.basic, 70)}

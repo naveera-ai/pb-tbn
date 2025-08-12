@@ -2,10 +2,9 @@
 .heading-md-font,
 .heading-xs-font {
   margin: 10px 0;
+  font-size: 16px;
 }
-.heading-lg-font h4 {
-  font-size: 36px;
-}
+
 .banner-news-details p {
   margin: 0;
 }
@@ -37,7 +36,9 @@
 }
 
 .heading-md-font img {
-  height: 350px;
+  height: 250px;
+  width: 100%;
+  border-radius: 10px;
 }
 
 .heading-md-font h4 {
@@ -110,16 +111,23 @@
 // }
 
 @media only screen and (max-width: 1440px) {
-  .heading-md-font h4 {
-    font-size: 15px;
+  .heading-lg-font h4,
+  .heading-md-font h4,
+  .heading-xs-font h4 {
     margin-top: 10px;
-    min-height: 50px;
+    min-height: 20px;
+  }
+  .one-col {
+    margin: 30px 0;
   }
 }
 @media only screen and (max-width: 1024px) {
-  .heading-md-font h4 {
-    font-size: 15px;
+  .heading-lg-font h4,
+  .heading-md-font h4,
+  .heading-xs-font h4 {
+    font-size: 16px;
     margin-top: 10px;
+    min-height: 20px;
   }
   .heading-lg-font p,
   .heading-md-font p,
