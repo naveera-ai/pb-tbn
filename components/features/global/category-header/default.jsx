@@ -20,8 +20,8 @@ export default function CategoryHeader({ headerMenus, url }) {
   };
 
   return (
-    <div className="secondary-navigation">
-      <div className="menu-container">
+    <div className="beacon-secondary-navigation">
+      <div className="beacon-menu-container">
         <button
           className="hamburger-icon"
           onClick={() => setIsMoreOpen(!isMoreOpen)}
@@ -30,13 +30,13 @@ export default function CategoryHeader({ headerMenus, url }) {
         >
           <BeaconHamburgerMenu className="hamburger-icon" />
         </button>
-        <ul className="secondary-menu">
+        <ul className="beacon-secondary-menu">
           {visibleCategories.map((cat) => (
             <li key={cat.url} className="nav-parent-menu">
               <a href={generatePath(cat.url)} className="nav-text">
                 {cat.name}
               </a>
-              <div className="dropdown-wrapper">
+              <div className="beacon-dropdown-wrapper">
                 <BeaconDropdownArrow className="dropdown-arrow" />
               </div>
             </li>
@@ -53,7 +53,7 @@ export default function CategoryHeader({ headerMenus, url }) {
                   More 
                   <BeaconDropdownArrow className="dropdown-arrow" />
                 </button>
-                <div className={`dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
+                <div className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
                   <ul className="sub-links-dropdown">
                     {moreCategories.map((cat) => (
                       <li key={cat.url}>
@@ -69,7 +69,7 @@ export default function CategoryHeader({ headerMenus, url }) {
           )}
           {/* Static Items */}
           {staticItemscat.map((item) => (
-            <li key={item.id} className="secondary-item">
+            <li key={item.id} className="beacon-secondary-item">
               <div className="nav-parent-menu">
                 <a href={generatePath(item.href)} className="nav-text">
                   {item.name}

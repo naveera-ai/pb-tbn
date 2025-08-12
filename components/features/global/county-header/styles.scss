@@ -11,7 +11,7 @@ $small-mobile-breakpoint: 600px;
   background: #f8b038;
 }
 // Secondary Navigation
-.secondary-navigation {
+.beacon-secondary-navigation {
   display: flex;
   padding: 12px 20px;
   background-color: $secondary-nav-bg;
@@ -31,7 +31,7 @@ $small-mobile-breakpoint: 600px;
   }
 }
 
-.menu-container {
+.beacon-menu-container {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
@@ -88,7 +88,7 @@ $small-mobile-breakpoint: 600px;
 }
 
 // Desktop Menu Structure
-.secondary-menu {
+.beacon-secondary-menu {
   display: flex;
   flex-grow: 1;
   gap: 25px;
@@ -109,7 +109,7 @@ $small-mobile-breakpoint: 600px;
 }
 
 // Nav Items (Desktop)
-.secondary-item {
+.beacon-secondary-item {
   position: relative;
 
   &.active .nav-text {
@@ -149,7 +149,7 @@ $small-mobile-breakpoint: 600px;
     }
   }
 
-  .dropdown-wrapper {
+  .beacon-dropdown-wrapper {
     position: relative;
     display: block;
     align-items: center;
@@ -372,7 +372,7 @@ $small-mobile-breakpoint: 600px;
     }
   }
 
-  .dropdown-wrapper {
+  .beacon-dropdown-wrapper {
     display: none;
     position: absolute;
     top: calc(100% + 2px);
