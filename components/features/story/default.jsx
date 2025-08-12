@@ -1,5 +1,5 @@
+import React from "react";
 import PropTypes from "prop-types";
-import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import layouts from "./layouts.json";
 import "./style.scss";
@@ -19,28 +19,28 @@ const Story = ({ customFields }) => {
     sectionId,
     collectionId,
     excludeSections,
+    type,
   } = customFields;
 
+  // Main stories
   const story = useContent({
     source: contentSource,
     query: {
       section: sectionId,
       collectionId: collectionId,
       excludeSections: excludeSections,
-      size: size,
-      offset: offset,
+      type: type,
+      size,
+      offset,
+      limit: size,
     },
   });
-
-  if (!story || !story.content_elements) {
-    return null;
-  }
 
   return (
     <div className="container">
       <div className="row news-section">
         {layouts[layout].vertical === false
-          ? story.content_elements.map((item, index) => (
+          ? story?.content_elements.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
                 {layouts[layout].image && (
                   <img src={item?.promo_items?.basic?.url} alt="image" />
@@ -56,7 +56,7 @@ const Story = ({ customFields }) => {
                 </div>
               </div>
             ))
-          : story.content_elements.map((item, index) => (
+          : story?.content_elements.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
                 <div
                   className={
@@ -125,35 +125,22 @@ const Story = ({ customFields }) => {
 
 Story.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.select([
+    contentSource: PropTypes.oneOf([
       "collections",
       "stories-by-section",
       "latest-post",
-    ]).tag({
-      label: "Content Source",
-    }),
-    layout: PropTypes.select(Object.keys(layouts)).tag({
-      label: "Layout",
-      defaultValue: Object.keys(layouts)[0],
-    }),
-    sectionId: PropTypes.string.tag({
-      label: "Section ID",
-    }),
-    collectionId: PropTypes.string.tag({
-      label: "Collection ID",
-    }),
-    excludeSections: PropTypes.string.tag({
-      label: "Exclude Sections",
-    }),
-    size: PropTypes.string.tag({
-      label: "Size",
-    }).isRequired,
-    offset: PropTypes.string.tag({
-      label: "Offset",
-    }).isRequired,
+      "clavis",
+    ]),
+    layout: PropTypes.oneOf(Object.keys(layouts)),
+    sectionId: PropTypes.string,
+    collectionId: PropTypes.string,
+    excludeSections: PropTypes.string,
+    type: PropTypes.string,
+    size: PropTypes.string.isRequired,
+    offset: PropTypes.string.isRequired,
   }),
 };
 
 Story.label = "Story";
 
-export default Consumer(Story);
+export default Story;
