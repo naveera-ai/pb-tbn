@@ -11,7 +11,7 @@ $small-mobile-breakpoint: 600px;
   background: #f8b038;
 }
 // Secondary Navigation
-.secondary-navigation {
+.beacon-secondary-navigation {
   display: flex;
   padding: 12px 20px;
   background-color: $secondary-nav-bg;
@@ -31,7 +31,7 @@ $small-mobile-breakpoint: 600px;
   }
 }
 
-.menu-container {
+.beacon-menu-container {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
@@ -88,7 +88,7 @@ $small-mobile-breakpoint: 600px;
 }
 
 // Desktop Menu Structure
-.secondary-menu {
+.beacon-secondary-menu {
   display: flex;
   flex-grow: 1;
   gap: 25px;
@@ -109,7 +109,7 @@ $small-mobile-breakpoint: 600px;
 }
 
 // Nav Items (Desktop)
-.secondary-item {
+.beacon-secondary-item {
   position: relative;
 
   &.active .nav-text {
@@ -149,7 +149,7 @@ $small-mobile-breakpoint: 600px;
     }
   }
 
-  .dropdown-wrapper {
+  .beacon-dropdown-wrapper {
     position: relative;
     display: block;
     align-items: center;
@@ -339,41 +339,43 @@ $small-mobile-breakpoint: 600px;
 .publication-item {
   margin: 0 15px;
   position: relative;
-
-  .nav-text {
-    text-decoration: none;
-    color: #333;
-    font-weight: 500;
-    font-size: 16px;
-    &:hover {
-      color: #007bff;
-    }
-  }
 }
 
 .more-item {
-  .more-link {
+  position: relative;
+
+  .nav-text.more-link {
     background: none;
     border: none;
     color: $text-color;
-    font-weight: 500;
+    font-weight: 700;
     font-size: 16px;
     cursor: pointer;
     display: flex;
     align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: opacity $transition-speed ease;
+
+    &:focus,
     &:hover {
-      color: #007bff;
+      opacity: $hover-opacity;
+      text-decoration: underline;
+      color: $text-color;
     }
 
-    .fa-chevron-down {
-      margin-left: 5px;
+    .dropdown-arrow {
+      width: 12px;
+      height: 12px;
+      transition: transform $transition-speed ease;
     }
   }
 
-  .dropdown-wrapper {
+  .beacon-dropdown-wrapper {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 2px);
     left: 0;
     background-color: #fff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);

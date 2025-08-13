@@ -35,8 +35,8 @@ export default function CountyHeader({ headerMenus, url }) {
         onViewChange={onViewChange}
       />
 
-      <div className="secondary-navigation">
-        <div className="menu-container">
+      <div className="beacon-secondary-navigation">
+        <div className="beacon-menu-container">
           <button
             className="hamburger-icon"
             onClick={toggleNav}
@@ -46,18 +46,20 @@ export default function CountyHeader({ headerMenus, url }) {
             <BeaconHamburgerMenu className="hamburger-icon" />
           </button>
 
-          <ul className="secondary-menu">
+          <ul className="beacon-secondary-menu">
             {headerMenus.map((c) => (
               <li
                 key={c.id || c.url}
-                className={`secondary-item ${url === c.url ? "active" : ""}`}
+                className={`beacon-secondary-item ${
+                  url === c.url ? "active" : ""
+                }`}
               >
                 <div className="nav-parent-menu">
                   <a href={generatePath(c.url)} className="nav-text">
                     {c.name}
                   </a>
                   {c.publication?.length > 0 && (
-                    <div className="dropdown-wrapper">
+                    <div className="beacon-dropdown-wrapper">
                       <BeaconDropdownArrow className="dropdown-arrow" />
                       <ul className="sub-links-dropdown">
                         {c.publication.map((pub) => (
@@ -72,7 +74,7 @@ export default function CountyHeader({ headerMenus, url }) {
               </li>
             ))}
             {staticItems.map((item) => (
-              <li key={item.id} className="secondary-item">
+              <li key={item.id} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
                   <a href={generatePath(item.url)} className="nav-text">
                     {item.name}
