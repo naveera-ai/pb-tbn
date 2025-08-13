@@ -16,3 +16,10 @@
 .ckeditor-block-diplay {
   display: block;
 }
+
+.no-bootstrap,
+.no-bootstrap * {
+  all: unset;
+  all: revert;
+  display: revert;
+}
