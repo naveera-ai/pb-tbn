@@ -7,6 +7,7 @@
     h2 {
       margin: 10px 0;
       white-space: nowrap;
+      font-size: 27px;
     }
   }
   .see-all-link {
@@ -28,6 +29,25 @@
 
 .beacon-divider-icon {
   border-bottom: 1px solid #adadad;
+}
+
+@media only screen and (max-width: 1440px) {
+  .news-details-header {
+    .news-details-header-title {
+      h2 {
+        font-size: 25px;
+      }
+    }
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .news-details-header {
+    .news-details-header-title {
+      h2 {
+        font-size: 24px;
+      }
+    }
+  }
 }
 
 @media only screen and (max-width: 768px) {

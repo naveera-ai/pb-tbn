@@ -6,6 +6,7 @@ $transition-speed: 0.2s;
 $mobile-breakpoint: 768px;
 $tablet-breakpoint: 1024px;
 $small-mobile-breakpoint: 600px;
+$small-laptop-breakpoint: 991px;
 
 .main-county-header {
   background: #f8b038;
@@ -39,8 +40,8 @@ $small-mobile-breakpoint: 600px;
   justify-content: space-between;
   gap: 20px;
 
-   @media (max-width: $tablet-breakpoint) {
-    flex-direction: column;
+  @media (max-width: $tablet-breakpoint) {
+    flex-direction: row;
     align-items: flex-start;
     gap: 10px;
   }
@@ -67,8 +68,9 @@ $small-mobile-breakpoint: 600px;
     opacity: $hover-opacity;
   }
 
-   @media (max-width: $tablet-breakpoint) {
+  @media (max-width: $mobile-breakpoint) {
     align-self: flex-start;
+    margin-top: 2px;
   }
 }
 
@@ -137,6 +139,10 @@ $small-mobile-breakpoint: 600px;
     text-decoration: none;
     padding: 0.5rem 1rem;
     transition: opacity $transition-speed ease;
+
+    @media (max-width: $small-laptop-breakpoint) {
+      font-size: 13px;
+    }
 
     @media (max-width: $small-mobile-breakpoint) {
       font-size: 14px;

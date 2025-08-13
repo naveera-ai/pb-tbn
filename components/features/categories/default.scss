@@ -51,3 +51,15 @@
     }
   }
 }
+
+@media only screen and (max-width: 520px) {
+  .beacon-article-blogs {
+    .tbn-section-content {
+      .tbn-featured-article {
+        .tbn-featured-article-meta {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}
