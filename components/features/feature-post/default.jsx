@@ -40,7 +40,10 @@ const FeatureStory = ({ customFields }) => {
       </div>
       <div className="row">
         {postDetails?.content_elements.slice(1).map((item, index) => (
-          <div className="col-xs-12 col-md-4 heading-xs-font" key={index}>
+          <div
+            className="col-xs-12 col-sm-6 col-md-4 heading-xs-font"
+            key={index}
+          >
             <img src={item?.promo_items?.basic?.url} alt={item.title} />
             <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
             <div className="banner-news-details">
