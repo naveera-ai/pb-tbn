@@ -8,15 +8,14 @@ import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
 import useSlideOutNav from "~/hooks/useSlideOutNav";
 
-export default function CountyHeader({ headerMenus ,url}) {
-
-    const { 
-    isNavOpen, 
+export default function CountyHeader({ headerMenus, url }) {
+  const {
+    isNavOpen,
     currentView,
     selectedCounty,
-    toggleNav, 
+    toggleNav,
     closeNav,
-    onViewChange
+    onViewChange,
   } = useSlideOutNav();
 
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -35,7 +34,7 @@ export default function CountyHeader({ headerMenus ,url}) {
         selectedCounty={selectedCounty}
         onViewChange={onViewChange}
       />
-      
+
       <div className="beacon-secondary-navigation">
         <div className="beacon-menu-container">
           <button
@@ -51,7 +50,9 @@ export default function CountyHeader({ headerMenus ,url}) {
             {headerMenus.map((c) => (
               <li
                 key={c.id || c.url}
-                className={`beacon-secondary-item ${url === c.url ? "active" : ""}`}
+                className={`beacon-secondary-item ${
+                  url === c.url ? "active" : ""
+                }`}
               >
                 <div className="nav-parent-menu">
                   <a href={generatePath(c.url)} className="nav-text">

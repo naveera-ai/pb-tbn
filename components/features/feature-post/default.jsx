@@ -21,8 +21,6 @@ const FeatureStory = ({ customFields }) => {
     },
   });
 
-  console.log("Post Details:", postDetails);
-
   return (
     <div className="banner-news">
       <div className="banner-image-container">
