@@ -378,7 +378,7 @@ $small-mobile-breakpoint: 600px;
     background-color: #fff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
-    z-index: 1000;
+    z-index: 10001;
     min-width: 200px;
 
     &.open {
