@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "../county-header/styles.scss";
-import {staticItems} from "~/config/section-data";
+import {staticItemspub} from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
@@ -13,8 +13,8 @@ export default function PublicationHeader({ headerMenus ,url }) {
   const morePublications = headerMenus.slice(3);
 
   return (
-    <div className="secondary-navigation">
-      <div className="menu-container">
+    <div className="beacon-secondary-navigation">
+      <div className="beacon-menu-container">
         <button
           className="hamburger-icon"
           onClick={() => setIsMoreHovered(!isMoreHovered)}
@@ -23,7 +23,7 @@ export default function PublicationHeader({ headerMenus ,url }) {
         >
           <BeaconHamburgerMenu className="hamburger-icon" />
         </button>
-        <ul className="secondary-menu">
+        <ul className="beacon-secondary-menu">
           {visiblePublications.map((pub) => (
             <li key={pub.url} className="nav-parent-menu">
               <a href={generatePath(pub.url)} className="nav-text">
@@ -38,11 +38,12 @@ export default function PublicationHeader({ headerMenus ,url }) {
               onMouseEnter={() => setIsMoreHovered(true)}
               onMouseLeave={() => setIsMoreHovered(false)}
             >
-              <span className="nav-text">
-                More <BeaconDropdownArrow className="dropdown-icon" />
+              <span className="nav-text more-link">
+                More 
+                <BeaconDropdownArrow className="dropdown-arrow" />
               </span>
               <div
-                className={`dropdown-wrapper ${isMoreHovered ? "open" : ""}`}
+                className={`beacon-dropdown-wrapper ${isMoreHovered ? "open" : ""}`}
               >
                 <ul className="sub-links-dropdown">
                   {morePublications.map((pub) => (
@@ -55,8 +56,8 @@ export default function PublicationHeader({ headerMenus ,url }) {
             </li>
           )}
 
-          {staticItems.map((item) => (
-            <li key={item.id} className="secondary-item">
+          {staticItemspub.map((item) => (
+            <li key={item.id} className="beacon-secondary-item">
               <div className="nav-parent-menu">
                 <a href={generatePath(item.href)} className="nav-text">
                   {item.name}

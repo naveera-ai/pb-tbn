@@ -58,7 +58,7 @@
     "image": true,
     "vertical": true,
     "divider": true,
-    "number": true,
+    "number": false,
     "category": false,
     "date": false
   },

@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import "./default.scss";
 
 const HomeLayout = (props) => {
-  const [top, main, rail, bottom] = props.children;
+  const [top, main, rail, section, bottom] = props.children;
 
   return (
     <div>
@@ -15,11 +15,13 @@ const HomeLayout = (props) => {
         ></meta>
         <div className="container">
           <div className="row">
-            <div className="col-md-8 ">{main}</div>
+            <div className="col-md-8">{main}</div>
             <div className="col-md-4 right-side-section ">{rail}</div>
           </div>
+          <div className="row">
+            <div className="col-md-12">{section}</div>
+          </div>
         </div>
-
         <footer className="col-lg-12 beacon-footer-bg ">{bottom}</footer>
       </div>
     </div>
@@ -30,6 +32,6 @@ HomeLayout.propTypes = {
   children: PropTypes.node,
 };
 
-HomeLayout.sections = ["Top", "Main", "Rail", "Bottom"];
+HomeLayout.sections = ["Tops", "Main", "Rail", "Section", "Bottom"];
 
 export default HomeLayout;

@@ -1,6 +1,11 @@
 import { useState } from "react";
-import { staticItems } from "../../../../config/section-data";
-import { generatePath } from "../../../../helpers/utils";
+import { staticItemscat } from "~/config/section-data";
+import { generatePath } from "~/helpers/utils";
+import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
+import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
+import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
+import "../county-header/styles.scss";
+
 
 export default function CategoryHeader({ headerMenus, url }) {
 
@@ -15,14 +20,25 @@ export default function CategoryHeader({ headerMenus, url }) {
   };
 
   return (
-    <div className="secondary-navigation">
-      <div className="menu-container">
-        <ul className="secondary-menu">
+    <div className="beacon-secondary-navigation">
+      <div className="beacon-menu-container">
+        <button
+          className="hamburger-icon"
+          onClick={() => setIsMoreOpen(!isMoreOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMoreOpen}
+        >
+          <BeaconHamburgerMenu className="hamburger-icon" />
+        </button>
+        <ul className="beacon-secondary-menu">
           {visibleCategories.map((cat) => (
             <li key={cat.url} className="nav-parent-menu">
               <a href={generatePath(cat.url)} className="nav-text">
                 {cat.name}
               </a>
+              <div className="beacon-dropdown-wrapper">
+                <BeaconDropdownArrow className="dropdown-arrow" />
+              </div>
             </li>
           ))}
           {moreCategories.length > 0 && (
@@ -34,9 +50,10 @@ export default function CategoryHeader({ headerMenus, url }) {
                   aria-label="Toggle more categories"
                   aria-expanded={isMoreOpen}
                 >
-                  More <i className="fas fa-chevron-down"></i>
+                  More 
+                  <BeaconDropdownArrow className="dropdown-arrow" />
                 </button>
-                <div className={`dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
+                <div className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
                   <ul className="sub-links-dropdown">
                     {moreCategories.map((cat) => (
                       <li key={cat.url}>
@@ -51,8 +68,8 @@ export default function CategoryHeader({ headerMenus, url }) {
             </li>
           )}
           {/* Static Items */}
-          {staticItems.map((item) => (
-            <li key={item.id} className="secondary-item">
+          {staticItemscat.map((item) => (
+            <li key={item.id} className="beacon-secondary-item">
               <div className="nav-parent-menu">
                 <a href={generatePath(item.href)} className="nav-text">
                   {item.name}
@@ -61,6 +78,9 @@ export default function CategoryHeader({ headerMenus, url }) {
             </li>
           ))}
         </ul>
+        <button className="search-icon" aria-label="Search">
+          <BeaconSearchIcon className="search-icon" />
+        </button>
       </div>
     </div>
   );

@@ -26,9 +26,9 @@ const Categories = ({ customFields }) => {
       <div className="container">
         <div className="section">
           <div className="tbn-section-content row">
-            <div className="col-xs-12 col-md-6 tbn-featured-article">
+            <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
               <img
-                src={story.content_elements[0]?.promo_items?.basic?.url}
+                src={story?.content_elements[0]?.promo_items?.basic?.url}
                 alt={"image"}
                 className="tbn-featured-article-img"
               />
