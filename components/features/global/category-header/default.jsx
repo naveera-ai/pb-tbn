@@ -5,9 +5,20 @@ import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import "../county-header/styles.scss";
+import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
+import useSlideOutNav from "~/hooks/useSlideOutNav";
 
 
 export default function CategoryHeader({ headerMenus, url }) {
+
+    const {    
+    isNavOpen,
+    currentView,  
+    selectedCounty,
+    toggleNav,
+    closeNav,
+    onViewChange,
+  } = useSlideOutNav();
 
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
@@ -20,13 +31,21 @@ export default function CategoryHeader({ headerMenus, url }) {
   };
 
   return (
+    <div>
+        <HamburgerMenu
+            isOpen={isNavOpen}
+            onClose={closeNav}
+            currentView={currentView}
+            selectedCounty={selectedCounty}
+            onViewChange={onViewChange}
+        />
     <div className="beacon-secondary-navigation">
       <div className="beacon-menu-container">
         <button
           className="hamburger-icon"
-          onClick={() => setIsMoreOpen(!isMoreOpen)}
+          onClick={toggleNav}
           aria-label="Toggle navigation menu"
-          aria-expanded={isMoreOpen}
+          aria-expanded={isNavOpen}
         >
           <BeaconHamburgerMenu className="hamburger-icon" />
         </button>
@@ -83,5 +102,6 @@ export default function CategoryHeader({ headerMenus, url }) {
         </button>
       </div>
     </div>
+  </div>
   );
 }

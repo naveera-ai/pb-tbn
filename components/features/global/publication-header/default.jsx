@@ -5,21 +5,41 @@ import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
+import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
+import useSlideOutNav from "~/hooks/useSlideOutNav";
 
 export default function PublicationHeader({ headerMenus ,url }) {
+
+  const {    
+    isNavOpen,
+    currentView,  
+    selectedCounty,
+    toggleNav,
+    closeNav,
+    onViewChange,
+  } = useSlideOutNav();
+
   const [isMoreHovered, setIsMoreHovered] = useState(false);
 
   const visiblePublications = headerMenus.slice(0, 3);
   const morePublications = headerMenus.slice(3);
 
   return (
+  <div>
+    <HamburgerMenu
+        isOpen={isNavOpen}
+        onClose={closeNav}
+        currentView={currentView}
+        selectedCounty={selectedCounty}
+        onViewChange={onViewChange}
+    />
     <div className="beacon-secondary-navigation">
       <div className="beacon-menu-container">
         <button
           className="hamburger-icon"
-          onClick={() => setIsMoreHovered(!isMoreHovered)}
+          onClick={toggleNav}
           aria-label="Toggle navigation menu"
-          aria-expanded={isMoreHovered}
+          aria-expanded={isNavOpen}
         >
           <BeaconHamburgerMenu className="hamburger-icon" />
         </button>
@@ -71,5 +91,6 @@ export default function PublicationHeader({ headerMenus ,url }) {
         </button>
       </div>
     </div>
+  </div>
   );
 }
