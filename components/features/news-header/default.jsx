@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
-import ArrowRight from "../../../resources/images/arrow-right.svg";
+import ArrowRight from "~/resources/images/arrow-right.svg";
 import "./default.scss";
 
 const NewsHeader = ({ customFields }) => {
@@ -22,7 +22,7 @@ const NewsHeader = ({ customFields }) => {
             </a>
           </div>
         )}
-        <div className="col-md-12">
+        <div className="col-xs-12 col-md-12">
           <div className="beacon-divider-icon"></div>
         </div>
       </div>
