@@ -19,15 +19,15 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   align-items: center;
 }
 
-@mixin transition-bg {
-  transition: background-color $transition-speed ease;
-}
+// @mixin transition-bg {
+//   transition: background-color $transition-speed ease;
+// }
 
 %menu-link-base {
   padding: 12px 20px;
   color: $text-color;
   cursor: pointer;
-  @include transition-bg;
+  // @include transition-bg;
 
   &:hover {
     background-color: $highlight-bg;
@@ -76,6 +76,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     color: $text-color;
     background: $dark-bg;
     text-transform: uppercase;
+    border-bottom: 1px solid #fff;
   }
 
   .close-btn, .back-button { @extend %button-base; }
@@ -98,7 +99,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   }
 
   .back-button {
-    font-size: 18px;
+    font-size: 25px;
     padding: 8px 12px;
     margin-right: 10px;
   }

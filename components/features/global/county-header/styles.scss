@@ -145,7 +145,6 @@ $small-mobile-breakpoint: 600px;
     &:hover,
     &:focus {
       opacity: $hover-opacity;
-      text-decoration: underline;
     }
   }
 
@@ -361,7 +360,6 @@ $small-mobile-breakpoint: 600px;
     &:focus,
     &:hover {
       opacity: $hover-opacity;
-      text-decoration: underline;
       color: $text-color;
     }
 
@@ -394,14 +392,14 @@ $small-mobile-breakpoint: 600px;
 
       li {
         a {
-          display: block;
+          // display: block;
           padding: 8px 20px;
           text-decoration: none;
           color: $text-color;
           font-size: 14px;
+
           &:hover {
-            background-color: #f0f0f0;
-            color: #007bff;
+            background-color: rgba(255, 255, 255, 0.1);
           }
         }
       }
