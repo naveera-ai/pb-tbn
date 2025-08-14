@@ -151,7 +151,6 @@ $small-laptop-breakpoint: 991px;
     &:hover,
     &:focus {
       opacity: $hover-opacity;
-      text-decoration: underline;
     }
   }
 
@@ -367,7 +366,6 @@ $small-laptop-breakpoint: 991px;
     &:focus,
     &:hover {
       opacity: $hover-opacity;
-      text-decoration: underline;
       color: $text-color;
     }
 
@@ -386,7 +384,7 @@ $small-laptop-breakpoint: 991px;
     background-color: #fff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
-    z-index: 1000;
+    z-index: 10001;
     min-width: 200px;
 
     &.open {
@@ -400,14 +398,14 @@ $small-laptop-breakpoint: 991px;
 
       li {
         a {
-          display: block;
+          // display: block;
           padding: 8px 20px;
           text-decoration: none;
           color: $text-color;
           font-size: 14px;
+
           &:hover {
-            background-color: #f0f0f0;
-            color: #007bff;
+            background-color: rgba(255, 255, 255, 0.1);
           }
         }
       }
