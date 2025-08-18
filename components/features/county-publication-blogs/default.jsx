@@ -138,7 +138,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
 CountyPublicationsBlog.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.select(["stories-by-section"]).tag({
+    contentSource: PropTypes.select(["county-publications-blog"]).tag({
       label: "Content Source",
     }),
     layout: PropTypes.select(Object.keys(layouts)).tag({
