@@ -26,6 +26,25 @@ pipelines:
               -F "org-id=$orgid"
               -F "name=$BITBUCKET_COMMIT"
               -F "pagebuilder-version=6.0.1"
+      - step:
+         name: Terminate Old Version
+         caches:
+          - node
+         script:
+            - echo "Installing jq..."
+            - apt-get update && apt-get install -y jq           
+            - echo “Checking older version”
+            - >
+              version=$(curl -X GET "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d" -H
+              "Authorization: Bearer ${Access_token}" | jq -r
+              '.lambdas[0].Version')
+            - echo "Old version $version"
+            - echo “Bind version in url”  
+            - >
+              curl -X POST "https://$arcApiSandbox/deployments/fusion/services/$version/terminate?mxId=2a693e6d&pagebuilder-version=5.1.3" -H "Authorization: Bearer ${Access_token}"
+              -o __TERMINATE_OUTPUT__
+            - cat __TERMINATE_OUTPUT__
+            - echo “Remove latest version in deployer”
       - step:                
           name: Deploy Fusion Bundle
           caches:
