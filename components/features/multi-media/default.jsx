@@ -16,8 +16,6 @@ const Multimedia = ({ customFields }) => {
     },
   });
 
-  console.log("Multimedia story", story);
-
   return (
     <div className="beacon-adaptive-multimedia">
       <div className="container">

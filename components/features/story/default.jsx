@@ -1,6 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import layouts from "./layouts.json";
 import "./style.scss";
 import {
@@ -24,10 +25,11 @@ const Story = ({ customFields }) => {
   } = customFields;
 
   // Main stories
+  const { requestUri } = useFusionContext();
   const story = useContent({
     source: contentSource,
     query: {
-      section: sectionId || getFullPath(),
+      section: sectionId || getFullPath(requestUri),
       collectionId: collectionId,
       excludeSections: excludeSections,
       type: type,

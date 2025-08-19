@@ -1,7 +1,6 @@
 import { CONTENT_BASE } from "fusion:environment";
 
 const resolve = ({ section, size = 1, offset = 0 }) => {
-  console.log("section:", section);
   const body = encodeURIComponent(
     JSON.stringify({
       query: {
