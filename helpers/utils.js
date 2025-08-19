@@ -1,5 +1,4 @@
 import { ENVIRONMENT } from "fusion:environment";
-import { useFusionContext } from "fusion:context";
 
 export const formatToDayLabel = (isoDate) => {
   const date = new Date(isoDate);
@@ -111,19 +110,16 @@ export const generatePath = (path) => {
   }`;
 };
 
-export const getFullPath = () => {
-  const { requestUri } = useFusionContext();
+export const getFullPath = (requestUri = "") => {
   const path = requestUri?.split("?")[0] || "";
   const match = path
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean);
-  console.log("getFullPath", match);
   return match.length > 0 ? path : "";
 };
 
-export const getPathName = () => {
-  const { requestUri } = useFusionContext();
+export const getPathName = (requestUri = "") => {
   const path = requestUri?.split("?")[0] || "/";
   const match = path
     .replace(/^\/+|\/+$/g, "")

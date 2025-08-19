@@ -1,6 +1,7 @@
 import React from "react";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import ArrowRight from "../../../resources/icons/ArrowRightIcon";
 import layouts from "../../../components/features/story/layouts.json";
@@ -17,7 +18,8 @@ import "./default.scss";
 const CountyPublicationsBlog = ({ customFields }) => {
   const { contentSource, size, offset, layout } = customFields;
 
-  const path = getPathName();
+  const { requestUri } = useFusionContext();
+  const path = getPathName(requestUri);
   const sectionData = sections.find((item) => item.url === `/${path}`);
   const stories = (sectionData?.publication || []).map((pub) =>
     useContent({
