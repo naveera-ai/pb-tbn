@@ -1,31 +1,7 @@
-/* /content/sources/stories-by-section.js */
 import { CONTENT_BASE } from "fusion:environment";
-import { useFusionContext } from "fusion:context";
-import { sections } from "../../config/section-data";
 
 const resolve = ({ section, size = 1, offset = 0 }) => {
-  const { requestUri } = useFusionContext();
-  const path = requestUri?.split("?")[0] || "/";
-  const segments = path
-    .replace(/^\/+|\/+$/g, "")
-    .split("/")
-    .filter(Boolean);
-
-  const countyUrl = segments[0] || "";
-  console.log("countyUrl", countyUrl);
-
-  const countySections = sections.filter(
-    (sectionObj) => sectionObj.url === countyUrl
-  );
-  console.log("countySections", countySections);
-  console.log("section", section);
-
-  console.log("publication", countySections.publication);
-  const pubSections = [];
-  countySections.publication.forEach((element) => {
-    pubSections.push(element.url);
-  });
-  console.log("pubSections :: ", pubSections);
+  console.log("section:", section);
   const body = encodeURIComponent(
     JSON.stringify({
       query: {
@@ -42,14 +18,8 @@ const resolve = ({ section, size = 1, offset = 0 }) => {
                 query: {
                   bool: {
                     must: {
-                      term: {
-                        "taxonomy.sections._id": [
-                          "/pinellas/seminole-beaches",
-                          "/pinellas/belleair-largo-bee",
-                          "/pinellas/clearwater-dunedin",
-                          "/pinellas/tarpon-springs-east-lake",
-                          "/pinellas/palm-harbor-safety-harbor-oldsmar",
-                        ],
+                      terms: {
+                        "taxonomy.sections._id": section,
                       },
                     },
                   },

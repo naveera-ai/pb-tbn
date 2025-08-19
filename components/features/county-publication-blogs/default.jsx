@@ -4,130 +4,87 @@ import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import ArrowRight from "../../../resources/icons/ArrowRightIcon";
 import layouts from "../../../components/features/story/layouts.json";
-import { truncateByCharacters } from "../../../helpers/utils";
+import {
+  findCategory,
+  findParent,
+  formatToDayLabel,
+  getPathName,
+  truncateByCharacters,
+} from "../../../helpers/utils";
+import { sections } from "~/config/section-data";
 import "./default.scss";
 
-const sections = [
-  {
-    title: "Belleair & Largo",
-    seeAllLink: "#",
-    items: [
-      {
-        headline:
-          "Ranchero Village, Bay Ranch residents assess damage after tornado",
-        category: "Business",
-        time: "Today",
-      },
-      {
-        headline:
-          "Wednesday night tornado confirmed, damaged up to 65 homes in Largo",
-        category: "Business",
-        time: "Yesterday",
-      },
-      {
-        headline:
-          "Largo High sprinter Laiana McClinton on the fast track to success",
-        category: "Health",
-        time: "Yesterday",
-      },
-      {
-        headline: "Largo to celebrate Southwest Rec Complex pool reopening",
-        category: "Technology",
-        time: "One week ago",
-      },
-    ],
-  },
-  {
-    title: "St. Petersburg",
-    seeAllLink: "#",
-    items: [
-      {
-        headline: "Franco avoids prison but is sentenced to a life of infamy",
-        category: "Business",
-        time: "Today",
-      },
-      {
-        headline:
-          "St. Petersburg’s tallest tower will be the new HQ for this local business",
-        category: "Business",
-        time: "Yesterday",
-      },
-      {
-        headline:
-          "$4.8 million renovation planned for St. Petersburg’s Manhattan Casino",
-        category: "Health",
-        time: "Yesterday",
-      },
-      {
-        headline: "Rare guitars find home at St. Petersburg vintage shop",
-        category: "Technology",
-        time: "One week ago",
-      },
-    ],
-  },
-];
-
 const CountyPublicationsBlog = ({ customFields }) => {
-  const { contentSource, size, offset, sectionId, layout } = customFields;
+  const { contentSource, size, offset, layout } = customFields;
 
-  const story = useContent({
-    source: contentSource,
-    query: {
-      // section: sectionId,
-      size: size,
-      offset: offset,
-      layout: layout,
-    },
-  });
+  const path = getPathName();
+  const sectionData = sections.find((item) => item.url === `/${path}`);
+  const stories = (sectionData?.publication || []).map((pub) =>
+    useContent({
+      source: contentSource,
+      query: {
+        section: pub.url,
+        size,
+        offset,
+      },
+    })
+  );
 
-  const currentUrl = window.location.href;
-  const match = currentUrl.match(/\/pf\/([^/]+)/);
-  console.log("CurrentUrl", match ? match[1] : null);
+  const pageDetails =
+    sectionData?.publication.map((value, idx) => ({
+      name: value.name,
+      seeAllLink: value.url,
+      story: stories[idx],
+    })) || [];
 
   return (
     <div className="beacon-article-blogs beacon-county-publication-blogs">
       <div className="container">
-        {sections.map((section, sectionIndex) => (
+        {pageDetails.map((section, sectionIndex) => (
           <div className="tbn-county-section" key={sectionIndex}>
             {/* Section Header */}
             <div className="row tbn-section-header d-flex align-center flex-wrap">
               <div className="col-xs-8 col-md-9 col-lg-10">
                 <h2 className="tbn-county-publication-header">
-                  {section.title}
+                  {section.name}
                 </h2>
               </div>
               <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
                 <a
                   href={section.seeAllLink}
-                  className="tbn-county-see-all common-description d-flex align-center gap justify-end "
+                  className="tbn-county-see-all common-description d-flex align-center gap justify-end"
                 >
                   See all <ArrowRight />
                 </a>
               </div>
-              <div className="col-xs-12 col-md-12 col-lg-12 ">
+              <div className="col-xs-12">
                 <div>
                   <div className="divider-icon w-100"></div>
                 </div>
               </div>
             </div>
 
-            {/* Section Items */}
             <div className="tbn-section-content row">
-              {section.items.map((item, index) => (
+              {section.story?.content_elements?.map((item, index) => (
                 <div
                   className={`${layouts[layout].classes} tbn-featured-article`}
                   key={index}
                 >
                   <div className="tbn-county-card">
                     <p className="tbn-featured-article-header">
-                      {truncateByCharacters(item.headline, 60)}
+                      {truncateByCharacters(item?.headlines?.basic, 70)}
                     </p>
-                    <span className="tbn-featured-article-meta flex-wrap margin-top ">
-                      <p>{item.category}</p>|<p>{item.time}</p>
+                    <span className="tbn-featured-article-meta flex-wrap margin-top">
+                      <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
+                      <p>
+                        {formatToDayLabel(
+                          item?.first_publish_date || item?.display_date
+                        )}
+                      </p>
                     </span>
                   </div>
                 </div>
-              ))}
+              )) || null}
             </div>
           </div>
         ))}
@@ -138,16 +95,17 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
 CountyPublicationsBlog.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.select(["county-publications-blog"]).tag({
+    contentSource: PropTypes.select([
+      "county-publications-blog",
+      "collections",
+      "stories-by-section",
+    ]).tag({
       label: "Content Source",
     }),
     layout: PropTypes.select(Object.keys(layouts)).tag({
       label: "Layout",
       defaultValue: Object.keys(layouts)[0],
     }),
-    // sectionId: PropTypes.string.tag({
-    //   label: "Section ID",
-    // }).isRequired,
     size: PropTypes.string.tag({
       label: "Size",
     }).isRequired,

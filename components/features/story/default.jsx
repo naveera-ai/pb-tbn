@@ -7,6 +7,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
 
@@ -26,7 +27,7 @@ const Story = ({ customFields }) => {
   const story = useContent({
     source: contentSource,
     query: {
-      section: sectionId,
+      section: sectionId || getFullPath(),
       collectionId: collectionId,
       excludeSections: excludeSections,
       type: type,
