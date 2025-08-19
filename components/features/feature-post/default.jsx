@@ -5,21 +5,45 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  getRotatorId,
   truncateByCharacters,
 } from "../../../helpers/utils";
 
 const FeatureStory = ({ customFields }) => {
   const { contentSource, size, offset, sectionId, collectionId } = customFields;
+  let postDetails;
+  if (collectionId) {
+    postDetails = useContent({
+      source: contentSource,
+      query: {
+        section: sectionId,
+        collectionId: collectionId,
+        size: size,
+        offset: offset,
+      },
+    });
+  } else {
+    const sections = useContent({
+      source: "navigation",
+      query: {
+        section: sectionId,
+        size: size,
+        offset: offset,
+      },
+    });
 
-  const postDetails = useContent({
-    source: contentSource,
-    query: {
-      section: sectionId,
-      collectionId: collectionId,
-      size: size,
-      offset: offset,
-    },
-  });
+    let collectionId = getRotatorId(sections);
+
+    postDetails = useContent({
+      source: contentSource,
+      query: {
+        section: sectionId,
+        collectionId: collectionId,
+        size: size,
+        offset: offset,
+      },
+    });
+  }
 
   return (
     <div className="banner-news">

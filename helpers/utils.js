@@ -99,6 +99,7 @@ export const itemsToArray = (itemString = "") => {
     return item.replace(/"/g, "");
   });
 };
+
 export const generatePath = (path) => {
   const basePath =
     ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
@@ -107,4 +108,19 @@ export const generatePath = (path) => {
   return `${basePath}${path}/?_website=beacon-media&mxId=${
     ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
   }`;
+};
+
+export const getPathName = () => {
+  const currentUrl = window.location.href;
+  const match = currentUrl.match(/\/pf\/([^/]+)/);
+  const name = match[match.length - 1];
+  return name;
+};
+
+export const getRotatorId = (sections) => {
+  let name = getPathName();
+  const filtered = sections.children?.find(
+    (item) => item.name?.toLowerCase() === name.toLowerCase()
+  );
+  return filtered?.site?.rotator_id;
 };
