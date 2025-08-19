@@ -1,5 +1,6 @@
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import {
   findCategory,
@@ -32,7 +33,8 @@ const FeatureStory = ({ customFields }) => {
       },
     });
 
-    let collectionId = getRotatorId(sections);
+    const { requestUri } = useFusionContext();
+    let collectionId = getRotatorId(sections, requestUri);
 
     postDetails = useContent({
       source: contentSource,

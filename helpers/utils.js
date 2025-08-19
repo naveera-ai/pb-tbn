@@ -129,8 +129,8 @@ export const getPathName = (requestUri = "") => {
   return name;
 };
 
-export const getRotatorId = (sections) => {
-  let name = getPathName();
+export const getRotatorId = (sections, requestUri = "") => {
+  let name = getPathName(requestUri);
   const filtered = sections.children?.find(
     (item) => item.name?.toLowerCase() === name.toLowerCase()
   );
