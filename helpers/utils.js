@@ -111,15 +111,27 @@ export const generatePath = (path) => {
   }`;
 };
 
-export const getPathName = () => {
-  const currentUrl = window.location.href;
-  const match = currentUrl.match(/\/pf\/([^/]+)/);
+export const getFullPath = (requestUri = "") => {
+  const path = requestUri?.split("?")[0] || "";
+  const match = path
+    .replace(/^\/+|\/+$/g, "")
+    .split("/")
+    .filter(Boolean);
+  return match.length > 0 ? path : "";
+};
+
+export const getPathName = (requestUri = "") => {
+  const path = requestUri?.split("?")[0] || "/";
+  const match = path
+    .replace(/^\/+|\/+$/g, "")
+    .split("/")
+    .filter(Boolean);
   const name = match[match.length - 1];
   return name;
 };
 
-export const getRotatorId = (sections) => {
-  let name = getPathName();
+export const getRotatorId = (sections, requestUri = "") => {
+  let name = getPathName(requestUri);
   const filtered = sections.children?.find(
     (item) => item.name?.toLowerCase() === name.toLowerCase()
   );

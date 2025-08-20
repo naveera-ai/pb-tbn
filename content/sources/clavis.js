@@ -20,6 +20,8 @@ const resolve = (query) => {
     requestUri += "recommendations";
   } else if (type === "trending") {
     requestUri += "recommendations/trending";
+  } else if (type === "latest") {
+    requestUri += "latest";
   } else if (type === "hot-trending") {
     requestUri += "recommendations/hot-trending";
   } else if (type === "similarity" && documentID) {
