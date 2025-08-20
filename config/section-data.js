@@ -317,7 +317,7 @@ export const sections = [
       {
         order: 2,
         name: "Wesley Chapel",
-        url: "/pasco/wesley-chapel",
+        url: "/pasco/wesley-chape",
         category: [
           {
             order: 1,
