@@ -91,7 +91,7 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
               }
             }}}
           >
-            <span>{section.type === 'county' ? `${section.name} County` : section.name}</span>
+            <a href={generatePath(section.url)}>{section.type === 'county' ? `${section.name} County` : section.name}</a>
             <span className="chevron">›</span>
           </div>
         </li>
