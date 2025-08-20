@@ -22,10 +22,7 @@ const Header = () => {
   const headerBg = customFields?.headerBgColor || "#1B62B7";
   return (
     <header className="beacon-header">
-      <div
-        className="btn-main-header "
-        style={{ backgroundColor: headerBg }}
-      >
+      <div className="btn-main-header " style={{ backgroundColor: headerBg }}>
         <div className="btn-header-container container">
           <div className="tbn-header-left">
             <div className="btn-logo-section">
