@@ -1,4 +1,5 @@
 import { ENVIRONMENT } from "fusion:environment";
+import { sections } from "~/config/section-data";
 
 export const formatToDayLabel = (isoDate) => {
   const date = new Date(isoDate);
@@ -124,3 +125,42 @@ export const getRotatorId = (sections) => {
   );
   return filtered?.site?.rotator_id;
 };
+export function findPublicationUrlByName(targetName) {
+  for (const section of sections) {
+    if (section.publication) {
+      for (const pub of section.publication) {
+        if (pub.name === targetName) {
+          return pub.url;
+        }
+      }
+    }
+  }
+  return null; // if not found
+}
+
+/**
+ * Extracts publication and category from the URL path.
+ * - In sandbox/localhost, looks after '/pf'.
+ * - In production, looks after the base URL.
+ * Returns { publication, category } or null if not enough segments.
+ */
+export function getPublicationAndCategoryFromUrl() {
+  let path = window.location.pathname;
+  let segments;
+
+  if (ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost") {
+    // Remove leading /pf if present
+    segments = path.replace(/^\/pf\//, "").split("/").filter(Boolean);
+  } else {
+    // Production: just split after leading slash
+    segments = path.replace(/^\//, "").split("/").filter(Boolean);
+  }
+
+  if (segments.length >= 2) {
+    return {
+      publication: segments[1],
+      category: segments[2] || null,
+    };
+  }
+  return null;
+}

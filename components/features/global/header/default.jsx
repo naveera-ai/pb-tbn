@@ -1,9 +1,16 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
+import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
 import "./header.scss"; // Optional: for custom CSS tweaks
 import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
+import FacebookIcon from "~/resources/images/socialIcons/facebook.svg";
+import YoutubeIcon from "~/resources/images/socialIcons/youtube.svg";
+import InstagramIcon from "~/resources/images/socialIcons/instagram.svg";
+import XIcon from "~/resources/images/socialIcons/twitter.svg";
+import LinkedInIcon from "~/resources/images/socialIcons/linkedin.svg";
 import Menu from "~/resources/images/listMenu.svg";
+
 // Function to generate correct path based on environment
 const generatePath = (path, query = "") => {
   const basePath =
@@ -17,13 +24,19 @@ const generatePath = (path, query = "") => {
 
 const Header = () => {
   const { customFields } = useFusionContext();
+  const [showSocialIcons, setShowSocialIcons] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
-
+  useEffect(() => {
+    const pathName = getPublicationAndCategoryFromUrl();
+    if(pathName !== null) {
+      setShowSocialIcons(true);
+    }
+  },[]);
   const headerBg = customFields?.headerBgColor || "#1B62B7";
   return (
     <header className="beacon-header">
       <div
-        className="btn-main-header "
+        className="btn-main-header"
         style={{ backgroundColor: headerBg }}
       >
         <div className="btn-header-container container">
@@ -53,6 +66,31 @@ const Header = () => {
               </li>
             </ul>
           </nav>
+          <div className="btn-header-right">
+            {showSocialIcons && (
+            <div className="social-icons">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer">
+                <img className="social-icon x" alt="xIcon" src={XIcon} />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
+              </a>
+            </div>
+            )}
+            <div className="weather-section">
+              <span className="weather-icon">☀️</span>
+              <span className="weather-temp">37°C</span>
+            </div>
+          </div>
           <div>
             <img
               src={Menu}
