@@ -92,7 +92,7 @@ const currentEntry = findMatchingEntry();
           >
             <div className="banner-carousel__images">
               {bannerEntries.map(([url, photoId]) =>
-                photoId !== primaryId ? (
+                photoId !== primaryImageId ? (
                   <img
                     key={photoId}
                     src={getImageUrl(photoId, 800, 400)} 

@@ -8,9 +8,11 @@
 
 /* Banner Container */
 .banner-container {
-  margin: 0 auto;
-  max-width: 720px;
+  margin: 16px auto;
+  padding: 0 16px;
+  max-width: 1200px;
   width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
 }
 
@@ -18,10 +20,11 @@
 .banner-image__primary {
   display: block;
   width: 100%;
-  height: auto;
+  height: 280px;
   border: none;
   margin: 0 auto 12px;
   object-fit: cover;
+  object-position: center;
 }
 
 /* Carousel Toggle Button */
