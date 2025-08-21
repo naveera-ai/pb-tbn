@@ -1,7 +1,7 @@
 /* eslint-disable max-len */
 import PropTypes from "prop-types";
 import React, { useEffect, useRef } from "react";
-
+import "./style.scss";
 
 const RevContent = (props) => {
   const { additionalClasses, lazyLoad, widgetID } = props.customFields;
@@ -55,16 +55,23 @@ const RevContent = (props) => {
   }, []);
 
   return (
-    <div className={classes} ref={elementRef}>
-      <span className="vert__slug"></span>
-      <div
-        id={`revContent_${widgetID}`}
-        className="vert__ad revcontent"
-        data-widget-host="revcontent"
-        data-pub-id="85162"
-        data-widget-id={widgetID}
-      ></div>
+    <div>
+      <div className="beacon-rev-news-details-header-title">
+        <h2>Around the web</h2>
+      </div>
+      <div class="col-xs-12 col-md-12"><div class="beacon-divider-icon"></div></div>
+      <div className={classes} ref={elementRef}>
+        <span className="vert__slug"></span>
+        <div
+          id={`revContent_${widgetID}`}
+          className="vert__ad revcontent"
+          data-widget-host="revcontent"
+          data-pub-id="85162"
+          data-widget-id={widgetID}
+        ></div>
+      </div>
     </div>
+    
   );
 };
 

@@ -16,10 +16,9 @@
 .ckeditor-block-diplay {
   display: block;
 }
-
-.no-bootstrap,
+.no-bootstrap, 
 .no-bootstrap * {
-  all: unset;
-  all: revert;
-  display: revert;
+  all: unset;         /* Remove all inherited and user-agent styles */
+  all: revert;        /* Or revert to browser defaults */
+  display: revert;    /* Needed because 'unset' removes display */
 }
