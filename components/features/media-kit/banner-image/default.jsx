@@ -18,22 +18,22 @@ const BannerImage = (props) => {
   const [carouselHeight, setCarouselHeight] = useState(0);
   const carouselRef = useRef(null);
 
-   const normalizePath = (path) =>
-    path.replace(/^\/pf/, "").replace(/\/$/, "");
+  const normalizePath = (path = "") =>
+    path.replace(/^\/pf/, "").replace(/\/$/, "").split("?")[0] || "/";
+
+    const currentPath = normalizePath(window.location.pathname);
+
+  const bannerEntries = Object.entries(images);
 
   const getImageUrl = (photoId, width = 1600, height = 600) =>
     photoId
-      ? `https://cloudfront-us-east-1.images.arcpublishing.com/sandbox.tbt/resizer/v2/${photoId}.jpg?auth=0&width=${width}&height=${height}&smart=true`
+      ? `https://cloudfront-us-east-1.images.arcpublishing.com/sandbox.tbt/resizer/v2/${photoId}.jpg?width=${width}&height=${height}&smart=true`
       : "";
-
-   const currentPath = normalizePath(window.location.pathname);
-  const bannerEntries = Object.entries(images);
 
   const findMatchingEntry = () =>
     bannerEntries.find(([url]) =>
       currentPath.startsWith(normalizePath(url))
     ) || (defaultImage ? ["default", defaultImage] : null);
-
 
   useEffect(() => {
     const allUrls = sections.flatMap((section) => [
@@ -50,16 +50,14 @@ const BannerImage = (props) => {
     if (showBanners && carouselRef.current) {
       setCarouselHeight(carouselRef.current.scrollHeight);
     }
-  }, [showBanners]);
+  }, [showBanners, currentPath]); // ✅ depend on currentPath
 
   const handleToggleClick = () => setShowBanners((prev) => !prev);
 
-
-const currentEntry = findMatchingEntry();
+  const currentEntry = findMatchingEntry();
   if (!shouldDisplay || !currentEntry) return null;
 
   const [matchedUrl, primaryImageId] = currentEntry;
-
 
   return (
     <div className="banner-container">
