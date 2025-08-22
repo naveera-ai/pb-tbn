@@ -87,7 +87,7 @@ body {
 .banner-news-details {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 5px;
   color: #787878;
   align-items: center;
   font-size: 13px;
@@ -179,6 +179,7 @@ body {
 .btn-most-popular-news-item p {
   line-height: 22px;
   font-size: 13px;
+  font-weight: 400;
 }
 
 /* Opinion Section */
