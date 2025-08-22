@@ -17,7 +17,7 @@ const Footer = () => {
           <div className="footerlinkcolumn">
             <b className="aboutUs">SECTIONS</b>
             <div className="ourStory">Viewpoints</div>
-            <div className="ourStory">Events</div>
+            <a href={generatePath("/local-events")} className="ourStory">Events</a>
             <div className="ourStory">Submit an Event</div>
             <div className="ourStory">Photo Galleries</div>
             <div className="ourStory">Public Notices</div>

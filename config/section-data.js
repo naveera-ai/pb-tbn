@@ -776,3 +776,23 @@ export const staticItemspub = [
 export const staticItemscat = [
   { id: "A&E", name: "A&E", url: "/arts-entertainment" },
 ];
+
+export const socialLinksBasedOnPublication = [
+  {
+    name: "st-petersburg",
+    facebook: "https://www.facebook.com/StPetersburgBeacon",
+    instagram: "https://www.instagram.com/stpetersburgbeacon/",
+    youtube: "https://www.youtube.com/channel/UCV7f8l8ft",
+    twitter: "https://twitter.com/BeaconStPete",
+    linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
+  },
+  {
+    name: "Seminole & Beach Beacon",
+    facebook: "https://www.facebook.com/StPetersburgBeacon",
+    instagram: "https://www.instagram.com/stpetersburgbeacon/",
+    youtube: "https://www.youtube.com/channel/UCV7f8l8ft",
+    twitter: "https://twitter.com/BeaconStPete",
+    linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
+  }
+
+]
