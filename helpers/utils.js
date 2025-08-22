@@ -1,5 +1,6 @@
 import { ENVIRONMENT } from "fusion:environment";
-import { sections } from "~/config/section-data";
+import { func } from "prop-types";
+import { sections, socialLinksBasedOnPublication } from "~/config/section-data";
 
 export const formatToDayLabel = (date) => {
   if (!date) return null;
@@ -209,4 +210,10 @@ export function getPublicationAndCategoryFromUrl() {
     };
   }
   return null;
+}
+export function getSocialLinks(publication) { 
+  let foundedObj = socialLinksBasedOnPublication.find(
+    (item) => item.name === publication
+  ) || null;
+  return foundedObj;
 }
