@@ -60,24 +60,28 @@ const FeatureStory = ({ customFields }) => {
           <p>{findParent(postDetails?.content_elements[0])}</p>|
           <p>{findCategory(postDetails?.content_elements[0])}</p>|
           <p>
-            {formatToDayLabel(postDetails?.content_elements[0]?.display_date)}
+            {postDetails?.content_elements[0] &&
+              formatToDayLabel(postDetails?.content_elements[0]?.publish_date)}
           </p>
         </div>
       </div>
       <div className="row">
-        {postDetails?.content_elements.slice(1).map((item, index) => (
-          <div
-            className="col-xs-12 col-sm-6 col-md-4 heading-xs-font"
-            key={index}
-          >
-            <img src={item?.promo_items?.basic?.url} alt={item.title} />
-            <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
-            <div className="banner-news-details">
-              <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
-              <p>{formatToDayLabel(item?.display_date)}</p>
+        {postDetails?.content_elements.slice(1).map((item, index) => {
+          const date = formatToDayLabel(item?.publish_date);
+          return (
+            <div
+              className="col-xs-12 col-sm-6 col-md-4 heading-xs-font"
+              key={index}
+            >
+              <img src={item?.promo_items?.basic?.url} alt={item.title} />
+              <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+              <div className="banner-news-details">
+                <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
+                <p>{date}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
