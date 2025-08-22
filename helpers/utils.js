@@ -1,23 +1,57 @@
 import { ENVIRONMENT } from "fusion:environment";
 import { sections } from "~/config/section-data";
 
-export const formatToDayLabel = (isoDate) => {
-  const date = new Date(isoDate);
-  const today = new Date();
+export const formatToDayLabel = (date) => {
+  if (!date) return null;
+  const updateDate = new Date(date);
+  const currentDate = new Date();
+  const diff = Math.round(
+    (currentDate.getTime() - updateDate.getTime()) / (60 * 1000)
+  );
 
-  // Normalize time (ignore hours/minutes/seconds)
-  date.setHours(0, 0, 0, 0);
-  today.setHours(0, 0, 0, 0);
+  let timestamp;
+  if (diff < 0) {
+    return null;
+  }
+  if (diff < 60) {
+    timestamp =
+      diff === 0 ? "Just now" : `${diff} minute${diff === 1 ? "" : "s"} ago`;
 
-  // Calculate difference in days
-  const msInOneDay = 1000 * 60 * 60 * 24;
-  const diffInDays = Math.round((today - date) / msInOneDay);
+    return timestamp;
+  }
+  if (diff < 60 * 6) {
+    const hours = Math.floor((diff + 15) / 60);
+    timestamp = `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    return timestamp;
+  }
+  if (diff < 60 * 48) {
+    if (updateDate.getDay() === currentDate.getDay()) {
+      timestamp = "Earlier today";
+    } else {
+      timestamp = "Yesterday";
+    }
+    return timestamp;
+  }
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  let text = `${months[updateDate.getMonth()]} ${updateDate.getDate()}`;
+  if (updateDate.getFullYear() !== currentDate.getFullYear()) {
+    text = `${text}, ${updateDate.getFullYear()}`;
+  }
 
-  if (diffInDays === 0) return "Today";
-  if (diffInDays === 1) return "Yesterday";
-  if (diffInDays >= 7 && diffInDays < 14) return "One week ago";
-  if (diffInDays > 1 && diffInDays < 7) return `${diffInDays} days ago`;
-  return date.toLocaleDateString("en-US", { weekday: "long" });
+  return text;
 };
 
 export const findParent = (data) => {
