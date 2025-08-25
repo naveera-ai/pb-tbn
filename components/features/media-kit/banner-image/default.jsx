@@ -42,7 +42,7 @@ BannerImage.propTypes = {
   customFields: PropTypes.shape({
     images: PropTypes.kvp.tag({
       description:
-        "Enter only last path segment (e.g. pinoless or publication1), Resizer Path in second field",
+        "Enter County or publication (e.g pinellas or st-petersburg), Resizer Path in second field",
       label: "Banner Images",
       newItemText: "Add Banner",
     }),
