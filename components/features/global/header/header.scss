@@ -1,13 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
 
-// @font-face {
-//   font-family: "sansRegular";
-//   src: url("../../../../resources/font/fonts/OpenSans-Regular.ttf")
-//     format("truetype");
-//   font-weight: normal;
-//   font-style: normal;
-// }
-
 // Header.scss
 .beacon-header {
   display: flex;
@@ -18,24 +10,81 @@
 
 // Main Header
 .beacon-header {
-  .tbn-main-header {
+  .btn-main-header {
     display: flex;
-    // padding: 15px 160px;
     background-color: #1b62b7;
     color: white;
     align-items: center;
   }
 }
+
 .btn-header-container {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+
   .tbn-header-left {
     display: flex;
     align-items: center;
     gap: 10px;
     padding-left: 15px;
   }
-  display: flex;
-  width: 100%;
-  align-items: center;
+
+  .btn-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 15px;
+
+    .social-icons {
+      display: flex;
+      gap: 10px;
+
+      .social-icon {
+        width: 30px;
+        height: 30px;
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 18px;
+        color: #d3d3d3; // Match the header color for contrast
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #d3d3d3; // Light grey border
+        border-radius: 50%; // Circular shape
+        box-sizing: border-box; // Ensure border is included in width/height
+        padding: 5px;
+        // &.fb::before { content: "f"; }
+        // &.yt::before { content: "yt"; }
+        // &.in::before { content: "in"; }
+        // &.x::before { content: "x"; }
+        // &.other::before { content: "o"; }
+
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+    }
+
+    .weather-section {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: white;
+
+      .weather-icon {
+        font-size: 18px;
+      }
+
+      .weather-temp {
+        font-size: 16px;
+        font-weight: 600;
+      }
+    }
+  }
 }
 
 // logo section
@@ -51,7 +100,6 @@
       width: auto;
       transition: transform 0.2s ease;
       &:hover {
-        // transform: scale(1.05);
         opacity: 0.9;
       }
     }
@@ -95,7 +143,6 @@
     transition: color 0.2s ease;
     &:hover {
       opacity: 0.8;
-      // color: #003366;
     }
   }
 }
@@ -106,7 +153,7 @@
   right: 0;
   width: 75%;
   height: 100vh;
-  background-color: dodgerblue;
+  background-color: #1b62b7;
   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
   z-index: 2000;
   animation: slideInRight 0.3s ease-out;
@@ -206,6 +253,9 @@
     }
     .hamburger-menu {
       display: block;
+    }
+    .btn-header-right {
+      display: none;
     }
   }
   .country-header {

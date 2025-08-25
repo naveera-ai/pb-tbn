@@ -87,7 +87,7 @@ body {
 .banner-news-details {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 5px;
   color: #787878;
   align-items: center;
   font-size: 13px;
@@ -119,7 +119,7 @@ body {
 
 /* Most Popular Component */
 .beacon-most-popular-news {
-  margin-top: 40px;
+  margin-top: 15px;
   .with-divider {
     display: flex;
     gap: 10px;
@@ -179,6 +179,7 @@ body {
 .btn-most-popular-news-item p {
   line-height: 22px;
   font-size: 13px;
+  font-weight: 400;
 }
 
 /* Opinion Section */
@@ -304,7 +305,7 @@ body {
     }
     p {
       line-height: 20px;
-      font-size: 14px;
+      font-size: 13px;
     }
     h1 {
       font-size: 45px;
