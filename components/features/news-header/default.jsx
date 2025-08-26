@@ -18,7 +18,7 @@ const NewsHeader = ({ customFields }) => {
         </div>
         {newsUrl && (
           <div className="col-xs-6 col-md-2 see-all-link">
-            <a href={(newsUrl) => generatePath(newsUrl)}>
+            <a href={generatePath(newsUrl)}>
               See all <img src={ArrowRight} alt="Arrow Right" />
             </a>
           </div>
