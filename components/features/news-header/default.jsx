@@ -39,17 +39,15 @@ NewsHeader.propTypes = {
     ),
     newsHeader: PropTypes.string.tag({
       label: "Heading Text",
-      defaultValue: "Pinellas",
-      group: "Heading",
+      defaultValue: "",
     }),
     newsUrl: PropTypes.string.tag({
       label: "News URL",
-      defaultValue: "newsUrl",
-      group: "newsUrl",
+      defaultValue: "/",
     }),
   }),
 };
 
-NewsHeader.label = "News Header";
+NewsHeader.label = "Heading";
 
 export default Consumer(NewsHeader);
