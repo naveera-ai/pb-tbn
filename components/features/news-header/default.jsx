@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import ArrowRight from "~/resources/images/arrow-right.svg";
 import "./default.scss";
-import { generatePath } from "~/helpers/utils";
+import { generatePath } from "../../../helpers/utils";
 
 const NewsHeader = ({ customFields }) => {
   const { newsHeader, newsUrl } = customFields;
