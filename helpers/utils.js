@@ -197,7 +197,10 @@ export function getPublicationAndCategoryFromUrl() {
 
   if (ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost") {
     // Remove leading /pf if present
-    segments = path.replace(/^\/pf\//, "").split("/").filter(Boolean);
+    segments = path
+      .replace(/^\/pf\//, "")
+      .split("/")
+      .filter(Boolean);
   } else {
     // Production: just split after leading slash
     segments = path.replace(/^\//, "").split("/").filter(Boolean);
@@ -211,9 +214,9 @@ export function getPublicationAndCategoryFromUrl() {
   }
   return null;
 }
-export function getSocialLinks(publication) { 
-  let foundedObj = socialLinksBasedOnPublication.find(
-    (item) => item.name === publication
-  ) || null;
+export function getSocialLinks(publication) {
+  let foundedObj =
+    socialLinksBasedOnPublication.find((item) => item.name === publication) ||
+    null;
   return foundedObj;
 }
