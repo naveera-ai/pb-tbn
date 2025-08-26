@@ -540,7 +540,7 @@ export const sections = [
       {
         order: 3,
         name: "CENTRO Tampa",
-        url: "/hillsborough/centro-tampa",
+        url: "/hillsborough/centrotampa",
         category: [
           {
             order: 1,
@@ -591,7 +591,7 @@ export const sections = [
       {
         order: 1,
         name: "Spring Hill",
-        url: "/hernando/spring-hill",
+        url: "/hernando/springhill",
         category: [
           {
             order: 1,
@@ -673,6 +673,12 @@ export const sections = [
             html: "multimedia",
           },
         ],
+      },
+      {
+        order: 3,
+        name: "wesley",
+        url: "/hernando/wesley",
+        category: [],
       },
     ],
   },
@@ -817,6 +823,5 @@ export const socialLinksBasedOnPublication = [
     youtube: "https://www.youtube.com/channel/UCV7f8l8ft",
     twitter: "https://twitter.com/BeaconStPete",
     linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
-  }
-
-]
+  },
+];

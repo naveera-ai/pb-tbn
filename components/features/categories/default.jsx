@@ -44,7 +44,7 @@ const Categories = ({ customFields }) => {
                   70
                 )}
               </p>
-              <span className="tbn-featured-article-meta">
+              <span className="tbn-featured-article-meta no-wrap ">
                 <p>{findParent(story?.content_elements[0])}</p>|
                 <p>{findCategory(story?.content_elements[0])}</p>|
                 <p>
@@ -62,7 +62,7 @@ const Categories = ({ customFields }) => {
                     <p className="tbn-featured-article-header">
                       {truncateByCharacters(item?.headlines?.basic, 70)}
                     </p>
-                    <span className="tbn-featured-article-meta">
+                    <span className="tbn-featured-article-meta no-wrap">
                       <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                       <p>{formatToDayLabel(item?.first_publish_date)}</p>
                     </span>

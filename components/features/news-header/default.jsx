@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import ArrowRight from "~/resources/images/arrow-right.svg";
 import "./default.scss";
+import { generatePath } from "../../../helpers/utils";
 
 const NewsHeader = ({ customFields }) => {
   const { newsHeader, newsUrl } = customFields;
@@ -17,7 +18,7 @@ const NewsHeader = ({ customFields }) => {
         </div>
         {newsUrl && (
           <div className="col-xs-6 col-md-2 see-all-link">
-            <a href={newsUrl}>
+            <a href={generatePath(newsUrl)}>
               See all <img src={ArrowRight} alt="Arrow Right" />
             </a>
           </div>
@@ -39,17 +40,15 @@ NewsHeader.propTypes = {
     ),
     newsHeader: PropTypes.string.tag({
       label: "Heading Text",
-      defaultValue: "Pinellas",
-      group: "Heading",
+      defaultValue: "",
     }),
     newsUrl: PropTypes.string.tag({
       label: "News URL",
-      defaultValue: "newsUrl",
-      group: "newsUrl",
+      defaultValue: "/",
     }),
   }),
 };
 
-NewsHeader.label = "News Header";
+NewsHeader.label = "Heading";
 
 export default Consumer(NewsHeader);

@@ -1,15 +1,17 @@
+@import "../../../resources/css/_variables.scss";
+
 .heading-lg-font,
 .heading-md-font,
 .heading-xs-font {
-  margin: 10px 0;
-  font-size: 16px;
+  margin: $gap 0;
+  font-size: $font-size-h4;
 }
 
 .banner-news-details p {
   margin: 0;
 }
 .vertical-news-header {
-  font-size: 16px;
+  font-size: $font-size-h4;
   line-height: 23px;
   min-height: 50px;
 }
@@ -18,7 +20,7 @@
 .vertical-news-description,
 .vertical-news-details {
   margin: 0;
-  font-weight: 600;
+  font-weight: $font-weight-bold;
 }
 
 .headline-unboned {
@@ -28,7 +30,7 @@
 .heading-xs-font img {
   height: 230px;
   width: 100%;
-  border-radius: 10px;
+  border-radius: $border-radius;
 }
 
 .heading-lg-font img {
@@ -38,37 +40,37 @@
 .heading-md-font img {
   height: 250px;
   width: 100%;
-  border-radius: 10px;
+  border-radius: $border-radius;
 }
 
 .heading-md-font h4 {
-  font-size: 16px;
+  font-size: $font-size-h4;
   line-height: 25px;
 }
 
 .heading-xs-font h4 {
-  font-size: 15px;
+  font-size: $font-size-h4;
   line-height: 25px;
 }
 
 .heading-lg-font p {
-  font-size: 16px;
+  font-size: $font-size-h4;
 }
 
 .heading-md-font p {
-  font-size: 14px;
+  font-size: $font-size-h5;
   margin: 0;
 }
 .heading-xs-font p {
-  font-size: 13px;
+  font-size: $font-size-h6;
   margin: 0;
 }
 
 .heading-lg-font h4,
 .heading-md-font h4,
 .heading-xs-font h4 {
-  font-weight: 600;
-  margin: 10px 0;
+  font-weight: $font-weight-bold;
+  margin: $gap 0;
   min-height: 50px;
 }
 
@@ -80,7 +82,7 @@
   .viewpoint-images {
     h2 {
       margin: 0;
-      font-weight: 600;
+      font-weight: $font-weight-bold;
     }
   }
 }
@@ -94,14 +96,14 @@
 .latest-news-index {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: $gap;
   padding: 5px 15px 10px 15px;
   .latest-news-id {
     margin-right: 10px;
   }
   h2 {
     margin: 0;
-    font-weight: bold;
+    font-weight: $font-weight-bold;
   }
 }
 // .news-section {
@@ -114,40 +116,49 @@
   .heading-lg-font h4,
   .heading-md-font h4,
   .heading-xs-font h4 {
-    margin-top: 10px;
-    min-height: 20px;
-    font-size: 16px;
+    margin-top: $gap;
+    min-height: $lg-line-height;
+    font-size: $font-size-h4;
   }
   .one-col {
-    margin: 30px 0;
+    margin: $gap-lg 0;
   }
 }
+
 @media only screen and (max-width: 1200px) {
   .heading-lg-font h4,
   .heading-md-font h4,
   .heading-xs-font h4 {
-    font-size: 14px;
-    margin-top: 10px;
-    min-height: 20px;
+    font-size: $font-size-h5;
+    margin-top: $gap;
+    min-height: $lg-line-height;
   }
   .heading-lg-font p,
   .heading-md-font p,
   .heading-xs-font p {
-    font-size: 13px;
+    font-size: $font-size-h6;
   }
   .heading-xs-font img {
     height: 200px;
   }
 
   .heading-lg-font img {
-    height: 500px;
+    height: $banner-image-max-height;
   }
 
   .heading-md-font img {
     height: 350px;
   }
   .vertical-news-header {
-    font-size: 14px;
+    font-size: $font-size-h5;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .heading-lg-font h4,
+  .heading-md-font h4,
+  .heading-xs-font h4 {
+    min-height: $common-line-height;
   }
 }
 
@@ -156,7 +167,8 @@
   .heading-md-font h4,
   .heading-xs-font h4 {
     font-size: 15px;
-    margin-top: 10px;
+    margin-top: $gap;
+    min-height: 25px;
   }
   .banner-news-details {
     margin: 0;
@@ -169,7 +181,7 @@
   .latest-news-index {
     padding: 0 !important;
     .latest-news-id {
-      margin-top: 10px;
+      margin-top: $gap;
     }
   }
   .news-description-vertical {
@@ -184,7 +196,7 @@
   .heading-md-font h4,
   .heading-xs-font h4 {
     font-size: 14px;
-    margin-top: 10px;
+    margin-top: $gap;
   }
 
   .news-description-vertical {
@@ -196,7 +208,7 @@
   .heading-lg-font p,
   .heading-md-font p,
   .heading-xs-font p {
-    font-size: 13px;
+    font-size: $font-size-h6;
   }
   .heading-xs-font img,
   .heading-lg-font img,

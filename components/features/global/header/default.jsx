@@ -1,7 +1,10 @@
 import React, { useEffect } from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
-import { getPublicationAndCategoryFromUrl,getSocialLinks } from "~/helpers/utils";
+import {
+  getPublicationAndCategoryFromUrl,
+  getSocialLinks,
+} from "~/helpers/utils";
 import "./header.scss"; // Optional: for custom CSS tweaks
 import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
 import FacebookIcon from "~/resources/images/socialIcons/facebook.svg";
@@ -31,14 +34,14 @@ const Header = () => {
   useEffect(() => {
     const pathName = getPublicationAndCategoryFromUrl();
     const rawSocialLinks = getSocialLinks(pathName?.publication);
-    if(rawSocialLinks) {
-      setSocialLinks(rawSocialLinks);   
+    if (rawSocialLinks) {
+      setSocialLinks(rawSocialLinks);
     }
-    if(pathName !== null) {
+    if (pathName !== null) {
       setPublicationName(pathName.publication ?? "");
       setShowSocialIcons(true);
     }
-  },[]);
+  }, []);
   const headerBg = customFields?.headerBgColor || "#1B62B7";
   return (
     <header className="beacon-header">
@@ -46,7 +49,7 @@ const Header = () => {
         <div className="btn-header-container container">
           <div className="tbn-header-left">
             <div className="btn-logo-section">
-              <a href={generatePath("/")} className="btn-main-logo">
+              <a href={generatePath("")} className="btn-main-logo">
                 <BeaconLogo />
               </a>
             </div>
@@ -72,23 +75,59 @@ const Header = () => {
           </nav>
           <div className="btn-header-right">
             {showSocialIcons && (
-            <div className="social-icons">
-              <a href={socialLinks && socialLinks.facebook} target="_blank" rel="noopener noreferrer">
-                <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
-              </a>
-              <a href={socialLinks && socialLinks.youtube} target="_blank" rel="noopener noreferrer">
-                <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
-              </a>
-              <a href={socialLinks && socialLinks.instagram} target="_blank" rel="noopener noreferrer">
-                <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
-              </a>
-              <a href={socialLinks && socialLinks.twitter} target="_blank" rel="noopener noreferrer">
-                <img className="social-icon x" alt="xIcon" src={XIcon} />
-              </a>
-              <a href={socialLinks && socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
-                <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
-              </a>
-            </div>
+              <div className="social-icons">
+                <a
+                  href={socialLinks && socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    className="social-icon fb"
+                    alt="facebookIcon"
+                    src={FacebookIcon}
+                  />
+                </a>
+                <a
+                  href={socialLinks && socialLinks.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    className="social-icon yt"
+                    alt="youtubeIcon"
+                    src={YoutubeIcon}
+                  />
+                </a>
+                <a
+                  href={socialLinks && socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    className="social-icon in"
+                    alt="instagramIcon"
+                    src={InstagramIcon}
+                  />
+                </a>
+                <a
+                  href={socialLinks && socialLinks.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img className="social-icon x" alt="xIcon" src={XIcon} />
+                </a>
+                <a
+                  href={socialLinks && socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    className="social-icon other"
+                    alt="otherIcon"
+                    src={LinkedInIcon}
+                  />
+                </a>
+              </div>
             )}
             {/* <div className="weather-section">
               <span className="weather-icon">☀️</span>

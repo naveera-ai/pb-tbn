@@ -8,12 +8,10 @@ import "../county-header/styles.scss";
 import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
 import useSlideOutNav from "~/hooks/useSlideOutNav";
 
-
 export default function CategoryHeader({ headerMenus, url }) {
-
-    const {    
+  const {
     isNavOpen,
-    currentView,  
+    currentView,
     selectedCounty,
     toggleNav,
     closeNav,
@@ -32,76 +30,80 @@ export default function CategoryHeader({ headerMenus, url }) {
 
   return (
     <div>
-        <HamburgerMenu
-            isOpen={isNavOpen}
-            onClose={closeNav}
-            currentView={currentView}
-            selectedCounty={selectedCounty}
-            onViewChange={onViewChange}
-        />
-    <div className="beacon-secondary-navigation">
-      <div className="beacon-menu-container">
-        <button
-          className="hamburger-icon"
-          onClick={toggleNav}
-          aria-label="Toggle navigation menu"
-          aria-expanded={isNavOpen}
-        >
-          <BeaconHamburgerMenu className="hamburger-icon" />
-        </button>
-        <ul className="beacon-secondary-menu">
-          {visibleCategories.map((cat) => (
-            <li key={cat.url} className="nav-parent-menu">
-              <a href={generatePath(cat.url)} className="nav-text">
-                {cat.name}
-              </a>
-              <div className="beacon-dropdown-wrapper">
-                <BeaconDropdownArrow className="dropdown-arrow" />
-              </div>
-            </li>
-          ))}
-          {moreCategories.length > 0 && (
-            <li className="publication-item more-item">
-              <div className="nav-parent-menu">
-                <button
-                  className="more-link"
-                  onClick={handleMoreToggle}
-                  aria-label="Toggle more categories"
-                  aria-expanded={isMoreOpen}
-                >
-                  More 
-                  <BeaconDropdownArrow className="dropdown-arrow" />
-                </button>
-                <div className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
-                  <ul className="sub-links-dropdown">
-                    {moreCategories.map((cat) => (
-                      <li key={cat.url}>
-                        <a href={generatePath(cat.url)} className="nav-text">
-                          {cat.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </li>
-          )}
-          {/* Static Items */}
-          {staticItemscat.map((item) => (
-            <li key={item.id} className="beacon-secondary-item">
-              <div className="nav-parent-menu">
-                <a href={generatePath(item.href)} className="nav-text">
-                  {item.name}
+      <HamburgerMenu
+        isOpen={isNavOpen}
+        onClose={closeNav}
+        currentView={currentView}
+        selectedCounty={selectedCounty}
+        onViewChange={onViewChange}
+      />
+      <div className="beacon-secondary-navigation">
+        <div className="beacon-menu-container">
+          <button
+            className="hamburger-icon"
+            onClick={toggleNav}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isNavOpen}
+          >
+            <BeaconHamburgerMenu className="hamburger-icon" />
+          </button>
+          <ul className="beacon-secondary-menu">
+            {visibleCategories.map((cat) => (
+              <li key={cat.url} className="nav-parent-menu">
+                <a href={generatePath(cat.url)} className="nav-text">
+                  {cat.name}
                 </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <button className="search-icon" aria-label="Search">
-          <BeaconSearchIcon className="search-icon" />
-        </button>
+                <div className="beacon-dropdown-wrapper">
+                  <BeaconDropdownArrow className="dropdown-arrow" />
+                </div>
+              </li>
+            ))}
+            {moreCategories.length > 0 && (
+              <li className="publication-item more-item">
+                <div className="nav-parent-menu">
+                  <button
+                    className="more-link"
+                    onClick={handleMoreToggle}
+                    aria-label="Toggle more categories"
+                    aria-expanded={isMoreOpen}
+                  >
+                    More
+                    <BeaconDropdownArrow className="dropdown-arrow" />
+                  </button>
+                  <div
+                    className={`beacon-dropdown-wrapper ${
+                      isMoreOpen ? "open" : ""
+                    }`}
+                  >
+                    <ul className="sub-links-dropdown">
+                      {moreCategories.map((cat) => (
+                        <li key={cat.url}>
+                          <a href={generatePath(cat.url)} className="nav-text">
+                            {cat.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            )}
+            {/* Static Items */}
+            {staticItemscat.map((item) => (
+              <li key={item.id} className="beacon-secondary-item">
+                <div className="nav-parent-menu">
+                  <a href={generatePath(item.href)} className="nav-text">
+                    {item.name}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <button className="search-icon" aria-label="Search">
+            <BeaconSearchIcon className="search-icon" />
+          </button>
+        </div>
       </div>
     </div>
-  </div>
   );
 }
