@@ -9,6 +9,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  generatePath,
   getPathName,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -53,7 +54,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
               </div>
               <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
                 <a
-                  href={section.seeAllLink}
+                  href={generatePath(section.seeAllLink)}
                   className="tbn-county-see-all common-description d-flex align-center gap justify-end"
                 >
                   See all <ArrowRight />
