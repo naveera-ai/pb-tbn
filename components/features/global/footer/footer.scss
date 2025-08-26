@@ -1,4 +1,9 @@
-// Converted from CSS to SCSS
+:root {
+  --footer-padding-left-right: 160px;
+}
+
+@import "../../../../resources/css/_variables.scss";
+@import "../../../../resources/css/_mixins.scss";
 :root {
   --footer-padding-left-right: 160px;
 }
@@ -8,8 +13,8 @@
     .frameChild {
       width: 46px;
       position: relative;
-      border-radius: 6px;
-      background-color: #fff;
+      border-radius: $footer-radius;
+      background-color: $footer-card-bg;
       height: 46px;
       z-index: 0;
     }
@@ -20,26 +25,26 @@
       white-space: nowrap;
     }
     .footer-media-logo {
-      height: 50px;
-      width: 250px;
+      height: $footer-logo-height;
+      width: $footer-logo-width;
     }
     .bmIcon {
-      width: 33px;
+      width: $footer-icon-width;
       position: absolute;
       margin: 0 !important;
       top: calc(50% - 11px);
       left: 7px;
-      height: 22px;
+      height: $footer-icon-height;
       z-index: 2;
     }
     .rectangleParent {
-      width: 248px;
+      width: $footer-rect-width;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: flex-start;
       position: relative;
-      gap: 16px;
+      gap: $gap-lg;
     }
     .logo1 {
       align-self: stretch;
@@ -49,16 +54,16 @@
       justify-content: flex-start;
     }
     .logo {
-      width: 268px;
+      width: $footer-logo-container-width;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-start;
-      padding: 8px;
+      padding: $footer-logo-padding;
       box-sizing: border-box;
     }
     align-self: stretch;
-    border-bottom: 1.5px solid #adadad;
+    border-bottom: 1.5px solid $divider-color;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -74,10 +79,10 @@
     padding: 25px 15px 0;
     position: relative;
     gap: 48px;
-    font-size: 14px;
-    color: #4f4f4f;
+    font-size: $font-size-h5;
+    color: $primary-color;
     a {
-      color: #4f4f4f;
+      color: $primary-color;
       text-decoration: none;
     }
   }
@@ -85,7 +90,7 @@
     background-color: #fffbfa;
     display: flex;
     justify-content: space-between;
-    font-size: 16px;
+    font-size: $font-size-h4;
     width: 100%;
     padding: 40px 0;
   }
@@ -111,7 +116,7 @@
   .aboutUs {
     align-self: stretch;
     position: relative;
-    font-size: 16px;
+    font-size: $font-size-h4;
     color: #000;
   }
   .ourStory {
@@ -128,7 +133,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 24px;
+  gap: $gap-lg;
   z-index: 0;
 }
 
@@ -138,7 +143,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 24px;
+  gap: $gap-lg;
   z-index: 1;
 }
 
@@ -148,7 +153,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 24px;
+  gap: $gap-lg;
   z-index: 2;
 }
 
@@ -159,7 +164,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 23px;
+  gap: $gap;
   z-index: 3;
 }
 
@@ -170,29 +175,29 @@
 .followUs {
   align-self: stretch;
   position: relative;
-  font-size: 15px;
+  font-size: $font-size-h6;
   line-height: 20px;
   font-weight: 500;
 }
 
 .frameItem {
-  width: 42.9px;
+  width: $footer-frame-width;
   position: relative;
-  background-color: #fff;
-  height: 8.3px;
+  background-color: $footer-card-bg;
+  height: $footer-frame-height;
 }
 
 .rectangleWrapper {
   position: absolute;
   top: 0px;
   left: 0px;
-  width: 109px;
-  height: 109px;
+  width: $footer-rect-img-width;
+  height: $footer-rect-img-height;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 23.1px 33px;
+  padding: $footer-rect-img-padding;
   box-sizing: border-box;
   background-image: url("../../../../resources/images/footer-img.png");
   background-size: cover;
@@ -201,18 +206,22 @@
 }
 
 .frameWrapper {
-  width: 109px;
+  width: $footer-rect-img-width;
   position: absolute;
   margin: 0 !important;
   top: calc(50% - 53.5px);
   left: 1270px;
-  background-color: #fff;
+  background-color: $footer-card-bg;
   height: 109px;
   z-index: 4;
 }
 
 .allRightsReserved {
   position: relative;
+  color: $common-text-color;
+  &:hover {
+    text-decoration: none;
+  }
 }
 
 .footer {
@@ -225,7 +234,7 @@
   text-align: left;
   font-size: 24px;
   color: #000;
-  font-family: "Open Sans";
+  font-family: $primary-font;
 }
 
 @media screen and (max-width: 1440px) {

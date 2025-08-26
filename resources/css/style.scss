@@ -17,10 +17,12 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 // }
 
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+@import "./_variables.scss";
+@import "./_mixins.scss";
 * {
   margin: 0;
   padding: 0;
-  font-family: "Open Sans";
+  font-family: $primary-font;
   box-sizing: border-box;
 }
 h1,
@@ -35,21 +37,20 @@ h6,
 .h4,
 .h5,
 .h6 {
-  font-family: "Open Sans";
+  font-family: $primary-font;
 }
 body {
-  font-family: "Open Sans";
-  font-size: 12px;
-  line-height: 13px;
+  font-family: $primary-font;
+  font-size: $font-size-base;
   line-height: normal;
-  /* background:url("../css/images/site_bg.png") top center no-repeat fixed #000 */
+  // background:url("../css/images/site_bg.png") top center no-repeat fixed #000
 }
 
 // Common styles
 
 .divider-icon {
-  border-bottom: 1.5px solid #adadad !important;
-  margin: 10px 0;
+  border-bottom: 1.5px solid $divider-color !important;
+  margin: $gap 0;
 }
 .w-100 {
   width: 100%;
@@ -58,7 +59,10 @@ body {
   display: flex;
 }
 .margin-top {
-  margin-top: 10px;
+  margin-top: $gap;
+}
+.margin-bottom-lg {
+  margin-bottom: 40px;
 }
 .align-center {
   align-items: center;
@@ -66,11 +70,14 @@ body {
 .flex-wrap {
   flex-wrap: wrap;
 }
+.no-wrap {
+  white-space: nowrap;
+}
 .gap {
-  gap: 10px;
+  gap: $gap;
 }
 .common-description {
-  color: #787878;
+  color: $primary-color;
 }
 .justify-end {
   justify-content: end;
@@ -88,31 +95,29 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  color: #787878;
+  color: $primary-color;
   align-items: center;
-  font-size: 13px;
+  font-size: $font-size-h6;
 }
 
 .banner-news {
   margin-top: 40px;
-
   h1 {
-    margin-top: 10px;
+    margin-top: $gap;
     padding: 0;
-    font-size: 32px;
+    @include font-title($font-size-h1);
     line-height: 55px;
-    font-weight: 700;
   }
   div {
-    margin: 10px 0 15px 0;
+    margin: $gap 0 15px 0;
   }
   .banner-image-container {
     padding: 0 15px;
     margin-bottom: 50px;
     .banner-image {
       width: 100%;
-      border-radius: 10px;
-      max-height: 500px;
+      border-radius: $border-radius;
+      max-height: $banner-image-max-height;
     }
   }
 }
@@ -122,24 +127,23 @@ body {
   margin-top: 15px;
   .with-divider {
     display: flex;
-    gap: 10px;
+    gap: $gap;
     align-items: center;
-    font-size: 14px;
+    font-size: $font-size-h5;
   }
   h2 {
     margin-bottom: 16px;
-    font-size: 27px;
+    font-size: $font-size-h2;
   }
   .btn-most-popular-news-item {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-
     p {
       margin: 0;
     }
     .most-popular-image {
-      border-radius: 10px;
+      border-radius: $border-radius;
     }
     h1 {
       margin: 12px 0;
@@ -151,21 +155,21 @@ body {
 .news-description-vertical {
   .btn-most-popular-news-item {
     display: flex;
-    font-size: 14px;
+    font-size: $font-size-h5;
     flex-wrap: wrap;
   }
   .vertical-section-content {
     h4 {
-      margin-top: 10px;
+      margin-top: $gap;
       display: flex;
       align-items: center;
     }
   }
   .viewpoint-images {
-    margin-top: 10px;
+    margin-top: $gap;
     img {
       width: 100%;
-      border-radius: 10px;
+      border-radius: $border-radius;
       height: 100%;
       max-height: 180px;
       object-fit: cover;
@@ -174,11 +178,11 @@ body {
 }
 
 .with-divider {
-  border-top: 1.5px solid #adadad;
+  @include divider;
 }
 .btn-most-popular-news-item p {
   line-height: 22px;
-  font-size: 13px;
+  font-size: $font-size-h6;
   font-weight: 400;
 }
 
@@ -187,31 +191,31 @@ body {
   .opinions-header {
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px solid #787878;
+    border-bottom: 1px solid $primary-color;
     .see-all {
       display: flex;
       align-items: center;
       text-decoration: none;
-      color: #787878;
+      color: $primary-color;
     }
   }
   .opinions-cards {
     .opinion-card {
       display: flex;
-      gap: 10px;
+      gap: $gap;
       .opinion-content {
-        font-size: 18px;
+        font-size: $font-size-h3;
         .opinion-title {
           margin: 13px 0;
         }
         .opinion-description {
           line-height: 22px;
           color: #313131;
-          font-size: 16px;
+          font-size: $font-size-h4;
         }
         .opinion-meta {
           span {
-            font-size: 16px;
+            font-size: $font-size-h4;
           }
         }
       }
@@ -223,7 +227,7 @@ body {
 .around-web-wrapper {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+  gap: $gap-lg;
 }
 
 /* responsive styles */
@@ -279,7 +283,7 @@ body {
     }
     .banner-news-details {
       p {
-        font-size: 14px;
+        font-size: 13px;
       }
     }
   }
@@ -292,7 +296,7 @@ body {
   }
 
   .banner-sub-news h4 {
-    margin: 10px 0;
+    margin: $gap 0;
     font-size: 20px;
   }
   .article-grid .article-item .title {
@@ -376,7 +380,7 @@ body {
 
   .banner-sub-news {
     width: 100%;
-    margin: 10px 0;
+    margin: $gap 0;
   }
 
   .banner-news {
@@ -404,8 +408,7 @@ body {
     font-size: 20px;
   }
   .btn-most-popular-news-item {
-    gap: 10px;
-    margin: 0 0 10px 0;
+    margin: 0 0 $gap 0;
   }
 
   .around-web-wrapper {
