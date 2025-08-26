@@ -41,10 +41,13 @@ const CountyPublicationsBlog = ({ customFields }) => {
     })) || [];
 
   return (
-    <div className="beacon-article-blogs beacon-county-publication-blogs">
+    <div className=" beacon-county-publication-blogs">
       <div className="container">
         {pageDetails.map((section, sectionIndex) => (
-          <div className="tbn-county-section" key={sectionIndex}>
+          <div
+            className="tbn-county-section margin-bottom-lg "
+            key={sectionIndex}
+          >
             {/* Section Header */}
             <div className="row tbn-section-header d-flex align-center flex-wrap">
               <div className="col-xs-8 col-md-9 col-lg-10">
@@ -54,8 +57,8 @@ const CountyPublicationsBlog = ({ customFields }) => {
               </div>
               <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
                 <a
-                  href={generatePath(section.seeAllLink)}
-                  className="tbn-county-see-all common-description d-flex align-center gap justify-end"
+                  href={section.seeAllLink}
+                  className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap"
                 >
                   See all <ArrowRight />
                 </a>
@@ -73,18 +76,16 @@ const CountyPublicationsBlog = ({ customFields }) => {
                   className={`${layouts[layout].classes} tbn-featured-article`}
                   key={index}
                 >
-                  <div className="tbn-county-card">
-                    <p className="tbn-featured-article-header">
-                      {truncateByCharacters(item?.headlines?.basic, 70)}
-                    </p>
-                    <span className="tbn-featured-article-meta flex-wrap margin-top">
+                  <div className="news-section">
+                    <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
+                    <div className="banner-news-details">
                       <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                       <p>
                         {formatToDayLabel(
                           item?.first_publish_date || item?.display_date
                         )}
                       </p>
-                    </span>
+                    </div>
                   </div>
                 </div>
               )) || null}

@@ -1,0 +1,16 @@
+// Common mixins for style.scss
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin divider {
+  border-top: 1.5px solid $divider-color;
+}
+
+@mixin font-title($size, $weight: $font-weight-bold) {
+  font-size: $size;
+  font-weight: $weight;
+  font-family: $primary-font;
+}
