@@ -19,15 +19,11 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   align-items: center;
 }
 
-// @mixin transition-bg {
-//   transition: background-color $transition-speed ease;
-// }
 
 %menu-link-base {
   padding: 12px 20px;
   color: $text-color;
   cursor: pointer;
-  // @include transition-bg;
 
   &:hover {
     background-color: $highlight-bg;
@@ -110,8 +106,45 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     padding: 10px 15px;
     font-size: 16px;
 
-    .chevron { font-size: 25px; opacity: 0.7; }
+    .chevron { font-size: 25px; opacity: 0.7;}
   }
+
+ // =========================
+  // Default (desktop / tablet)
+  // =========================
+  .menu-item a[href*="/about"],
+  .menu-item a[href*="/contact"],
+  .menu-item a[href*="/e-edition"],
+  .menu-item a[href*="/beacon-delivery"] {
+    display: none !important;
+  }
+
+.dropdown {
+  background: $dark-bg;
+  border-left: 2px solid $highlight-bg;
+  li {
+    border: none;
+    .dropdown-link {
+      display: block;
+      padding: 10px 30px;
+      color: $text-secondary;
+      font-size: 14px;
+      text-decoration: none;
+
+      &:hover {
+        color: $text-color;
+        background: $highlight-bg;
+      }
+    }
+  }
+}
+
+.chevron {
+  transition: transform 0.3s ease;
+  &.open {
+    transform: rotate(90deg);
+  }
+}
 
   .publication-link {
     display: block;
@@ -164,7 +197,18 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 // Responsive Styles
 // =========================
 @media (max-width: 768px) {
-  $menu-width: 100vw;
+  .global-slide-out-nav {
+    max-width: 285px;
+    left: -285px;
+
+    // Show the special links only on mobile
+    .menu-item a[href*="/about"],
+    .menu-item a[href*="/contact"],
+    .menu-item a[href*="/e-edition"],
+    .menu-item a[href*="/beacon-delivery"] {
+      display: block !important;
+    }
+  }
 
   .hamburger-slide-out-nav {
     width: 100vw;

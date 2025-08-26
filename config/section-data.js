@@ -761,6 +761,30 @@ export const hamburgerAdditionalData = [
       { name: "Submit an Ad Request", order: 2, url: "/submitAnAdRequest" },
     ],
   },
+  {
+    name: "About Us",
+    url: "/about",
+    type: "additional",
+    order: 9,
+  },
+  {
+    name: "Contact Us",
+    url: "/contact",
+    type: "additional",
+    order: 10,
+  },
+  {
+    name: "e-Edition",
+    url: "/e-edition",
+    type: "additional",
+    order: 11,
+  },
+  {
+    name: "Delivery",
+    url: "/beacon-delivery",
+    type: "additional",
+    order: 12,
+  },
 ];
 
 export const staticItems = [

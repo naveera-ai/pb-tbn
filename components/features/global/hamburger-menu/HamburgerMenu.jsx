@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { sections, hamburgerAdditionalData } from '~/config/section-data';
 import { generatePath } from '~/helpers/utils';
@@ -33,6 +33,12 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
   const combinedMenu = [...sections, ...hamburgerAdditionalData];
   const sortedMenu = combinedMenu.slice().sort((a, b) => a.order - b.order);
 
+  const [openDropdown, setOpenDropdown] = useState(null);
+
+  const toggleDropdown = (name) => {
+    setOpenDropdown(openDropdown === name ? null : name);
+  };
+
   let menuData = null;
   let title = '';
 
@@ -62,6 +68,8 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
     );
   }
 
+  const hiddenDesktopLinks = ["/about", "/contact", "/e-edition", "/beacon-delivery"];
+
   // Main menu view: Render combined and sorted menu
   return (
     <ul>
@@ -70,35 +78,67 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
         <button className="close-btn" onClick={onClose}>✕</button>
       </li>
 
-      {sortedMenu.map(section => (
+      {sortedMenu
+      .filter(section => !(hiddenDesktopLinks.includes(section.url) && window.innerWidth > 768))
+      .map(section => (
         <li key={section.name}>
           <div
             className="menu-item"
+            role="button"
+            tabIndex={0}
             onClick={() => {
-              if (section.type === 'county') {
+              if (section.publication) {
+                toggleDropdown(section.name);
+              } else if (section.type === 'county') {
                 onViewChange('county', section.name);
+              } else if (section.url) {
+                window.location.href = generatePath(section.url);
               } else {
                 onViewChange(section.name.toLowerCase());
               }
             }}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => { if (e.key === 'Enter') {
-              if (section.type === 'county') {
-                onViewChange('county', section.name);
-              } else {
-                onViewChange(section.name.toLowerCase());
+            onKeyDown={e => {
+              if (e.key === 'Enter') {
+                if (section.publication) {
+                  toggleDropdown(section.name);
+                } else if (section.type === 'county') {
+                  onViewChange('county', section.name);
+                } else if (section.url) {
+                window.location.href = generatePath(section.url);
+                } else {
+                  onViewChange(section.name.toLowerCase());
+                }
               }
-            }}}
+            }}
           >
-            <a href={generatePath(section.url)}>{section.type === 'county' ? `${section.name} County` : section.name}</a>
-            <span className="chevron">›</span>
+            <a href={generatePath(section.url)}>
+              {section.type === 'county' ? `${section.name} County` : section.name}
+            </a>
+          {(section.publication || section.type === 'county' ||
+          (hiddenDesktopLinks.includes(section.url) && window.innerWidth <= 768)) && (
+          <span
+            className={`chevron ${openDropdown === section.name ? "open" : ""}`}
+          >›</span>
+          )}
           </div>
+
+          {openDropdown === section.name && section.publication && (
+            <ul className="dropdown">
+              {section.publication.map(pub => (
+                <li key={pub.url}>
+                  <a href={generatePath(pub.url)} className="dropdown-link">
+                    {pub.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
   );
-};
+}; 
+
 
 const HamburgerMenu = ({ isOpen, onClose, currentView = 'main', selectedCounty = null, onViewChange }) => (
   <>
