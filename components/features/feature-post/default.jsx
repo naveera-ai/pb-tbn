@@ -50,11 +50,13 @@ const FeatureStory = ({ customFields }) => {
   return (
     <div className="banner-news">
       <div className="banner-image-container">
-        <img
-          src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
-          alt="image"
-          className="banner-image"
-        />
+        {postDetails?.content_elements[0]?.promo_items?.basic?.url && (
+          <img
+            src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
+            alt="image"
+            className="banner-image"
+          />
+        )}
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
           <p>{findParent(postDetails?.content_elements[0])}</p>|
