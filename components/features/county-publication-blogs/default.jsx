@@ -48,27 +48,28 @@ const CountyPublicationsBlog = ({ customFields }) => {
             className="tbn-county-section margin-bottom-lg "
             key={sectionIndex}
           >
-            {/* Section Header */}
-            <div className="row tbn-section-header d-flex align-center flex-wrap">
-              <div className="col-xs-8 col-md-9 col-lg-10">
-                <h2 className="tbn-county-publication-header">
-                  {section.name}
-                </h2>
-              </div>
-              <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
-                <a
-                  href={generatePath(section.seeAllLink)}
-                  className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap"
-                >
-                  See all <ArrowRight />
-                </a>
-              </div>
-              <div className="col-xs-12">
-                <div>
-                  <div className="divider-icon w-100"></div>
+            {section?.story?.content_elements.length > 0 && (
+              <div className="row tbn-section-header d-flex align-center flex-wrap">
+                <div className="col-xs-8 col-md-9 col-lg-10">
+                  <h2 className="tbn-county-publication-header">
+                    {section.name}
+                  </h2>
+                </div>
+                <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
+                  <a
+                    href={generatePath(section.seeAllLink)}
+                    className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap"
+                  >
+                    See all <ArrowRight />
+                  </a>
+                </div>
+                <div className="col-xs-12">
+                  <div>
+                    <div className="divider-icon w-100"></div>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             <div className="tbn-section-content row">
               {section.story?.content_elements?.map((item, index) => (
