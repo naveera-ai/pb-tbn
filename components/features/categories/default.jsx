@@ -29,7 +29,7 @@ const Categories = ({ customFields }) => {
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
               <img
                 src={story?.content_elements[0]?.promo_items?.basic?.url}
-                alt={"image"}
+                // alt={"image"}
                 className="tbn-featured-article-img"
               />
               <h3 className="tbn-featured-article-header">

@@ -160,6 +160,11 @@
   .heading-xs-font h4 {
     min-height: $common-line-height;
   }
+  .banner-news {
+    .btn-feature-sub-news {
+      min-height: 305px;
+    }
+  }
 }
 
 @media only screen and (max-width: 768px) {

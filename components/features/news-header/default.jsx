@@ -12,7 +12,7 @@ const NewsHeader = ({ customFields }) => {
     <div className="container">
       <div className="row news-details-header">
         <div className="col-xs-6 col-md-10 news-details-header-title">
-          <h2 className="">
+          <h2>
             <b>{newsHeader}</b>
           </h2>
         </div>

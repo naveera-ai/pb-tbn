@@ -46,7 +46,7 @@ const Story = ({ customFields }) => {
           ? story?.content_elements.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
                 {layouts[layout].image && (
-                  <img src={item?.promo_items?.basic?.url} alt="image" />
+                  <img src={item?.promo_items?.basic?.url} />
                 )}
                 <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
                 <div className="banner-news-details">

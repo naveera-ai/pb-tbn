@@ -83,7 +83,7 @@ const Header = () => {
                 >
                   <img
                     className="social-icon fb"
-                    alt="facebookIcon"
+                    alt="facebook"
                     src={FacebookIcon}
                   />
                 </a>
@@ -94,7 +94,7 @@ const Header = () => {
                 >
                   <img
                     className="social-icon yt"
-                    alt="youtubeIcon"
+                    alt="youtube"
                     src={YoutubeIcon}
                   />
                 </a>
@@ -105,7 +105,7 @@ const Header = () => {
                 >
                   <img
                     className="social-icon in"
-                    alt="instagramIcon"
+                    alt="instagram"
                     src={InstagramIcon}
                   />
                 </a>
