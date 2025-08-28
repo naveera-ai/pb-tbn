@@ -126,7 +126,7 @@ const Footer = () => {
             </a>
           </div>
           <div className="footerlinkcolumn4">
-            <img className="" alt="" src={footerImg} />
+            <img src={footerImg} />
           </div>
         </div>
         <div className="all-rights-reserved-parent">

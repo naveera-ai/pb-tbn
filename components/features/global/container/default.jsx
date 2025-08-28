@@ -1,5 +1,5 @@
 import "../../../../resources/font/font-awesome.min.css";
-import "../../../../resources/font/font.css";
+// import "../../../../resources/font/font.css";
 import "../../../../resources/css/bootstrap.min.css";
 import "../../../../resources/css/style.scss";
 // import "../../../../resources/css/jquery.bxslider.css";
