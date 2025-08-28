@@ -75,7 +75,9 @@ const FeatureStory = ({ customFields }) => {
               className="col-xs-12 col-sm-6 col-md-4 heading-xs-font"
               key={index}
             >
-              <img src={item?.promo_items?.basic?.url} alt={item.title} />
+              {item?.promo_items?.basic?.url && (
+                <img src={item?.promo_items?.basic?.url} alt={item.title} />
+              )}
               <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
               <div className="banner-news-details">
                 <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
