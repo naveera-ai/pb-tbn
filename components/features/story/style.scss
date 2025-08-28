@@ -162,7 +162,7 @@
   }
   .banner-news {
     .btn-feature-sub-news {
-      min-height: 305px;
+      min-height: $feature-post-col-height;
     }
   }
 }
@@ -194,6 +194,11 @@
       padding: 0 15px;
     }
   }
+  .banner-news {
+    .btn-feature-sub-news {
+      min-height: $feature-post-sm-col-height;
+    }
+  }
 }
 
 @media only screen and (max-width: 520px) {
@@ -219,5 +224,10 @@
   .heading-lg-font img,
   .heading-md-font img {
     height: 220px;
+  }
+  .banner-news {
+    .btn-feature-sub-news {
+      min-height: $feature-post-col-height;
+    }
   }
 }
