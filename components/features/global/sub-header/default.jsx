@@ -37,6 +37,8 @@ export default function SubHeader() {
       (p) => p.url === `/${countyName}/${publicationName}`
     );
     headerMenus = currentPublication?.category || [];
+  } else {
+    checkHeaderType = 0;
   }
 
   return (
