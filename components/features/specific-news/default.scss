@@ -1,0 +1,46 @@
+@import "../../../resources/css/variables";
+
+.beacon-publication-specific-news {
+  .tbn-specific-news-image {
+    max-height: 411px;
+  }
+  .tbn-publication-main-news,
+  .tbn-publication-sub-news {
+    .publication-news-description {
+      font-size: $font-size-h5;
+      min-height: 45px;
+      margin-top: $common-margin-sm;
+    }
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .beacon-publication-specific-news {
+    .tbn-publication-main-news,
+    .tbn-publication-sub-news {
+      .publication-news-header {
+        font-size: $font-size-h4;
+        line-height: 20px;
+      }
+      .publication-news-description {
+        font-size: $font-size-h5;
+        line-height: 20px;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .beacon-publication-specific-news {
+    .news-blog {
+      margin-bottom: 25px;
+    }
+    .tbn-publication-main-news,
+    .tbn-publication-sub-news {
+      .publication-news-description {
+        min-height: 0px;
+        font-size: $font-size-h5;
+      }
+    }
+  }
+}

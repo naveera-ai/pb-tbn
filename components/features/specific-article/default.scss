@@ -1,0 +1,51 @@
+@import "../../../resources/css/variables";
+
+.beacon-publication-specific-article {
+  margin-top: $common-margin-lg;
+  .article-news-blog {
+    .tbn-specific-article-header {
+      font-size: 28px;
+      line-height: 40px;
+      margin-bottom: $common-margin-xs;
+    }
+    .tbn-specific-article-image {
+      max-height: 300px;
+      object-fit: cover;
+      object-position: top;
+    }
+    .tbn-specific-article-description {
+      font-size: $font-size-h5;
+    }
+    .tbn-social-media-icons {
+      margin: 16px 0;
+    }
+    .secondary-article-description {
+      font-weight: 500;
+    }
+  }
+}
+
+@media only screen and (max-width: 1200px) {
+  .beacon-publication-specific-article {
+    .article-news-blog {
+      .tbn-specific-article-header {
+        font-size: $county-header-md-font-size;
+        line-height: 30px;
+      }
+
+      .tbn-specific-article-description {
+        font-size: $font-size-h4;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .beacon-publication-specific-article {
+    .article-news-blog {
+      .tbn-specific-article-header {
+        font-size: $font-size-xs-article-header;
+      }
+    }
+  }
+}

@@ -43,14 +43,20 @@ body {
   font-family: $primary-font;
   font-size: $font-size-base;
   line-height: normal;
-  // background:url("../css/images/site_bg.png") top center no-repeat fixed #000
 }
 
 // Common styles
 
+.output-type--default {
+  min-height: 100%;
+}
+
 .divider-icon {
   border-bottom: 1.5px solid $divider-color !important;
   margin: $gap 0;
+}
+.p-0 {
+  padding: 0;
 }
 .w-100 {
   width: 100%;
@@ -63,6 +69,15 @@ body {
 }
 .margin-bottom-lg {
   margin-bottom: 40px;
+}
+.margin-bottom {
+  margin-bottom: 10px;
+}
+.mb-0 {
+  margin-bottom: 0;
+}
+.mt-0 {
+  margin: 0;
 }
 .align-center {
   align-items: center;
@@ -85,7 +100,9 @@ body {
 .justify-center {
   justify-content: center;
 }
-
+.line-height {
+  line-height: 25px;
+}
 .tbn-dropdown-icon {
   height: 20px;
   width: 20px;
@@ -223,13 +240,6 @@ body {
   }
 }
 
-/* Around the Web Styles */
-.around-web-wrapper {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: $gap-lg;
-}
-
 /* responsive styles */
 @media only screen and (max-width: 1440px) {
   .banner-news {
@@ -237,14 +247,6 @@ body {
       font-size: 33px;
       line-height: 50px;
     }
-  }
-  .beacon-most-popular-news {
-    h2 {
-      font-size: 25px;
-    }
-  }
-  .around-web-wrapper {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
   .beacon-most-popular-news {
     h2 {
@@ -291,9 +293,6 @@ body {
   .banner-sub-news {
     width: 100%;
   }
-  .around-web-wrapper {
-    grid-template-columns: repeat(5, 1fr);
-  }
 
   .banner-sub-news h4 {
     margin: $gap 0;
@@ -330,20 +329,12 @@ body {
   .section-content {
     gap: 1rem;
   }
-  .around-web-wrapper {
-    grid-template-columns: repeat(4, 1fr);
-  }
 
   .beacon-most-popular-news {
     h2 {
       font-size: 20px;
     }
   }
-
-  // .banner-adds-media,
-  // .beacon-most-popular-news {
-  //   padding: 0 20px;
-  // }
 }
 
 @media (max-width: 520px) {
@@ -410,11 +401,4 @@ body {
   .btn-most-popular-news-item {
     margin: 0 0 $gap 0;
   }
-
-  .around-web-wrapper {
-    grid-template-columns: 1fr;
-  }
-}
-.output-type--default {
-  min-height: 100%;
 }
