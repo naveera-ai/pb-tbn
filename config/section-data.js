@@ -676,7 +676,7 @@ export const sections = [
       },
       {
         order: 3,
-        name: "wesley",
+        name: "Wesley",
         url: "/hernando/wesley",
         category: [],
       },
@@ -800,7 +800,7 @@ export const staticItems = [
 
 export const staticItemspub = [
   { id: "A&E", name: "A&E", url: "/arts-entertainment" },
-  { id: "Newsletter", name: "Classifieds", url: "/classifieds" },
+  { id: "Classifieds", name: "Classifieds", url: "/classifieds" },
 ];
 
 export const staticItemscat = [

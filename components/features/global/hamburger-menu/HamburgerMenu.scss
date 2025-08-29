@@ -109,6 +109,17 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     .chevron { font-size: 25px; opacity: 0.7;}
   }
 
+  // =========================
+  // Active State Highlight
+  // =========================
+  li.active > .menu-item,
+  li.active > .menu-item a,
+  .dropdown .active > a {
+    color: #fff;
+    font-weight: bold;
+    background-color: $highlight-bg;
+  }
+
  // =========================
   // Default (desktop / tablet)
   // =========================
