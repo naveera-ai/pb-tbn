@@ -160,6 +160,11 @@
   .heading-xs-font h4 {
     min-height: $common-line-height;
   }
+  .banner-news {
+    .btn-feature-sub-news {
+      min-height: $feature-post-col-height;
+    }
+  }
 }
 
 @media only screen and (max-width: 768px) {
@@ -189,6 +194,11 @@
       padding: 0 15px;
     }
   }
+  .banner-news {
+    .btn-feature-sub-news {
+      min-height: $feature-post-sm-col-height;
+    }
+  }
 }
 
 @media only screen and (max-width: 520px) {
@@ -214,5 +224,10 @@
   .heading-lg-font img,
   .heading-md-font img {
     height: 220px;
+  }
+  .banner-news {
+    .btn-feature-sub-news {
+      min-height: $feature-post-col-height;
+    }
   }
 }

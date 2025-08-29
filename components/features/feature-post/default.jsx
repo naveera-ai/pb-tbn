@@ -50,19 +50,31 @@ const FeatureStory = ({ customFields }) => {
   return (
     <div className="banner-news">
       <div className="banner-image-container">
-        <img
-          src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
-          alt="image"
-          className="banner-image"
-        />
+        {postDetails?.content_elements[0]?.promo_items?.basic?.url && (
+          <img
+            src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
+            className="banner-image"
+          />
+        )}
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
-          <p>{findParent(postDetails?.content_elements[0])}</p>|
-          <p>{findCategory(postDetails?.content_elements[0])}</p>|
-          <p>
-            {postDetails?.content_elements[0] &&
-              formatToDayLabel(postDetails?.content_elements[0]?.publish_date)}
-          </p>
+          <p>{findParent(postDetails?.content_elements[0])}</p>
+          {findCategory(postDetails?.content_elements[0]) && (
+            <>
+              <span> | </span>
+              <p>{findCategory(postDetails?.content_elements[0])}</p>
+            </>
+          )}
+          {postDetails?.content_elements[0]?.publish_date && (
+            <>
+              <span> | </span>
+              <p>
+                {formatToDayLabel(
+                  postDetails?.content_elements[0]?.publish_date
+                )}
+              </p>
+            </>
+          )}
         </div>
       </div>
       <div className="row">
@@ -70,10 +82,12 @@ const FeatureStory = ({ customFields }) => {
           const date = formatToDayLabel(item?.publish_date);
           return (
             <div
-              className="col-xs-12 col-sm-6 col-md-4 heading-xs-font"
+              className="col-xs-12 col-sm-6 col-md-4 heading-xs-font btn-feature-sub-news"
               key={index}
             >
-              <img src={item?.promo_items?.basic?.url} alt={item.title} />
+              {item?.promo_items?.basic?.url && (
+                <img src={item?.promo_items?.basic?.url} alt={item.title} />
+              )}
               <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
               <div className="banner-news-details">
                 <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
