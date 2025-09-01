@@ -59,7 +59,7 @@ const RevContent = (props) => {
       <div className="beacon-rev-news-details-header-title">
         <h2>Around the web</h2>
       </div>
-      <div class="col-xs-12 col-md-12"><div class="beacon-divider-icon"></div></div>
+      <div className="col-xs-12 col-md-12"><div className="beacon-divider-icon"></div></div>
       <div className={classes} ref={elementRef}>
         <span className="vert__slug"></span>
         <div
