@@ -44,8 +44,6 @@
       .social-icon {
         width: 30px;
         height: 30px;
-        display: inline-block;
-        vertical-align: middle;
         font-size: 18px;
         color: #d3d3d3; // Match the header color for contrast
         text-decoration: none;
@@ -122,14 +120,14 @@
   }
 }
 
-.hamburger-menu {
-  display: none;
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-  color: #f0f0f0;
-  transition: opacity 0.2s ease;
-}
+// .hamburger-menu {
+//   display: none;
+//   width: 24px;
+//   height: 24px;
+//   cursor: pointer;
+//   color: #f0f0f0;
+//   transition: opacity 0.2s ease;
+// }
 
 .nav-item {
   a {
@@ -147,49 +145,49 @@
   }
 }
 
-.beacon-mobile-menu {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 75%;
-  height: 100vh;
-  background-color: #1b62b7;
-  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
-  z-index: 2000;
-  animation: slideInRight 0.3s ease-out;
-  .nav-menu {
-    list-style: none;
-    margin: 15px;
-    padding: 40px 10px 10px 10px;
-    position: relative;
-  }
-  .nav-item {
-    margin-bottom: 20px;
-    a {
-      text-decoration: none;
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
-    }
-  }
-  .menu-close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: none;
-    border: 1px solid white;
-    color: white;
-    font-size: 20px;
-    padding: 5px;
-    cursor: pointer;
-    border-radius: 5px;
-    height: 30px;
-    width: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
+// .beacon-mobile-menu {
+//   position: fixed;
+//   top: 0;
+//   right: 0;
+//   width: 75%;
+//   height: 100vh;
+//   background-color: #1b62b7;
+//   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+//   z-index: 2000;
+//   animation: slideInRight 0.3s ease-out;
+//   .nav-menu {
+//     list-style: none;
+//     margin: 15px;
+//     padding: 40px 10px 10px 10px;
+//     position: relative;
+//   }
+//   .nav-item {
+//     margin-bottom: 20px;
+//     a {
+//       text-decoration: none;
+//       color: white;
+//       font-size: 14px;
+//       font-weight: bold;
+//     }
+//   }
+//   .menu-close {
+//     position: absolute;
+//     top: 10px;
+//     right: 10px;
+//     background: none;
+//     border: 1px solid white;
+//     color: white;
+//     font-size: 20px;
+//     padding: 5px;
+//     cursor: pointer;
+//     border-radius: 5px;
+//     height: 30px;
+//     width: 30px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//   }
+// }
 
 .btn-main-logo-header {
   margin: 0;
@@ -247,15 +245,30 @@
     }
     align-items: center;
     justify-content: space-between;
+
     &::before,
     &::after {
       display: none;
     }
-    .hamburger-menu {
-      display: block;
-    }
+    // .hamburger-menu {
+    //   display: block;
+    // }
     .btn-header-right {
-      display: none;
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 15px;
+      padding: 10px 0;
+    }
+
+    .social-icons {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 15px;
+
+      .social-icon {
+        flex: 0 0 auto;
+      }
     }
   }
   .country-header {
@@ -277,37 +290,37 @@
       }
     }
   }
-  .nav-container {
-    .menu-container {
-      .hamburger-icon,
-      .search-icon {
-        display: none;
-      }
-    }
-  }
-  .beacon-mobile-menu {
-    width: 50%;
-    .nav-item {
-      text-align: left;
-    }
-  }
+  // .nav-container {
+  //   .menu-container {
+  //     .hamburger-icon,
+  //     .search-icon {
+  //       display: none;
+  //     }
+  //   }
+  // }
+  // .beacon-mobile-menu {
+  //   // width: 50%;
+  //   // .nav-item {
+  //   //   text-align: left;
+  //   // }
+  // }
 }
 
-@media (max-width: 520px) {
-  .beacon-mobile-menu {
-    width: 75%;
-    .nav-item {
-      text-align: left;
-    }
-  }
-}
+// @media (max-width: 520px) {
+//   .beacon-mobile-menu {
+//     width: 75%;
+//     .nav-item {
+//       text-align: left;
+//     }
+//   }
+// }
 
 // Animation
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
+// @keyframes slideInRight {
+//   from {
+//     transform: translateX(100%);
+//   }
+//   to {
+//     transform: translateX(0);
+//   }
+// }

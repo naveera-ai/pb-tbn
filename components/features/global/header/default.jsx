@@ -30,7 +30,7 @@ const Header = () => {
   const [showSocialIcons, setShowSocialIcons] = React.useState(false);
   const [socialLinks, setSocialLinks] = React.useState(null);
   const [publicationName, setPublicationName] = React.useState("");
-  const [menuOpen, setMenuOpen] = React.useState(false);
+
   useEffect(() => {
     const pathName = getPublicationAndCategoryFromUrl();
     const rawSocialLinks = getSocialLinks(pathName?.publication);
@@ -42,10 +42,10 @@ const Header = () => {
       setShowSocialIcons(true);
     }
   }, []);
-  const headerBg = customFields?.headerBgColor || "#1B62B7";
+  
   return (
     <header className="beacon-header">
-      <div className="btn-main-header " style={{ backgroundColor: headerBg }}>
+      <div className="btn-main-header ">
         <div className="btn-header-container container">
           <div className="tbn-header-left">
             <div className="btn-logo-section">
@@ -134,51 +134,6 @@ const Header = () => {
               <span className="weather-temp">37°C</span>
             </div> */}
           </div>
-          <div>
-            <img
-              src={Menu}
-              alt="Menu"
-              className="hamburger-menu"
-              onClick={() => setMenuOpen(true)}
-            />
-          </div>
-
-          {menuOpen && (
-            <div className="beacon-mobile-menu">
-              <ul className="nav-menu">
-                <li className="nav-item">
-                  <a href={generatePath("/about")}>About Us</a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/contact")}>Contact Us</a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/e-edition")}>
-                    <span style={{ textTransform: "lowercase" }}>e</span>
-                    -Edition
-                  </a>
-                </li>
-                <li className="nav-item">
-                  <a href={generatePath("/beacon-delivery")}>Delivery</a>
-                </li>
-
-                <div
-                  style={{
-                    height: "2px",
-                    backgroundColor: "white",
-                    marginBottom: "20px",
-                  }}
-                ></div>
-
-                <button
-                  className="menu-close"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  &#x2716;
-                </button>
-              </ul>
-            </div>
-          )}
         </div>
       </div>
     </header>
