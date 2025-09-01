@@ -1,4 +1,5 @@
 // Variables
+@use "sass:color";
 $secondary-nav-bg: #f8b038;
 $text-color: #fff;
 $hover-opacity: 0.8;
@@ -131,7 +132,7 @@ $small-laptop-breakpoint: 991px;
     text-underline-offset: 4px;
 
     @media (max-width: $mobile-breakpoint) {
-      background-color: lighten($secondary-nav-bg, 15%);
+      background-color: color.adjust($secondary-nav-bg, $lightness: 15%);
       border-radius: 4px;
       padding: 8px;
     }
