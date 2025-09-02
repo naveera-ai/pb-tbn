@@ -14,10 +14,11 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-   "@arc-fusion/cli": "^3.0.0"
+    "@arc-fusion/cli": "^3.0.0"
   },
   "dependencies": {
     "intersection-observer": "^0.7.0",
-    "prop-types": "^15.8.1"
+    "prop-types": "^15.8.1",
+    "request-promise-native": "^1.0.9"
   }
 }

@@ -223,7 +223,15 @@
     text-decoration: none;
   }
 }
+.allRightsReserved {
+  text-decoration: none;
+  color: inherit;
+}
 
+.allRightsReserved:hover {
+  text-decoration: none;
+  color: inherit; // or set a custom color if you want
+}
 .footer {
   width: 100%;
   position: relative;

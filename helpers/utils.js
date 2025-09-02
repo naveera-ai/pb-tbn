@@ -1,5 +1,6 @@
 import { ENVIRONMENT } from "fusion:environment";
 import { func } from "prop-types";
+import { useFusionContext } from "fusion:context";
 import { sections, socialLinksBasedOnPublication } from "~/config/section-data";
 
 export const formatToDayLabel = (date) => {
@@ -190,23 +191,15 @@ export function findPublicationUrlByName(targetName) {
  * - In production, looks after the base URL.
  * Returns { publication, category } or null if not enough segments.
  */
-export function getPublicationAndCategoryFromUrl() {
-  let path = window.location.pathname;
-  let segments;
-
-  if (ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost") {
-    // Remove leading /pf if present
-    segments = path
-      .replace(/^\/pf\//, "")
-      .split("/")
-      .filter(Boolean);
-  } else {
-    // Production: just split after leading slash
-    segments = path.replace(/^\//, "").split("/").filter(Boolean);
-  }
+export function getPublicationAndCategoryFromUrl(requestUri) {
+  let path;
+  if (requestUri) path = requestUri.split("?")[0];
+  if (!path) return null; // Guard: if path is undefined/null, return null
+  let segments = path.replace(/^\//, "").split("/").filter(Boolean);
 
   if (segments.length >= 2) {
     return {
+      county: segments[0],
       publication: segments[1],
       category: segments[2] || null,
     };
