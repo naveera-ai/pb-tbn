@@ -1,11 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
-import {
-  getPublicationAndCategoryFromUrl,
-  getSocialLinks,
-} from "~/helpers/utils";
-import "./header.scss"; // Optional: for custom CSS tweaks
+import Weather from "~/components/features/global/weather/default.jsx";
+import { useContent } from "fusion:content"; // <-- import this
+import { getPublicationAndCategoryFromUrl, getSocialLinks } from "~/helpers/utils";
+import "./header.scss";
 import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
 import FacebookIcon from "~/resources/images/socialIcons/facebook.svg";
 import YoutubeIcon from "~/resources/images/socialIcons/youtube.svg";
@@ -14,7 +13,6 @@ import XIcon from "~/resources/images/socialIcons/twitter.svg";
 import LinkedInIcon from "~/resources/images/socialIcons/linkedin.svg";
 import Menu from "~/resources/images/listMenu.svg";
 
-// Function to generate correct path based on environment
 const generatePath = (path, query = "") => {
   const basePath =
     ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
@@ -26,13 +24,29 @@ const generatePath = (path, query = "") => {
 };
 
 const Header = () => {
-  const { customFields } = useFusionContext();
-  const [showSocialIcons, setShowSocialIcons] = React.useState(false);
-  const [socialLinks, setSocialLinks] = React.useState(null);
-  const [publicationName, setPublicationName] = React.useState("");
+  const { customFields, deployment, contextPath } = useFusionContext();
 
+  const [showSocialIcons, setShowSocialIcons] = useState(false);
+  const [socialLinks, setSocialLinks] = useState(null);
+  const [publicationName, setPublicationName] = useState("");
+  // Weather state
+  const [weatherData, setWeatherData] = useState({});
+
+  // ✅ Fetch weather with useContent
+  const county = "hillsborough";
+  // const { content } = useContent({
+  //   source: "weather-currentconditions",
+  //   query: { county },
+  //   transform: (data) => (data ? data : {}),
+  // });
+  const fusionContext = useFusionContext();
+  
   useEffect(() => {
-    const pathName = getPublicationAndCategoryFromUrl();
+    // Only call getPublicationAndCategoryFromUrl if requestUri is defined
+    const requestUri = fusionContext && fusionContext.requestUri;
+    const pathName = requestUri ? getPublicationAndCategoryFromUrl(requestUri) : null;
+    console.log("pathName :: ", pathName);
+    
     const rawSocialLinks = getSocialLinks(pathName?.publication);
     if (rawSocialLinks) {
       setSocialLinks(rawSocialLinks);
@@ -57,84 +71,73 @@ const Header = () => {
 
           <nav className="btn-primary-navigation">
             <ul className="nav-menu">
-              <li className="nav-item">
-                <a href={generatePath("/about")}>About Us</a>
-              </li>
-              <li className="nav-item">
-                <a href={generatePath("/contact")}>Contact Us</a>
-              </li>
+              <li className="nav-item"><a href={generatePath("/about")}>About Us</a></li>
+              <li className="nav-item"><a href={generatePath("/contact")}>Contact Us</a></li>
               <li className="nav-item">
                 <a href={generatePath("/e-edition")}>
                   <span style={{ textTransform: "lowercase" }}>e</span>-Edition
                 </a>
               </li>
-              <li className="nav-item">
-                <a href={generatePath("/beacon-delivery")}>Delivery</a>
-              </li>
+              <li className="nav-item"><a href={generatePath("/beacon-delivery")}>Delivery</a></li>
             </ul>
           </nav>
-          <div className="btn-header-right">
+
+          <div className="beacon-large-rightside btn-header-right">
             {showSocialIcons && (
+              <>
               <div className="social-icons">
-                <a
-                  href={socialLinks && socialLinks.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    className="social-icon fb"
-                    alt="facebook"
-                    src={FacebookIcon}
-                  />
+                <a href={socialLinks?.facebook} target="_blank" rel="noopener noreferrer">
+                  <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
                 </a>
-                <a
-                  href={socialLinks && socialLinks.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    className="social-icon yt"
-                    alt="youtube"
-                    src={YoutubeIcon}
-                  />
+                <a href={socialLinks?.youtube} target="_blank" rel="noopener noreferrer">
+                  <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
                 </a>
-                <a
-                  href={socialLinks && socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    className="social-icon in"
-                    alt="instagram"
-                    src={InstagramIcon}
-                  />
+                <a href={socialLinks?.instagram} target="_blank" rel="noopener noreferrer">
+                  <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
                 </a>
-                <a
-                  href={socialLinks && socialLinks.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={socialLinks?.twitter} target="_blank" rel="noopener noreferrer">
                   <img className="social-icon x" alt="xIcon" src={XIcon} />
                 </a>
-                <a
-                  href={socialLinks && socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    className="social-icon other"
-                    alt="otherIcon"
-                    src={LinkedInIcon}
-                  />
+                <a href={socialLinks?.linkedin} target="_blank" rel="noopener noreferrer">
+                  <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
                 </a>
               </div>
+               
+                <Weather />
+              </>
             )}
-            {/* <div className="weather-section">
-              <span className="weather-icon">☀️</span>
-              <span className="weather-temp">37°C</span>
-            </div> */}
+
+            
           </div>
         </div>
+        
+      </div>
+      <div className="beacon-medium-rightside btn-header-right">
+        {showSocialIcons && (
+          <>
+          <div className="social-icons">
+            <a href={socialLinks?.facebook} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
+            </a>
+            <a href={socialLinks?.youtube} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
+            </a>
+            <a href={socialLinks?.instagram} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
+            </a>
+            <a href={socialLinks?.twitter} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon x" alt="xIcon" src={XIcon} />
+            </a>
+            <a href={socialLinks?.linkedin} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
+            </a>
+          </div>
+            
+            <Weather />
+          </>
+        )}
+
+        
       </div>
     </header>
   );

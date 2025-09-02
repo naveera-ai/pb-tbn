@@ -42,8 +42,10 @@
       gap: 10px;
 
       .social-icon {
-        width: 30px;
-        height: 30px;
+        width: 40px;
+        height: 40px;
+        display: inline-block;
+        vertical-align: middle;
         font-size: 18px;
         color: #d3d3d3; // Match the header color for contrast
         text-decoration: none;
@@ -51,8 +53,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid #d3d3d3; // Light grey border
-        border-radius: 50%; // Circular shape
         box-sizing: border-box; // Ensure border is included in width/height
         padding: 5px;
         // &.fb::before { content: "f"; }
@@ -66,20 +66,26 @@
         }
       }
     }
-
-    .weather-section {
-      display: flex;
+    .weather-card {
+      background: white;
+      color: black;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
-      color: white;
+      // padding: 10px 20px;
+      border-radius: 50px; // Pill shape
+      font-size: 15px;
+      padding: 3px;
+      font-weight: bold;
 
-      .weather-icon {
-        font-size: 18px;
+      img {
+        width: 25px;
+        height: 25px;
       }
 
-      .weather-temp {
-        font-size: 16px;
-        font-weight: 600;
+      .temperature {
+        padding: 0px 4px;
+        border-radius: 40px;
       }
     }
   }
