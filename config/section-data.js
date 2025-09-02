@@ -674,6 +674,12 @@ export const sections = [
           },
         ],
       },
+      {
+        order: 3,
+        name: "Wesley",
+        url: "/hernando/wesley",
+        category: [],
+      },
     ],
   },
 ];
