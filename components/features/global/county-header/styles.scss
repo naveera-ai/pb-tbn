@@ -1,4 +1,5 @@
 // Variables
+@use "sass:color";
 $secondary-nav-bg: #f8b038;
 $text-color: #fff;
 $hover-opacity: 0.8;
@@ -20,8 +21,24 @@ $small-laptop-breakpoint: 991px;
   z-index: 1; // Ensure parent doesn't clip
   margin-top: 3px;
   @media (max-width: $tablet-breakpoint) {
-    // padding: 12px 80px;
+  .beacon-secondary-menu {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
+
+  .beacon-menu-container {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 15px;
+  }
+}
 
   @media (max-width: $mobile-breakpoint) {
     padding: 12px 24px;
@@ -120,7 +137,7 @@ $small-laptop-breakpoint: 991px;
     text-underline-offset: 4px;
 
     @media (max-width: $mobile-breakpoint) {
-      background-color: lighten($secondary-nav-bg, 15%);
+      background-color: color.adjust($secondary-nav-bg, $lightness: 15%);
       border-radius: 4px;
       padding: 8px;
     }

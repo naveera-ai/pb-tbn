@@ -56,11 +56,10 @@ const Header = () => {
       setShowSocialIcons(true);
     }
   }, []);
-  const headerBg = customFields?.headerBgColor || "#1B62B7";
-
+  
   return (
     <header className="beacon-header">
-      <div className="btn-main-header " style={{ backgroundColor: headerBg }}>
+      <div className="btn-main-header ">
         <div className="btn-header-container container">
           <div className="tbn-header-left">
             <div className="btn-logo-section">
@@ -109,15 +108,6 @@ const Header = () => {
             )}
 
             
-          </div>
-
-          <div>
-            <img
-              src={Menu}
-              alt="Menu"
-              className="hamburger-menu"
-              onClick={() => setMenuOpen(true)}
-            />
           </div>
         </div>
         
