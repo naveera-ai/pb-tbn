@@ -82,7 +82,7 @@ const FeatureStory = ({ customFields }) => {
           const date = formatToDayLabel(item?.publish_date);
           return (
             <div
-              className="col-xs-12 col-sm-6 col-md-4 heading-xs-font btn-feature-sub-news"
+              className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
               key={index}
             >
               {item?.promo_items?.basic?.url && (

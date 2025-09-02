@@ -39,7 +39,6 @@
 
     .social-icons {
       display: flex;
-      gap: 10px;
 
       .social-icon {
         width: 40px;
@@ -338,5 +337,6 @@
     align-items: center;
     justify-content: center;
     gap: 15px;
+    margin-top: -2px !important;
   }
 }
