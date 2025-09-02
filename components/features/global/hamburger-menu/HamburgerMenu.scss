@@ -19,7 +19,6 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   align-items: center;
 }
 
-
 %menu-link-base {
   padding: 12px 20px;
   color: $text-color;
@@ -106,7 +105,9 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     padding: 10px 15px;
     font-size: 16px;
 
-    .chevron { font-size: 25px; opacity: 0.7;}
+    .chevron { font-size: 25px; opacity: 0.7; transition: transform 0.3s ease; }
+
+    .chevron.open { transform: rotate(90deg); }
   }
 
   // =========================
@@ -120,42 +121,30 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     background-color: $highlight-bg;
   }
 
- // =========================
-  // Default (desktop / tablet)
   // =========================
-  .menu-item a[href*="/about"],
-  .menu-item a[href*="/contact"],
-  .menu-item a[href*="/e-edition"],
-  .menu-item a[href*="/beacon-delivery"] {
-    display: none !important;
-  }
+  // Dropdown
+  // =========================
+  .dropdown {
+    background: $dark-bg;
+    border-left: 2px solid $highlight-bg;
 
-.dropdown {
-  background: $dark-bg;
-  border-left: 2px solid $highlight-bg;
-  li {
-    border: none;
-    .dropdown-link {
-      display: block;
-      padding: 10px 30px;
-      color: $text-secondary;
-      font-size: 14px;
-      text-decoration: none;
+    li {
+      border: none;
 
-      &:hover {
-        color: $text-color;
-        background: $highlight-bg;
+      .dropdown-link {
+        display: block;
+        padding: 10px 30px;
+        color: $text-secondary;
+        font-size: 14px;
+        text-decoration: none;
+
+        &:hover {
+          color: $text-color;
+          background: $highlight-bg;
+        }
       }
     }
   }
-}
-
-.chevron {
-  transition: transform 0.3s ease;
-  &.open {
-    transform: rotate(90deg);
-  }
-}
 
   .publication-link {
     display: block;
@@ -170,6 +159,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
       margin: 0 25px 0 0;
       color: $text-color;
     }
+
     li { border-bottom: 1px solid $border-color; }
     a { color: $text-color; text-decoration: none; }
   }
@@ -183,7 +173,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     color: #ecf0f1;
   }
 
-    a {
+  a {
     color: $text-color;
 
     &:hover {
@@ -191,7 +181,6 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     }
   }
 }
-
 
 // =========================
 // Overlay
@@ -212,21 +201,6 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     max-width: 285px;
     left: -285px;
 
-    // Show the special links only on mobile
-    .menu-item a[href*="/about"],
-    .menu-item a[href*="/contact"],
-    .menu-item a[href*="/e-edition"],
-    .menu-item a[href*="/beacon-delivery"] {
-      display: block !important;
-    }
-  }
-
-  .hamburger-slide-out-nav {
-    width: 100vw;
-    left: -100vw;
-
-    &.open { left: 0; }
-
     .menu-header { font-size: 20px; padding: 15px; }
     .close-btn { width: 30px; height: 30px; font-size: 16px; }
     .back-button { font-size: 20px; padding: 8px 12px; }
@@ -236,7 +210,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 }
 
 @media (max-width: 480px) {
-  .hamburger-slide-out-nav {
+  .global-slide-out-nav {
     .menu-header { font-size: 18px; padding: 12px; }
     .menu-item { padding: 10px 15px; font-size: 16px; }
     .menu-section h1 { font-size: 18px; }
