@@ -167,11 +167,10 @@ export const getPathName = (requestUri = "") => {
 
 export const getRotatorId = (sections, requestUri = "") => {
   let name = getPathName(requestUri);
-  const filtered = sections.children?.find(
-    (item) => item.name?.toLowerCase() === name.toLowerCase()
-  );
+  const filtered = findNodeBySiteUrl(sections, name);
   return filtered?.site?.rotator_id;
 };
+
 export function findPublicationUrlByName(targetName) {
   for (const section of sections) {
     if (section.publication) {
@@ -214,9 +213,48 @@ export function getPublicationAndCategoryFromUrl() {
   }
   return null;
 }
+
 export function getSocialLinks(publication) {
   let foundedObj =
     socialLinksBasedOnPublication.find((item) => item.name === publication) ||
     null;
   return foundedObj;
+}
+
+export function findNodeBySiteUrl(node, target) {
+  if (node.site && node.site.site_title === target) {
+    return node;
+  }
+
+  if (node.children && node.children.length > 0) {
+    for (const child of node.children) {
+      const found = findNodeBySiteUrl(child, target);
+      if (found) return found;
+    }
+  }
+
+  return null;
+}
+
+export function findByUrl(sections, path) {
+  for (const section of sections) {
+    // 1. Match county level
+    if (section.url === path) return section;
+
+    // 2. Check publications
+    if (section.publication) {
+      for (const pub of section.publication) {
+        if (pub.url === path) return pub;
+
+        // 3. Check categories inside publication
+        if (pub.category) {
+          for (const cat of pub.category) {
+            if (cat.url === path) return cat;
+          }
+        }
+      }
+    }
+  }
+
+  return null; // not found
 }
