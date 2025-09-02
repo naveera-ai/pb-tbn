@@ -223,7 +223,7 @@ export const sections = [
       {
         order: 6,
         name: "Palm Harbor, Safety Harbor & Oldsmar",
-        url: "/pinellas/palmharbor",
+        url: "/pinellas/palm-harbor-safety-harbor-oldsmar",
         category: [
           {
             order: 1,
@@ -317,7 +317,7 @@ export const sections = [
       {
         order: 2,
         name: "Wesley Chapel",
-        url: "/pasco/wesley-chape",
+        url: "/pasco/wesley-chapel",
         category: [
           {
             order: 1,
@@ -540,7 +540,7 @@ export const sections = [
       {
         order: 3,
         name: "CENTRO Tampa",
-        url: "/hillsborough/centrotampa",
+        url: "/hillsborough/centro-tampa",
         category: [
           {
             order: 1,
@@ -591,7 +591,7 @@ export const sections = [
       {
         order: 1,
         name: "Spring Hill",
-        url: "/hernando/springhill",
+        url: "/hernando/spring-hill",
         category: [
           {
             order: 1,
@@ -673,12 +673,6 @@ export const sections = [
             html: "multimedia",
           },
         ],
-      },
-      {
-        order: 3,
-        name: "Wesley",
-        url: "/hernando/wesley",
-        category: [],
       },
     ],
   },
