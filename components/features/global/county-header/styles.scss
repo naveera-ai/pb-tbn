@@ -41,7 +41,9 @@ $small-laptop-breakpoint: 991px;
 }
 
   @media (max-width: $mobile-breakpoint) {
-    padding: 12px 24px;
+    padding: 8px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   @media (max-width: $small-mobile-breakpoint) {
@@ -64,6 +66,7 @@ $small-laptop-breakpoint: 991px;
   }
 
   @media (max-width: $mobile-breakpoint) {
+    flex-wrap: nowrap;
     padding: 0;
     gap: 10px;
   }
@@ -123,7 +126,16 @@ $small-laptop-breakpoint: 991px;
   }
 
   @media (max-width: $mobile-breakpoint) {
-    display: none;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar{
+      display: none;
+    }
   }
 }
 
@@ -133,7 +145,6 @@ $small-laptop-breakpoint: 991px;
 
   &.active .nav-text {
     font-weight: 800;
-    text-decoration: underline;
     text-underline-offset: 4px;
 
     @media (max-width: $mobile-breakpoint) {
