@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useMemo} from 'react';
 import PropTypes from 'prop-types';
+import { useFusionContext } from "fusion:context";
 import { sections, hamburgerAdditionalData } from '~/config/section-data';
 import { generatePath } from '~/helpers/utils';
 import './HamburgerMenu.scss';
@@ -7,32 +8,64 @@ import './HamburgerMenu.scss';
 const PublicationList = ({ publications }) => (
   <ul>
     {publications.map(pub => (
-      <li key={pub.url}>
-        <div
-        className="menu-item"
-        tabIndex={0}
-        role="button"
-        onClick={() => window.location.href = generatePath(pub.url)}
-        onKeyDown={(e) => {
-    if (e.key === 'Enter') {
-      window.location.href = generatePath(pub.url);
-    }
-  }}
->
-        <a href={generatePath(pub.url)} className="publication-link">
-          {pub.name}
-        </a>
-        </div>
-      </li>
+      <MenuLink
+        key={pub.url}
+        label={pub.name}
+        url={pub.url}
+        className="publication-link"
+      />
     ))}
   </ul>
 );
 
-const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }) => {
-  // Combine and sort menu data by order
-  const combinedMenu = [...sections, ...hamburgerAdditionalData];
-  const sortedMenu = combinedMenu.slice().sort((a, b) => a.order - b.order);
+const MenuLink = ({ label, url, className = "" }) => {
+  const handleNavigate = () => {
+    if (url) window.location.href = generatePath(url);
+  };
 
+  return (
+    <li>
+      <div
+        className="menu-item"
+        role="button"
+        tabIndex={0}
+        onClick={handleNavigate}
+        onKeyDown={e => e.key === 'Enter' && handleNavigate()}
+      >
+        <a href={generatePath(url)} className={className}>{label}</a>
+      </div>
+    </li>
+  );
+};
+
+// ===========================
+// Menu Content
+// ===========================
+const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }) => {
+  const { requestUri } = useFusionContext();
+  const currentPath = requestUri || window.location.pathname;
+
+  const sortedMenu = useMemo(
+    () => [...sections, ...hamburgerAdditionalData].sort((a, b) => a.order - b.order),
+    []
+  );
+
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const isActive = url => currentPath.includes(url);
+
+  const handleItemClick = (section) => {
+    if (section.publication) {
+      setOpenDropdown(openDropdown === section.name ? null : section.name);
+    } else if (section.type === 'county') {
+      onViewChange('county', section.name);
+    } else if (section.url) {
+      window.location.href = generatePath(section.url);
+    } else {
+      onViewChange(section.name.toLowerCase());
+    }
+  };
+
+  // Sub-view (county / additional sections)
   let menuData = null;
   let title = '';
 
@@ -52,17 +85,18 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
     return (
       <div className="menu-section">
         <div className="menu-header">
-        <button onClick={onBack} className="back-button">‹</button>
-        <span className="menu-title">{title}</span>
-        <button className="close-btn" onClick={onClose}>✕</button>
+          <button onClick={onBack} className="back-button">‹</button>
+          <span className="menu-title">{title}</span>
+          <button className="close-btn" onClick={onClose}>✕</button>
         </div>
-
         <PublicationList publications={menuData.publication} />
       </div>
     );
   }
 
-  // Main menu view: Render combined and sorted menu
+  // Hidden on desktop, shown only on mobile
+  const hiddenDesktopLinks = ["/about", "/contact", "/e-edition", "/beacon-delivery"];
+
   return (
     <ul>
       <li className="menu-header">
@@ -70,32 +104,45 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
         <button className="close-btn" onClick={onClose}>✕</button>
       </li>
 
-      {sortedMenu.map(section => (
-        <li key={section.name}>
-          <div
-            className="menu-item"
-            onClick={() => {
-              if (section.type === 'county') {
-                onViewChange('county', section.name);
-              } else {
-                onViewChange(section.name.toLowerCase());
-              }
-            }}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => { if (e.key === 'Enter') {
-              if (section.type === 'county') {
-                onViewChange('county', section.name);
-              } else {
-                onViewChange(section.name.toLowerCase());
-              }
-            }}}
-          >
-            <a href={generatePath(section.url)}>{section.type === 'county' ? `${section.name} County` : section.name}</a>
-            <span className="chevron">›</span>
-          </div>
-        </li>
-      ))}
+      {sortedMenu
+        .filter(section => !(hiddenDesktopLinks.includes(section.url) && window.innerWidth > 768))
+        .map(section => {
+          const active = isActive(section.url);
+          const showChevron =
+            section.publication || section.type === 'county' ||
+            (hiddenDesktopLinks.includes(section.url) && window.innerWidth <= 768);
+
+          return (
+            <li key={section.name} className={active ? "active" : ""}>
+              <div
+                className={`menu-item ${active ? "active" : ""}`}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleItemClick(section)}
+                onKeyDown={e => e.key === 'Enter' && handleItemClick(section)}
+              >
+                <a href={generatePath(section.url)}>
+                  {section.type === 'county' ? `${section.name} County` : section.name}
+                </a>
+                {showChevron && (
+                  <span className={`chevron ${openDropdown === section.name ? "open" : ""}`}>›</span>
+                )}
+              </div>
+
+              {openDropdown === section.name && section.publication && (
+                <ul className="dropdown">
+                  {section.publication.map(pub => (
+                    <li key={pub.url} className={isActive(pub.url) ? "active" : ""}>
+                      <a href={generatePath(pub.url)} className="dropdown-link">
+                        {pub.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
     </ul>
   );
 };
