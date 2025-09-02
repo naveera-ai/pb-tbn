@@ -13,12 +13,15 @@ const BannerImage = ({ customFields = {} }) => {
       ? "https://tbt.arcpublishing.com"
       : "https://sandbox.tbt.arcpublishing.com";
 
-  const currentPath = (requestUri || request_path || "/").split("?")[0];;
-  const lastSegment = currentPath.replace(/^\/+/, "").split("/").filter(Boolean).pop() || "";
+  const currentPath = (requestUri || request_path || "/").split("?")[0];
+  const lastSegment =
+    currentPath.replace(/^\/+/, "").split("/").filter(Boolean).pop() || "";
 
   // Check visibility and match image in one pass
- const isVisible = sections.some(({ url, publication }) =>
-    [url, ...(publication?.map(p => p.url) || [])].some(path => currentPath.startsWith(path))
+  const isVisible = sections.some(({ url, publication }) =>
+    [url, ...(publication?.map((p) => p.url) || [])].some((path) =>
+      currentPath.startsWith(path)
+    )
   );
 
   const imageId = images[lastSegment];
@@ -26,12 +29,14 @@ const BannerImage = ({ customFields = {} }) => {
   if (!isVisible || !imageId) return null;
 
   return (
-    <div className="banner-container">
-      <img
-        src={`${bannerImageBaseURL}${imageId}`}
-        alt={lastSegment}
-        className="banner-image__primary"
-      />
+    <div className="container">
+      <div className="banner-container">
+        <img
+          src={`${bannerImageBaseURL}${imageId}`}
+          alt={lastSegment}
+          className="banner-image__primary"
+        />
+      </div>
     </div>
   );
 };
