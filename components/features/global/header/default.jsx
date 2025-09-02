@@ -83,7 +83,7 @@ const Header = () => {
             </ul>
           </nav>
 
-          <div className="btn-header-right">
+          <div className="beacon-large-rightside btn-header-right">
             {showSocialIcons && (
               <>
               <div className="social-icons">
@@ -103,18 +103,7 @@ const Header = () => {
                   <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
                 </a>
               </div>
-                {/* <div className="weather-section">
-                    <img
-                      src={deployment(
-                        `${contextPath}/resources/images/icons/weatherCloudy.png`
-                      )}
-                      alt={`${Math.floor(temperature)}° F, ${weather}`}
-                      className="weather-icon"
-                    />
-                  <span className="weather-temp">
-                    <Weather />
-                  </span>
-                </div> */}
+               
                 <Weather />
               </>
             )}
@@ -131,6 +120,34 @@ const Header = () => {
             />
           </div>
         </div>
+        
+      </div>
+      <div className="beacon-medium-rightside btn-header-right">
+        {showSocialIcons && (
+          <>
+          <div className="social-icons">
+            <a href={socialLinks?.facebook} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
+            </a>
+            <a href={socialLinks?.youtube} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
+            </a>
+            <a href={socialLinks?.instagram} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
+            </a>
+            <a href={socialLinks?.twitter} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon x" alt="xIcon" src={XIcon} />
+            </a>
+            <a href={socialLinks?.linkedin} target="_blank" rel="noopener noreferrer">
+              <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
+            </a>
+          </div>
+            
+            <Weather />
+          </>
+        )}
+
+        
       </div>
     </header>
   );

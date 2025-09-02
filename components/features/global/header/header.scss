@@ -315,3 +315,28 @@
     transform: translateX(0);
   }
 }
+
+.beacon-large-rightside {
+  display: block;
+}
+.beacon-medium-rightside {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  .beacon-large-rightside {
+    display: none !important;
+  }
+  .social-icons {
+    display: flex;
+    gap: 10px;
+  }
+  .beacon-medium-rightside {
+    background-color: #1b62b7;
+    padding-bottom: 15px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+}

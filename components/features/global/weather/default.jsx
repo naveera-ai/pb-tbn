@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
-// import "./style.scss";
+import "./style.scss";
 
 const Weather = ({ customFields }) => {
   const { requestUri, request_path, deployment, contextPath } = useFusionContext();
@@ -43,11 +43,11 @@ const Weather = ({ customFields }) => {
     <>
       {temperature !== null && weather !== null && (
       <>
-      <div class="weather-card">
+      <div class="beacon-weather-card">
         <img src={deployment(
               `${contextPath}/resources/images/icons/weather/${icon}.png`
             )} alt="Weather Icon" />
-        <div class="temperature"><p style={{ fontSize: "10px", margin: "0px" }}>{Math.floor(temperature)}° F, {weather}</p></div>
+        <div class="beacon-temperature"><p style={{ fontSize: "10px", margin: "0px" }}>{Math.floor(temperature)}° F, {weather}</p></div>
       </div>
       
       </>

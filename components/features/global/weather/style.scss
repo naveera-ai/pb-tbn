@@ -1,34 +1,4 @@
-@import "../../../../src/websites/tbt/extend/variables.scss";
-@import "../../../../src/websites/tbt/extend/mixins.scss";
-
-.weather {
-  @include display-flex();
-
-  &__content {
-    @include display-flex();
-    @include flex-direction(column);
-
-    color: $color-grey-500;
-    font-family: $font-sans-serif-condensed;
-    font-weight: 400;
-    line-height: 1.3rem;
-    width: 100%;
-
-    &--link {
-      color: $color-grey-500;
-      display: block;
-      text-decoration: none;
-    }
-
-    &--icon {
-      display: inline-block;
-      height: 2.4rem;
-      margin: 0 0.4rem 0 0;
-      width: 2.4rem;
-    }
-  }
-}
-.weather-card {
+.beacon-weather-card {
     background: white;
     color: black;
     display: inline-flex;
@@ -45,7 +15,7 @@
       height: 25px;
     }
 
-    .temperature {
+    .beacon-temperature {
       padding: 0px 4px;
       border-radius: 40px;
       font-size: 10px;
