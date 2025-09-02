@@ -45,7 +45,7 @@ const Story = ({ customFields }) => {
         {layouts[layout].vertical === false
           ? story?.content_elements.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
-                {layouts[layout].image && (
+                {layouts[layout].image && item?.promo_items?.basic?.url && (
                   <img src={item?.promo_items?.basic?.url} />
                 )}
                 <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
@@ -70,9 +70,10 @@ const Story = ({ customFields }) => {
                 >
                   {layouts[layout].number === false && (
                     <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
-                      {layouts[layout].image && (
-                        <img src={item?.promo_items?.basic?.url} alt="image" />
-                      )}
+                      {layouts[layout].image &&
+                        item?.promo_items?.basic?.url && (
+                          <img src={item?.promo_items?.basic?.url} />
+                        )}
                     </div>
                   )}
                   <div
@@ -94,14 +95,15 @@ const Story = ({ customFields }) => {
                     >
                       {truncateByCharacters(item?.headlines?.basic, 70)}
                     </h4>
-                    {layouts[layout].number === false && (
-                      <p>
-                        {truncateByCharacters(
-                          item?.promo_items?.basic?.subtitle,
-                          50
-                        )}
-                      </p>
-                    )}
+                    {layouts[layout].number === false &&
+                      layouts[layout].subcategory === true && (
+                        <p>
+                          {truncateByCharacters(
+                            item?.promo_items?.basic?.subtitle,
+                            50
+                          )}
+                        </p>
+                      )}
                     {layouts[layout].category && (
                       <div className="banner-news-details vertical-news-details">
                         <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|

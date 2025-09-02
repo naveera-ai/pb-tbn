@@ -60,7 +60,8 @@
     "divider": true,
     "number": false,
     "category": false,
-    "date": false
+    "date": false,
+    "subcategory": false
   },
   "two-col-with-image-vertical": {
     "classes": "col-xs-12 col-md-6 news-description-vertical",
@@ -69,7 +70,8 @@
     "divider": false,
     "number": false,
     "category": true,
-    "date": true
+    "date": true,
+    "subcategory": true
   },
   "one-col-without-image-vertical": {
     "classes": "col-xs-12 col-md-12 news-description-vertical vertical-news",
@@ -78,6 +80,7 @@
     "divider": true,
     "number": true,
     "category": false,
-    "date": false
+    "date": false,
+    "subcategory": false
   }
 }
