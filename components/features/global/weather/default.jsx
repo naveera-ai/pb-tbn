@@ -2,6 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
+import PartyCloudIcon from "~/resources/images/icons/PartlyCloudy.svg";
 import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
 import "./style.scss";
 
@@ -53,7 +54,7 @@ const Weather = ({ customFields }) => {
           }}
         /> */}
         <img 
-          src={deployment(`${contextPath}/resources/images/icons/PartlyCloudy.svg`)} 
+          src={PartyCloudIcon} 
           alt="Weather Icon"
           // onError={e => {
           //   const fallback = deployment(`${contextPath}/resources/images/icons/PartlyCloudy.svg`);
