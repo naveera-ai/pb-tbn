@@ -33,11 +33,6 @@ const NewsHeader = ({ customFields }) => {
 
 NewsHeader.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.contentConfig(["ans-feed", "ans-feed-custom"]).tag(
-      {
-        label: "Content Source",
-      }
-    ),
     newsHeader: PropTypes.string.tag({
       label: "Heading Text",
       defaultValue: "",

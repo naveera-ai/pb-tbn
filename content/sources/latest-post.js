@@ -26,13 +26,13 @@ const resolve = (query) => {
   // Conditionals
   if (excludeSections) {
     body.query.bool.must_not.push(
-      sectionsIdNestedCondition(excludeSections, website)
+      sectionsIdNestedCondition(excludeSections, "beacon-media")
     );
   }
 
   if (includeSections) {
     body.query.bool.must.push(
-      sectionsIdNestedCondition(includeSections, website)
+      sectionsIdNestedCondition(includeSections, "beacon-media")
     );
   }
 
@@ -61,6 +61,26 @@ export default {
       name: "offset",
       displayName: "Offset",
       type: "number",
+    },
+    {
+      name: "excludeSections",
+      displayName: "excludeSections",
+      type: "text",
+    },
+    {
+      name: "includeSections",
+      displayName: "includeSections",
+      type: "text",
+    },
+    {
+      name: "excludeTags",
+      displayName: "excludeTags",
+      type: "text",
+    },
+    {
+      name: "includeTags",
+      displayName: "includeTags",
+      type: "text",
     },
   ],
 };
