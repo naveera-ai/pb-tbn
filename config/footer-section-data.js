@@ -33,7 +33,7 @@ export const footerPublicationSection = [
   { order: 3, name: "Suncoast News", url: "/pasco/suncost-news" },
   { order: 4, name: "Hernando Today", url: "/pasco/port-richey" },
   { order: 1, name: "Land O’ Lakes Beacon", url: "/pasco/land-o-lakes" },
-  { order: 2, name: "Wesley Chapel Beacon", url: "/pasco/wesley-chape" },
+  { order: 2, name: "Wesley Chapel Beacon", url: "/pasco/wesley-chapel" },
 
   // Hillsborough
   { order: 1, name: "Carrollwood, Westchase & Citrus Park Beacon", url: "/hillsborough/carrollwood-westchase-citrus-park" },
