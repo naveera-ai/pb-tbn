@@ -44,7 +44,7 @@ const Weather = ({ customFields }) => {
     <>
       {temperature !== null && weather !== null && (
       <>
-      <div class="beacon-weather-card">
+      <div className="beacon-weather-card">
         {/* <img 
           src={deployment(`${contextPath}/resources/images/icons/weather/${icon}.png`)} 
           alt="Weather Icon"
@@ -61,7 +61,7 @@ const Weather = ({ customFields }) => {
           //   if (e.target.src !== fallback) e.target.src = fallback;
           // }}
         />
-        <div class="beacon-temperature"><p style={{ fontSize: "10px", margin: "0px" }}>{Math.floor(temperature)}° F, {weather}</p></div>
+        <div className="beacon-temperature"><p style={{ fontSize: "10px", margin: "0px" }}>{Math.floor(temperature)}° F, {weather}</p></div>
       </div>
       
       </>

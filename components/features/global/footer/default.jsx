@@ -43,7 +43,7 @@ const Footer = () => {
             {footerContactSection.map((pub) => (
               <a
                 key={pub.url}
-                href={generatePath(pub.url)}
+                href={pub.name == "Help Chat" ? pub.url : generatePath(pub.url)}
                 className="ourStory"
               >
                 {pub.name}

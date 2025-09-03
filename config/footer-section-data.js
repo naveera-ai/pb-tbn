@@ -29,7 +29,7 @@ export const footerPublicationSection = [
     publication: [
       {
         order: 1,
-        name: "St. Petersburg",
+        name: "St. Petersburg Beacon",
         url: "/pinellas/st-petersburg",
         category: [
           {
@@ -72,7 +72,7 @@ export const footerPublicationSection = [
       },
       {
         order: 2,
-        name: "Seminole & Beaches",
+        name: "Seminole & Beaches Beacon",
         url: "/pinellas/seminole-beaches",
         category: [
           {
@@ -158,7 +158,7 @@ export const footerPublicationSection = [
       },
       {
         order: 4,
-        name: "Clearwater & Dunedin",
+        name: "Dunedin & Clearwater Beacon",
         url: "/pinellas/clearwater-dunedin",
         category: [
           {
@@ -201,7 +201,7 @@ export const footerPublicationSection = [
       },
       {
         order: 5,
-        name: "Tarpon Springs & East Lake",
+        name: "North Pinellas & Tarpon Springs Beacon",
         url: "/pinellas/tarpon-springs-east-lake",
         category: [
           {
@@ -244,7 +244,7 @@ export const footerPublicationSection = [
       },
       {
         order: 6,
-        name: "Palm Harbor, Safety Harbor & Oldsmar",
+        name: "Palm Harbor, Safety Harbor & Oldsmar Beacon",
         url: "/pinellas/palmharbor",
         category: [
           {
@@ -294,94 +294,8 @@ export const footerPublicationSection = [
     order: 2,
     publication: [
       {
-        order: 1,
-        name: "Land O’ Lakes",
-        url: "/pasco/land-o-lakes",
-        category: [
-          {
-            order: 1,
-            name: "Home",
-            url: "/pasco/land-o-lakes/home",
-            html: "home",
-          },
-          {
-            order: 2,
-            name: "News",
-            url: "/pasco/land-o-lakes/news",
-            html: "news",
-          },
-          {
-            order: 3,
-            name: "Sports",
-            url: "/pasco/land-o-lakes/sports",
-            html: "sports",
-          },
-          {
-            order: 4,
-            name: "Business",
-            url: "/pasco/land-o-lakes/business",
-            html: "business",
-          },
-          {
-            order: 5,
-            name: "Food",
-            url: "/pasco/land-o-lakes/food",
-            html: "food",
-          },
-          {
-            order: 6,
-            name: "Multimedia",
-            url: "/pasco/land-o-lakes/multimedia",
-            html: "multimedia",
-          },
-        ],
-      },
-      {
-        order: 2,
-        name: "Wesley Chapel",
-        url: "/pasco/wesley-chape",
-        category: [
-          {
-            order: 1,
-            name: "Home",
-            url: "/pasco/wesley-chapel/home",
-            html: "home",
-          },
-          {
-            order: 2,
-            name: "News",
-            url: "/pasco/wesley-chapel/news",
-            html: "news",
-          },
-          {
-            order: 3,
-            name: "Sports",
-            url: "/pasco/wesley-chapel/sports",
-            html: "sports",
-          },
-          {
-            order: 4,
-            name: "Business",
-            url: "/pasco/wesley-chapel/business",
-            html: "business",
-          },
-          {
-            order: 5,
-            name: "Food",
-            url: "/pasco/wesley-chapel/food",
-            html: "food",
-          },
-          {
-            order: 6,
-            name: "Multimedia",
-            url: "/pasco/wesley-chapel/multimedia",
-            html: "multimedia",
-          },
-        ],
-      },
-      {
         order: 3,
-        name: "New Port Richey",
+        name: "Suncoast News",
         url: "/pasco/new-port-richey",
         category: [
           {
@@ -424,7 +338,7 @@ export const footerPublicationSection = [
       },
       {
         order: 4,
-        name: "Port Richey",
+        name: "Hernando Today",
         url: "/pasco/port-richey",
         category: [
           {
@@ -465,6 +379,93 @@ export const footerPublicationSection = [
           },
         ],
       },
+      {
+        order: 1,
+        name: "Land O’ Lakes Beacon",
+        url: "/pasco/land-o-lakes",
+        category: [
+          {
+            order: 1,
+            name: "Home",
+            url: "/pasco/land-o-lakes/home",
+            html: "home",
+          },
+          {
+            order: 2,
+            name: "News",
+            url: "/pasco/land-o-lakes/news",
+            html: "news",
+          },
+          {
+            order: 3,
+            name: "Sports",
+            url: "/pasco/land-o-lakes/sports",
+            html: "sports",
+          },
+          {
+            order: 4,
+            name: "Business",
+            url: "/pasco/land-o-lakes/business",
+            html: "business",
+          },
+          {
+            order: 5,
+            name: "Food",
+            url: "/pasco/land-o-lakes/food",
+            html: "food",
+          },
+          {
+            order: 6,
+            name: "Multimedia",
+            url: "/pasco/land-o-lakes/multimedia",
+            html: "multimedia",
+          },
+        ],
+      },
+      {
+        order: 2,
+        name: "Wesley Chapel Beacon",
+        url: "/pasco/wesley-chape",
+        category: [
+          {
+            order: 1,
+            name: "Home",
+            url: "/pasco/wesley-chapel/home",
+            html: "home",
+          },
+          {
+            order: 2,
+            name: "News",
+            url: "/pasco/wesley-chapel/news",
+            html: "news",
+          },
+          {
+            order: 3,
+            name: "Sports",
+            url: "/pasco/wesley-chapel/sports",
+            html: "sports",
+          },
+          {
+            order: 4,
+            name: "Business",
+            url: "/pasco/wesley-chapel/business",
+            html: "business",
+          },
+          {
+            order: 5,
+            name: "Food",
+            url: "/pasco/wesley-chapel/food",
+            html: "food",
+          },
+          {
+            order: 6,
+            name: "Multimedia",
+            url: "/pasco/wesley-chapel/multimedia",
+            html: "multimedia",
+          },
+        ],
+      },
+      
     ],
   },
   {
@@ -475,7 +476,7 @@ export const footerPublicationSection = [
     publication: [
       {
         order: 1,
-        name: "Carrollwood, Westchase & Citrus Park",
+        name: "Carrollwood, Westchase & Citrus Park Beacon",
         url: "/hillsborough/carrollwood-westchase-citrus-park",
         category: [
           {
@@ -518,7 +519,7 @@ export const footerPublicationSection = [
       },
       {
         order: 2,
-        name: "New Tampa & Temple Terrace",
+        name: "New Tampa & Temple Terrace Beacon",
         url: "/hillsborough/new-tampa-temple-terrace",
         category: [
           {
@@ -609,99 +610,99 @@ export const footerPublicationSection = [
     url: "/hernando",
     type: "county",
     order: 4,
-    publication: [
-      {
-        order: 1,
-        name: "Spring Hill",
-        url: "/hernando/springhill",
-        category: [
-          {
-            order: 1,
-            name: "Home",
-            url: "/hernando/spring-hill/home",
-            html: "home",
-          },
-          {
-            order: 2,
-            name: "News",
-            url: "/hernando/spring-hill/news",
-            html: "news",
-          },
-          {
-            order: 3,
-            name: "Sports",
-            url: "/hernando/spring-hill/sports",
-            html: "sports",
-          },
-          {
-            order: 4,
-            name: "Business",
-            url: "/hernando/spring-hill/business",
-            html: "business",
-          },
-          {
-            order: 5,
-            name: "Food",
-            url: "/hernando/spring-hill/food",
-            html: "food",
-          },
-          {
-            order: 6,
-            name: "Multimedia",
-            url: "/hernando/spring-hill/multimedia",
-            html: "multimedia",
-          },
-        ],
-      },
-      {
-        order: 2,
-        name: "Brooksville",
-        url: "/hernando/brooksville",
-        category: [
-          {
-            order: 1,
-            name: "Home",
-            url: "/hernando/brooksville/home",
-            html: "home",
-          },
-          {
-            order: 2,
-            name: "News",
-            url: "/hernando/brooksville/news",
-            html: "news",
-          },
-          {
-            order: 3,
-            name: "Sports",
-            url: "/hernando/brooksville/sports",
-            html: "sports",
-          },
-          {
-            order: 4,
-            name: "Business",
-            url: "/hernando/brooksville/business",
-            html: "business",
-          },
-          {
-            order: 5,
-            name: "Food",
-            url: "/hernando/brooksville/food",
-            html: "food",
-          },
-          {
-            order: 6,
-            name: "Multimedia",
-            url: "/hernando/brooksville/multimedia",
-            html: "multimedia",
-          },
-        ],
-      },
-      {
-        order: 3,
-        name: "wesley",
-        url: "/hernando/wesley",
-        category: [],
-      },
-    ],
+    // publication: [
+    //   {
+    //     order: 1,
+    //     name: "Spring Hill",
+    //     url: "/hernando/springhill",
+    //     category: [
+    //       {
+    //         order: 1,
+    //         name: "Home",
+    //         url: "/hernando/spring-hill/home",
+    //         html: "home",
+    //       },
+    //       {
+    //         order: 2,
+    //         name: "News",
+    //         url: "/hernando/spring-hill/news",
+    //         html: "news",
+    //       },
+    //       {
+    //         order: 3,
+    //         name: "Sports",
+    //         url: "/hernando/spring-hill/sports",
+    //         html: "sports",
+    //       },
+    //       {
+    //         order: 4,
+    //         name: "Business",
+    //         url: "/hernando/spring-hill/business",
+    //         html: "business",
+    //       },
+    //       {
+    //         order: 5,
+    //         name: "Food",
+    //         url: "/hernando/spring-hill/food",
+    //         html: "food",
+    //       },
+    //       {
+    //         order: 6,
+    //         name: "Multimedia",
+    //         url: "/hernando/spring-hill/multimedia",
+    //         html: "multimedia",
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     order: 2,
+    //     name: "Brooksville",
+    //     url: "/hernando/brooksville",
+    //     category: [
+    //       {
+    //         order: 1,
+    //         name: "Home",
+    //         url: "/hernando/brooksville/home",
+    //         html: "home",
+    //       },
+    //       {
+    //         order: 2,
+    //         name: "News",
+    //         url: "/hernando/brooksville/news",
+    //         html: "news",
+    //       },
+    //       {
+    //         order: 3,
+    //         name: "Sports",
+    //         url: "/hernando/brooksville/sports",
+    //         html: "sports",
+    //       },
+    //       {
+    //         order: 4,
+    //         name: "Business",
+    //         url: "/hernando/brooksville/business",
+    //         html: "business",
+    //       },
+    //       {
+    //         order: 5,
+    //         name: "Food",
+    //         url: "/hernando/brooksville/food",
+    //         html: "food",
+    //       },
+    //       {
+    //         order: 6,
+    //         name: "Multimedia",
+    //         url: "/hernando/brooksville/multimedia",
+    //         html: "multimedia",
+    //       },
+    //     ],
+    //   },
+    //   {
+    //     order: 3,
+    //     name: "wesley",
+    //     url: "/hernando/wesley",
+    //     category: [],
+    //   },
+    // ],
   },
 ];
