@@ -7,12 +7,7 @@ import { generatePath, findPublicationUrlByName } from "~/helpers/utils";
 
 const Footer = () => {
   // Flatten all publications across counties
-  const publications = footerPublicationSection.flatMap((section) =>
-    section.publication?.map((pub) => ({
-      name: pub.name,
-      url: pub.url
-    })) || []
-  );
+  const publications = footerPublicationSection;
 
   // Split into two columns (roughly half/half)
   const mid = Math.ceil(publications.length / 2);
@@ -43,7 +38,7 @@ const Footer = () => {
             {footerContactSection.map((pub) => (
               <a
                 key={pub.url}
-                href={generatePath(pub.url)}
+                href={pub.name == "Help Chat" ? pub.url : generatePath(pub.url)}
                 className="ourStory"
               >
                 {pub.name}
