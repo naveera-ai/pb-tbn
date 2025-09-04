@@ -47,29 +47,53 @@ export default function CategoryHeader({ headerMenus, url }) {
           >
             <BeaconHamburgerMenu className="hamburger-icon" />
           </button>
+          
           <ul className="beacon-secondary-menu">
             {visibleCategories.map((cat) => (
               <li key={cat.url} className="nav-parent-menu">
                 <a href={generatePath(cat.url)} className="nav-text">
                   {cat.name}
                 </a>
-                <div className="beacon-dropdown-wrapper">
-                  <BeaconDropdownArrow className="dropdown-arrow" />
-                </div>
+
+                {/* Subcategories dropdown (desktop) */}
+                  {cat.subcategory?.length > 0 && (
+                    <div className="beacon-dropdown-wrapper">
+                      <BeaconDropdownArrow className="dropdown-arrow" />
+                      <ul className="sub-links-dropdown">
+                        {cat.subcategory.map((sub) => (
+                          <li key={sub.url}>
+                            <a href={generatePath(sub.url)}>{sub.name}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
               </li>
             ))}
             {moreCategories.length > 0 && (
-              <li className="publication-item more-item">
-                <div className="nav-parent-menu">
-                  <button
-                    className="more-link"
+              <li
+                className="nav-parent-menu more-item"
+                onMouseEnter={() => setIsMoreOpen(true)}
+                onMouseLeave={() => setIsMoreOpen(false)}
+              >
+                  <span
+                    className="nav-text more-link"
                     onClick={handleMoreToggle}
+                    role="button"
+                    tabIndex={0}
                     aria-label="Toggle more categories"
                     aria-expanded={isMoreOpen}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        handleMoreToggle();
+                      }
+                    }}
                   >
                     More
-                    <BeaconDropdownArrow className="dropdown-arrow" />
-                  </button>
+                    <BeaconDropdownArrow
+                      className={`dropdown-arrow ${isMoreOpen ? "open" : ""}`}
+                    />
+                  </span>
                   <div
                     className={`beacon-dropdown-wrapper ${
                       isMoreOpen ? "open" : ""
@@ -85,7 +109,6 @@ export default function CategoryHeader({ headerMenus, url }) {
                       ))}
                     </ul>
                   </div>
-                </div>
               </li>
             )}
             {/* Static Items */}
