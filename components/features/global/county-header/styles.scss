@@ -35,7 +35,6 @@ $small-laptop-breakpoint: 991px;
 
   .beacon-menu-container {
     flex-wrap: nowrap;
-    overflow-x: auto;
     gap: 15px;
   }
 }
@@ -382,7 +381,7 @@ $small-laptop-breakpoint: 991px;
     border: none;
     color: $text-color;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
     display: flex;
     align-items: center;
