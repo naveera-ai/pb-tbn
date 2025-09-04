@@ -8,9 +8,8 @@
 
 /* Banner Container */
 .banner-container {
+  position: relative;
   margin: 16px auto;
-  padding: 0 16px;
-  max-width: 1200px;
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
@@ -18,11 +17,9 @@
 
 /* Primary Banner Image */
 .banner-image__primary {
-  display: block;
   width: 100%;
-  height: 280px;
+  height: 100%;
   border: none;
-  margin: 0 auto 12px;
   object-fit: cover;
   object-position: center;
 }
