@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-
+import favIcon from "~/resources/images/favicons/default/favicon.png";
 // From ARC Learning Center:
 // https://docs.arcxp.com/alc/en/how-to-change-the-favicon?sys_kb_id=5d3b372e478cf590eee38788436d4382&id=kb_article_view&sysparm_rank=1&sysparm_tsqueryId=337dfeed478b4a10a87626c2846d43bc
 
@@ -13,9 +13,7 @@ const Favicons = props => {
       <link
         rel="icon"
         type="image/x-icon"
-        href={deployment(
-          `${contextPath}/resources/images/favicons/${faviconFolder}/favicon.ico`
-        )}
+        href={favIcon}
       />
       <link
         rel="apple-touch-icon-precomposed"
