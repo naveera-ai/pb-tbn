@@ -22,3 +22,13 @@
   all: revert;        /* Or revert to browser defaults */
   display: revert;    /* Needed because 'unset' removes display */
 }
+.custom-wufoo {
+  font-family: "Open Sans" !important;
+  padding:20px;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+.wufoo-form-container{
+  font-family: "Open Sans" !important;
+}
