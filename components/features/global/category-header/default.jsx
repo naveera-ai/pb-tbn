@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { staticItemscat } from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
@@ -7,6 +7,10 @@ import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import "../county-header/styles.scss";
 import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
 import useSlideOutNav from "~/hooks/useSlideOutNav";
+import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
+import { useFusionContext } from "fusion:context";
+import PointOnMap from "~/resources/images/icons/pointOnMap.svg";
+import './style.scss';
 
 export default function CategoryHeader({ headerMenus, url }) {
   const {
@@ -19,15 +23,21 @@ export default function CategoryHeader({ headerMenus, url }) {
   } = useSlideOutNav();
 
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-
+  const [publicationName, setPublicationName] = useState("");
   const visibleCategories = headerMenus.slice(0, 7);
   const moreCategories = headerMenus.slice(7);
-
+  const fusionContext = useFusionContext();
   const handleMoreToggle = () => {
     const newState = !isMoreOpen;
     setIsMoreOpen(newState);
   };
-
+  useEffect(() => {
+    // Only call getPublicationAndCategoryFromUrl if requestUri is defined
+    const requestUri = fusionContext && fusionContext.requestUri;
+    const pathName = requestUri ? getPublicationAndCategoryFromUrl(requestUri) : null;
+    console.log("subheader pathName :: ", pathName);
+    setPublicationName(pathName?.publication ?? "");
+  }, []);
   return (
     <div>
       <HamburgerMenu
@@ -125,6 +135,14 @@ export default function CategoryHeader({ headerMenus, url }) {
           <button className="search-icon" aria-label="Search">
             <BeaconSearchIcon className="search-icon" />
           </button>
+          <div className="beacon-publication-pills-card">
+            
+            <img 
+              src={PointOnMap} 
+              alt="Pointing Map Icon"
+            />
+            <div className="beacon-publication-name"><p style={{ fontSize: "12px", margin: "0px" }}> {publicationName} </p></div>
+          </div>
         </div>
       </div>
     </div>

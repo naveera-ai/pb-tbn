@@ -160,7 +160,7 @@ body {
   }
   .vertical-section-content {
     h4 {
-      margin-top: $gap;
+      margin-top: 0px !important;
       display: flex;
       align-items: center;
     }
@@ -417,4 +417,8 @@ body {
 }
 .output-type--default {
   min-height: 100%;
+}
+
+#wufoo-mk5ksno1e5qorv {
+  font-family: "Open Sans", sans-serif !important;
 }
