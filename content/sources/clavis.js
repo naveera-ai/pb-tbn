@@ -1,9 +1,4 @@
-const CLAVIS_BASE =
-  "https://clavis-tbt-prod.arc-perso.aws.arc.pub/clavis/training/site/tbt/documents/";
-
-// DOCUMENTATION (such as it is...)
-// https://docs.arcxp.com/en/products/clavis/getting-started-with-clavis.html
-
+import { CLAVIS_BASE_URI } from "fusion:environment";
 const schemaName = "ans-feed-custom";
 
 const params = {
@@ -15,7 +10,7 @@ const params = {
 
 const resolve = (query) => {
   const { type, limit = null, section = null, documentID = null, size } = query;
-  let requestUri = `${CLAVIS_BASE}`;
+  let requestUri = `${CLAVIS_BASE_URI}`;
   if (type === "popularity") {
     requestUri += "recommendations";
   } else if (type === "trending") {

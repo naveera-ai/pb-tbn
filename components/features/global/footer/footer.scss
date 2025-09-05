@@ -1,9 +1,4 @@
-:root {
-  --footer-padding-left-right: 160px;
-}
-
-@import "../../../../resources/css/_variables.scss";
-@import "../../../../resources/css/_mixins.scss";
+@use "../../../../resources/css/variables" as *;
 :root {
   --footer-padding-left-right: 160px;
 }
@@ -13,7 +8,7 @@
     .frameChild {
       width: 46px;
       position: relative;
-      border-radius: $footer-radius;
+      border-radius: $footer-border-radius;
       background-color: $footer-card-bg;
       height: 46px;
       z-index: 0;
@@ -220,6 +215,7 @@
   position: relative;
   color: $common-text-color;
   &:hover {
+    color: $common-text-color;
     text-decoration: none;
   }
 }

@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:map";
+@use "./variables" as *;
 // Common mixins for style.scss
 @mixin flex-center {
   display: flex;
@@ -13,4 +16,123 @@
   font-size: $size;
   font-weight: $weight;
   font-family: $primary-font;
+}
+
+
+@mixin flex-direction($direction) {
+  @if $direction == column {
+    -moz-flex-direction: vertical;
+    -ms-flex-direction: column;
+    -webkit-box-orient: vertical;
+    flex-direction: column;
+  } @else if $direction == column-reverse {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+  } @else if $direction == row-reverse {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: row-reverse;
+    flex-direction: row-reverse;
+  } @else {
+    -moz-flex-direction: horizontal;
+    -ms-flex-direction: row;
+    -webkit-box-orient: horizontal;
+    flex-direction: row;
+  }
+}
+
+@mixin align-items($align) {
+  -webkit-box-align: $align;
+  -ms-flex-align: $align;
+  align-items: $align;
+}
+
+
+@mixin display-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+@mixin flex-basis($basis) {
+  -ms-flex-preferred-size: $basis;
+  flex-basis: $basis;
+}
+
+/* * * * * VENDOR PREFIXES * * * * */
+/* * * Standard * * */
+@mixin prefix($property, $value, $prefixes: ()) {
+  @each $prefix in $prefixes {
+    #{'-' + $prefix + '-' + $property}: $value;
+  }
+
+  #{$property}: $value;
+}
+
+@function trans-prefix($transition, $prefix: moz) {
+  $prefixed: ();
+  @each $trans in $transition {
+    $prop-name: list.nth($trans, 1);
+    $vendor-prop-name: t-prefix($prop-name, $prefix);
+    $prop-vals: list.nth($trans, 2);
+    $prefixed: list.append($prefixed, ($vendor-prop-name $prop-vals), comma);
+  }
+
+  @return $prefixed;
+}
+
+@mixin transition($values...) {
+  $transitions: ();
+  @each $declaration in $values {
+    $prop: list.nth($declaration, 1);
+    $prop-opts: ();
+    $length: list.length($declaration);
+    @for $i from 2 through $length {
+      $prop-opts: list.append($prop-opts, list.nth($declaration, $i));
+    }
+    $trans: ($prop, $prop-opts);
+    $transitions: list.append($transitions, $trans, comma);
+  }
+
+  -webkit-transition: trans-prefix($transitions, webkit);
+  -o-transition: trans-prefix($transitions, o);
+  -webkit-transition: $values;
+  -o-transition: $values;
+  transition: $values;
+}
+
+/* * * * * BREAKPOINTS * * * * */
+@mixin breakpoint($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}
+
+@mixin breakpoint-down($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: calc(#{map.get($breakpoints, $breakpoint)} - 1px)) {
+      @content;
+    }
+  } @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}
+
+@mixin breakpoint-up($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
 }

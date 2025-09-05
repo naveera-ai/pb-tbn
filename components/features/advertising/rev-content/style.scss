@@ -1,9 +1,5 @@
-.sbn-branding-wrapper.right.rc-brand-wrapper {
-    display: none;
-}
-
 h3.sbn-header-headline.rc-widget-headline {
-    display: none;
+  display: none;
 }
 .sbn-widget-container {
   margin-top: 15px;
@@ -11,16 +7,14 @@ h3.sbn-header-headline.rc-widget-headline {
   padding-right: 6px;
 }
 .beacon-rev-news-details-header-title {
-    margin-top: 30px;
-    h2 {
-        margin: 10px 0;
-        white-space: nowrap;
-        font-size: 25px;
-        font-weight: bold;
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-    
+  h2 {
+    margin: 10px 0;
+    white-space: nowrap;
+    font-size: 25px;
+    font-weight: bold;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
 }
 .sbn-item-headline.rc-headline {
   font-family: unset !important;

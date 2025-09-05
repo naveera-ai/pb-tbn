@@ -1,4 +1,4 @@
-@import "../../../resources/css/_variables.scss";
+@use "../../../resources/css/variables" as *;
 
 .beacon-article-blogs {
   margin-top: $gap-lg;
