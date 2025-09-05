@@ -14,8 +14,8 @@ const Footer = () => {
 
   // Split into two columns (roughly half/half)
   const mid = Math.ceil(publications.length / 2);
-  const col1 = publications.slice(0, mid);
-  const col2 = publications.slice(mid);
+  const col1 = publications.slice(0, 6);
+  const col2 = publications.slice(6);
   return (
     <>
     <div className="beacon-footer footer">
@@ -40,6 +40,7 @@ const Footer = () => {
           <div className="footerlinkcolumn1">
             <b className="aboutUs">CONTACT</b>
             {footerContactSection.map((pub) => (
+              <span>
               <a
                 key={pub.url}
                 href={pub.name == "Help Chat" ? pub.url : generatePath(pub.url)}
@@ -47,30 +48,36 @@ const Footer = () => {
               >
                 {pub.name}
               </a>
+              </span>
             ))}
           </div>
           <>
             <div className="footerlinkcolumn2">
               <b className="aboutUs">PUBLICATIONS</b>
               {col1.map((pub) => (
-                <a
-                  key={pub.url}
-                  href={generatePath(pub.url)}
-                  className="ourStory"
-                >
-                  {pub.name}
-                </a>
+                <span>
+                  <a
+                    key={pub.url}
+                    href={generatePath(pub.url)}
+                    className="ourStory"
+                  >
+                    {pub.name}
+                  </a>
+                </span>
+                
               ))}
             </div>
             <div className="footerlinkcolumn3">
               {col2.map((pub) => (
-                <a
-                  key={pub.url}
-                  href={generatePath(pub.url)}
-                  className="ourStory"
-                >
-                  {pub.name}
-                </a>
+                <span>
+                  <a
+                    key={pub.url}
+                    href={generatePath(pub.url)}
+                    className="ourStory"
+                  >
+                    {pub.name}
+                  </a>
+                </span>
               ))}
             </div>
           </>
