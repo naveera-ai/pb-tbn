@@ -1,42 +1,4 @@
-@import "../../../resources/css/_variables.scss";
-
-// .beacon-county-publication-blogs {
-//   .tbn-county-section {
-//     margin-top: 25px;
-//     .tbn-section-content {
-//       .three-col {
-//         .tbn-featured-article-header {
-//           min-height: 60px;
-//         }
-//       }
-//     }
-//     .tbn-section-header {
-//       .divider-icon {
-//         margin: 5px 0 15px 0;
-//       }
-//       .tbn-county-publication-header {
-//         margin: 0;
-//         padding: 5px 0;
-//         font-size: 25px;
-//       }
-//       .tbn-text-end {
-//         text-align: right;
-//         font-size: 14px;
-//         .tbn-county-see-all {
-//           &:hover {
-//             text-decoration: none;
-//             color: #787878;
-//           }
-//         }
-//       }
-//     }
-//     .tbn-section-content {
-//       .tbn-county-card {
-//         margin-bottom: 15px;
-//       }
-//     }
-//   }
-// }
+@use "../../../resources/css/variables" as *;
 
 .beacon-county-publication-blogs {
   .tbn-county-publication-header {

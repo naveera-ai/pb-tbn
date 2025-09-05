@@ -1,13 +1,5 @@
-// Variables
 @use "sass:color";
-$secondary-nav-bg: #f8b038;
-$text-color: #fff;
-$hover-opacity: 0.8;
-$transition-speed: 0.2s;
-$mobile-breakpoint: 768px;
-$tablet-breakpoint: 1024px;
-$small-mobile-breakpoint: 600px;
-$small-laptop-breakpoint: 991px;
+@use "../../../../resources/css/variables" as *;
 
 .main-county-header {
   background: #f8b038;
@@ -79,7 +71,7 @@ $small-laptop-breakpoint: 991px;
   width: 24px;
   height: 24px;
   cursor: pointer;
-  color: $text-color;
+  color: $text-color-white;
   transition: opacity $transition-speed ease;
 
   &:hover,
@@ -96,7 +88,7 @@ $small-laptop-breakpoint: 991px;
 .close-button {
   background: none;
   border: none;
-  color: $text-color;
+  color: $text-color-white;
   font-size: 20px;
   cursor: pointer;
   align-self: flex-end;
@@ -162,7 +154,7 @@ $small-laptop-breakpoint: 991px;
   .nav-text {
     font-size: 15px;
     font-weight: 700;
-    color: $text-color;
+    color: $text-color-white;
     text-decoration: none;
     padding: 0.5rem 1rem;
     transition: opacity $transition-speed ease;
@@ -187,8 +179,8 @@ $small-laptop-breakpoint: 991px;
     align-items: center;
 
     .dropdown-arrow {
-      color: $text-color;
-      fill: $text-color;
+      color: $text-color-white;
+      fill: $text-color-white;
       width: 12px;
       height: 12px;
       margin-left: 0.25rem;
@@ -204,7 +196,7 @@ $small-laptop-breakpoint: 991px;
       margin-top: 0.5rem;
       padding: 0.75rem;
       background: rgba(0, 0, 0, 0.8);
-      color: $text-color;
+      color: $text-color-white;
       border-radius: 8px;
       box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
       opacity: 0;
@@ -219,7 +211,7 @@ $small-laptop-breakpoint: 991px;
         margin: 0.25rem 0;
 
         a {
-          color: $text-color;
+          color: $text-color-white;
           text-decoration: none;
           font-size: 14px;
           display: block;
@@ -274,7 +266,7 @@ $small-laptop-breakpoint: 991px;
 
 .popup-menu {
   background: #1a1a1a;
-  color: $text-color;
+  color: $text-color-white;
   width: 90%;
   max-width: 300px;
   padding: 20px;
@@ -301,7 +293,7 @@ $small-laptop-breakpoint: 991px;
     }
 
     .popup-nav-text {
-      color: $text-color;
+      color: $text-color-white;
       text-decoration: none;
       font-size: 16px;
       font-weight: 500;
@@ -333,7 +325,7 @@ $small-laptop-breakpoint: 991px;
 
           &:hover,
           &:focus {
-            color: $text-color;
+            color: $text-color-white;
             text-decoration: underline;
           }
         }
@@ -350,24 +342,6 @@ $small-laptop-breakpoint: 991px;
     }
   }
 }
-// .publication-navigation {
-//   background-color: #f8f8f8;
-//   border-bottom: 1px solid #ddd;
-//   padding: 10px 0;
-
-//   .menu-container {
-//     max-width: 1200px;
-//     margin: 0 auto;
-//     display: flex;
-//     justify-content: center;
-//   }
-
-//   .publication-menu {
-//     list-style: none;
-//     display: flex;
-//     margin: 0;
-//     padding: 0;
-
 .publication-item {
   margin: 0 15px;
   position: relative;
@@ -379,7 +353,7 @@ $small-laptop-breakpoint: 991px;
   .nav-text.more-link {
     background: none;
     border: none;
-    color: $text-color;
+    color: $text-color-white;
     font-weight: 700;
     font-size: 15px;
     cursor: pointer;
@@ -393,7 +367,7 @@ $small-laptop-breakpoint: 991px;
     &:focus,
     &:hover {
       opacity: $hover-opacity;
-      color: $text-color;
+      color: $text-color-white;
     }
 
     .dropdown-arrow {
@@ -428,7 +402,7 @@ $small-laptop-breakpoint: 991px;
           // display: block;
           padding: 8px 20px;
           text-decoration: none;
-          color: $text-color;
+          color: $text-color-white;
           font-size: 14px;
 
           &:hover {
@@ -438,5 +412,4 @@ $small-laptop-breakpoint: 991px;
       }
     }
   }
-  // }
 }

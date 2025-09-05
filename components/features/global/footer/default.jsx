@@ -1,9 +1,12 @@
+import React, { Suspense } from "react";
 import "./footer.scss";
 import footerImg from "~/resources/images/footer-img.svg";
 import {footerPublicationSection, footerContactSection} from "~/config/footer-section-data";
-import { staticLinks } from "~/config/static-links";
 import BeaconLogo from "~/resources/icons/BeaconLogoBlack";
-import { generatePath, findPublicationUrlByName } from "~/helpers/utils";
+import { generatePath } from "~/helpers/utils";
+const DataObject = React.lazy(() =>
+  import("../../../../components/features/analytics/data-object/default")
+);
 
 const Footer = () => {
   // Flatten all publications across counties
@@ -14,6 +17,7 @@ const Footer = () => {
   const col1 = publications.slice(0, 6);
   const col2 = publications.slice(6);
   return (
+    <>
     <div className="beacon-footer footer">
       <div className="btn-news-footer newsFooter container">
         <div className="heading">
@@ -47,25 +51,6 @@ const Footer = () => {
               </span>
             ))}
           </div>
-          {/* <div className="footerlinkcolumn1">
-            <b className="aboutUs">CONTACT</b>
-            <a
-              href={staticLinks.helpChatLink}
-              target="_blank"
-              className="ourStory"
-            >
-              Help Chat
-            </a>
-            <a href={generatePath("/custserv")} className="ourStory">
-              Customer Service
-            </a>
-            <a href={generatePath("/newstips")} className="ourStory">
-              Submit a News Tip
-            </a>
-            <a href={generatePath("/contact")} className="ourStory">
-              Contact
-            </a>
-          </div> */}
           <>
             <div className="footerlinkcolumn2">
               <b className="aboutUs">PUBLICATIONS</b>
@@ -96,87 +81,6 @@ const Footer = () => {
               ))}
             </div>
           </>
-          {/* <div className="footerlinkcolumn2">
-            <b className="aboutUs">PUBLICATIONS</b>
-            <a
-              href={generatePath(findPublicationUrlByName("St. Petersburg"))}
-              className="ourStory"
-            >
-              St. Petersburg Beacon
-            </a>
-            <a
-              href={generatePath(
-                findPublicationUrlByName("Seminole & Beaches")
-              )}
-              className="ourStory"
-            >
-              Seminole & Beach Beacon
-            </a>
-            <a
-              href={generatePath(
-                findPublicationUrlByName("Belleair & Largo Bee")
-              )}
-              className="ourStory"
-            >
-              Belleair & Largo Bee
-            </a>
-            <a href="#" className="ourStory">
-              Dunedin & Clearwater Beacon
-            </a>
-            <a href="#" className="ourStory">
-              North Pinellas - Tarpon Springs Beacon
-            </a>
-            <a
-              href={generatePath(
-                findPublicationUrlByName("Palm Harbor, Safety Harbor & Oldsmar")
-              )}
-              className="ourStory"
-            >
-              Palm Harbor, Safety Harbor & Oldsmar Beacon
-            </a>
-          </div>
-          <div className="footerlinkcolumn3">
-            <a href="#" className="ourStory">
-              Suncoast News
-            </a>
-            <a href="#" className="ourStory">
-              Hernando Today
-            </a>
-            <a
-              href={generatePath(findPublicationUrlByName("Land O’ Lakes"))}
-              className="ourStory"
-            >
-              Land O' Lakes Beacon
-            </a>
-            <a
-              href={generatePath(findPublicationUrlByName("Wesley Chapel"))}
-              className="ourStory"
-            >
-              Wesley Chapel Beacon
-            </a>
-            <a
-              href={generatePath(
-                findPublicationUrlByName("Carrollwood, Westchase & Citrus Park")
-              )}
-              className="ourStory"
-            >
-              Carrollwood, Westchase & Citrus Park Beacon
-            </a>
-            <a
-              href={generatePath(
-                findPublicationUrlByName("New Tampa & Temple Terrace")
-              )}
-              className="ourStory"
-            >
-              New Tampa & Temple Terrace Beacon
-            </a>
-            <a
-              href={generatePath(findPublicationUrlByName("CENTRO Tampa"))}
-              className="ourStory"
-            >
-              CENTRO Tampa
-            </a>
-          </div> */}
           <div className="footerlinkcolumn4">
             <img src={footerImg} />
           </div>
@@ -195,7 +99,11 @@ const Footer = () => {
         </div>
       </div>
     </div>
+    {/* Load DataObject after Footer */}
+    <Suspense fallback={null}>
+      <DataObject />
+    </Suspense>
+    </>
   );
 };
-
 export default Footer;

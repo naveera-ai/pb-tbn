@@ -3,7 +3,7 @@ $footer-link-color: #4f4f4f;
 $footer-card-bg: #fff;
 $footer-gap-x: 48px;
 $footer-gap-y: 24px;
-$footer-radius: 6px;
+$footer-border-radius: 6px;
 $footer-font-size: 16px;
 $footer-font-size-sm: 15px;
 $footer-logo-height: 50px;
@@ -41,3 +41,30 @@ $gap: 10px;
 $gap-lg: 16px;
 $common-line-height: 25px;
 $lg-line-height: 50px;
+
+$color-grey-25: #f8f8f8;
+$color-grey-300: #b3b3b3;
+$color-grey-200: #ccc;
+
+$secondary-nav-bg: #f8b038;
+$text-color-white: #fff;
+$hover-opacity: 0.8;
+$transition-speed: 0.2s;
+$mobile-breakpoint: 768px;
+$tablet-breakpoint: 1024px;
+$small-mobile-breakpoint: 600px;
+$small-laptop-breakpoint: 991px;
+
+
+$breakpoints: (
+  "base": 0,
+  "xxs": 320px,
+  "xs": 375px,
+  "sm": 425px,
+  "xmd": 576px,
+  "md": 768px,
+  "mlg": 1024px,
+  "lg": 1190px,
+  "xl": 1440px,
+  "xxl": 2560px
+) !default;

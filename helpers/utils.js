@@ -172,19 +172,6 @@ export const getRotatorId = (sections, requestUri = "") => {
   return filtered?.site?.rotator_id;
 };
 
-export function findPublicationUrlByName(targetName) {
-  for (const section of sections) {
-    if (section.publication) {
-      for (const pub of section.publication) {
-        if (pub.name === targetName) {
-          return pub.url;
-        }
-      }
-    }
-  }
-  return null; // if not found
-}
-
 /**
  * Extracts publication and category from the URL path.
  * - In sandbox/localhost, looks after '/pf'.

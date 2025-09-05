@@ -1,0 +1,14 @@
+@use "../../../resources/css/mixins" as mix;
+@use "../../../resources/css/variables" as var;
+
+.vert {
+  &__header-vert {
+    @include mix.prefix(box-shadow, inset 0 0 1.6rem var.$color-grey-200, webkit);
+    @include mix.transition(opacity 0.5s ease 0.5s);
+
+    opacity: 1;
+    width: 100%;
+    padding: 1.2rem 0;
+    background-color: var.$color-grey-25;
+  }
+}
