@@ -105,12 +105,13 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
       </li>
 
       {sortedMenu
-        .filter(section => !(hiddenDesktopLinks.includes(section.url) && window.innerWidth > 768))
+        .filter(section => !(hiddenDesktopLinks.includes(section.url) && (typeof window !== "undefined" && window.innerWidth > 768)
+      ))
         .map(section => {
           const active = isActive(section.url);
           const showChevron =
             section.publication || section.type === 'county' ||
-            (hiddenDesktopLinks.includes(section.url) && window.innerWidth <= 768);
+            (hiddenDesktopLinks.includes(section.url) && (typeof window !== "undefined" && window.innerWidth <= 768));
 
           return (
             <li key={section.name} className={active ? "active" : ""}>

@@ -24,8 +24,8 @@ export default function CategoryHeader({ headerMenus, url }) {
 
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [publicationName, setPublicationName] = useState("");
-  const visibleCategories = headerMenus.slice(0, 7);
-  const moreCategories = headerMenus.slice(7);
+  const visibleCategories = headerMenus.slice(0, 5);
+  const moreCategories = headerMenus.slice(5);
   const fusionContext = useFusionContext();
   const handleMoreToggle = () => {
     const newState = !isMoreOpen;
