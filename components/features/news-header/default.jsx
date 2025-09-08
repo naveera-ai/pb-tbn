@@ -39,7 +39,7 @@ NewsHeader.propTypes = {
     }),
     newsUrl: PropTypes.string.tag({
       label: "News URL",
-      defaultValue: "/",
+      defaultValue: "",
     }),
   }),
 };
