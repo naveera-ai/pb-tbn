@@ -8,21 +8,8 @@ import "./style.scss";
 
 const Weather = ({ customFields }) => {
   const { requestUri, request_path, deployment, contextPath } = useFusionContext();
-  const currentPath = (requestUri || request_path || "/").split("?")[0];
-  const publicationAndCategory = getPublicationAndCategoryFromUrl(requestUri);
-  console.log("publicationAndCategory :: ", publicationAndCategory);
-  let county = "hillsborough";
-  county = publicationAndCategory.county;
-  if(currentPath && currentPath === '/pinellas'){
-    county = "pinellas";
-  } else if(currentPath && currentPath === '/pasco'){
-    county = "pasco";
-  }else if(currentPath && currentPath === '/hillsborough'){
-    county = "hillsborough";
-  }else if(currentPath && currentPath === '/hernando'){
-    county = "hernando";
-  }
-  
+  const getBaseURL = getPublicationAndCategoryFromUrl(requestUri);
+  const county = (getBaseURL.county || "hillsborough");
 
   // Fetch weather data
   const weatherData = useContent({
@@ -30,7 +17,6 @@ const Weather = ({ customFields }) => {
     query: { county },
     transform: (data) => data || {},
   });
-  console.log("weatherData :: ", weatherData);
   let temperature = weatherData?.temperature?.value ?? null;
   const tempUnits = weatherData?.temperature?.unitCode ?? null;
   const weather = weatherData?.textDescription ?? null;
