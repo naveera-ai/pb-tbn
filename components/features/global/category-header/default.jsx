@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { staticItemscat, sections } from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
