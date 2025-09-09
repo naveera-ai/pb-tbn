@@ -1,4 +1,5 @@
 import React from "react";
+import { bindMxIdwithUrl } from "~/helpers/utils";
 import Favicons from "./../features/favicons";
 import { ENVIRONMENT } from "fusion:environment";
 export default ({
@@ -27,7 +28,7 @@ export default ({
       {/* Downloaded from: https://jquery.com/download/ */}
       {/* Documentation: https://tampabaytimes.atlassian.net/l/c/ULyM7sk2 */}
       <script
-        src={deployment(`${contextPath}/resources/js/jquery-3.5.1.min.js`)}
+        src={bindMxIdwithUrl(deployment(`${contextPath}/resources/js/jquery-3.5.1.min.js`))}
       />
       <script
           async
