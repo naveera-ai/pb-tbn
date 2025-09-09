@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import PartyCloudIcon from "~/resources/images/icons/PartlyCloudy.svg";
-import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
+import { getPublicationAndCategoryFromUrl, bindMxIdwithUrl } from "~/helpers/utils";
 import "./style.scss";
 
 const Weather = ({ customFields }) => {
@@ -45,22 +45,21 @@ const Weather = ({ customFields }) => {
       {temperature !== null && weather !== null && (
       <>
       <div className="beacon-weather-card">
+        <img 
+          src={bindMxIdwithUrl(deployment(`${contextPath}/resources/images/icons/weather/${icon}.png`))} 
+          alt="Weather Icon"
+          // onError={e => {
+          //   const fallback = PartyCloudIcon; e.target.src = fallback;
+          // }}
+        />
         {/* <img 
-          src={deployment(`${contextPath}/resources/images/icons/weather/${icon}.png`)} 
+          src={PartyCloudIcon} 
           alt="Weather Icon"
           onError={e => {
             const fallback = deployment(`${contextPath}/resources/images/icons/PartlyCloudy.svg`);
             if (e.target.src !== fallback) e.target.src = fallback;
           }}
         /> */}
-        <img 
-          src={PartyCloudIcon} 
-          alt="Weather Icon"
-          // onError={e => {
-          //   const fallback = deployment(`${contextPath}/resources/images/icons/PartlyCloudy.svg`);
-          //   if (e.target.src !== fallback) e.target.src = fallback;
-          // }}
-        />
         <div className="beacon-temperature"><p className="temperature-text">
           {Math.floor(temperature)}° F</p></div>
       </div>

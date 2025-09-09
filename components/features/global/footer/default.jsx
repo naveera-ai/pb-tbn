@@ -28,18 +28,53 @@ const Footer = () => {
         <div className="footerlinkcolumnParent">
           <div className="footerlinkcolumn">
             <b className="aboutUs">SECTIONS</b>
-            <div className="ourStory">Viewpoints</div>
-            <a href={generatePath("/local-events")} className="ourStory">
-              Events
-            </a>
-            <div className="ourStory">Submit an Event</div>
-            <div className="ourStory">Photo Galleries</div>
-            <div className="ourStory">Public Notices</div>
-            <div className="ourStory">Obituaries</div>
+            <div className="beacon-footerlink-list">
+              <span>
+                <a href={generatePath("/local-events")} className="ourStory">
+                  Viewpoints
+                </a>
+              </span>
+            </div>
+            <div className="beacon-footerlink-list">
+              <span>
+                <a href={generatePath("/local-events")} className="ourStory">
+                  Events
+                </a>
+              </span>
+            </div>
+            <div className="beacon-footerlink-list">
+              <span>
+                <a href={generatePath("/local-events")} className="ourStory">
+                  Submit an Event
+                </a>
+              </span>
+            </div>
+            <div className="beacon-footerlink-list">
+              <span>
+                <a href={generatePath("/local-events")} className="ourStory">
+                  Photo Galleries
+                </a>
+              </span>
+            </div>
+            <div className="beacon-footerlink-list">
+              <span>
+                <a href={generatePath("/local-events")} className="ourStory">
+                  Public Notices
+                </a>
+              </span>
+            </div>
+            <div className="beacon-footerlink-list">
+              <span>
+                <a href={generatePath("/obituaries")} className="ourStory">
+                  Obituaries
+                </a>
+              </span>
+            </div>
           </div>
           <div className="footerlinkcolumn1">
             <b className="aboutUs">CONTACT</b>
             {footerContactSection.map((pub) => (
+              <div className="beacon-footerlink-list">
               <span>
               <a
                 key={pub.url}
@@ -49,35 +84,40 @@ const Footer = () => {
                 {pub.name}
               </a>
               </span>
+              </div>
             ))}
           </div>
           <>
             <div className="footerlinkcolumn2">
               <b className="aboutUs">PUBLICATIONS</b>
               {col1.map((pub) => (
-                <span>
-                  <a
-                    key={pub.url}
-                    href={generatePath(pub.url)}
-                    className="ourStory"
-                  >
-                    {pub.name}
-                  </a>
-                </span>
-                
+                <div className="beacon-footerlink-list">
+                  <span>
+                    <a
+                      key={pub.url}
+                      href={generatePath(pub.url)}
+                      className="ourStory"
+                    >
+                      {pub.name}
+                    </a>
+                  </span>
+                </div>
               ))}
             </div>
             <div className="footerlinkcolumn3">
               {col2.map((pub) => (
-                <span>
-                  <a
-                    key={pub.url}
-                    href={generatePath(pub.url)}
-                    className="ourStory"
-                  >
-                    {pub.name}
-                  </a>
-                </span>
+                <div className="beacon-footerlink-list">
+                  <span>
+                    <a
+                      key={pub.url}
+                      href={generatePath(pub.url)}
+                      className="ourStory"
+                    >
+                      {pub.name}
+                    </a>
+                  </span>
+                </div>
+                
               ))}
             </div>
           </>
