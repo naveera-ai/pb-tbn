@@ -1,4 +1,4 @@
-import { ENVIRONMENT } from "fusion:environment";
+import { ENVIRONMENT, ARC_MX_ID } from "fusion:environment";
 import { func } from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { sections, socialLinksBasedOnPublication } from "~/config/section-data";
@@ -193,7 +193,17 @@ export function getPublicationAndCategoryFromUrl(requestUri) {
   }
   return null;
 }
-
+export function bindMxIdwithUrl(url) {
+  const mxId = ARC_MX_ID || "00000000";
+  console.log("ARC_MX_IDARC_MX_IDARC_MX_ID", ARC_MX_ID);
+  
+  if (url && url.includes("?")) {
+    return `${url}&mxId=${mxId}`;
+  } else if (url) {
+    return `${url}?mxId=${mxId}`;
+  }
+  return url;
+}
 export function getSocialLinks(publication) {
   let foundedObj =
     socialLinksBasedOnPublication.find((item) => item.name === publication) ||
