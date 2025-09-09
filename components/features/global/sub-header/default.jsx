@@ -2,6 +2,7 @@ import { useFusionContext } from "fusion:context";
 import CountyHeader from "../county-header/default";
 import PublicationHeader from "../publication-header/default";
 import CategoryHeader from "../category-header/default";
+import SubCategoryHeader from "../subcategory-header/default";
 import { sections } from "../../../../config/section-data";
 import "./header.scss";
 
@@ -19,6 +20,9 @@ export default function SubHeader() {
 
   const countyName = segments[0] || "";
   const publicationName = segments[1] || "";
+  const categoryName = segments[2] || "";
+
+  let subCategoryMenus = [];
 
   if (
     countyName != "about" &&
@@ -36,6 +40,17 @@ export default function SubHeader() {
     const currentPublication = currentCounty.publication?.find(
       (p) => p.url === `/${countyName}/${publicationName}`
     );
+    headerMenus = currentPublication?.category || [];
+  } else if (checkHeaderType === 3) {
+    const currentCounty =
+      sections.find((c) => c.url === `/${countyName}`) || {};
+    const currentPublication = currentCounty.publication?.find(
+      (p) => p.url === `/${countyName}/${publicationName}`
+    );
+    const currentCategory = currentPublication?.category?.find(
+      (cat) => cat.url === `/${countyName}/${publicationName}/${categoryName}`
+    );
+    subCategoryMenus = currentCategory?.subcategory || [];
     headerMenus = currentPublication?.category || [];
   } else {
     checkHeaderType = 0;
@@ -56,6 +71,23 @@ export default function SubHeader() {
             url={`/${countyName}/${publicationName}`}
           />
         )}
+      </div>
+
+      {subCategoryMenus.length > 0 && (
+        <div className="sub-tertiary-bg">
+          <div className="container nav-container">
+            <SubCategoryHeader
+              headerMenus={subCategoryMenus}
+              url={`/${countyName}/${publicationName}/${categoryName}`}
+              categoryName={categoryName}
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="sub-header-border">
+        <div className="container nav-container">
+        </div>
       </div>
     </div>
   );
