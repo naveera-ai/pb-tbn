@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { staticItemscat } from "~/config/section-data";
+import { useState } from "react";
+import { staticItemscat, sections } from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
@@ -23,7 +23,7 @@ export default function CategoryHeader({ headerMenus, url }) {
   } = useSlideOutNav();
 
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [publicationName, setPublicationName] = useState("");
+  // const [publicationName, setPublicationName] = useState("");
   const visibleCategories = headerMenus.slice(0, 5);
   const moreCategories = headerMenus.slice(5);
   const fusionContext = useFusionContext();
@@ -31,13 +31,11 @@ export default function CategoryHeader({ headerMenus, url }) {
     const newState = !isMoreOpen;
     setIsMoreOpen(newState);
   };
-  useEffect(() => {
-    // Only call getPublicationAndCategoryFromUrl if requestUri is defined
-    const requestUri = fusionContext && fusionContext.requestUri;
-    const pathName = requestUri ? getPublicationAndCategoryFromUrl(requestUri) : null;
-    console.log("subheader pathName :: ", pathName);
-    setPublicationName(pathName?.publication ?? "");
-  }, []);
+  const pathName = fusionContext?.requestUri ? getPublicationAndCategoryFromUrl(fusionContext.requestUri) : null;
+  const countyUrl = pathName?.county ? `/${pathName.county}` : "";
+  const publicationUrl = pathName?.publication ? `${countyUrl}/${pathName.publication}` : "";
+  const county = sections.find(c => c.url === countyUrl);
+  const publicationName = county?.publication?.find(p => p.url === publicationUrl)?.name ?? null;
   return (
     <div>
       <HamburgerMenu
@@ -135,13 +133,12 @@ export default function CategoryHeader({ headerMenus, url }) {
           <button className="search-icon" aria-label="Search">
             <BeaconSearchIcon className="search-icon" />
           </button>
+          {/* Publication Name */}
           <div className="beacon-publication-pills-card">
-            
-            <img 
-              src={PointOnMap} 
-              alt="Pointing Map Icon"
-            />
-            <div className="beacon-publication-name"><p style={{ fontSize: "12px", margin: "0px" }}> {publicationName} </p></div>
+            <img src={PointOnMap} alt="Pointing Map Icon" />
+            <div className="beacon-publication-name" title={publicationName}>
+              <p>{publicationName}</p>
+            </div>
           </div>
         </div>
       </div>
