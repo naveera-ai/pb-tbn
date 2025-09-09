@@ -120,6 +120,7 @@
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
+    overflow-y: hidden;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -253,7 +254,7 @@
   overflow: auto; // Prevent clipping
 
   &.open {
-    display: flex !important; // Force display for debugging
+    display: flex !important;
     justify-content: center;
     align-items: flex-start;
     padding-top: 20px;
