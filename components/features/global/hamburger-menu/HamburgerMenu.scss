@@ -58,6 +58,8 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
   overflow-y: auto;
   color: $text-color;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 
   &.open { left: 0; }
 
