@@ -63,6 +63,12 @@
   }
 }
 
+@media (max-width: $mobile-breakpoint) {
+  .publication-item {
+    display: none !important;
+  }
+}
+
 // Icons
 .hamburger-icon,
 .search-icon {
@@ -82,6 +88,12 @@
   @media (max-width: $mobile-breakpoint) {
     align-self: flex-start;
     margin-top: 2px;
+  }
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .search-icon {
+    display: none !important;
   }
 }
 
