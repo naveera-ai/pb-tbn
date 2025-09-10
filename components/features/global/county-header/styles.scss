@@ -12,10 +12,10 @@
   position: relative;
   z-index: 1; // Ensure parent doesn't clip
   margin-top: 3px;
+  overflow: visible;
   
   .beacon-secondary-menu {
     flex-wrap: nowrap;
-    overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;

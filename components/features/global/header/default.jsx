@@ -11,6 +11,7 @@ import YoutubeIcon from "~/resources/images/socialIcons/youtube.svg";
 import InstagramIcon from "~/resources/images/socialIcons/instagram.svg";
 import XIcon from "~/resources/images/socialIcons/twitter.svg";
 import LinkedInIcon from "~/resources/images/socialIcons/linkedin.svg";
+import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import Menu from "~/resources/images/listMenu.svg";
 
 const generatePath = (path, query = "") => {
@@ -29,10 +30,9 @@ const Header = () => {
   const [showSocialIcons, setShowSocialIcons] = useState(false);
   const [socialLinks, setSocialLinks] = useState(null);
   const [publicationName, setPublicationName] = useState("");
-  // Weather state
   const [weatherData, setWeatherData] = useState({});
 
-  // ✅ Fetch weather with useContent
+  // Fetch weather with useContent
   const county = "hillsborough";
   // const { content } = useContent({
   //   source: "weather-currentconditions",
@@ -42,7 +42,6 @@ const Header = () => {
   const fusionContext = useFusionContext();
   
   useEffect(() => {
-    // Only call getPublicationAndCategoryFromUrl if requestUri is defined
     const requestUri = fusionContext && fusionContext.requestUri;
     const pathName = requestUri ? getPublicationAndCategoryFromUrl(requestUri) : null;
     console.log("pathName :: ", pathName);
@@ -66,6 +65,9 @@ const Header = () => {
               <a href={generatePath("")} className="btn-main-logo">
                 <BeaconLogo />
               </a>
+              <button className="beacon-search-icon" aria-label="Search">
+                <BeaconSearchIcon className="beacon-search-icon" />
+              </button>
             </div>
           </div>
 
