@@ -109,6 +109,30 @@
   }
 }
 
+//Search Navigation Button
+.beacon-search-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none; // hidden by default
+  margin-left: auto;
+  padding: 4px;
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
 // Primary Navigation
 .beacon-header {
   .btn-primary-navigation {
