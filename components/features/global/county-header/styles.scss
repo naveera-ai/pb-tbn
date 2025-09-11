@@ -12,10 +12,10 @@
   position: relative;
   z-index: 1; // Ensure parent doesn't clip
   margin-top: 3px;
-  @media (max-width: $tablet-breakpoint) {
+  overflow: visible;
+  
   .beacon-secondary-menu {
     flex-wrap: nowrap;
-    overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -24,12 +24,12 @@
       display: none;
     }
   }
+  
 
   .beacon-menu-container {
     flex-wrap: nowrap;
     gap: 15px;
   }
-}
 
   @media (max-width: $mobile-breakpoint) {
     padding: 8px 0;
@@ -63,6 +63,12 @@
   }
 }
 
+@media (max-width: $mobile-breakpoint) {
+  .publication-item {
+    display: none !important;
+  }
+}
+
 // Icons
 .hamburger-icon,
 .search-icon {
@@ -82,6 +88,12 @@
   @media (max-width: $mobile-breakpoint) {
     align-self: flex-start;
     margin-top: 2px;
+  }
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .search-icon {
+    display: none !important;
   }
 }
 
@@ -120,6 +132,7 @@
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
+    overflow-y: hidden;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -253,7 +266,7 @@
   overflow: auto; // Prevent clipping
 
   &.open {
-    display: flex !important; // Force display for debugging
+    display: flex !important;
     justify-content: center;
     align-items: flex-start;
     padding-top: 20px;

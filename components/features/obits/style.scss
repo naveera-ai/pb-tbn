@@ -1,0 +1,112 @@
+.obits {
+  &Wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.obit {
+  &Wrapper {
+    width: 100%;
+    flex-basis: 100%;
+    flex-grow: 0;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 17px 0 0 0;
+
+  }
+
+  &FullName {
+    text-align: left;
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+
+  &ImageWrapper {
+    float: right;
+    height: 130px;
+    width: 130px;
+    margin: 0 0 17px 17px;
+  }
+
+  &Photo {
+    margin: auto;
+    height: 130px;
+    width: 130px;
+  }
+
+  &Text {
+    text-align: justify;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+}
+
+.legacy-obits-form {
+  width: 100%;
+
+  div {
+    width: 100%;
+  }
+
+  input[name="firstName"],
+  input[name="lastName"] {
+    width: calc(50% - 5px);
+    float: left;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 12px 0;
+
+    &::-webkit-input-placeholder {
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    &::-moz-placeholder {
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    &:-ms-input-placeholder {
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    &::-ms-input-placeholder {
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    &::placeholder {
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  input[name="firstName"] {
+    margin-right: 5px;
+  }
+
+  input[name="lastName"] {
+    margin-left: 5px;
+  }
+}
+
+p.more-obits {
+  font-size: 12px;
+  text-align: center;
+}

@@ -5,10 +5,10 @@
   &__header-vert {
     @include mix.prefix(box-shadow, inset 0 0 1.6rem var.$color-grey-200, webkit);
     @include mix.transition(opacity 0.5s ease 0.5s);
-
     opacity: 1;
     width: 100%;
     padding: 1.2rem 0;
+    margin: 10px 0 10px 0 !important;
     background-color: var.$color-grey-25;
   }
 }

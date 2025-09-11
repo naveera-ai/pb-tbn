@@ -4,3 +4,16 @@
 .right-side-section {
   margin-top: 10px;
 }
+/* Tablet */
+@media (max-width: 1024px) {
+  .min-h-screen {
+    min-height: 80vh !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .min-h-screen {
+    min-height: 90vh !important;
+  }
+}
