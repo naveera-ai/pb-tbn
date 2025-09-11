@@ -3,6 +3,8 @@ import {
   sectionsIdNestedCondition,
   tagsTextSearchCondition,
   collectionsCondition,
+  addResizedUrls,
+  resizerSets
 } from "../../helpers/utils";
 
 const resolve = (query) => {
@@ -49,8 +51,18 @@ const resolve = (query) => {
   return `${requestUri}`;
 };
 
+const transform = (data, query) => {
+  const preset = resizerSets[query.imageResizerSet];
+  return addResizedUrls(data, {
+    presets: {
+      ...preset
+    }
+  });
+};
+
 export default {
   resolve,
+  transform,
   params: [
     {
       name: "size",

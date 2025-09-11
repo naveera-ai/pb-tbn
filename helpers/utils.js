@@ -168,9 +168,7 @@ export const getPathName = (requestUri = "") => {
 
 export const getRotatorId = (sections, requestUri = "") => {
   let name = getFullPath(requestUri);
-  console.log("sections", sections, name);
   const filtered = findNodeBySiteUrl(sections, name);
-  console.log("filtered", filtered?.site?.rotator_id);
   return filtered?.site?.rotator_id;
 };
 
@@ -197,7 +195,6 @@ export function getPublicationAndCategoryFromUrl(requestUri) {
 }
 export function bindMxIdwithUrl(url) {
   const mxId = ARC_MX_ID || "00000000";
-  console.log("ARC_MX_IDARC_MX_IDARC_MX_ID", ARC_MX_ID);
   
   if (url && url.includes("?")) {
     return `${url}&mxId=${mxId}`;

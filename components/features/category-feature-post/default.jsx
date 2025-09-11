@@ -32,7 +32,6 @@ const CategoryFeaturePost = ({ customFields }) => {
         <div className="tbn-publication-main-news">
           {firstTwo?.map((obj, index) => {
             const date = formatToDayLabel(obj?.publish_date);
-            console.log("image", obj?.promo_items?.basic?.url)
             return (
               <div
                 key={index}
