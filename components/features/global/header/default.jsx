@@ -65,11 +65,12 @@ const Header = () => {
               <a href={generatePath("")} className="btn-main-logo">
                 <BeaconLogo />
               </a>
-              <button className="beacon-search-icon" aria-label="Search">
-                <BeaconSearchIcon className="beacon-search-icon" />
-              </button>
             </div>
           </div>
+
+          <button className="beacon-global-search" aria-label="Search">
+            <BeaconSearchIcon className="beacon-global-search" />
+          </button>
 
           <nav className="btn-primary-navigation">
             <ul className="nav-menu">
