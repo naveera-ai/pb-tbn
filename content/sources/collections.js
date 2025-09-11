@@ -7,18 +7,8 @@ const resolve = (query) => {
   return `${requestUri}`;
 };
 
-const transform = (data, query) => {
-  const preset = resizerSets[query.imageResizerSet];
-  return addResizedUrls(data, {
-    presets: {
-      ...preset
-    }
-  });
-};
-
 export default {
   resolve,
-  transform,
   params: [
     {
       name: "size",
@@ -35,16 +25,6 @@ export default {
       displayName: "Collection ID",
       type: "text",
       defaultValue: "",
-    },{
-      name: "imageResizerSet",
-      displayName: "imageResizerSet",
-      type: "text",
-      defaultValue: "",
-    },{
-      name: "imageResizerSetAdditions",
-      displayName: "imageResizerSetAdditions",
-      type: "text",
-      defaultValue: "",
-    },
+    }
   ],
 };
