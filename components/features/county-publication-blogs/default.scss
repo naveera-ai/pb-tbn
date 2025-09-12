@@ -22,6 +22,11 @@
       border: none;
     }
   }
+
+  .news-description-vertical {
+    display: flex;
+    align-items: center;
+  }
 }
 
 @media only screen and (max-width: 1200px) {
