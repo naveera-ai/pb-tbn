@@ -11,6 +11,7 @@ import {
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
+import DefaultImage from "~/resources/images/default-image.svg";
 
 const Story = ({ customFields }) => {
   const {
@@ -45,8 +46,8 @@ const Story = ({ customFields }) => {
         {layouts[layout].vertical === false
           ? story?.content_elements.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
-                {layouts[layout].image && item?.promo_items?.basic?.url && (
-                  <img src={item?.promo_items?.basic?.url} />
+                {layouts[layout].image && (
+                  <img src={item?.promo_items?.basic?.url || DefaultImage} />
                 )}
                 <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
                 <div className="banner-news-details">
@@ -66,14 +67,14 @@ const Story = ({ customFields }) => {
                     layouts[layout].divider
                       ? "btn-most-popular-news-item row"
                       : "btn-most-popular-news-item row"
-                  }
-                >
+                  }>
                   {layouts[layout].number === false && (
                     <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
-                      {layouts[layout].image &&
-                        item?.promo_items?.basic?.url && (
-                          <img src={item?.promo_items?.basic?.url} />
-                        )}
+                      {layouts[layout].image && (
+                        <img
+                          src={item?.promo_items?.basic?.url || DefaultImage}
+                        />
+                      )}
                     </div>
                   )}
                   <div
@@ -81,8 +82,7 @@ const Story = ({ customFields }) => {
                       layouts[layout].number
                         ? "col-md-12 vertical-section-content latest-news-index"
                         : "col-xs-12 col-sm-10 col-md-7 vertical-section-content"
-                    }
-                  >
+                    }>
                     {layouts[layout].number && (
                       <h2 className="latest-news-id">{index + 1}</h2>
                     )}
@@ -91,8 +91,7 @@ const Story = ({ customFields }) => {
                         layouts[layout].number
                           ? "vertical-news-header headline-unboned"
                           : "vertical-news-header"
-                      }`}
-                    >
+                      }`}>
                       {truncateByCharacters(item?.headlines?.basic, 70)}
                     </h4>
                     {layouts[layout].number === false &&
