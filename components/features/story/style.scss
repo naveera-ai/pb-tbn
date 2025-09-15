@@ -1,4 +1,5 @@
 @use "../../../resources/css/variables" as *;
+@use "../../../resources/css/mixins" as mix;
 
 .heading-lg-font,
 .heading-md-font,
@@ -94,12 +95,13 @@
 }
 
 .latest-news-index {
-  display: flex;
-  align-items: center;
+  @include mix.display-flex;
+  @include mix.align-items(center);
   gap: $gap;
   padding: 5px 15px 10px 15px;
   .latest-news-id {
     margin-right: 10px;
+    padding-left: 0 !important;
   }
   h2 {
     margin: 0;
@@ -229,5 +231,15 @@
     .btn-feature-sub-news {
       min-height: $feature-post-col-height;
     }
+  }
+}
+@media only screen and (max-width: 680px) {
+  .vertical-section-content {
+    padding-left: 65px !important;
+  }
+}
+@media only screen and (max-width: 420px) {
+  .vertical-section-content {
+    padding-left: 85px !important;
   }
 }

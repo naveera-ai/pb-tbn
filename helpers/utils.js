@@ -194,8 +194,7 @@ export function getPublicationAndCategoryFromUrl(requestUri) {
   return null;
 }
 export function bindMxIdwithUrl(url) {
-  const mxId = ARC_MX_ID || "00000000";
-  console.log("ARC_MX_IDARC_MX_IDARC_MX_ID", ARC_MX_ID);
+  const mxId = ARC_MX_ID || "2a693e6d";
   
   if (url && url.includes("?")) {
     return `${url}&mxId=${mxId}`;

@@ -1,3 +1,4 @@
+import "./style.scss";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
@@ -88,10 +89,11 @@ const FeatureStory = ({ customFields }) => {
               {item?.promo_items?.basic?.url && (
                 <img src={item?.promo_items?.basic?.url} alt={item.title} />
               )}
-              <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
-              <div className="banner-news-details">
-                <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
-                <p>{date}</p>
+              <div className="news-text">
+                <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+                <div className="banner-news-details">
+                  <p>{findParent(item)}</p> | <p>{findCategory(item)}</p> | <p>{date}</p>
+                </div>
               </div>
             </div>
           );

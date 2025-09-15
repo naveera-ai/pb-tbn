@@ -101,12 +101,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
         pageDetails?.content_elements?.map((item, index) => (
           <div key={index} className={layouts[layout].classes}>
             <div className="btn-most-popular-news-item row">
-              <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
+              <div className="col-xs-2 col-sm-2 col-md-5 viewpoint-images">
                 {layouts[layout].image && item?.promo_items?.basic?.url && (
                   <img src={item?.promo_items?.basic?.url} alt="image" />
                 )}
               </div>
-              <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
+              <div className="col-xs-10 col-sm-10 col-md-7 vertical-section-content">
                 <h4 className="vertical-news-header">
                   {item?.headlines?.basic}
                 </h4>

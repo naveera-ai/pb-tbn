@@ -1,3 +1,5 @@
+@use '../../../resources/css/variables' as *;
+
 .news-details-header {
   display: flex;
   align-items: center;
@@ -18,7 +20,7 @@
       justify-content: end;
       gap: 10px;
       font-size: 14px;
-      color: #787878;
+      color: $primary-color;
       font-weight: 400;
       img {
         height: 20px;

@@ -1,19 +1,21 @@
 @use "sass:color";
 @use "../../../../resources/css/variables" as *;
+@use "../../../../resources/css/mixins" as mix;
 
 .main-county-header {
-  background: #f8b038;
+  background: $secondary-nav-bg;
 }
 // Secondary Navigation
 .beacon-secondary-navigation {
-  display: flex;
+  @include mix.display-flex;
   padding: 12px 20px;
   background-color: $secondary-nav-bg;
   position: relative;
-  z-index: 1; // Ensure parent doesn't clip
+  z-index: 1;
   margin-top: 3px;
   overflow: visible;
   
+
   .beacon-secondary-menu {
     flex-wrap: nowrap;
     white-space: nowrap;
@@ -24,11 +26,10 @@
       display: none;
     }
   }
-  
 
   .beacon-menu-container {
     flex-wrap: nowrap;
-    gap: 15px;
+    gap: $gap-lg;
   }
 
   @media (max-width: $mobile-breakpoint) {
@@ -43,23 +44,23 @@
 }
 
 .beacon-menu-container {
-  display: flex;
+  @include mix.display-flex;
   flex-wrap: wrap;
   width: 100%;
-  align-items: center;
+  @include mix.align-items(center);
   justify-content: space-between;
-  gap: 20px;
+  gap: $gap-lg;
 
   @media (max-width: $tablet-breakpoint) {
     flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
+    @include mix.align-items(flex-start);
+    gap: $gap;
   }
 
   @media (max-width: $mobile-breakpoint) {
     flex-wrap: nowrap;
     padding: 0;
-    gap: 10px;
+    gap: $gap;
   }
 }
 
@@ -104,7 +105,7 @@
   font-size: 20px;
   cursor: pointer;
   align-self: flex-end;
-  margin-bottom: 10px;
+  margin-bottom: $gap;
 
   &:hover,
   &:focus {

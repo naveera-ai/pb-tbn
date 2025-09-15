@@ -1,3 +1,4 @@
+@use "../../../../resources/css/variables" as *;
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
 
 // Header.scss
@@ -12,7 +13,7 @@
 .beacon-header {
   .btn-main-header {
     display: flex;
-    background-color: #1b62b7;
+    background-color: $nav-primary-color;
     color: white;
     align-items: center;
   }
@@ -257,7 +258,7 @@
     gap: 10px;
   }
   .beacon-medium-rightside {
-    background-color: #1b62b7;
+    background-color: $nav-primary-color;
     padding-bottom: 15px;
     display: flex !important;
     align-items: center;

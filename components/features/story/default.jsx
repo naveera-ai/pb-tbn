@@ -69,10 +69,15 @@ const Story = ({ customFields }) => {
                   }
                 >
                   {layouts[layout].number === false && (
-                    <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
+                    <div className="col-xs-2 col-sm-2 col-md-5 viewpoint-images">
                       {layouts[layout].image &&
                         item?.promo_items?.basic?.url && (
-                          <img src={item?.promo_items?.basic?.url} />
+                          <>
+                          {/* This is first part */}
+                          <img src={item?.promo_items?.basic?.url} className={ layouts[layout].number === false &&
+                      layouts[layout].subcategory === true ? "img-render-home" : "img-render-publication" } />
+                          </>
+                          
                         )}
                     </div>
                   )}
@@ -80,7 +85,7 @@ const Story = ({ customFields }) => {
                     className={
                       layouts[layout].number
                         ? "col-md-12 vertical-section-content latest-news-index"
-                        : "col-xs-12 col-sm-10 col-md-7 vertical-section-content"
+                        : "col-xs-10 col-sm-10 col-md-7 vertical-section-content"
                     }
                   >
                     {layouts[layout].number && (
@@ -93,6 +98,7 @@ const Story = ({ customFields }) => {
                           : "vertical-news-header"
                       }`}
                     >
+                      {/* This is second part */}
                       {truncateByCharacters(item?.headlines?.basic, 70)}
                     </h4>
                     {layouts[layout].number === false &&
@@ -105,7 +111,9 @@ const Story = ({ customFields }) => {
                         </p>
                       )}
                     {layouts[layout].category && (
+                      
                       <div className="banner-news-details vertical-news-details">
+                        {/* This is third part */}
                         <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                         <p>
                           {formatToDayLabel(
