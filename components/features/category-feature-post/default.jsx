@@ -9,6 +9,7 @@ import {
 } from "../../../helpers/utils";
 import PropTypes from "prop-types";
 import "./style.scss";
+import DefaultImage from "~/resources/images/default-image.svg";
 
 const CategoryFeaturePost = ({ customFields }) => {
   const { contentSource, size, offset } = customFields;
@@ -36,12 +37,10 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
-                {obj?.promo_items?.basic?.url && (
-                  <img
-                    src={obj?.promo_items?.basic?.url}
-                    className="banner-image"
-                  />
-                )}
+                <img
+                  src={obj?.promo_items?.basic?.url || DefaultImage}
+                  className="banner-image"
+                />
                 <h4 className="publication-news-header line-height mb-0 margin-top">
                   <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
                 </h4>

@@ -33,6 +33,7 @@ $font-size-h3: 18px;
 $font-size-h4: 15px;
 $font-size-h5: 14px;
 $font-size-h6: 13px;
+$font-size-xs-article-header: 20px;
 $county-header-md-font-size: 22px;
 $font-weight-bold: 600;
 $border-radius: 10px;
@@ -55,6 +56,13 @@ $tablet-breakpoint: 1024px;
 $small-mobile-breakpoint: 600px;
 $small-laptop-breakpoint: 991px;
 
+// Margin gap styles
+
+$common-margin: 0;
+$common-margin-xs: 10px;
+$common-margin-sm: 15px;
+$common-margin-md: 30px;
+$common-margin-lg: 50px;
 
 $breakpoints: (
   "base": 0,
@@ -66,5 +74,5 @@ $breakpoints: (
   "mlg": 1024px,
   "lg": 1190px,
   "xl": 1440px,
-  "xxl": 2560px
+  "xxl": 2560px,
 ) !default;

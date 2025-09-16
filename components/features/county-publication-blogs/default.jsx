@@ -57,8 +57,6 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
   useEffect(() => {
     if (!layouts[layout].vertical) {
-      console.log("pageDetails", pageDetails);
-
       setItems(pageDetails);
     } else {
       const newItems = result?.content_elements || [];
