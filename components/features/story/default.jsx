@@ -8,6 +8,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  generatePath,
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -73,7 +74,11 @@ const Story = ({ customFields }) => {
                 {layouts[layout].image && (
                   <img src={item?.promo_items?.basic?.url || DefaultImage} />
                 )}
-                <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
+                <a
+                  className="redirect-link"
+                  href={generatePath(item?.canonical_url)}>
+                  <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
+                </a>
                 <div className="banner-news-details">
                   <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                   <p>
@@ -110,14 +115,18 @@ const Story = ({ customFields }) => {
                     {layouts[layout].number && (
                       <h2 className="latest-news-id">{index + 1}</h2>
                     )}
-                    <h4
-                      className={`${
-                        layouts[layout].number
-                          ? "vertical-news-header headline-unboned"
-                          : "vertical-news-header"
-                      }`}>
-                      {truncateByCharacters(item?.headlines?.basic, 70)}
-                    </h4>
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <h4
+                        className={`${
+                          layouts[layout].number
+                            ? "vertical-news-header headline-unboned"
+                            : "vertical-news-header"
+                        }`}>
+                        {truncateByCharacters(item?.headlines?.basic, 70)}
+                      </h4>
+                    </a>
                     {layouts[layout].number === false &&
                       layouts[layout].subcategory === true && (
                         <p>

@@ -6,6 +6,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  getFullPath,
   getRotatorId,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -25,22 +26,28 @@ const FeatureStory = ({ customFields }) => {
       },
     });
   } else {
-    const sections = useContent({
-      source: "navigation",
-      query: {
-        section: sectionId,
-        size: size,
-        offset: offset,
-      },
-    });
-
     const { requestUri } = useFusionContext();
-    let collectionId = getRotatorId(sections, requestUri);
+    let section = "";
+    let collectionId = "";
+    if (contentSource === "stories-by-section") {
+      section = getFullPath(requestUri);
+      console.log("section", section);
+    } else {
+      const sections = useContent({
+        source: "navigation",
+        query: {
+          section: sectionId,
+          size: size,
+          offset: offset,
+        },
+      });
+      collectionId = getRotatorId(sections, requestUri);
+    }
 
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: sectionId,
+        section: section,
         collectionId: collectionId,
         size: size,
         offset: offset,
@@ -51,12 +58,13 @@ const FeatureStory = ({ customFields }) => {
   return (
     <div className="banner-news">
       <div className="banner-image-container">
-        {postDetails?.content_elements[0]?.promo_items?.basic?.url && (
-          <img
-            src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
-            className="banner-image"
-          />
-        )}
+        <img
+          src={
+            postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+            DefaultImage
+          }
+          className="banner-image"
+        />
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
           <p>{findParent(postDetails?.content_elements[0])}</p>

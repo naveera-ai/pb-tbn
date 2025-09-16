@@ -215,8 +215,8 @@ export function findNodeBySiteUrl(node, target) {
     return node;
   }
 
-  if (node.children && node.children.length > 0) {
-    for (const child of node.children) {
+  if (node?.children && node?.children.length > 0) {
+    for (const child of node?.children) {
       const found = findNodeBySiteUrl(child, target);
       if (found) return found;
     }

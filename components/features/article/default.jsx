@@ -1,6 +1,11 @@
 import React from "react";
-// import "./default.scss";
+import "./default.scss";
 import { truncateByCharacters } from "../../../helpers/utils";
+import PublicationArticle from "../../../resources/images/publicationArticle.svg";
+import ArticleFacebook from "../../../resources/icons/ArticleFacebook";
+import ArticleInstagram from "../../../resources/icons/ArticleInstagram";
+import ArticleTwitter from "../../../resources/icons/ArticleTwitter";
+import ArticleLinkedIn from "../../../resources/icons/ArticleLinkedIn";
 
 const specificArticle = [
   {
@@ -8,7 +13,7 @@ const specificArticle = [
       "Local heroes shine as Pasco-Hernando clinches juco championship with a spirited performance.",
     description:
       "With a roster built on local talent, PHSC achieves an impressive 52-10 record, triumphing in the NJCAA Division II World Series.",
-    image: "",
+    image: PublicationArticle,
     ownership: "By LEE CLARK ZUMPE",
     category: "Baseball",
     published_date: "October 10, 2023",
@@ -27,8 +32,7 @@ const Article = () => {
             {specificArticle?.map((obj, index) => (
               <div
                 key={index}
-                className="col-xs-12  col-md-12  article-news-blog"
-              >
+                className="col-xs-12  col-md-12  article-news-blog">
                 {obj.image && (
                   <img
                     src={obj?.image}
@@ -60,8 +64,8 @@ const Article = () => {
                 </div>
 
                 <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-                  {/* <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />{" "}
-                  <ArticleInstagram /> */}
+                  <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
+                  <ArticleInstagram />
                 </div>
                 <p className="tbn-specific-article-description secondary-article-description line-height mb-0 ">
                   {obj?.article_description}
