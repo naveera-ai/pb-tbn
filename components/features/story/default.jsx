@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import layouts from "./layouts.json";
+import Slideshow from "../viewpoint-slideshow/default";
 import "./style.scss";
 import {
   findCategory,
@@ -11,6 +12,34 @@ import {
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
+
+// Import SVG icons
+import FacebookIcon from "~/resources/images/socialIcons/facebook.svg";
+import YoutubeIcon from "~/resources/images/socialIcons/youtube.svg";
+import InstagramIcon from "~/resources/images/socialIcons/instagram.svg";
+import XIcon from "~/resources/images/socialIcons/twitter.svg";
+import LinkedInIcon from "~/resources/images/socialIcons/linkedin.svg";
+import CountIcon from "../../../resources/images/Camera.png";
+
+const SocialIcons = () => (
+  <div className="social-icons">
+    <a href="#" aria-label="Share on Facebook">
+      <img src={FacebookIcon} alt="Facebook" />
+    </a>
+    <a href="#" aria-label="Share on X (Twitter)">
+      <img src={XIcon} alt="Twitter/X" />
+    </a>
+    <a href="#" aria-label="Share on LinkedIn">
+      <img src={LinkedInIcon} alt="LinkedIn" />
+    </a>
+    <a href="#" aria-label="Follow on Instagram">
+      <img src={InstagramIcon} alt="Instagram" />
+    </a>
+    <a href="#" aria-label="Follow on YouTube">
+      <img src={YoutubeIcon} alt="YouTube" />
+    </a>
+  </div>
+);
 
 const Story = ({ customFields }) => {
   const {
@@ -22,58 +51,152 @@ const Story = ({ customFields }) => {
     collectionId,
     excludeSections,
     type,
+    showPublicationName,
+    showCategoryName,
+    showRelativeDate,
+    showNumericDate,
+    showSocialIcons,
+    showDescription,
+    showImageCount,
+    slideshowStoryId
   } = customFields;
 
-  // Main stories
   const { requestUri } = useFusionContext();
+
   const story = useContent({
     source: contentSource,
     query: {
       section: sectionId || getFullPath(requestUri),
-      collectionId: collectionId,
-      excludeSections: excludeSections,
-      type: type,
+      collectionId,
+      excludeSections,
+      type,
       size,
       offset,
       limit: size,
     },
   });
 
+const getDescription = (item) => {
+  if (!item) return "";
+  if (item.description?.basic) {
+    return item.description.basic;
+  }
+
+  if (item.subheadlines?.basic) {
+    return item.subheadlines.basic;
+  }
+  if (item.content_elements?.length) {
+    const firstTextBlock = item.content_elements.find(
+      (el) => el.type === "text" && el.content
+    );
+    if (firstTextBlock) {
+      return firstTextBlock.content;
+    }
+  }
+
+  return "";
+};
+
+  //function to render date
+const renderDate = (item) => {
+  const date = item?.first_publish_date || item?.display_date;
+  if (!date) return null;
+
+  if (showRelativeDate) {
+    return formatToDayLabel(date);
+  }
+  if (showNumericDate) {
+    const d = new Date(date);
+    return d.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  return null;
+};
+
+  // Meta details component
+  const MetaDetails = ({ item }) => (
+    <div className="banner-news-details">
+      {showPublicationName && <p>{findParent(item)}</p>}
+      {showCategoryName && <p>{findCategory(item)}</p>}
+      <p>{renderDate(item)}</p>
+    </div>
+  );
+
+   //helper for counting images in a story
+  const getImageCount = (item) => {
+  let count = 0;
+  if (item?.promo_items?.basic?.url) {
+    count += 1;
+  }
+
+  if (item?.content_elements) {
+    count += item.content_elements.filter(
+      (el) => el.type === "image" && el.url
+    ).length;
+  }
+
+  return count;
+};
+
   return (
     <div className="container">
       <div className="row news-section">
-        {layouts[layout].vertical === false
-          ? story?.content_elements.map((item, index) => (
+        {slideshowStoryId && !layouts[layout].vertical && (
+          <div className="story-slideshow">
+            <Slideshow storyId={slideshowStoryId} />
+          </div>
+        )}
+
+        {/* Horizontal Layout */}
+        {!layouts[layout].vertical
+          ? story?.content_elements?.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
                 {layouts[layout].image && item?.promo_items?.basic?.url && (
-                  <img src={item?.promo_items?.basic?.url} />
+                  <img src={item?.promo_items?.basic?.url} alt="" />
                 )}
-                <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
-                <div className="banner-news-details">
-                  <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
-                  <p>
-                    {formatToDayLabel(
-                      item?.first_publish_date || item?.display_date
-                    )}
-                  </p>
-                </div>
+                <h3>{truncateByCharacters(item?.headlines?.basic, 170)}</h3>
+                {/* Show only numeric date */}
+                {showNumericDate && (
+                  <p className="story-date">{renderDate(item)}</p>
+                )}
+                {showDescription && getDescription(item) && (
+                  <div className="story-description">
+                    <p>{truncateByCharacters(getDescription(item), 200)}</p>
+                  </div>
+                )}
+
+                {showSocialIcons && (
+                  <div className="social-icons-container">
+                    <SocialIcons />
+                  </div>
+                )}
               </div>
             ))
-          : story?.content_elements.map((item, index) => (
+          : story?.content_elements?.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
-                <div
-                  className={
-                    layouts[layout].divider
-                      ? "btn-most-popular-news-item row"
-                      : "btn-most-popular-news-item row"
-                  }
-                >
+                <div className="btn-most-popular-news-item row">
                   {layouts[layout].number === false && (
                     <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
-                      {layouts[layout].image &&
-                        item?.promo_items?.basic?.url && (
-                          <img src={item?.promo_items?.basic?.url} />
+                      <div className="image-wrapper">
+                        {layouts[layout].image && item?.promo_items?.basic?.url && (
+                          <>
+                            <img
+                              src={item?.promo_items?.basic?.url}
+                              alt={item?.headlines?.basic || "story image"}
+                            />
+                            {/* image count display */}
+                            {customFields.showImageCount && getImageCount(item) > 0 && (
+                              <div className="count-list">
+                                <img src={CountIcon} className="count-icon" alt="count" />
+                                <span className="count-text">{getImageCount(item)}</span>
+                              </div>
+                            )}
+                          </>
                         )}
+                      </div>
                     </div>
                   )}
                   <div
@@ -95,8 +218,15 @@ const Story = ({ customFields }) => {
                     >
                       {truncateByCharacters(item?.headlines?.basic, 70)}
                     </h4>
+
+                    {showDescription && getDescription(item) && (
+                      <div className="story-description">
+                        <p>{getDescription(item)}</p>
+                      </div>
+                    )}
+
                     {layouts[layout].number === false &&
-                      layouts[layout].subcategory === true && (
+                      layouts[layout].subcategory && (
                         <p>
                           {truncateByCharacters(
                             item?.promo_items?.basic?.subtitle,
@@ -104,25 +234,19 @@ const Story = ({ customFields }) => {
                           )}
                         </p>
                       )}
-                    {layouts[layout].category && (
-                      <div className="banner-news-details vertical-news-details">
-                        <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
-                        <p>
-                          {formatToDayLabel(
-                            item?.first_publish_date || item?.display_date
-                          )}
-                        </p>
-                      </div>
-                    )}
+
+                    {(showPublicationName || showCategoryName || showRelativeDate || showNumericDate) && <MetaDetails item={item} />}
                   </div>
-                  <div className="col-xs-12 col-md-12 full-width-divider">
-                    {layouts[layout].number && (
+
+                  {layouts[layout].number && (
+                    <div className="col-xs-12 col-md-12 full-width-divider">
                       <div className="divider-icon"></div>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </div>
-            ))}
+            ))
+        }
       </div>
     </div>
   );
@@ -143,9 +267,30 @@ Story.propTypes = {
     type: PropTypes.string,
     size: PropTypes.string.isRequired,
     offset: PropTypes.string.isRequired,
+    showPublicationName: PropTypes.bool,
+    showCategoryName: PropTypes.bool,
+    showRelativeDate: PropTypes.bool,
+    showNumericDate: PropTypes.bool,
+    showSocialIcons: PropTypes.bool,
+    showDescription: PropTypes.bool,
+    showImageCount: PropTypes.bool,
+    slideshowStoryId: PropTypes.string,
   }),
 };
 
 Story.label = "Story";
+
+Story.defaultProps = {
+  customFields: {
+    showPublicationName: true,
+    showCategoryName: true,
+    showRelativeDate: true,
+    showNumericDate: false,
+    showSocialIcons: false,
+    showDescription: false,
+    showImageCount: false,
+    slideshowStoryId: null,
+  },
+};
 
 export default Story;

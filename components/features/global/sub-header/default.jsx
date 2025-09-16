@@ -25,6 +25,7 @@ export default function SubHeader() {
     countyName != "contact" &&
     countyName != "e-edition" &&
     countyName != "beacon-delivery" &&
+    countyName != "artAndEntertainment" &&
     checkHeaderType === 1
   ) {
     const currentCounty =
