@@ -1,4 +1,6 @@
 import { CONTENT_BASE } from "fusion:environment";
+import { addResizedUrls } from "~/helpers/resizer/image-helpers";
+import imageSizes from "~/helpers/resizer/resizer-sizes";
 
 const resolve = (query) => {
   const { size, offset, collectionId } = query;
@@ -6,8 +8,28 @@ const resolve = (query) => {
   return `${requestUri}`;
 };
 
+
+const transform = (data) => {
+  const { content_elements: contentElements } = data;
+  return {
+    ...data,
+    content_elements: contentElements.map((contentElement) => {
+      return addResizedUrls(contentElement, {
+        presets: {
+          promoItems: {
+            ...imageSizes.horizontalSmall,
+            ...imageSizes.horizontalMedium,
+            ...imageSizes.horizontalLarge,
+          },
+        },
+      });
+    }),
+  };
+};
+
 export default {
   resolve,
+  transform,
   params: [
     {
       name: "size",
@@ -24,6 +46,6 @@ export default {
       displayName: "Collection ID",
       type: "text",
       defaultValue: "",
-    },
+    }
   ],
 };

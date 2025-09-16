@@ -153,7 +153,7 @@ export const getFullPath = (requestUri = "") => {
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean);
-  return match.length > 0 ? path : "";
+  return match.length > 0 ? path.replace(/\/$/, "") : "";
 };
 
 export const getPathName = (requestUri = "") => {
@@ -167,7 +167,7 @@ export const getPathName = (requestUri = "") => {
 };
 
 export const getRotatorId = (sections, requestUri = "") => {
-  let name = getPathName(requestUri);
+  let name = getFullPath(requestUri);
   const filtered = findNodeBySiteUrl(sections, name);
   return filtered?.site?.rotator_id;
 };
@@ -195,7 +195,6 @@ export function getPublicationAndCategoryFromUrl(requestUri) {
 }
 export function bindMxIdwithUrl(url) {
   const mxId = ARC_MX_ID || "00000000";
-  console.log("ARC_MX_IDARC_MX_IDARC_MX_ID", ARC_MX_ID);
   
   if (url && url.includes("?")) {
     return `${url}&mxId=${mxId}`;
@@ -212,7 +211,7 @@ export function getSocialLinks(publication) {
 }
 
 export function findNodeBySiteUrl(node, target) {
-  if (node.site && node.site.site_title === target) {
+  if (node?._id && node?._id === target.replace(/\/$/, "")) {
     return node;
   }
 

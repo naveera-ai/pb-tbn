@@ -9,6 +9,7 @@ import {
   getRotatorId,
   truncateByCharacters,
 } from "../../../helpers/utils";
+import DefaultImage from "~/resources/images/default-image.svg";
 
 const FeatureStory = ({ customFields }) => {
   const { contentSource, size, offset, sectionId, collectionId } = customFields;
@@ -83,11 +84,11 @@ const FeatureStory = ({ customFields }) => {
           return (
             <div
               className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
-              key={index}
-            >
-              {item?.promo_items?.basic?.url && (
-                <img src={item?.promo_items?.basic?.url} alt={item.title} />
-              )}
+              key={index}>
+              <img
+                src={item?.promo_items?.basic?.url || DefaultImage}
+                alt={item.title}
+              />
               <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
               <div className="banner-news-details">
                 <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
