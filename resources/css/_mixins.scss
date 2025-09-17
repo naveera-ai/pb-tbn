@@ -12,6 +12,14 @@
   max-height: $height;
   box-sizing: border-box;
 }
+@mixin ad-label {
+  font-family: $primary-font;
+  font-size: 1.1rem;
+  letter-spacing: 0.3rem;
+  color: $color-grey-300;
+  text-align: center;
+  display: block;
+}
 // Common mixins for style.scss
 @mixin flex-center {
   display: flex;

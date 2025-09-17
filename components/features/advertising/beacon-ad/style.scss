@@ -6,7 +6,11 @@
 
 
 .vert {
-  @include mix.ad-container;
+  @include mix.align-items(center);
+
+  @include mix.display-flex();
+
+  @include mix.flex-direction(column);
 
   & > * {
     @include mix.flex-basis(auto);
