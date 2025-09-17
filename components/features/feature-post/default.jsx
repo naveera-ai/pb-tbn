@@ -49,7 +49,7 @@ const FeatureStory = ({ customFields }) => {
   }
 
   return (
-    <div className="banner-news">
+  <div className="banner-news">
       <div className="banner-image-container">
         {postDetails?.content_elements[0]?.promo_items?.basic?.url && (
           <img
@@ -83,11 +83,11 @@ const FeatureStory = ({ customFields }) => {
           const date = formatToDayLabel(item?.publish_date);
           return (
             <div
-              className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
+              className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news d-flex flex-column align-items-start margin-bottom-lg"
               key={index}
             >
               {item?.promo_items?.basic?.url && (
-                <img src={item?.promo_items?.basic?.url} alt={item.title} />
+                <img src={item?.promo_items?.basic?.url} alt={item.title} className="w-100 object-fit-cover margin-bottom" />
               )}
               <div className="news-text">
                 <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>

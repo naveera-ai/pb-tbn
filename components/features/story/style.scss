@@ -1,5 +1,6 @@
 @use "../../../resources/css/variables" as *;
 @use "../../../resources/css/mixins" as mix;
+@use "../../../resources/css/mixins" as mix;
 
 .heading-lg-font,
 .heading-md-font,
@@ -76,16 +77,13 @@
 }
 
 .vertical-news {
-  .btn-most-popular-news-item {
-    gap: 0 !important;
+  // Common styles moved to resources/css/style.scss
     padding: 5px 0;
   }
   .viewpoint-images {
     h2 {
       margin: 0;
-      font-weight: $font-weight-bold;
-    }
-  }
+  // Common styles moved to resources/css/style.scss
 }
 
 .full-width-divider {
@@ -102,30 +100,21 @@
   .latest-news-id {
     margin-right: 10px;
     padding-left: 0 !important;
+  // Common styles moved to resources/css/style.scss
+    padding-left: 0 !important;
   }
   h2 {
     margin: 0;
     font-weight: $font-weight-bold;
   }
 }
-// .news-section {
-//   :first-child {
-//     margin-top: 10px;
-//   }
-// }
-
-@media only screen and (max-width: 1440px) {
-  .heading-lg-font h4,
-  .heading-md-font h4,
-  .heading-xs-font h4 {
-    margin-top: $gap;
-    min-height: $lg-line-height;
+  // Common styles moved to resources/css/style.scss
     font-size: $font-size-h4;
   }
   .one-col {
     margin: $gap-lg 0;
   }
-}
+
 
 @media only screen and (max-width: 1200px) {
   .heading-lg-font h4,

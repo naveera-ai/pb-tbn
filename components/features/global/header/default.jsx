@@ -35,7 +35,6 @@ const Header = () => {
   useEffect(() => {
     const requestUri = fusionContext && fusionContext.requestUri;
     const pathName = requestUri ? getPublicationAndCategoryFromUrl(requestUri) : null;
-    console.log("pathName :: ", pathName);
     
     const rawSocialLinks = getSocialLinks(pathName?.publication);
     if (rawSocialLinks) {

@@ -1,6 +1,17 @@
 @use "sass:list";
 @use "sass:map";
 @use "./variables" as *;
+
+// Ad size mixin for ad containers
+@mixin ad-size($width, $height) {
+  width: $width;
+  height: $height;
+  min-width: $width;
+  min-height: $height;
+  max-width: $width;
+  max-height: $height;
+  box-sizing: border-box;
+}
 // Common mixins for style.scss
 @mixin flex-center {
   display: flex;
