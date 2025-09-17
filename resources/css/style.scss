@@ -1,20 +1,3 @@
-/*
-Template Name: The News Reporter
-Template URI: http://www.wpfreeware.com/news-reporter-wordpress-magazine-themes/
-Author: WpFreeware
-Author URI: http://www.wpfreeware.com
-Description: A Pro responsive magazine website template
-Version: 1.0 
-License: GPL
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
-*/
-
-// @font-face {
-//   font-family: "sansRegular";
-//   src: url("../font/fonts/OpenSans-Regular.ttf") format("truetype");
-//   font-weight: normal;
-//   font-style: normal;
-// }
 @use "./variables" as *;
 @use "./mixins" as mix;
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");

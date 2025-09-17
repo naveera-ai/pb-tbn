@@ -34,18 +34,8 @@ const Weather = ({ customFields }) => {
         <img 
           src={bindMxIdwithUrl(deployment(`${contextPath}/resources/images/icons/weather/${icon}.png`))} 
           alt="Weather Icon"
-          // onError={e => {
-          //   const fallback = PartyCloudIcon; e.target.src = fallback;
-          // }}
         />
-        {/* <img 
-          src={PartyCloudIcon} 
-          alt="Weather Icon"
-          onError={e => {
-            const fallback = deployment(`${contextPath}/resources/images/icons/PartlyCloudy.svg`);
-            if (e.target.src !== fallback) e.target.src = fallback;
-          }}
-        /> */}
+      
         <div className="beacon-temperature"><p className="temperature-text">
           {Math.floor(temperature)}° F</p></div>
       </div>

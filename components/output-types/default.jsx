@@ -41,7 +41,7 @@ export default ({
       />
       <script
         type="module"
-        src={deployment(`${contextPath}/resources/js/clavis/clavis.js`)}
+        src={bindMxIdwithUrl(deployment(`${contextPath}/resources/js/clavis/clavis.js`))}
       />
     </head>
     <body>

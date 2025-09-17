@@ -1,3 +1,4 @@
+import "./style.scss";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
@@ -57,7 +58,7 @@ const FeatureStory = ({ customFields }) => {
   }
 
   return (
-    <div className="banner-news">
+  <div className="banner-news">
       <div className="banner-image-container">
         <img
           src={
@@ -102,14 +103,16 @@ const FeatureStory = ({ customFields }) => {
                 src={item?.promo_items?.basic?.url || DefaultImage}
                 alt={item.title}
               />
-              <a
-                className="redirect-link"
-                href={generatePath(item?.canonical_url)}>
-                <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
-              </a>
-              <div className="banner-news-details">
-                <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
-                <p>{date}</p>
+              <div className="sub-news-content">
+                <a
+                    className="redirect-link"
+                    href={generatePath(item?.canonical_url)}>
+                    <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+                </a>
+                <div className="banner-news-details">
+                    <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
+                    <p>{date}</p>
+                </div>
               </div>
             </div>
           );

@@ -1,17 +1,23 @@
+@use "../../../../resources/css/variables" as *;
+@use "../../../../resources/css/mixins" as mix;
+
+h3.sbn-header-headline.rc-widget-headline {
+  display: none;
+}
+
 h3.sbn-header-headline.rc-widget-headline {
   display: none;
 }
 .sbn-widget-container {
-  margin-top: 15px;
+  margin-top: $gap;
   padding-left: 6px;
   padding-right: 6px;
 }
 .beacon-rev-news-details-header-title {
   h2 {
-    margin: 10px 0;
+    margin: $gap 0;
     white-space: nowrap;
-    font-size: 25px;
-    font-weight: bold;
+    @include mix.font-title(25px, bold);
     padding-left: 15px;
     padding-right: 15px;
   }
@@ -24,7 +30,7 @@ h3.sbn-header-headline.rc-widget-headline {
 }
 
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: $mobile-breakpoint) {
   .beacon-rev-news-details-header-title {
     h2 {
       font-size: 20px;
@@ -32,9 +38,9 @@ h3.sbn-header-headline.rc-widget-headline {
   }
   .sbn-widget-body.rc-widget-body {
     div {
-      flex-direction: column !important;
+      @include mix.flex-direction(column);
+      @include mix.align-items(center);
       justify-content: center !important;
-      align-items: center !important;
     }
   }
   .rc-item {

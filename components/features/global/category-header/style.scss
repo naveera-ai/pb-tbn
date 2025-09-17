@@ -1,11 +1,14 @@
+@use "../../../../resources/css/variables" as *;
+@use "../../../../resources/css/mixins" as mix;
+
 .beacon-publication-pills-card {
-  background: #1B62B7;
-  color: white;
+  background: $nav-primary-color;
+  color: $text-color-white;
   display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  @include mix.align-items(center);
+  gap: $gap;
   border-radius: 50px;
-  font-size: 10px;
+  font-size: $font-size-base;
   padding: 3px;
 
   img {
@@ -16,16 +19,16 @@
   .beacon-publication-name {
     padding: 0 6px;
     border-radius: 40px;
-    font-size: 12px;
+    font-size: $font-size-h6;
     max-width: 120px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    display: inline-block; 
+    display: inline-block;
 
     p {
       margin: 0;
-      font-size: 12px;
+      font-size: $font-size-h6;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;

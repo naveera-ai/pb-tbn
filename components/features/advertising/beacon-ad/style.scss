@@ -1,5 +1,9 @@
+
 @use "../../../../resources/css/variables" as *;
 @use "../../../../resources/css/mixins" as mix;
+
+
+
 
 .vert {
   @include mix.align-items(center);
@@ -8,22 +12,13 @@
 
   @include mix.flex-direction(column);
 
-  &>* {
+  & > * {
     @include mix.flex-basis(auto);
     margin: auto;
   }
 
   &__slug {
-    color: $color-grey-300;
-    display: block;
-    font-family: $primary-font;
-    font-size: 1.1rem;
-    font-weight: 400;
-    letter-spacing: 0.3rem;
-    line-height: 1;
-    margin: 0 auto 0.8rem;
-    text-align: center;
-    text-transform: uppercase;
+    @include mix.ad-label;
   }
 
   &__header-vert {
@@ -50,7 +45,7 @@
     clear: both;
     margin: 3.6rem -1.6rem;
     width: 100vw;
-    background-color: #f7f7f7;
+    background-color: $color-grey-25;
     padding: 0.8rem 0 1.8rem;
 
     @media screen and (min-width: 650px) {
@@ -59,13 +54,8 @@
 
     &::before {
       content: "ADVERTISEMENT";
-      font-family: $primary-font;
-      font-size: 1.1rem;
-      letter-spacing: 0.3rem;
+      @include mix.ad-label;
       line-height: 2;
-      color: $color-grey-300;
-      text-align: center;
-      display: block;
     }
 
     @include mix.breakpoint(md) {
@@ -112,10 +102,12 @@
   }
 }
 
+
 .vert-feed {
-  margin: 0 0 2.4rem;
-  padding: 0 0 2.4rem;
+  margin: 0 0 $gap-lg;
+  padding: 0 0 $gap-lg;
 }
+
 
 .admin-vert__ad {
   height: 250px;

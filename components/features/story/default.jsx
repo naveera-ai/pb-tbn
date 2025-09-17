@@ -137,7 +137,9 @@ const Story = ({ customFields }) => {
                         </p>
                       )}
                     {layouts[layout].category && (
+                      
                       <div className="banner-news-details vertical-news-details">
+                        {/* This is third part */}
                         <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                         <p>
                           {formatToDayLabel(

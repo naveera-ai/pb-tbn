@@ -3,14 +3,9 @@ import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
 import Weather from "~/components/features/global/weather/default.jsx";
 import { useContent } from "fusion:content"; // <-- import this
-import { getPublicationAndCategoryFromUrl, getSocialLinks } from "~/helpers/utils";
+import { getPublicationAndCategoryFromUrl, getSocialLinks,bindMxIdwithUrl } from "~/helpers/utils";
 import "./header.scss";
 import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
-import FacebookIcon from "~/resources/images/socialIcons/facebook.svg";
-import YoutubeIcon from "~/resources/images/socialIcons/youtube.svg";
-import InstagramIcon from "~/resources/images/socialIcons/instagram.svg";
-import XIcon from "~/resources/images/socialIcons/twitter.svg";
-import LinkedInIcon from "~/resources/images/socialIcons/linkedin.svg";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import Menu from "~/resources/images/listMenu.svg";
 
@@ -34,11 +29,7 @@ const Header = () => {
 
   // Fetch weather with useContent
   const county = "hillsborough";
-  // const { content } = useContent({
-  //   source: "weather-currentconditions",
-  //   query: { county },
-  //   transform: (data) => (data ? data : {}),
-  // });
+  
   const fusionContext = useFusionContext();
   
   useEffect(() => {
@@ -89,19 +80,46 @@ const Header = () => {
               <>
               <div className="social-icons">
                 <a href={socialLinks?.facebook} target="_blank" rel="noopener noreferrer">
-                  <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
+                  <img className="social-icon fb" alt="facebookIcon" src={bindMxIdwithUrl(deployment(
+                            `${contextPath}/resources/images/socialIcons/facebook.svg`
+                          ))} />
+                  
                 </a>
                 <a href={socialLinks?.youtube} target="_blank" rel="noopener noreferrer">
-                  <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
+                  <img
+                    className="social-icon yt"
+                    alt="youtubeIcon"
+                    src={bindMxIdwithUrl(deployment(
+                      `${contextPath}/resources/images/socialIcons/youtube.svg`
+                    ))}
+                  />
                 </a>
                 <a href={socialLinks?.instagram} target="_blank" rel="noopener noreferrer">
-                  <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
+                  <img
+                    className="social-icon in"
+                    alt="instagramIcon"
+                    src={bindMxIdwithUrl(deployment(
+                      `${contextPath}/resources/images/socialIcons/instagram.svg`
+                    ))}
+                  />
                 </a>
                 <a href={socialLinks?.twitter} target="_blank" rel="noopener noreferrer">
-                  <img className="social-icon x" alt="xIcon" src={XIcon} />
+                  <img
+                    className="social-icon x"
+                    alt="xIcon"
+                    src={bindMxIdwithUrl(deployment(
+                      `${contextPath}/resources/images/socialIcons/twitter.svg`
+                    ))}
+                  />
                 </a>
                 <a href={socialLinks?.linkedin} target="_blank" rel="noopener noreferrer">
-                  <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
+                  <img
+                    className="social-icon other"
+                    alt="otherIcon"
+                    src={bindMxIdwithUrl(deployment(
+                      `${contextPath}/resources/images/socialIcons/linkedin.svg`
+                    ))}
+                  />
                 </a>
               </div>
                
@@ -119,19 +137,46 @@ const Header = () => {
           <>
           <div className="social-icons">
             <a href={socialLinks?.facebook} target="_blank" rel="noopener noreferrer">
-              <img className="social-icon fb" alt="facebookIcon" src={FacebookIcon} />
+              <img className="social-icon fb" alt="facebookIcon" src={bindMxIdwithUrl(deployment(
+                        `${contextPath}/resources/images/socialIcons/facebook.svg`
+                      ))} />
+              
             </a>
             <a href={socialLinks?.youtube} target="_blank" rel="noopener noreferrer">
-              <img className="social-icon yt" alt="youtubeIcon" src={YoutubeIcon} />
+              <img
+                className="social-icon yt"
+                alt="youtubeIcon"
+                src={bindMxIdwithUrl(deployment(
+                  `${contextPath}/resources/images/socialIcons/youtube.svg`
+                ))}
+              />
             </a>
             <a href={socialLinks?.instagram} target="_blank" rel="noopener noreferrer">
-              <img className="social-icon in" alt="instagramIcon" src={InstagramIcon} />
+              <img
+                className="social-icon in"
+                alt="instagramIcon"
+                src={bindMxIdwithUrl(deployment(
+                  `${contextPath}/resources/images/socialIcons/instagram.svg`
+                ))}
+              />
             </a>
             <a href={socialLinks?.twitter} target="_blank" rel="noopener noreferrer">
-              <img className="social-icon x" alt="xIcon" src={XIcon} />
+              <img
+                className="social-icon x"
+                alt="xIcon"
+                src={bindMxIdwithUrl(deployment(
+                  `${contextPath}/resources/images/socialIcons/twitter.svg`
+                ))}
+              />
             </a>
             <a href={socialLinks?.linkedin} target="_blank" rel="noopener noreferrer">
-              <img className="social-icon other" alt="otherIcon" src={LinkedInIcon} />
+              <img
+                className="social-icon other"
+                alt="otherIcon"
+                src={bindMxIdwithUrl(deployment(
+                  `${contextPath}/resources/images/socialIcons/linkedin.svg`
+                ))}
+              />
             </a>
           </div>
             
