@@ -4,6 +4,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  generatePath,
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -41,9 +42,13 @@ const CategoryFeaturePost = ({ customFields }) => {
                   src={obj?.promo_items?.basic?.url || DefaultImage}
                   className="banner-image"
                 />
-                <h4 className="publication-news-header line-height mb-0 margin-top">
-                  <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
-                </h4>
+                <a
+                  className="redirect-link"
+                  href={generatePath(obj?.canonical_url)}>
+                  <h4 className="publication-news-header line-height mb-0 margin-top">
+                    <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
+                  </h4>
+                </a>
                 <p className="publication-news-description line-height mb-0 ">
                   {truncateByCharacters(obj?.description, 150)}
                 </p>
@@ -71,9 +76,13 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-4 col-md-4 col-lg-4 news-blog">
-                <h4 className="publication-news-header  line-height  mb-0">
-                  <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
-                </h4>
+                <a
+                  className="redirect-link"
+                  href={generatePath(obj?.canonical_url)}>
+                  <h4 className="publication-news-header  line-height  mb-0">
+                    <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
+                  </h4>
+                </a>
                 <p className="publication-news-description line-height common-description mb-0">
                   {truncateByCharacters(obj?.headlines?.basic, 50)}
                 </p>

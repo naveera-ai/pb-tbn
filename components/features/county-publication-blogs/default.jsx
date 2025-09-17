@@ -113,9 +113,13 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       className={`${layouts[layout].classes} tbn-featured-article`}
                       key={index}>
                       <div className="news-section">
-                        <h4>
-                          {truncateByCharacters(item?.headlines?.basic, 70)}
-                        </h4>
+                        <a
+                          className="redirect-link"
+                          href={generatePath(item?.canonical_url)}>
+                          <h4>
+                            {truncateByCharacters(item?.headlines?.basic, 70)}
+                          </h4>
+                        </a>
                         <div className="banner-news-details">
                           <p>{findCategory(item)}</p>|
                           <p>
@@ -143,9 +147,13 @@ const CountyPublicationsBlog = ({ customFields }) => {
                   />
                 </div>
                 <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
-                  <h4 className="vertical-news-header">
-                    {item?.headlines?.basic}
-                  </h4>
+                  <a
+                    className="redirect-link"
+                    href={generatePath(item?.canonical_url)}>
+                    <h4 className="vertical-news-header">
+                      {item?.headlines?.basic}
+                    </h4>
+                  </a>
                   <div className="banner-news-details vertical-news-details">
                     <p>{findCategory(item)}</p>|
                     <p>

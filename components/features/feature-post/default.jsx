@@ -6,6 +6,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  generatePath,
   getFullPath,
   getRotatorId,
   truncateByCharacters,
@@ -65,7 +66,11 @@ const FeatureStory = ({ customFields }) => {
           }
           className="banner-image"
         />
-        <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
+        <a
+          className="redirect-link"
+          href={generatePath(postDetails?.content_elements[0]?.canonical_url)}>
+          <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
+        </a>
         <div className="banner-news-details">
           <p>{findParent(postDetails?.content_elements[0])}</p>
           {findCategory(postDetails?.content_elements[0]) && (
@@ -97,7 +102,11 @@ const FeatureStory = ({ customFields }) => {
                 src={item?.promo_items?.basic?.url || DefaultImage}
                 alt={item.title}
               />
-              <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+              <a
+                className="redirect-link"
+                href={generatePath(item?.canonical_url)}>
+                <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+              </a>
               <div className="banner-news-details">
                 <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
                 <p>{date}</p>
