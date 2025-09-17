@@ -132,7 +132,7 @@ FeatureStory.propTypes = {
     }),
     collectionIds: PropTypes.kvp.tag({
       description:
-        "Enter County or publication (e.g pinellas or st-petersburg), Resizer Path in second field",
+        "Enter County or publication (e.g pinellas or st-petersburg), collection id in second field",
       label: "Add More Collection IDs",
       newItemText: "Add More Collection IDs",
     }),
