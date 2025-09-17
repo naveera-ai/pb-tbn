@@ -6,6 +6,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  generatePath,
   truncateByCharacters,
 } from "../../../helpers/utils";
 
@@ -60,7 +61,11 @@ const Categories = ({ customFields }) => {
                 {story.content_elements?.slice(1).map((item, index) => (
                   <li key={index}>
                     <p className="tbn-featured-article-header">
-                      {truncateByCharacters(item?.headlines?.basic, 70)}
+                      <a
+                        className="redirect-link"
+                        href={generatePath(item?.canonical_url)}>
+                        {truncateByCharacters(item?.headlines?.basic, 70)}
+                      </a>
                     </p>
                     <span className="tbn-featured-article-meta no-wrap">
                       <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
