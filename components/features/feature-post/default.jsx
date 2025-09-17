@@ -9,15 +9,23 @@ import {
   formatToDayLabel,
   generatePath,
   getFullPath,
-  getRotatorId,
+  getPathName,
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
 
 const FeatureStory = ({ customFields }) => {
-  const { contentSource, size, offset, sectionId, collectionId } = customFields;
+  const {
+    contentSource,
+    size,
+    offset,
+    sectionId,
+    collectionId,
+    collectionIds,
+  } = customFields;
+
   let postDetails;
-  if (collectionId) {
+  if (collectionId && !collectionIds) {
     postDetails = useContent({
       source: contentSource,
       query: {
@@ -33,17 +41,9 @@ const FeatureStory = ({ customFields }) => {
     let collectionId = "";
     if (contentSource === "stories-by-section") {
       section = getFullPath(requestUri);
-      console.log("section", section);
     } else {
-      const sections = useContent({
-        source: "navigation",
-        query: {
-          section: sectionId,
-          size: size,
-          offset: offset,
-        },
-      });
-      collectionId = getRotatorId(sections, requestUri);
+      section = getPathName(requestUri);
+      collectionId = collectionIds[section];
     }
 
     postDetails = useContent({
@@ -132,6 +132,12 @@ FeatureStory.propTypes = {
     }),
     collectionId: PropTypes.string.tag({
       label: "Collection ID",
+    }),
+    collectionIds: PropTypes.kvp.tag({
+      description:
+        "Enter County or publication (e.g pinellas or st-petersburg), collection id in second field",
+      label: "Add More Collection IDs",
+      newItemText: "Add More Collection IDs",
     }),
     size: PropTypes.string.tag({
       label: "Size",
