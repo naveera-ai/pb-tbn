@@ -98,10 +98,12 @@ const FeatureStory = ({ customFields }) => {
                 src={item?.promo_items?.basic?.url || DefaultImage}
                 alt={item.title}
               />
-              <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
-              <div className="banner-news-details">
-                <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
-                <p>{date}</p>
+              <div className="sub-news-content">
+                <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+                <div className="banner-news-details">
+                  <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
+                  <p>{date}</p>
+                </div>
               </div>
             </div>
           );
