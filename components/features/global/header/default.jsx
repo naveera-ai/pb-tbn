@@ -40,6 +40,7 @@ const Header = () => {
   //   transform: (data) => (data ? data : {}),
   // });
   const fusionContext = useFusionContext();
+  const currentPath = fusionContext?.requestUri || "";
   
   useEffect(() => {
     const requestUri = fusionContext && fusionContext.requestUri;
@@ -73,14 +74,14 @@ const Header = () => {
 
           <nav className="btn-primary-navigation">
             <ul className="nav-menu">
-              <li className="nav-item"><a href={generatePath("/about")}>About Us</a></li>
-              <li className="nav-item"><a href={generatePath("/contact")}>Contact Us</a></li>
-              <li className="nav-item">
+              <li className={`nav-item ${currentPath.includes("/about") ? "active" : ""}`}><a href={generatePath("/about")}>About Us</a></li>
+              <li className={`nav-item ${currentPath.includes("/contact") ? "active" : ""}`}><a href={generatePath("/contact")}>Contact Us</a></li>
+              <li className={`nav-item ${currentPath.includes("/e-edition") ? "active" : ""}`}>
                 <a href={generatePath("/e-edition")}>
                   <span style={{ textTransform: "lowercase" }}>e</span>-Edition
                 </a>
               </li>
-              <li className="nav-item"><a href={generatePath("/beacon-delivery")}>Delivery</a></li>
+              <li className={`nav-item ${currentPath.includes("/beacon-delivery") ? "active" : ""}`}><a href={generatePath("/beacon-delivery")}>Delivery</a></li>
             </ul>
           </nav>
 

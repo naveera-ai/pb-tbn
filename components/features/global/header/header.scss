@@ -137,7 +137,14 @@
     transition: color 0.2s ease;
     &:hover {
       opacity: 0.8;
+      display: inline-block;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      transform: scale(1.10);
     }
+  }
+  &.active a {
+  font-weight: bold;
+  color: #fff;
   }
 }
 
