@@ -7,9 +7,11 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  getFullPath,
   getRotatorId,
   truncateByCharacters,
 } from "../../../helpers/utils";
+import DefaultImage from "~/resources/images/default-image.svg";
 
 const FeatureStory = ({ customFields }) => {
   const { contentSource, size, offset, sectionId, collectionId } = customFields;
@@ -25,22 +27,28 @@ const FeatureStory = ({ customFields }) => {
       },
     });
   } else {
-    const sections = useContent({
-      source: "navigation",
-      query: {
-        section: sectionId,
-        size: size,
-        offset: offset,
-      },
-    });
-
     const { requestUri } = useFusionContext();
-    let collectionId = getRotatorId(sections, requestUri);
+    let section = "";
+    let collectionId = "";
+    if (contentSource === "stories-by-section") {
+      section = getFullPath(requestUri);
+      console.log("section", section);
+    } else {
+      const sections = useContent({
+        source: "navigation",
+        query: {
+          section: sectionId,
+          size: size,
+          offset: offset,
+        },
+      });
+      collectionId = getRotatorId(sections, requestUri);
+    }
 
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: sectionId,
+        section: section,
         collectionId: collectionId,
         size: size,
         offset: offset,
@@ -51,12 +59,13 @@ const FeatureStory = ({ customFields }) => {
   return (
   <div className="banner-news">
       <div className="banner-image-container">
-        {postDetails?.content_elements[0]?.promo_items?.basic?.url && (
-          <img
-            src={postDetails?.content_elements[0]?.promo_items?.basic?.url}
-            className="banner-image"
-          />
-        )}
+        <img
+          src={
+            postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+            DefaultImage
+          }
+          className="banner-image"
+        />
         <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
         <div className="banner-news-details">
           <p>{findParent(postDetails?.content_elements[0])}</p>
@@ -83,17 +92,16 @@ const FeatureStory = ({ customFields }) => {
           const date = formatToDayLabel(item?.publish_date);
           return (
             <div
-              className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news d-flex flex-column align-items-start margin-bottom-lg"
-              key={index}
-            >
-              {item?.promo_items?.basic?.url && (
-                <img src={item?.promo_items?.basic?.url} alt={item.title} className="w-100 object-fit-cover margin-bottom" />
-              )}
-              <div className="news-text">
-                <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
-                <div className="banner-news-details">
-                  <p>{findParent(item)}</p> | <p>{findCategory(item)}</p> | <p>{date}</p>
-                </div>
+              className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
+              key={index}>
+              <img
+                src={item?.promo_items?.basic?.url || DefaultImage}
+                alt={item.title}
+              />
+              <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
+              <div className="banner-news-details">
+                <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
+                <p>{date}</p>
               </div>
             </div>
           );

@@ -2,8 +2,8 @@ import React from "react";
 import PropTypes from "prop-types";
 import "./default.scss";
 
-const FullHomeLayout = (props) => {
-  const [top, main, section, bottom] = props.children;
+const CategoryLayout = (props) => {
+  const [top, main, rail, section, bottom] = props.children;
 
   return (
     <div>
@@ -15,7 +15,8 @@ const FullHomeLayout = (props) => {
         ></meta>
         <div className="container">
           <div className="row">
-            <div className="col-md-12">{main}</div>
+            <div className="col-md-8 right-side-section ">{main}</div>
+            <div className="col-md-4">{rail}</div>
           </div>
           <div className="row">
             <div className="col-md-12">{section}</div>
@@ -27,10 +28,10 @@ const FullHomeLayout = (props) => {
   );
 };
 
-FullHomeLayout.propTypes = {
+CategoryLayout.propTypes = {
   children: PropTypes.node,
 };
 
-FullHomeLayout.sections = ["Tops", "Main", "Section", "Bottom"];
+CategoryLayout.sections = ["Tops", "Main", "Rail","Section", "Bottom"];
 
-export default FullHomeLayout;
+export default CategoryLayout;

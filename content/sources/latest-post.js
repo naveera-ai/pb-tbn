@@ -2,7 +2,7 @@ import { CONTENT_BASE } from "fusion:environment";
 import {
   sectionsIdNestedCondition,
   tagsTextSearchCondition,
-  collectionsCondition,
+  collectionsCondition
 } from "../../helpers/utils";
 
 const resolve = (query) => {

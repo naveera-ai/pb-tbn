@@ -153,7 +153,7 @@ export const getFullPath = (requestUri = "") => {
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean);
-  return match.length > 0 ? path : "";
+  return match.length > 0 ? path.replace(/\/$/, "") : "";
 };
 
 export const getPathName = (requestUri = "") => {
@@ -167,7 +167,7 @@ export const getPathName = (requestUri = "") => {
 };
 
 export const getRotatorId = (sections, requestUri = "") => {
-  let name = getPathName(requestUri);
+  let name = getFullPath(requestUri);
   const filtered = findNodeBySiteUrl(sections, name);
   return filtered?.site?.rotator_id;
 };
@@ -211,12 +211,12 @@ export function getSocialLinks(publication) {
 }
 
 export function findNodeBySiteUrl(node, target) {
-  if (node.site && node.site.site_title === target) {
+  if (node?._id && node?._id === target.replace(/\/$/, "")) {
     return node;
   }
 
-  if (node.children && node.children.length > 0) {
-    for (const child of node.children) {
+  if (node?.children && node?.children.length > 0) {
+    for (const child of node?.children) {
       const found = findNodeBySiteUrl(child, target);
       if (found) return found;
     }

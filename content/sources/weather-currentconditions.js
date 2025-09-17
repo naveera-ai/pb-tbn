@@ -5,11 +5,7 @@ const schemaName = "weather";
 
 const fetch = query => {
   const county = query.county || WEATHER_DEFAULT_COUNTY;
-  console.log("CONTENT_BASE :: ", CONTENT_BASE);
-  console.log("TBT_API_BASE :: ", TBT_API_BASE);
-  console.log("query.county :: ", query.county);
   const apiBaseURL =  TBT_API_BASE || "https://api.tampabay.com/svc";
-  console.log("WEATHER_DEFAULT_COUNTY :: ", WEATHER_DEFAULT_COUNTY);
   const requestUri = `${apiBaseURL}/weather/currentconditions?county=${county}`;
   const options = {
     gzip: true,

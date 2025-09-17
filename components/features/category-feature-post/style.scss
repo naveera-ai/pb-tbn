@@ -1,0 +1,25 @@
+@use "../../../resources/css/variables" as *;
+@use "../../../resources/css/mixins" as mix;
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+.beacon-publication-specific-news {
+  .tbn-publication-main-news{
+    margin-bottom: 20px;
+    .banner-image {
+      width: 100%;
+      border-radius: $border-radius;
+      height: $banner-image-max-height;
+    }
+  }
+  .tbn-publication-sub-news{
+    margin-top: 20px;
+  }
+
+  .news-blog{
+    margin-top: 20px;
+  }
+}
+
+.mb-0{
+    margin-bottom: 0;
+}

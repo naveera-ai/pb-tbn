@@ -1,6 +1,32 @@
 @use "../../../resources/css/variables" as *;
 
 .beacon-county-publication-blogs {
+  .tbn-county-publication-header {
+    margin: 0;
+    padding: 5px 0;
+    font-size: 25px;
+  }
+
+  .load-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+
+    button {
+      background: #1b62b7;
+      color: white;
+      padding: 12px 26px;
+      border-radius: 16px;
+      font-size: 14px;
+      border: none;
+    }
+  }
+
+  .news-description-vertical {
+    display: flex;
+    align-items: center;
+  }
 }
 
 @media only screen and (max-width: 1200px) {

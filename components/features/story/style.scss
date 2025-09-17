@@ -82,14 +82,15 @@
   .viewpoint-images {
     h2 {
       margin: 0;
-  // Common styles moved to resources/css/style.scss
-}
-
-.full-width-divider {
-  .divider-icon {
-    margin: 0;
+      font-weight: $font-weight-bold;
+    }
   }
-}
+
+  .full-width-divider {
+    .divider-icon {
+      margin: 0;
+    }
+  }
 
 .latest-news-index {
   @include mix.display-flex;
@@ -107,13 +108,44 @@
     font-weight: $font-weight-bold;
   }
 }
-  // Common styles moved to resources/css/style.scss
+// .news-section {
+//   :first-child {
+//     margin-top: 10px;
+//   }
+// }
+
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+
+  button {
+    background: #1b62b7;
+    color: white;
+    padding: 12px 26px;
+    border-radius: 16px;
+    font-size: 14px;
+    border: none;
+  }
+}
+
+.redirect-link {
+  color: #333 !important;
+}
+
+@media only screen and (max-width: 1440px) {
+  .heading-lg-font h4,
+  .heading-md-font h4,
+  .heading-xs-font h4 {
+    margin-top: $gap;
+    min-height: $lg-line-height;
     font-size: $font-size-h4;
   }
   .one-col {
     margin: $gap-lg 0;
   }
-
+}
 
 @media only screen and (max-width: 1200px) {
   .heading-lg-font h4,
