@@ -86,7 +86,7 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
       <div className="menu-section">
         <div className="menu-header">
           <button onClick={onBack} className="back-button">‹</button>
-          <span className="menu-title">{title}</span>
+          <span className="menu-title">{title} - -- - </span>
           <button className="close-btn" onClick={onClose}>✕</button>
         </div>
         <PublicationList publications={menuData.publication} />

@@ -1,4 +1,4 @@
-$secondary-nav-bg: #f8b038;
+@use '../../../../resources/css/variables' as *;
 
 .beacon-sub-header {
   background-color: $secondary-nav-bg;

@@ -1,82 +1,150 @@
-@use "../../../../resources/css/variables" as *;
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
 
-// Header.scss
+// =========================
+// Variables
+// =========================
+
+@use '../../../../resources/css/variables' as *;
+@use '../../../../resources/css/mixins' as *;
+
+$brand-color: #1b62b7;
+$text-gray: #d3d3d3;
+$transition-speed: 0.2s;
+
+$nav-gap-lg: 40px;
+$nav-gap-md: 25px;
+$nav-gap-sm: 12px;
+
+// =========================
+// Mixins
+// =========================
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+}
+
+@mixin transition($prop, $speed: $transition-speed) {
+  transition: $prop $speed ease;
+}
+
+@mixin mediaQueryFont($size) {
+  .beacon-header .btn-primary-navigation .nav-menu .nav-item a {
+    font-size: $size;
+  }
+}
+
+// =========================
+// Header Base
+// =========================
 .beacon-header {
   display: flex;
   flex-direction: column;
   width: 100%;
-  font-family: "Open Sans";
-}
+  font-family: $primary-font;
 
-// Main Header
-.beacon-header {
+  // Main Header Bar
   .btn-main-header {
+    @include flex-center;
+    background-color: $brand-color;
+    color: $text-color-white;
+  }
+
+  // Logo Section
+  .btn-logo-section {
+    flex: 0 0 auto;
+    padding: 0;
+    border-radius: 5px;
+
+    img {
+      height: 50px;
+      width: auto;
+      @include transition(transform);
+      &:hover { opacity: 0.9; }
+    }
+  }
+
+  .btn-main-logo-header {
+    margin: 0;
+    color: $text-color-white;
+    font-weight: 700;
+  }
+
+  // Primary Navigation
+  .btn-primary-navigation {
+    flex: 1;
     display: flex;
-    background-color: $nav-primary-color;
-    color: white;
-    align-items: center;
+
+    .nav-menu {
+      @include flex-center;
+      gap: $nav-gap-lg;
+      margin: 0 0 0 30px;
+      padding: 0;
+      list-style: none;
+      position: relative;
+
+      .nav-item {
+        a {
+          font-size: 17px;
+          font-weight: 600;
+          color: $text-color-white;
+          text-transform: capitalize;
+          letter-spacing: 0.5px;
+          text-decoration: none;
+          white-space: nowrap;
+          @include transition(color);
+
+          &:hover { opacity: 0.8; }
+        }
+      }
+    }
   }
 }
 
+// =========================
+// Header Container
+// =========================
 .btn-header-container {
-  display: flex;
+  @include flex-center;
   width: 100%;
-  align-items: center;
   justify-content: space-between;
 
   .tbn-header-left {
-    display: flex;
-    align-items: center;
+    @include flex-center;
     gap: 10px;
     padding-left: 15px;
   }
 
   .btn-header-right {
-    display: flex;
-    align-items: center;
+    @include flex-center;
     gap: 10px;
     padding-right: 15px;
 
     .social-icons {
-      display: flex;
+      @include flex-center;
 
       .social-icon {
+        @include flex-center;
         width: 40px;
         height: 40px;
-        display: inline-block;
-        vertical-align: middle;
         font-size: 18px;
-        color: #d3d3d3; // Match the header color for contrast
+        color: $text-gray;
         text-decoration: none;
-        transition: opacity 0.2s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box; // Ensure border is included in width/height
+        @include transition(opacity);
+        box-sizing: border-box;
         padding: 5px;
-        // &.fb::before { content: "f"; }
-        // &.yt::before { content: "yt"; }
-        // &.in::before { content: "in"; }
-        // &.x::before { content: "x"; }
-        // &.other::before { content: "o"; }
 
-        &:hover {
-          opacity: 0.8;
-        }
+        &:hover { opacity: 0.8; }
       }
     }
+
     .weather-card {
-      background: white;
-      color: black;
-      display: inline-flex;
-      align-items: center;
+      @include flex-center;
       gap: 5px;
-      // padding: 10px 20px;
-      border-radius: 50px; // Pill shape
+      background: $text-color-white;
+      color: black;
+      border-radius: 50px;
       font-size: 15px;
-      padding: 3px;
       font-weight: bold;
+      padding: 3px;
 
       img {
         width: 25px;
@@ -84,190 +152,22 @@
       }
 
       .temperature {
-        padding: 0px 4px;
+        padding: 0 4px;
         border-radius: 40px;
       }
     }
   }
 }
 
-// logo section
-.beacon-header {
-  .btn-logo-section {
-    flex: 0 0 auto;
-    padding: 0px;
-    border-radius: 5px;
-  }
-  .btn-main-logo {
-    img {
-      height: 50px;
-      width: auto;
-      transition: transform 0.2s ease;
-      &:hover {
-        opacity: 0.9;
-      }
-    }
-  }
-}
+// =========================
+// Right Side Sections
+// =========================
+.beacon-large-rightside { display: block; }
+.beacon-medium-rightside { display: none; }
 
-// Primary Navigation
-.beacon-header {
-  .btn-primary-navigation {
-    flex: 1;
-    display: flex;
-    .nav-menu {
-      display: flex;
-      gap: 40px;
-      margin: 0 0 0 30px;
-      list-style: none;
-      padding: 0;
-      position: relative;
-    }
-  }
-}
-
-.nav-item {
-  a {
-    font-size: 17px;
-    font-weight: 600;
-    color: #fff;
-    text-transform: capitalize;
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 0.2s ease;
-    &:hover {
-      opacity: 0.8;
-    }
-  }
-}
-
-.btn-main-logo-header {
-  margin: 0;
-  color: white;
-  font-weight: 700;
-}
-
-// Responsive
-@media (max-width: 1024px) {
-  .beacon-header {
-    .btn-primary-navigation {
-      .nav-menu {
-        gap: 25px;
-        margin-left: 30px;
-      }
-    }
-    .btn-logo-section {
-      img {
-        height: 45px;
-      }
-    }
-    .btn-main-logo-header {
-      font-size: 20px;
-    }
-  }
-  .nav-item {
-    a {
-      font-size: 16px;
-    }
-  }
-}
-@media (max-width: 991px) {
-  .beacon-header {
-    .btn-primary-navigation {
-      .nav-menu {
-        .nav-item {
-          a {
-            font-size: 13px;
-          }
-        }
-      }
-    }
-  }
-  .nav-item {
-    a {
-      font-size: 16px;
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .btn-header-container {
-    .tbn-header-left {
-      padding: 0;
-    }
-    align-items: center;
-    justify-content: space-between;
-
-    &::before,
-    &::after {
-      display: none;
-    }
-    .btn-header-right {
-      display: flex;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      gap: 15px;
-      padding: 10px 0;
-    }
-
-    .social-icons {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 15px;
-
-      .social-icon {
-        flex: 0 0 auto;
-      }
-    }
-  }
-  .country-header {
-    display: block;
-  }
-  .beacon-header {
-    .btn-logo-section {
-      img {
-        height: 35px;
-      }
-      margin-right: 0;
-    }
-    .btn-primary-navigation {
-      display: none;
-      .nav-menu {
-        flex-direction: column;
-        left: 0;
-        gap: 12px;
-      }
-    }
-  }
-}
-
-.beacon-large-rightside {
-  display: block;
-}
-.beacon-medium-rightside {
-  display: none;
-}
-
-@media (max-width: 1200px) {
-  .beacon-large-rightside {
-    display: none !important;
-  }
-  .social-icons {
-    display: flex;
-    gap: 10px;
-  }
-  .beacon-medium-rightside {
-    background-color: $nav-primary-color;
-    padding-bottom: 15px;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    margin-top: -2px !important;
-  }
-}
-
+// =========================
+// Global Search
+// =========================
 .beacon-global-search {
   background: none;
   border: none;
@@ -279,15 +179,92 @@
   svg {
     width: 28px;
     height: 28px;
-    fill: white;
-    transition: opacity 0.2s ease;
+    fill: $text-color-white;
+    @include transition(opacity);
   }
 }
 
-@media (max-width: 768px) {
+// =========================
+// Responsive
+// =========================
+@media (max-width: 1200px) {
+  .beacon-large-rightside { display: none !important; }
+
+  .social-icons { gap: 10px; }
+
+  .beacon-medium-rightside {
+    background-color: $brand-color;
+    padding-bottom: 15px;
+    display: flex !important;
+    @include flex-center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: -2px !important;
+  }
+}
+
+@include breakpoint-down('mlg') {
+  .beacon-header {
+    .btn-primary-navigation .nav-menu { gap: $nav-gap-md; margin-left: 30px; }
+    .btn-logo-section img { height: 45px; }
+    .btn-main-logo-header { font-size: 20px; }
+  }
+
+  @include mediaQueryFont(16px);
+}
+
+@media (max-width: 991px) {
+  @include mediaQueryFont(13px);
+}
+
+@include breakpoint-down('md') {
+  .btn-header-container {
+    @include flex-center;
+    justify-content: space-between;
+
+    .tbn-header-left { padding: 0; }
+
+    &::before,
+    &::after { display: none; }
+
+    .btn-header-right {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 15px;
+      padding: 10px 0;
+    }
+
+    .social-icons {
+      flex-wrap: nowrap;
+      gap: 15px;
+
+      .social-icon { flex: 0 0 auto; }
+    }
+  }
+
+  .country-header { display: block; }
+
+  .beacon-header {
+    .btn-logo-section {
+      margin-right: 0;
+      img { height: 35px; }
+    }
+
+    .btn-primary-navigation {
+      display: none;
+
+      .nav-menu {
+        flex-direction: column;
+        left: 0;
+        gap: $nav-gap-sm;
+      }
+    }
+  }
+
   .beacon-global-search {
     display: flex;
-    align-items: center;
+    @include flex-center;
     justify-content: space-between;
   }
 }

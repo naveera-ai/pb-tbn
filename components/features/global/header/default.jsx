@@ -74,7 +74,7 @@ const Header = () => {
               <li className="nav-item"><a href={generatePath("/beacon-delivery")}>Delivery</a></li>
             </ul>
           </nav>
-
+          
           <div className="beacon-large-rightside btn-header-right">
             {showSocialIcons && (
               <>

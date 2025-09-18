@@ -1,6 +1,12 @@
 @use "../../../../resources/css/variables" as *;
 @use "../../../../resources/css/mixins" as mix;
 
+@mixin common-text {
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .beacon-publication-pills-card {
   background: $nav-primary-color;
   color: $text-color-white;
@@ -17,21 +23,15 @@
   }
 
   .beacon-publication-name {
+    @include common-text;
     padding: 0 6px;
     border-radius: 40px;
-    font-size: $font-size-h6;
     max-width: 120px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    display: inline-block;
+    display: inline-block; 
 
     p {
+      @include common-text;
       margin: 0;
-      font-size: $font-size-h6;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
     }
   }
 }
