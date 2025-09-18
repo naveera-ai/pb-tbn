@@ -46,7 +46,7 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-header line-height mb-0 margin-top">
-                    <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
+                    {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
                 <p className="publication-news-description line-height mb-0 ">
@@ -80,11 +80,11 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-header  line-height  mb-0">
-                    <b>{truncateByCharacters(obj?.headlines?.basic, 50)}</b>
+                    {truncateByCharacters(obj?.headlines?.basic, 50)}
                   </h4>
                 </a>
                 <p className="publication-news-description line-height common-description mb-0">
-                  {truncateByCharacters(obj?.headlines?.basic, 50)}
+                  {truncateByCharacters(obj?.description, 50)}
                 </p>
                 <div className="d-flex align-center gap margin-top">
                   <p className=" d-flex align-center  common-description mb-0">
