@@ -13,7 +13,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pinellas/st-petersburg/home",
+            url: "/pinellas/st-petersburg",
             html: "home",
           },
           {
@@ -132,7 +132,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pinellas/seminole-beaches/home",
+            url: "/pinellas/seminole-beaches",
             html: "home",
           },
           {
@@ -251,7 +251,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pinellas/belleair-largo-bee/home",
+            url: "/pinellas/belleair-largo-bee",
             html: "home",
           },
           {
@@ -370,7 +370,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pinellas/clearwater-dunedin/home",
+            url: "/pinellas/clearwater-dunedin",
             html: "home",
           },
           {
@@ -489,7 +489,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pinellas/tarpon-springs-east-lake/home",
+            url: "/pinellas/tarpon-springs-east-lake",
             html: "home",
           },
           {
@@ -608,7 +608,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pinellas/palm-harbor-safety-harbor-oldsmar/home",
+            url: "/pinellas/palm-harbor-safety-harbor-oldsmar",
             html: "home",
           },
           {
@@ -735,7 +735,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pasco/land-o-lakes/home",
+            url: "/pasco/land-o-lakes",
             html: "home",
           },
           {
@@ -854,7 +854,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pasco/wesley-chapel/home",
+            url: "/pasco/wesley-chapel",
             html: "home",
           },
           {
@@ -973,7 +973,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pasco/new-port-richey/home",
+            url: "/pasco/new-port-richey",
             html: "home",
           },
           {
@@ -1092,7 +1092,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/pasco/port-richey/home",
+            url: "/pasco/port-richey",
             html: "home",
           },
           {
@@ -1219,7 +1219,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/hillsborough/carrollwood-westchase-citrus-park/home",
+            url: "/hillsborough/carrollwood-westchase-citrus-park",
             html: "home",
           },
           {
@@ -1338,7 +1338,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/hillsborough/new-tampa-temple-terrace/home",
+            url: "/hillsborough/new-tampa-temple-terrace",
             html: "home",
           },
           {
@@ -1457,7 +1457,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/hillsborough/centro-tampa/home",
+            url: "/hillsborough/centro-tampa",
             html: "home",
           },
           {
@@ -1584,7 +1584,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/hernando/spring-hill/home",
+            url: "/hernando/spring-hill",
             html: "home",
           },
           {
@@ -1703,7 +1703,7 @@ export const sections = [
           {
             order: 1,
             name: "Home",
-            url: "/hernando/brooksville/home",
+            url: "/hernando/brooksville",
             html: "home",
           },
           {

@@ -134,6 +134,10 @@
   color: #333 !important;
 }
 
+.redirect-link:hover {
+  text-decoration: none;
+}
+
 @media only screen and (max-width: 1440px) {
   .heading-lg-font h4,
   .heading-md-font h4,
