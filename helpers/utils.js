@@ -247,3 +247,9 @@ export function findByUrl(sections, path) {
 
   return null; // not found
 }
+
+export const getFileExtension = (filePath) => {
+  const regex = /(?:\.([^.]+))?$/;
+  const extension = regex.exec(filePath)[1];
+  return extension || undefined;
+};
