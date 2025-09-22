@@ -295,14 +295,15 @@
   margin-top: 10px;
   display: flex;
   justify-content: flex-start;
-}
 
-.social-icons-inline {
-  margin-top: 15px;
-}
 
-.social-icons img {
-  filter: invert(1);
+  .social-icons-inline {
+    margin-top: 15px;
+  }
+
+  .social-icons img {
+    filter: invert(1);
+  }
 }
 
 // Description Styles
@@ -310,12 +311,14 @@
   margin-top: 5px;
   
   p {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 16px;
     line-height: 1.5;
     color: #333;
     margin: 0;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
   }
 }
 

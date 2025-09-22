@@ -172,7 +172,8 @@ const renderDate = (item) => {
                 {layouts[layout].image && item?.promo_items?.basic?.url && (
                   <>
                     <img src={item?.promo_items?.basic?.url} alt="" />
-                    <h3>{truncateByCharacters(item?.headlines?.basic, 170)}</h3>
+                    <a className="redirect-link" href={generatePath(item?.canonical_url)}>
+                    <h3>{truncateByCharacters(item?.headlines?.basic, 170)}</h3></a>
                     {/* Show only numeric date */}
                     {showNumericDate && (
                       <p className="story-date">{renderDate(item)}</p>
@@ -187,11 +188,6 @@ const renderDate = (item) => {
                         <SocialIcons />
                       </div>
                     )}
-                    <a
-                      className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
-                    </a>
                     <div className="banner-news-details">
                       {/* 
                         <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
@@ -216,7 +212,7 @@ const renderDate = (item) => {
                   }>
                   {layouts[layout].number === false && (
                     <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
-                                            <div className="image-wrapper">
+                      <div className="image-wrapper">
                         {layouts[layout].image && item?.promo_items?.basic?.url && (
                           <>
                             <img
@@ -257,7 +253,11 @@ const renderDate = (item) => {
                       </h4>
                       {showDescription && getDescription(item) && (
                       <div className="story-description">
-                        <p>{getDescription(item)}</p>
+                        <p>
+                          {index === 0
+                            ? truncateByCharacters(getDescription(item), 100)
+                            : getDescription(item)}
+                        </p>
                       </div>
                     )}
                     </a>
