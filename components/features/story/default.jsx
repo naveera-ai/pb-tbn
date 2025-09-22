@@ -13,6 +13,32 @@ import {
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
+import FacebookIcon from "~/resources/images/socialIcons/facebook.svg";
+import YoutubeIcon from "~/resources/images/socialIcons/youtube.svg";
+import InstagramIcon from "~/resources/images/socialIcons/instagram.svg";
+import XIcon from "~/resources/images/socialIcons/twitter.svg";
+import LinkedInIcon from "~/resources/images/socialIcons/linkedin.svg";
+import CountIcon from "../../../resources/images/Camera.png";
+
+const SocialIcons = () => (
+  <div className="social-icons">
+    <a href="#" aria-label="Share on Facebook">
+      <img src={FacebookIcon} alt="Facebook" />
+    </a>
+    <a href="#" aria-label="Share on X (Twitter)">
+      <img src={XIcon} alt="Twitter/X" />
+    </a>
+    <a href="#" aria-label="Share on LinkedIn">
+      <img src={LinkedInIcon} alt="LinkedIn" />
+    </a>
+    <a href="#" aria-label="Follow on Instagram">
+      <img src={InstagramIcon} alt="Instagram" />
+    </a>
+    <a href="#" aria-label="Follow on YouTube">
+      <img src={YoutubeIcon} alt="YouTube" />
+    </a>
+  </div>
+);
 
 const Story = ({ customFields }) => {
   const {
@@ -25,6 +51,13 @@ const Story = ({ customFields }) => {
     excludeSections,
     type,
     enableLoadMore,
+    showPublicationName,
+    showCategoryName,
+    showRelativeDate,
+    showNumericDate,
+    showSocialIcons,
+    showDescription,
+    showImageCount,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -65,28 +98,112 @@ const Story = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
+    const getDescription = (item) => {
+  if (!item) return "";
+  if (item.description?.basic) {
+    return item.description.basic;
+  }
+
+  if (item.subheadlines?.basic) {
+    return item.subheadlines.basic;
+  }
+  if (item.content_elements?.length) {
+    const firstTextBlock = item.content_elements.find(
+      (el) => el.type === "text" && el.content
+    );
+    if (firstTextBlock) {
+      return firstTextBlock.content;
+    }
+  }
+
+  return "";
+};
+
+  //function to render date
+const renderDate = (item) => {
+  const date = item?.first_publish_date || item?.display_date;
+  if (!date) return null;
+
+  if (showRelativeDate) {
+    return formatToDayLabel(date);
+  }
+  if (showNumericDate) {
+    const d = new Date(date);
+    return d.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  return null;
+};
+
+  // Meta details component
+  const MetaDetails = ({ item }) => (
+    <div className="banner-news-details">
+      {showPublicationName && <p>{findParent(item)}</p>}
+      {showCategoryName && <p>{findCategory(item)}</p>}
+      <p>{renderDate(item)}</p>
+    </div>
+  );
+
+   //helper for counting images in a story
+  const getImageCount = (item) => {
+  let count = 0;
+  if (item?.promo_items?.basic?.url) {
+    count += 1;
+  }
+
+  if (item?.content_elements) {
+    count += item.content_elements.filter(
+      (el) => el.type === "image" && el.url
+    ).length;
+  }
+
+  return count;
+};
+
   return (
     <div className="container">
       <div className="row news-section">
-        {layouts[layout].vertical === false
-          ? items.map((item, index) => (
+          {!layouts[layout].vertical
+          ? story?.content_elements?.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
-                {layouts[layout].image && (
-                  <img src={item?.promo_items?.basic?.url || DefaultImage} />
-                )}
-                <a
-                  className="redirect-link"
-                  href={generatePath(item?.canonical_url)}>
-                  <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
-                </a>
-                <div className="banner-news-details">
-                  <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
-                  <p>
-                    {formatToDayLabel(
-                      item?.first_publish_date || item?.display_date
+                {layouts[layout].image && item?.promo_items?.basic?.url && (
+                  <>
+                    <img src={item?.promo_items?.basic?.url} alt="" />
+                    <h3>{truncateByCharacters(item?.headlines?.basic, 170)}</h3>
+                    {/* Show only numeric date */}
+                    {showNumericDate && (
+                      <p className="story-date">{renderDate(item)}</p>
                     )}
-                  </p>
-                </div>
+                    {showDescription && getDescription(item) && (
+                      <div className="story-description">
+                        <p>{truncateByCharacters(getDescription(item), 200)}</p>
+                      </div>
+                    )}
+                    {showSocialIcons && (
+                      <div className="social-icons-container">
+                        <SocialIcons />
+                      </div>
+                    )}
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
+                    </a>
+                    <div className="banner-news-details">
+                      {/* 
+                        <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
+                        <p>
+                          {formatToDayLabel(
+                            item?.first_publish_date || item?.display_date
+                          )}
+                        </p> 
+                      */}
+                    </div>
+                  </>
+                )}
               </div>
             ))
           : items.map((item, index) => (
@@ -99,11 +216,23 @@ const Story = ({ customFields }) => {
                   }>
                   {layouts[layout].number === false && (
                     <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
-                      {layouts[layout].image && (
-                        <img
-                          src={item?.promo_items?.basic?.url || DefaultImage}
-                        />
-                      )}
+                                            <div className="image-wrapper">
+                        {layouts[layout].image && item?.promo_items?.basic?.url && (
+                          <>
+                            <img
+                              src={item?.promo_items?.basic?.url}
+                              alt={item?.headlines?.basic || "story image"}
+                            />
+                            {/* image count display */}
+                            {customFields.showImageCount && getImageCount(item) > 0 && (
+                              <div className="count-list">
+                                <img src={CountIcon} className="count-icon" alt="count" />
+                                <span className="count-text">{getImageCount(item)}</span>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
                     </div>
                   )}
                   <div
@@ -126,28 +255,40 @@ const Story = ({ customFields }) => {
                         }`}>
                         {truncateByCharacters(item?.headlines?.basic, 70)}
                       </h4>
-                    </a>
-                    {layouts[layout].number === false &&
-                      layouts[layout].subcategory === true && (
-                        <p>
-                          {truncateByCharacters(
-                            item?.promo_items?.basic?.subtitle,
-                            50
-                          )}
-                        </p>
-                      )}
-                    {layouts[layout].category && (
-                      
-                      <div className="banner-news-details vertical-news-details">
-                        {/* This is third part */}
-                        <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
-                        <p>
-                          {formatToDayLabel(
-                            item?.first_publish_date || item?.display_date
-                          )}
-                        </p>
+                      {showDescription && getDescription(item) && (
+                      <div className="story-description">
+                        <p>{getDescription(item)}</p>
                       </div>
                     )}
+                    </a>
+                    {layouts[layout].number === false &&
+                      layouts[layout].subcategory && (
+                        <div>
+                          <p>
+                            {truncateByCharacters(
+                              item?.promo_items?.basic?.subtitle,
+                              70
+                            )}
+                          </p>
+                        </div>
+                    )}
+                    {/* 
+                    // Uncomment below to show category details
+                    // {layouts[layout].category && (
+                    //   <div className="banner-news-details vertical-news-details">
+                    //     <p>{findParent(item)}</p>
+                    //     <span>|</span>
+                    //     <p>{findCategory(item)}</p>
+                    //     <span>|</span>
+                    //     <p>
+                    //       {formatToDayLabel(
+                    //         item?.first_publish_date || item?.display_date
+                    //       )}
+                    //     </p>
+                    //   </div>
+                    // )} 
+                    */}
+                    {(showPublicationName || showCategoryName || showRelativeDate || showNumericDate) && <MetaDetails item={item} />}
                   </div>
                   <div className="col-xs-12 col-md-12 full-width-divider">
                     {layouts[layout].number && (

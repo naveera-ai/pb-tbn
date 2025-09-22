@@ -5,7 +5,7 @@ import "../county-header/styles.scss";
 export default function SubCategoryHeader({ headerMenus, url, categoryName}) {
     if (!headerMenus?.length) return null;
 
-    const mainCategoryUrl = url.split('/').slice(0, 3).join('/');
+    const mainCategoryUrl = url;
 
   return (
     <div className="sub-tertiary-bg">
@@ -25,7 +25,7 @@ export default function SubCategoryHeader({ headerMenus, url, categoryName}) {
               key={sub.url}
               href={generatePath(sub.url)}
               className={`subcategory-link ${
-                url.includes(sub.url) ? "active" : ""
+                url === sub.url ? "active" : ""
               }`}
             >
               {sub.name}
