@@ -139,6 +139,21 @@
     &:hover {
       opacity: 0.8;
     }
+    &.active a {
+    font-weight: bold;
+    font-weight: 600;
+    color: #fff;
+    background-color: #1b62b7;
+    border: 1px solid #144a87;
+    border-radius: 6px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+    &.active a:hover {
+      background-color: #144a87;
+      border-color: #0f3564;
+    }
   }
 }
 

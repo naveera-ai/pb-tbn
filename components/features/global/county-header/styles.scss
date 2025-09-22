@@ -20,10 +20,10 @@
     flex-wrap: nowrap;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    scrollbar-width: thin;
 
     &::-webkit-scrollbar {
-      display: none;
+      display: inline-block;
     }
   }
 
@@ -136,10 +136,18 @@
     overflow-y: hidden;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    scrollbar-width: thin;
 
     &::-webkit-scrollbar{
-      display: none;
+       height: 4px;
+    }
+     
+    &::-webkit-scrollbar-thumb {
+      border-radius: 2px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
     }
   }
 }
@@ -263,7 +271,7 @@
   height: 100%;
   background: rgba(0, 0, 0, 0.5);
   z-index: 10000; // Increased z-index
-  display: none; // Hidden by default
+  display: flex !important;
   overflow: auto; // Prevent clipping
 
   &.open {
@@ -365,8 +373,8 @@
   position: relative;
 
   .nav-text.more-link {
-    background: none;
-    border: none;
+    // background: none;
+    // border: none;
     color: $text-color-white;
     font-weight: 700;
     font-size: 15px;
@@ -395,10 +403,10 @@
     display: none;
     position: absolute;
     top: calc(100% + 2px);
-    left: 0;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 4px;
+    left:0;
+    background-color: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
     z-index: 10001;
     min-width: 200px;
 
@@ -413,7 +421,7 @@
 
       li {
         a {
-          // display: block;
+          display: block;
           padding: 8px 20px;
           text-decoration: none;
           color: $text-color-white;
