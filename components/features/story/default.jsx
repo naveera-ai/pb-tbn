@@ -327,9 +327,28 @@ Story.propTypes = {
     type: PropTypes.string,
     size: PropTypes.string.isRequired,
     offset: PropTypes.string.isRequired,
+    showPublicationName: PropTypes.bool,
+    showCategoryName: PropTypes.bool,
+    showRelativeDate: PropTypes.bool,
+    showNumericDate: PropTypes.bool,
+    showSocialIcons: PropTypes.bool,
+    showDescription: PropTypes.bool,
+    showImageCount: PropTypes.bool,
   }),
 };
 
 Story.label = "Story";
+
+Story.defaultProps = {
+  customFields: {
+    showPublicationName: true,
+    showCategoryName: true,
+    showRelativeDate: true,
+    showNumericDate: false,
+    showSocialIcons: false,
+    showDescription: false,
+    showImageCount: false,
+  },
+};
 
 export default Story;
