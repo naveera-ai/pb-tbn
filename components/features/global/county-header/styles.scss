@@ -485,12 +485,12 @@
           }
           
           &.active {
-            border-bottom: 3px solid #000 !important;
+            border-bottom: 1px transparent #000 !important;
           }
         }
           
         &.active {
-          border-bottom: 3px solid #000;
+          border-bottom: 1px transparent #000;
         }
       }
     }
