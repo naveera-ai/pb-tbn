@@ -75,7 +75,7 @@ const CategoryFeaturePost = ({ customFields }) => {
             return (
               <div
                 key={index}
-                className="col-xs-12 col-sm-4 col-md-4 col-lg-4 news-blog">
+                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 news-blog">
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
