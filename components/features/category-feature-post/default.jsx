@@ -56,11 +56,11 @@ const CategoryFeaturePost = ({ customFields }) => {
                   <p className=" d-flex align-center line-height common-description mb-0 ">
                     {findParent(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center line-height common-description mb-0 ">
                     {findCategory(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center line-height common-description mb-0 ">
                     {date}
                   </p>
@@ -69,7 +69,7 @@ const CategoryFeaturePost = ({ customFields }) => {
             );
           })}
         </div>
-        <div className="tbn-publication-sub-news margin-top">
+        <div className="tbn-publication-sub-news margin-top d-flex flex-wrap">
           {remaining?.map((obj, index) => {
             const date = formatToDayLabel(obj?.publish_date);
             return (
@@ -90,11 +90,11 @@ const CategoryFeaturePost = ({ customFields }) => {
                   <p className=" d-flex align-center  common-description mb-0">
                     {findParent(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center  common-description mb-0">
                     {findCategory(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center  common-description mb-0">
                     {date}
                   </p>

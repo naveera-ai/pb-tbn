@@ -6,7 +6,6 @@
   color: $text-color-white;
   display: inline-flex;
   @include mix.align-items(center);
-  gap: $gap;
   border-radius: 50px;
   font-size: $font-size-base;
   padding: 3px;

@@ -79,20 +79,14 @@ const FeatureStory = ({ customFields }) => {
             <div className="banner-news-details">
               <p>{findParent(postDetails?.content_elements[0])}</p>
               {findCategory(postDetails?.content_elements[0]) && (
-                <>
-                  <span> | </span>
-                  <p>{findCategory(postDetails?.content_elements[0])}</p>
-                </>
+                <p>{findCategory(postDetails?.content_elements[0])}</p>
               )}
               {postDetails?.content_elements[0]?.publish_date && (
-                <>
-                  <span> | </span>
-                  <p>
-                    {formatToDayLabel(
-                      postDetails?.content_elements[0]?.publish_date
-                    )}
-                  </p>
-                </>
+                <p>
+                  {formatToDayLabel(
+                    postDetails?.content_elements[0]?.publish_date
+                  )}
+                </p>
               )}
             </div>
           </div>
@@ -116,7 +110,7 @@ const FeatureStory = ({ customFields }) => {
                       </h4>
                     </a>
                     <div className="banner-news-details">
-                      <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
+                      <p>{findParent(item)}</p> <p>{findCategory(item)}</p>
                       <p>{date}</p>
                     </div>
                   </div>

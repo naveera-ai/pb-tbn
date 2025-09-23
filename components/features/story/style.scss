@@ -29,7 +29,7 @@
 }
 
 .heading-xs-font img {
-  height: 230px;
+  height: 205px;
   width: 100%;
   border-radius: $border-radius;
 }
@@ -119,7 +119,7 @@
   align-items: center;
   justify-content: center;
   padding: 40px 0;
-
+  font-weight: 600;
   button {
     background: #1b62b7;
     color: white;
@@ -165,7 +165,7 @@
     font-size: $font-size-h6;
   }
   .heading-xs-font img {
-    height: 200px;
+    height: 160px;
   }
 
   .heading-lg-font img {
@@ -207,7 +207,7 @@
   .heading-xs-font img,
   .heading-lg-font img,
   .heading-md-font img {
-    height: 300px;
+    height: 200px;
   }
   .latest-news-index {
     padding: 0 !important;
@@ -273,7 +273,6 @@
 
 .social-icons {
   display: flex;
-  gap: 12px;
   margin: 20px 0;
   
   a {

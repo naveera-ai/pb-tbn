@@ -18,8 +18,8 @@ const Article = ({ globalContent }) => {
   console.log("globalContent", globalContent);
   return (
     <div className="beacon-publication-specific-article ">
-      <div className="container p-0 margin-top">
-        <div className="tbn-publication-main-news">
+      <div className="container p-0 margin-top d-flex flex-column">
+        <div className="tbn-publication-main-news d-flex flex-wrap">
           <div className="row">
             <div className="col-xs-12  col-md-12  article-news-blog">
               <img
@@ -39,11 +39,11 @@ const Article = ({ globalContent }) => {
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {findParent(globalContent)}
                 </p>
-                |
+
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {findCategory(globalContent)}
                 </p>
-                |
+
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {formatToDayLabel(
                     globalContent?.first_publish_date ||
