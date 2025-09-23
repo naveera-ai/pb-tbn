@@ -39,11 +39,11 @@ const Article = ({ globalContent }) => {
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {findParent(globalContent)}
                 </p>
-                |
+
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {findCategory(globalContent)}
                 </p>
-                |
+
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {formatToDayLabel(
                     globalContent?.first_publish_date ||

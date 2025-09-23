@@ -56,11 +56,11 @@ const CategoryFeaturePost = ({ customFields }) => {
                   <p className=" d-flex align-center line-height common-description mb-0 ">
                     {findParent(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center line-height common-description mb-0 ">
                     {findCategory(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center line-height common-description mb-0 ">
                     {date}
                   </p>
@@ -90,11 +90,11 @@ const CategoryFeaturePost = ({ customFields }) => {
                   <p className=" d-flex align-center  common-description mb-0">
                     {findParent(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center  common-description mb-0">
                     {findCategory(obj)}
                   </p>
-                  |
+
                   <p className=" d-flex align-center  common-description mb-0">
                     {date}
                   </p>

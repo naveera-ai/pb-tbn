@@ -121,7 +121,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                           </h4>
                         </a>
                         <div className="banner-news-details">
-                          <p>{findCategory(item)}</p>|
+                          <p>{findCategory(item)}</p>
                           <p>
                             {formatToDayLabel(
                               item?.first_publish_date || item?.display_date
@@ -155,7 +155,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     </h4>
                   </a>
                   <div className="banner-news-details vertical-news-details">
-                    <p>{findCategory(item)}</p>|
+                    <p>{findCategory(item)}</p>
                     <p>
                       {formatToDayLabel(
                         item?.first_publish_date || item?.display_date

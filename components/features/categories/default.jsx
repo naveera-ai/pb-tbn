@@ -50,8 +50,8 @@ const Categories = ({ customFields }) => {
                 )}
               </p>
               <span className="banner-news-details no-wrap ">
-                <p>{findParent(story?.content_elements[0])}</p>|
-                <p>{findCategory(story?.content_elements[0])}</p>|
+                <p>{findParent(story?.content_elements[0])}</p>
+                <p>{findCategory(story?.content_elements[0])}</p>
                 <p>
                   {formatToDayLabel(
                     story?.content_elements[0]?.first_publish_date
@@ -72,7 +72,8 @@ const Categories = ({ customFields }) => {
                       </p>
                     </a>
                     <span className="banner-news-details no-wrap">
-                      <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
+                      <p>{findParent(item)}</p>
+                      <p>{findCategory(item)}</p>
                       <p>{formatToDayLabel(item?.first_publish_date)}</p>
                     </span>
                   </li>
