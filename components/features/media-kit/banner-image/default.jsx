@@ -30,7 +30,7 @@ const BannerImage = ({ customFields = {} }) => {
 
   return (
     <div className="container">
-      <div className="banner-container">
+      <div className="banner-container col-md-12">
         <img
           src={`${bannerImageBaseURL}${imageId}`}
           alt={lastSegment}
@@ -46,7 +46,7 @@ BannerImage.label = "Banner Image";
 BannerImage.propTypes = {
   customFields: PropTypes.shape({
     images: PropTypes.kvp.tag({
-      description:
+      description:  
         "Enter County or publication (e.g pinellas or st-petersburg), Resizer Path in second field",
       label: "Banner Images",
       newItemText: "Add Banner",

@@ -26,7 +26,7 @@ const resolve = (query) => {
   }
 
   const queryParameters = [
-    { label: "section", value: section },
+    // { label: "section", value: section },
     { label: "limit", value: limit },
   ]
     .map((parameter) => {
