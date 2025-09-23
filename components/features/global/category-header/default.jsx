@@ -50,13 +50,11 @@ const isCategoryActive = (categoryUrl) => {
   if (cleanCategory === publicationBasePath) {
     return false; // Home is never active
   }
-  
-  // If we're on home page, highlight Sports instead
+
   if (cleanCurrent === publicationBasePath) {
     return cleanCategory === `${publicationBasePath}/sports`;
   }
   
-  // Normal logic for other categories
   return cleanCurrent === cleanCategory || cleanCurrent.startsWith(cleanCategory + '/');
 };
 
@@ -94,9 +92,6 @@ const isCategoryActive = (categoryUrl) => {
           <ul className="beacon-secondary-menu">
             {visibleCategories.map((cat) => {
                const isActive = isCategoryActive(cat.url);
-              
-              // DEBUG for each category
-              console.log(`Category: ${cat.name}, URL: ${cat.url}, Active: ${isActive}`);
               
               return (
               <li key={cat.url} className={`nav-parent-menu ${isActive ? "active" : ""}`}>
@@ -154,7 +149,7 @@ const isCategoryActive = (categoryUrl) => {
                   >
                     <ul className="sub-links-dropdown">
                       {moreCategories.map((cat) => {
-                        const isActive = cat.url !== "/" && cat.url !== "/news" && currentPath.startsWith(cat.url);
+                         const isActive = isCategoryActive(cat.url);
                       return (
                         <li key={cat.url} className={isActive ? "active" : ""}>
                           <a href={generatePath(cat.url)} className="nav-text">
@@ -168,15 +163,18 @@ const isCategoryActive = (categoryUrl) => {
               </li>
             )}
             {/* Static Items */}
-            {staticItemscat.map((item) => (
+            {staticItemscat.map((item) => {
+              const isActive = isCategoryActive(item.url);
+              return (
               <li key={item.id} className="beacon-secondary-item">
-                <div className="nav-parent-menu">
+                <div className={`nav-parent-menu ${isActive ? "active" : ""}`}>
                   <a href={generatePath(item.href)} className="nav-text">
                     {item.name}
                   </a>
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ul>
           <button className="search-icon" aria-label="Search">
             <BeaconSearchIcon className="search-icon" />
