@@ -49,7 +49,7 @@ const Categories = ({ customFields }) => {
                   70
                 )}
               </p>
-              <span className="tbn-featured-article-meta no-wrap ">
+              <span className="banner-news-details no-wrap ">
                 <p>{findParent(story?.content_elements[0])}</p>|
                 <p>{findCategory(story?.content_elements[0])}</p>|
                 <p>
@@ -63,15 +63,15 @@ const Categories = ({ customFields }) => {
             <div className="col-xs-12 col-md-6 tbn-featured-article">
               <ul className="tbn-side-articles">
                 {story.content_elements?.slice(1).map((item, index) => (
-                  <li key={index}>
-                    <p className="tbn-featured-article-header">
-                      <a
-                        className="redirect-link"
-                        href={generatePath(item?.canonical_url)}>
+                  <li className="heading-md-font" key={index}>
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <p className="tbn-featured-article-header">
                         {truncateByCharacters(item?.headlines?.basic, 70)}
-                      </a>
-                    </p>
-                    <span className="tbn-featured-article-meta no-wrap">
+                      </p>
+                    </a>
+                    <span className="banner-news-details no-wrap">
                       <p>{findParent(item)}</p>|<p>{findCategory(item)}</p>|
                       <p>{formatToDayLabel(item?.first_publish_date)}</p>
                     </span>

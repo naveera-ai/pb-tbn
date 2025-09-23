@@ -85,7 +85,7 @@ export default function CategoryHeader({ headerMenus, url }) {
                 onMouseLeave={() => setIsMoreOpen(false)}
               >
                   <span
-                    className="nav-text more-link"
+                    className="nav-text"
                     onClick={handleMoreToggle}
                     role="button"
                     tabIndex={0}
@@ -98,19 +98,16 @@ export default function CategoryHeader({ headerMenus, url }) {
                     }}
                   >
                     More
-                    <BeaconDropdownArrow
-                      className={`dropdown-arrow ${isMoreOpen ? "open" : ""}`}
-                    />
                   </span>
                   <div
-                    className={`beacon-dropdown-wrapper ${
-                      isMoreOpen ? "open" : ""
-                    }`}
+                    className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""
+                      }`}
                   >
+                    <BeaconDropdownArrow className={`dropdown-arrow ${isMoreOpen ? "open" : ""}`} />
                     <ul className="sub-links-dropdown">
                       {moreCategories.map((cat) => (
                         <li key={cat.url}>
-                          <a href={generatePath(cat.url)} className="nav-text">
+                          <a href={generatePath(cat.url)}>
                             {cat.name}
                           </a>
                         </li>
