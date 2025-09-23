@@ -9,6 +9,7 @@ import {
   generatePath,
   truncateByCharacters,
 } from "../../../helpers/utils";
+import DefaultImage from "~/resources/images/default-image.svg";
 
 const Categories = ({ customFields }) => {
   const { contentSource, size, offset, sectionId } = customFields;
@@ -29,7 +30,10 @@ const Categories = ({ customFields }) => {
           <div className="tbn-section-content row">
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
               <img
-                src={story?.content_elements[0]?.promo_items?.basic?.url}
+                src={
+                  story?.content_elements[0]?.promo_items?.basic?.url ||
+                  DefaultImage
+                }
                 // alt={"image"}
                 className="tbn-featured-article-img"
               />

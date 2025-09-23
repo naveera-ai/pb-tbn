@@ -58,66 +58,74 @@ const FeatureStory = ({ customFields }) => {
   }
 
   return (
-  <div className="banner-news">
-      <div className="banner-image-container">
-        <img
-          src={
-            postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-            DefaultImage
-          }
-          className="banner-image"
-        />
-        <a
-          className="redirect-link"
-          href={generatePath(postDetails?.content_elements[0]?.canonical_url)}>
-          <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
-        </a>
-        <div className="banner-news-details">
-          <p>{findParent(postDetails?.content_elements[0])}</p>
-          {findCategory(postDetails?.content_elements[0]) && (
-            <>
-              <span> | </span>
-              <p>{findCategory(postDetails?.content_elements[0])}</p>
-            </>
-          )}
-          {postDetails?.content_elements[0]?.publish_date && (
-            <>
-              <span> | </span>
-              <p>
-                {formatToDayLabel(
-                  postDetails?.content_elements[0]?.publish_date
-                )}
-              </p>
-            </>
-          )}
-        </div>
-      </div>
-      <div className="row">
-        {postDetails?.content_elements.slice(1).map((item, index) => {
-          const date = formatToDayLabel(item?.publish_date);
-          return (
-            <div
-              className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
-              key={index}>
-              <img
-                src={item?.promo_items?.basic?.url || DefaultImage}
-                alt={item.title}
-              />
-              <div className="sub-news-content">
-                <a
-                    className="redirect-link"
-                    href={generatePath(item?.canonical_url)}>
-                    <h4>{truncateByCharacters(item?.headlines?.basic, 40)}</h4>
-                </a>
-                <div className="banner-news-details">
-                    <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
-                    <p>{date}</p>
-                </div>
-              </div>
+    <div className="banner-news">
+      {postDetails?.content_elements?.length > 0 && (
+        <>
+          <div className="banner-image-container">
+            <img
+              src={
+                postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+                DefaultImage
+              }
+              className="banner-image"
+            />
+            <a
+              className="redirect-link"
+              href={generatePath(
+                postDetails?.content_elements[0]?.canonical_url
+              )}>
+              <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
+            </a>
+            <div className="banner-news-details">
+              <p>{findParent(postDetails?.content_elements[0])}</p>
+              {findCategory(postDetails?.content_elements[0]) && (
+                <>
+                  <span> | </span>
+                  <p>{findCategory(postDetails?.content_elements[0])}</p>
+                </>
+              )}
+              {postDetails?.content_elements[0]?.publish_date && (
+                <>
+                  <span> | </span>
+                  <p>
+                    {formatToDayLabel(
+                      postDetails?.content_elements[0]?.publish_date
+                    )}
+                  </p>
+                </>
+              )}
             </div>
-          );
-        })}
-      </div>
+          </div>
+          <div className="row">
+            {postDetails?.content_elements.slice(1).map((item, index) => {
+              const date = formatToDayLabel(item?.publish_date);
+              return (
+                <div
+                  className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
+                  key={index}>
+                  <img
+                    src={item?.promo_items?.basic?.url || DefaultImage}
+                    alt={item.title}
+                  />
+                  <div className="sub-news-content">
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <h4>
+                        {truncateByCharacters(item?.headlines?.basic, 40)}
+                      </h4>
+                    </a>
+                    <div className="banner-news-details">
+                      <p>{findParent(item)}</p> |<p>{findCategory(item)}</p> |
+                      <p>{date}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 };
