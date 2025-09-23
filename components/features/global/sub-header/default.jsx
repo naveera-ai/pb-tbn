@@ -23,12 +23,14 @@ export default function SubHeader() {
   const categoryName = segments[2] || "";
 
   let subCategoryMenus = [];
+  let sectionPath = "";
 
   if (
     countyName != "about" &&
     countyName != "contact" &&
     countyName != "e-edition" &&
     countyName != "beacon-delivery" &&
+    countyName != "artAndEntertainment" &&
     checkHeaderType === 1
   ) {
     const currentCounty =
@@ -56,6 +58,10 @@ export default function SubHeader() {
     checkHeaderType = 0;
   }
 
+  const sectionProps = sectionPath
+    ? { "arc-site": arcSite, section: sectionPath }
+    : {};
+
   return (
     <div className="beacon-sub-header">
       <div className="container nav-container sub-header-bg">
@@ -80,6 +86,7 @@ export default function SubHeader() {
               headerMenus={subCategoryMenus}
               url={`/${countyName}/${publicationName}/${categoryName}`}
               categoryName={categoryName}
+              {...sectionProps}
             />
           </div>
         </div>

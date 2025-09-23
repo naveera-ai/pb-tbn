@@ -80,10 +80,11 @@
     padding: 5px 0;
   }
   .viewpoint-images {
-    h2 {
-      margin: 0;
-      font-weight: $font-weight-bold;
-    }
+    // h2 {
+    //   margin: 0;
+    //   font-weight: $font-weight-bold;
+    // }
+    position: relative;
   }
 
   .full-width-divider {
@@ -108,11 +109,10 @@
     font-weight: $font-weight-bold;
   }
 }
-// .news-section {
-//   :first-child {
-//     margin-top: 10px;
-//   }
-// }
+.news-section img{
+  max-width: 100%;
+  height: auto;
+}
 
 .load-more {
   display: flex;
@@ -257,3 +257,126 @@
     }
   }
 }
+.banner-news-details p {
+  display: inline;
+  margin-right: 6px;
+}
+
+.banner-news-details p::after {
+  content: "|";
+  margin-left: 6px;
+}
+
+.banner-news-details p:last-child::after {
+  content: "";
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  
+  a {
+    color: #666;
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: #000;
+    }
+    
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.social-icons-container {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-start;
+
+
+  .social-icons-inline {
+    margin-top: 15px;
+  }
+
+  .social-icons img {
+    filter: invert(1);
+  }
+}
+
+// Description Styles
+.story-description {
+  margin-top: 5px;
+  
+  p {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+  }
+}
+
+// Responsive adjustments
+@media only screen and (max-width: 768px) {
+  .social-icons {
+    justify-content: center;
+    margin: 15px 0;
+  }
+  
+  .story-description p {
+    font-size: 14px;
+  }
+}
+  .btn-most-popular-news-item p {
+    line-height: 18px !important;
+    font-size: 13px;
+    font-weight: 400;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+   // Image wrapper with CountIcon
+  .image-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .count-list {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 4px 8px;
+      border-radius: 12px;
+
+      .count-icon {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+        filter: invert(1); // ensure white if icon is dark
+      }
+
+      .count-text {
+        font-size: 13px;
+        color: #fff;
+        font-weight: 500;
+        line-height: 1;
+      }
+    }
+  }

@@ -56,6 +56,7 @@
       content: "ADVERTISEMENT";
       @include mix.ad-label;
       line-height: 2;
+      position: relative;
     }
 
     @include mix.breakpoint(md) {
@@ -73,8 +74,8 @@
 
   &.inline-vert {
     @include mix.breakpoint(md) {
-      width: 768px;
-      margin: 3.6rem 0 3.6rem -7.4rem;
+      width: 728px;
+      margin: 3.6rem auto;
     }
   }
 
@@ -110,9 +111,21 @@
 
 
 .admin-vert__ad {
-  height: 250px;
-  overflow: hidden;
-  width: 300px;
+  // height: 250px;
+  // overflow: hidden;
+  // width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem auto;
+
+  iframe,
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
 
   &.topleaderboard,
   &.topdynamic,
@@ -159,3 +172,8 @@
     height: auto !important;
   }
 }
+  .admin-vert__ad iframe,
+  .admin-vert__ad img {
+    width: 100% !important;
+    height: auto !important;
+  }
