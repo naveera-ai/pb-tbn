@@ -36,6 +36,41 @@ export default function CategoryHeader({ headerMenus, url }) {
   const publicationUrl = pathName?.publication ? `${countyUrl}/${pathName.publication}` : "";
   const county = sections.find(c => c.url === countyUrl);
   const publicationName = county?.publication?.find(p => p.url === publicationUrl)?.name ?? null;
+
+  const currentPath = fusionContext?.requestUri || url?.split("?")[0];
+
+const isCategoryActive = (categoryUrl) => {
+  if (!currentPath || !categoryUrl) return false;
+  
+  const cleanCurrent = currentPath.replace(/\/+$/, '');
+  const cleanCategory = categoryUrl.replace(/\/+$/, '');
+  const publicationBasePath = publicationUrl?.replace(/\/+$/, '');
+  
+  // NEVER highlight Home category
+  if (cleanCategory === publicationBasePath) {
+    return false; // Home is never active
+  }
+  
+  // If we're on home page, highlight Sports instead
+  if (cleanCurrent === publicationBasePath) {
+    return cleanCategory === `${publicationBasePath}/sports`;
+  }
+  
+  // Normal logic for other categories
+  return cleanCurrent === cleanCategory || cleanCurrent.startsWith(cleanCategory + '/');
+};
+
+  // For subcategories
+  const isSubcategoryActive = (subcategoryUrl) => {
+    if (!currentPath || !subcategoryUrl) return false;
+    
+    const cleanCurrent = currentPath.replace(/\/+$/, '');
+    const cleanSubcategory = subcategoryUrl.replace(/\/+$/, '');
+    
+    return cleanCurrent === cleanSubcategory || 
+    cleanCurrent.startsWith(cleanSubcategory + '/');
+  };
+
   return (
     <div>
       <HamburgerMenu
@@ -57,8 +92,14 @@ export default function CategoryHeader({ headerMenus, url }) {
           </button>
           
           <ul className="beacon-secondary-menu">
-            {visibleCategories.map((cat) => (
-              <li key={cat.url} className="nav-parent-menu">
+            {visibleCategories.map((cat) => {
+               const isActive = isCategoryActive(cat.url);
+              
+              // DEBUG for each category
+              console.log(`Category: ${cat.name}, URL: ${cat.url}, Active: ${isActive}`);
+              
+              return (
+              <li key={cat.url} className={`nav-parent-menu ${isActive ? "active" : ""}`}>
                 <a href={generatePath(cat.url)} className="nav-text">
                   {cat.name}
                 </a>
@@ -68,16 +109,20 @@ export default function CategoryHeader({ headerMenus, url }) {
                     <div className="beacon-dropdown-wrapper">
                       <BeaconDropdownArrow className="dropdown-arrow" />
                       <ul className="sub-links-dropdown">
-                        {cat.subcategory.map((sub) => (
-                          <li key={sub.url}>
+                        {cat.subcategory.map((sub) => {
+                           const isSubActive = isSubcategoryActive(sub.url);
+                          return (
+                          <li key={sub.url} className={isSubActive ? "active" : ""}>
                             <a href={generatePath(sub.url)}>{sub.name}</a>
                           </li>
-                        ))}
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
               </li>
-            ))}
+             );
+            })}
             {moreCategories.length > 0 && (
               <li
                 className="nav-parent-menu more-item"
@@ -108,13 +153,16 @@ export default function CategoryHeader({ headerMenus, url }) {
                     }`}
                   >
                     <ul className="sub-links-dropdown">
-                      {moreCategories.map((cat) => (
-                        <li key={cat.url}>
+                      {moreCategories.map((cat) => {
+                        const isActive = cat.url !== "/" && cat.url !== "/news" && currentPath.startsWith(cat.url);
+                      return (
+                        <li key={cat.url} className={isActive ? "active" : ""}>
                           <a href={generatePath(cat.url)} className="nav-text">
                             {cat.name}
                           </a>
                         </li>
-                      ))}
+                      );
+                    })}
                     </ul>
                   </div>
               </li>

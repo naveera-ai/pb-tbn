@@ -524,3 +524,17 @@
 .subcategory-scroll::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+.nav-parent-menu.active .nav-text {
+  font-weight: 800 !important;
+  background-color:#e79303 !important;
+  border-radius: 4px !important;
+  border: 1px solid #756e6e !important;
+  padding: 8px 12px !important;
+   transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.nav-parent-menu.active .nav-text:hover {
+  background-color: #e79303  !important;
+}
