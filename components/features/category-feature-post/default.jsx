@@ -69,7 +69,7 @@ const CategoryFeaturePost = ({ customFields }) => {
             );
           })}
         </div>
-        <div className="tbn-publication-sub-news margin-top">
+        <div className="tbn-publication-sub-news margin-top d-flex flex-wrap">
           {remaining?.map((obj, index) => {
             const date = formatToDayLabel(obj?.publish_date);
             return (

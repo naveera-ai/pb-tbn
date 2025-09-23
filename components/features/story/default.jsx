@@ -165,7 +165,7 @@ const Story = ({ customFields }) => {
 
   return (
     <div className="container">
-      <div className="row news-section">
+      <div className="d-flex flex-wrap row news-section gap-3">
         {!layouts[layout].vertical
           ? story?.content_elements?.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
@@ -216,7 +216,7 @@ const Story = ({ customFields }) => {
                       : "btn-most-popular-news-item row"
                   }>
                   {layouts[layout].number === false && (
-                    <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
+                    <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
                       <div className="image-wrapper">
                         {layouts[layout].image &&
                           item?.promo_items?.basic?.url && (
@@ -248,7 +248,7 @@ const Story = ({ customFields }) => {
                     className={
                       layouts[layout].number
                         ? "col-md-12 vertical-section-content latest-news-index"
-                        : "col-xs-12 col-sm-10 col-md-7 vertical-section-content"
+                        : "col-xs-12 col-sm-10 col-md-8 vertical-section-content"
                     }>
                     {layouts[layout].number && (
                       <h2 className="latest-news-id">{index + 1}</h2>
@@ -307,7 +307,7 @@ const Story = ({ customFields }) => {
                       showNumericDate) && <MetaDetails item={item} />}
                   </div>
                   <div className="col-xs-12 col-md-12 full-width-divider">
-                    {layouts[layout].number && (
+                    {layouts[layout].divider && (
                       <div className="divider-icon"></div>
                     )}
                   </div>

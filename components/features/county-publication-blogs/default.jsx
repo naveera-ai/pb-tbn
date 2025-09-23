@@ -140,7 +140,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
           items?.map((item, index) => (
             <div className="btn-most-popular-news-item row">
               <div key={index} className={layouts[layout].classes}>
-                <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
+                <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
                   <img
                     src={item?.promo_items?.basic?.url || DefaultImage}
                     alt="image"

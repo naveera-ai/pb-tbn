@@ -49,3 +49,14 @@
     }
   }
 }
+
+@media (max-width: 768px) {
+  .beacon-adaptive-multimedia {
+    display: flex;
+
+    .multi-media-items .multimedia-img {
+      margin-top: 10px;
+      min-height: 250px;
+    }
+  }
+}
