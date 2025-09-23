@@ -98,45 +98,45 @@ const Story = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-    const getDescription = (item) => {
-  if (!item) return "";
-  if (item.description?.basic) {
-    return item.description.basic;
-  }
-
-  if (item.subheadlines?.basic) {
-    return item.subheadlines.basic;
-  }
-  if (item.content_elements?.length) {
-    const firstTextBlock = item.content_elements.find(
-      (el) => el.type === "text" && el.content
-    );
-    if (firstTextBlock) {
-      return firstTextBlock.content;
+  const getDescription = (item) => {
+    if (!item) return "";
+    if (item.description?.basic) {
+      return item.description.basic;
     }
-  }
 
-  return "";
-};
+    if (item.subheadlines?.basic) {
+      return item.subheadlines.basic;
+    }
+    if (item.content_elements?.length) {
+      const firstTextBlock = item.content_elements.find(
+        (el) => el.type === "text" && el.content
+      );
+      if (firstTextBlock) {
+        return firstTextBlock.content;
+      }
+    }
+
+    return "";
+  };
 
   //function to render date
-const renderDate = (item) => {
-  const date = item?.first_publish_date || item?.display_date;
-  if (!date) return null;
+  const renderDate = (item) => {
+    const date = item?.first_publish_date || item?.display_date;
+    if (!date) return null;
 
-  if (showRelativeDate) {
-    return formatToDayLabel(date);
-  }
-  if (showNumericDate) {
-    const d = new Date(date);
-    return d.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  }
-  return null;
-};
+    if (showRelativeDate) {
+      return formatToDayLabel(date);
+    }
+    if (showNumericDate) {
+      const d = new Date(date);
+      return d.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    }
+    return null;
+  };
 
   // Meta details component
   const MetaDetails = ({ item }) => (
@@ -147,33 +147,38 @@ const renderDate = (item) => {
     </div>
   );
 
-   //helper for counting images in a story
+  //helper for counting images in a story
   const getImageCount = (item) => {
-  let count = 0;
-  if (item?.promo_items?.basic?.url) {
-    count += 1;
-  }
+    let count = 0;
+    if (item?.promo_items?.basic?.url) {
+      count += 1;
+    }
 
-  if (item?.content_elements) {
-    count += item.content_elements.filter(
-      (el) => el.type === "image" && el.url
-    ).length;
-  }
+    if (item?.content_elements) {
+      count += item.content_elements.filter(
+        (el) => el.type === "image" && el.url
+      ).length;
+    }
 
-  return count;
-};
+    return count;
+  };
 
   return (
     <div className="container">
       <div className="row news-section">
-          {!layouts[layout].vertical
+        {!layouts[layout].vertical
           ? story?.content_elements?.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
                 {layouts[layout].image && item?.promo_items?.basic?.url && (
                   <>
                     <img src={item?.promo_items?.basic?.url} alt="" />
-                    <a className="redirect-link" href={generatePath(item?.canonical_url)}>
-                    <h3>{truncateByCharacters(item?.headlines?.basic, 170)}</h3></a>
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <h3>
+                        {truncateByCharacters(item?.headlines?.basic, 170)}
+                      </h3>
+                    </a>
                     {/* Show only numeric date */}
                     {showNumericDate && (
                       <p className="story-date">{renderDate(item)}</p>
@@ -213,21 +218,29 @@ const renderDate = (item) => {
                   {layouts[layout].number === false && (
                     <div className="col-xs-12 col-sm-2 col-md-5 viewpoint-images">
                       <div className="image-wrapper">
-                        {layouts[layout].image && item?.promo_items?.basic?.url && (
-                          <>
-                            <img
-                              src={item?.promo_items?.basic?.url}
-                              alt={item?.headlines?.basic || "story image"}
-                            />
-                            {/* image count display */}
-                            {customFields.showImageCount && getImageCount(item) > 0 && (
-                              <div className="count-list">
-                                <img src={CountIcon} className="count-icon" alt="count" />
-                                <span className="count-text">{getImageCount(item)}</span>
-                              </div>
-                            )}
-                          </>
-                        )}
+                        {layouts[layout].image &&
+                          item?.promo_items?.basic?.url && (
+                            <>
+                              <img
+                                src={item?.promo_items?.basic?.url}
+                                alt={item?.headlines?.basic || "story image"}
+                              />
+                              {/* image count display */}
+                              {customFields.showImageCount &&
+                                getImageCount(item) > 0 && (
+                                  <div className="count-list">
+                                    <img
+                                      src={CountIcon}
+                                      className="count-icon"
+                                      alt="count"
+                                    />
+                                    <span className="count-text">
+                                      {getImageCount(item)}
+                                    </span>
+                                  </div>
+                                )}
+                            </>
+                          )}
                       </div>
                     </div>
                   )}
@@ -252,14 +265,14 @@ const renderDate = (item) => {
                         {truncateByCharacters(item?.headlines?.basic, 70)}
                       </h4>
                       {showDescription && getDescription(item) && (
-                      <div className="story-description">
-                        <p>
-                          {index === 0
-                            ? truncateByCharacters(getDescription(item), 100)
-                            : getDescription(item)}
-                        </p>
-                      </div>
-                    )}
+                        <div className="story-description">
+                          <p>
+                            {index === 0
+                              ? truncateByCharacters(getDescription(item), 100)
+                              : getDescription(item)}
+                          </p>
+                        </div>
+                      )}
                     </a>
                     {layouts[layout].number === false &&
                       layouts[layout].subcategory && (
@@ -271,7 +284,7 @@ const renderDate = (item) => {
                             )}
                           </p>
                         </div>
-                    )}
+                      )}
                     {/* 
                     // Uncomment below to show category details
                     // {layouts[layout].category && (
@@ -288,7 +301,10 @@ const renderDate = (item) => {
                     //   </div>
                     // )} 
                     */}
-                    {(showPublicationName || showCategoryName || showRelativeDate || showNumericDate) && <MetaDetails item={item} />}
+                    {(showPublicationName ||
+                      showCategoryName ||
+                      showRelativeDate ||
+                      showNumericDate) && <MetaDetails item={item} />}
                   </div>
                   <div className="col-xs-12 col-md-12 full-width-divider">
                     {layouts[layout].number && (
@@ -315,25 +331,55 @@ Story.propTypes = {
       "stories-by-section",
       "latest-post",
       "clavis",
-    ]),
-    layout: PropTypes.oneOf(Object.keys(layouts)),
+    ]).tag({
+      label: "Content Source",
+    }),
+    layout: PropTypes.oneOf(Object.keys(layouts)).tag({
+      label: "Layout",
+    }),
     enableLoadMore: PropTypes.bool.tag({
       label: "Enable Load More",
       defaultValue: false,
     }),
-    sectionId: PropTypes.string,
-    collectionId: PropTypes.string,
-    excludeSections: PropTypes.string,
-    type: PropTypes.string,
-    size: PropTypes.string.isRequired,
-    offset: PropTypes.string.isRequired,
-    showPublicationName: PropTypes.bool,
-    showCategoryName: PropTypes.bool,
-    showRelativeDate: PropTypes.bool,
-    showNumericDate: PropTypes.bool,
-    showSocialIcons: PropTypes.bool,
-    showDescription: PropTypes.bool,
-    showImageCount: PropTypes.bool,
+    sectionId: PropTypes.string.tag({
+      label: "Section Id",
+    }),
+    collectionId: PropTypes.string.tag({
+      label: "Collection Id",
+    }),
+    excludeSections: PropTypes.string.tag({
+      label: "Exclude Sections",
+    }),
+    type: PropTypes.string.tag({
+      label: "Type",
+    }),
+    size: PropTypes.string.isRequired.tag({
+      label: "Size",
+    }),
+    offset: PropTypes.string.isRequired.tag({
+      label: "Offset",
+    }),
+    showPublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+    }),
+    showCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+    }),
+    showRelativeDate: PropTypes.bool.tag({
+      label: "Enable Relative Date",
+    }),
+    showNumericDate: PropTypes.bool.tag({
+      label: "Enable Numeric Date",
+    }),
+    showSocialIcons: PropTypes.bool.tag({
+      label: "Enable Social Icons",
+    }),
+    showDescription: PropTypes.bool.tag({
+      label: "Enable Description",
+    }),
+    showImageCount: PropTypes.bool.tag({
+      label: "Enable Image Count",
+    }),
   }),
 };
 
