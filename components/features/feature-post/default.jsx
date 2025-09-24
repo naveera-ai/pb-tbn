@@ -22,6 +22,10 @@ const FeatureStory = ({ customFields }) => {
     sectionId,
     collectionId,
     collectionIds,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
   } = customFields;
 
   let postDetails;
@@ -57,6 +61,8 @@ const FeatureStory = ({ customFields }) => {
     });
   }
 
+  const year = dateType === "type1" ? false : true;
+
   return (
     <div className="banner-news">
       {postDetails?.content_elements?.length > 0 && (
@@ -77,14 +83,17 @@ const FeatureStory = ({ customFields }) => {
               <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
             </a>
             <div className="banner-news-details">
-              <p>{findParent(postDetails?.content_elements[0])}</p>
-              {findCategory(postDetails?.content_elements[0]) && (
-                <p>{findCategory(postDetails?.content_elements[0])}</p>
+              {enablePublicationName && (
+                <p>{findParent(postDetails?.content_elements?.[0])}</p>
               )}
-              {postDetails?.content_elements[0]?.publish_date && (
+              {enablePublicationName && (
+                <p>{findCategory(postDetails?.content_elements?.[0])}</p>
+              )}
+              {enablePublicationName && (
                 <p>
                   {formatToDayLabel(
-                    postDetails?.content_elements[0]?.publish_date
+                    postDetails?.content_elements?.[0]?.publish_date,
+                    year
                   )}
                 </p>
               )}
@@ -92,7 +101,7 @@ const FeatureStory = ({ customFields }) => {
           </div>
           <div className="row">
             {postDetails?.content_elements.slice(1).map((item, index) => {
-              const date = formatToDayLabel(item?.publish_date);
+              const date = formatToDayLabel(item?.publish_date, year);
               return (
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
@@ -110,8 +119,9 @@ const FeatureStory = ({ customFields }) => {
                       </h4>
                     </a>
                     <div className="banner-news-details">
-                      <p>{findParent(item)}</p> <p>{findCategory(item)}</p>
-                      <p>{date}</p>
+                      {enablePublicationName && <p>{findParent(item)}</p>}
+                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enableDate && <p>{date}</p>}
                     </div>
                   </div>
                 </div>
@@ -147,6 +157,23 @@ FeatureStory.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
+    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+      label: "Date Type",
+      description: "Type 1(Month Date), Type 2(Month Date, Year)",
+      defaultValue: "type1",
+    }),
+    enablePublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+      defaultValue: true,
+    }),
+    enableCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+      defaultValue: true,
+    }),
+    enableDate: PropTypes.bool.tag({
+      label: "Enable Date",
+      defaultValue: true,
+    }),
   }),
 };
 

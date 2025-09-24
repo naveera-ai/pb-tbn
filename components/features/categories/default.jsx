@@ -31,7 +31,7 @@ const Categories = ({ customFields }) => {
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
               <img
                 src={
-                  story?.content_elements[0]?.promo_items?.basic?.url ||
+                  story?.content_elements?.[0]?.promo_items?.basic?.url ||
                   DefaultImage
                 }
                 // alt={"image"}
@@ -39,13 +39,13 @@ const Categories = ({ customFields }) => {
               />
               <h3 className="tbn-featured-article-header">
                 {truncateByCharacters(
-                  story?.content_elements[0]?.headlines?.basic,
+                  story?.content_elements?.[0]?.headlines?.basic,
                   70
                 )}
               </h3>
               <p className="tbn-featured-article-description">
                 {truncateByCharacters(
-                  story?.content_elements[0]?.promo_items?.basic?.subtitle,
+                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
                   70
                 )}
               </p>
@@ -54,7 +54,7 @@ const Categories = ({ customFields }) => {
                 <p>{findCategory(story?.content_elements[0])}</p>
                 <p>
                   {formatToDayLabel(
-                    story?.content_elements[0]?.first_publish_date
+                    story?.content_elements?.[0]?.first_publish_date
                   )}
                 </p>
               </span>
