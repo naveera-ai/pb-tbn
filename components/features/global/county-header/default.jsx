@@ -50,10 +50,7 @@ export default function CountyHeader({ headerMenus, url }) {
             {headerMenus.map((c) => (
               <li
                 key={c.id || c.url}
-                className={`beacon-secondary-item ${
-                  url === c.url ? "active" : ""
-                }`}
-              >
+                className="beacon-secondary-item">
                 <div className="nav-parent-menu">
                   <a href={generatePath(c.url)} className="nav-text">
                     {c.name}

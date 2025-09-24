@@ -21,16 +21,16 @@ export default function SubHeader() {
   const countyName = segments[0] || "";
   const publicationName = segments[1] || "";
   const categoryName = segments[2] || "";
+  const subcategoryName = segments[3] || "";
 
   let subCategoryMenus = [];
-  let sectionPath = "";
 
   if (
     countyName != "about" &&
     countyName != "contact" &&
     countyName != "e-edition" &&
     countyName != "beacon-delivery" &&
-    countyName != "artAndEntertainment" &&
+    countyName != "arts-entertainment" &&
     checkHeaderType === 1
   ) {
     const currentCounty =
@@ -43,7 +43,7 @@ export default function SubHeader() {
       (p) => p.url === `/${countyName}/${publicationName}`
     );
     headerMenus = currentPublication?.category || [];
-  } else if (checkHeaderType === 3) {
+  } else if (checkHeaderType >= 3) {
     const currentCounty =
       sections.find((c) => c.url === `/${countyName}`) || {};
     const currentPublication = currentCounty.publication?.find(
@@ -57,10 +57,6 @@ export default function SubHeader() {
   } else {
     checkHeaderType = 0;
   }
-
-  const sectionProps = sectionPath
-    ? { "arc-site": arcSite, section: sectionPath }
-    : {};
 
   return (
     <div className="beacon-sub-header">
@@ -86,7 +82,6 @@ export default function SubHeader() {
               headerMenus={subCategoryMenus}
               url={`/${countyName}/${publicationName}/${categoryName}`}
               categoryName={categoryName}
-              {...sectionProps}
             />
           </div>
         </div>
