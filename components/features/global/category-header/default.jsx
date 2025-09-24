@@ -36,39 +36,6 @@ export default function CategoryHeader({ headerMenus, url }) {
   const publicationUrl = pathName?.publication ? `${countyUrl}/${pathName.publication}` : "";
   const county = sections.find(c => c.url === countyUrl);
   const publicationName = county?.publication?.find(p => p.url === publicationUrl)?.name ?? null;
-
-  const currentPath = fusionContext?.requestUri || url?.split("?")[0];
-
-const isCategoryActive = (categoryUrl) => {
-  if (!currentPath || !categoryUrl) return false;
-  
-  const cleanCurrent = currentPath.replace(/\/+$/, '');
-  const cleanCategory = categoryUrl.replace(/\/+$/, '');
-  const publicationBasePath = publicationUrl?.replace(/\/+$/, '');
-  
-  // NEVER highlight Home category
-  if (cleanCategory === publicationBasePath) {
-    return false; // Home is never active
-  }
-
-  if (cleanCurrent === publicationBasePath) {
-    return cleanCategory === `${publicationBasePath}/sports`;
-  }
-  
-  return cleanCurrent === cleanCategory || cleanCurrent.startsWith(cleanCategory + '/');
-};
-
-  // For subcategories
-  const isSubcategoryActive = (subcategoryUrl) => {
-    if (!currentPath || !subcategoryUrl) return false;
-    
-    const cleanCurrent = currentPath.replace(/\/+$/, '');
-    const cleanSubcategory = subcategoryUrl.replace(/\/+$/, '');
-    
-    return cleanCurrent === cleanSubcategory || 
-    cleanCurrent.startsWith(cleanSubcategory + '/');
-  };
-
   return (
     <div>
       <HamburgerMenu
@@ -90,11 +57,8 @@ const isCategoryActive = (categoryUrl) => {
           </button>
           
           <ul className="beacon-secondary-menu">
-            {visibleCategories.map((cat) => {
-               const isActive = isCategoryActive(cat.url);
-              
-              return (
-              <li key={cat.url} className={`nav-parent-menu ${isActive ? "active" : ""}`}>
+            {visibleCategories.map((cat) => (
+              <li key={cat.url} className="nav-parent-menu">
                 <a href={generatePath(cat.url)} className="nav-text">
                   {cat.name}
                 </a>
@@ -104,20 +68,16 @@ const isCategoryActive = (categoryUrl) => {
                     <div className="beacon-dropdown-wrapper">
                       <BeaconDropdownArrow className="dropdown-arrow" />
                       <ul className="sub-links-dropdown">
-                        {cat.subcategory.map((sub) => {
-                           const isSubActive = isSubcategoryActive(sub.url);
-                          return (
-                          <li key={sub.url} className={isSubActive ? "active" : ""}>
+                        {cat.subcategory.map((sub) => (
+                          <li key={sub.url}>
                             <a href={generatePath(sub.url)}>{sub.name}</a>
                           </li>
-                          );
-                        })}
+                        ))}
                       </ul>
                     </div>
                   )}
               </li>
-             );
-            })}
+            ))}
             {moreCategories.length > 0 && (
               <li
                 className="nav-parent-menu more-item"
@@ -148,33 +108,27 @@ const isCategoryActive = (categoryUrl) => {
                     }`}
                   >
                     <ul className="sub-links-dropdown">
-                      {moreCategories.map((cat) => {
-                         const isActive = isCategoryActive(cat.url);
-                      return (
-                        <li key={cat.url} className={isActive ? "active" : ""}>
+                      {moreCategories.map((cat) => (
+                        <li key={cat.url}>
                           <a href={generatePath(cat.url)} className="nav-text">
                             {cat.name}
                           </a>
                         </li>
-                      );
-                    })}
+                      ))}
                     </ul>
                   </div>
               </li>
             )}
             {/* Static Items */}
-            {staticItemscat.map((item) => {
-              const isActive = isCategoryActive(item.url);
-              return (
+            {staticItemscat.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
-                <div className={`nav-parent-menu ${isActive ? "active" : ""}`}>
+                <div className="nav-parent-menu">
                   <a href={generatePath(item.href)} className="nav-text">
                     {item.name}
                   </a>
                 </div>
               </li>
-              );
-            })}
+            ))}
           </ul>
           <button className="search-icon" aria-label="Search">
             <BeaconSearchIcon className="search-icon" />
