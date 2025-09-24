@@ -44,35 +44,39 @@ export default function PublicationHeader({ headerMenus, url }) {
           </button>
           <ul className="beacon-secondary-menu">
             {visiblePublications.map((pub) => (
-              <li key={pub.url} className="nav-parent-menu">
-                <a href={generatePath(pub.url)} className="nav-text">
-                  {pub.name}
-                </a>
+              <li key={pub.url} className="beacon-secondary-item">
+                <div className="nav-parent-menu">
+                  <a href={generatePath(pub.url)} className="nav-text">
+                    {pub.name}
+                  </a>
+                </div>
               </li>
             ))}
 
             {morePublications.length > 0 && (
-              <li
-                className="nav-parent-menu more-item"
+              <li 
+                className="beacon-secondary-item more-item"
                 onMouseEnter={() => setIsMoreHovered(true)}
                 onMouseLeave={() => setIsMoreHovered(false)}
               >
-                <span className="nav-text more-link">
-                  More
-                </span>
-                <div
-                  className={`beacon-dropdown-wrapper ${
-                    isMoreHovered ? "open" : ""
-                  }`}
-                >
-                  <BeaconDropdownArrow className="dropdown-arrow" />
-                  <ul className="sub-links-dropdown">
-                    {morePublications.map((pub) => (
-                      <li key={pub.url}>
-                        <a href={generatePath(pub.url)}>{pub.name}</a>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="nav-parent-menu">
+                  <span className="nav-text more-link">
+                    More
+                    <BeaconDropdownArrow className="dropdown-arrow" />
+                  </span>
+                  <div 
+                    className={`beacon-dropdown-wrapper ${
+                      isMoreHovered ? "open" : ""
+                    }`}
+                  >
+                    <ul className="sub-links-dropdown">
+                      {morePublications.map((pub) => (
+                        <li key={pub.url}>
+                          <a href={generatePath(pub.url)}>{pub.name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </li>
             )}
