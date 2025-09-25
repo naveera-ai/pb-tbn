@@ -13,7 +13,15 @@ import "./style.scss";
 import DefaultImage from "~/resources/images/default-image.svg";
 
 const CategoryFeaturePost = ({ customFields }) => {
-  const { contentSource, size, offset } = customFields;
+  const {
+    contentSource,
+    size,
+    offset,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
+  } = customFields;
   const { requestUri } = useFusionContext();
   const postDetails = useContent({
     source: contentSource,
@@ -22,11 +30,6 @@ const CategoryFeaturePost = ({ customFields }) => {
       size,
       offset,
       limit: size,
-      sectionId,
-      enableCategoryName,
-      enablePublicationName,
-      enableDate,
-      dateType,
     },
   });
 
