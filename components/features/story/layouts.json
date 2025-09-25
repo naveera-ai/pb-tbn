@@ -82,5 +82,16 @@
     "category": false,
     "date": false,
     "subcategory": false
+  },
+  "one-col-with-image-count-vertical": {
+    "classes": "col-xs-12 col-md-12 news-description-vertical",
+    "image": true,
+    "vertical": true,
+    "divider": true,
+    "number": false,
+    "category": false,
+    "date": false,
+    "subcategory": false,
+    "count": true
   }
 }

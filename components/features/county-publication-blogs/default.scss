@@ -27,6 +27,35 @@
     display: flex;
     align-items: center;
   }
+
+  .count-list {
+    position: absolute;
+    bottom: 8px;
+    left: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 8px;
+    border-radius: 12px;
+
+    .count-icon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .count-text {
+      font-size: 13px;
+      color: #fff;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
 }
 
 @media only screen and (max-width: 1200px) {
