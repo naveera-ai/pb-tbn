@@ -8,6 +8,7 @@ import layouts from "../../../components/features/story/layouts.json";
 import {
   findByUrl,
   findCategory,
+  findParent,
   formatToDayLabel,
   generatePath,
   getFullPath,
@@ -24,6 +25,10 @@ const CountyPublicationsBlog = ({ customFields }) => {
     offset: initialOffset,
     layout,
     enableLoadMore,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
   } = customFields;
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
@@ -75,6 +80,10 @@ const CountyPublicationsBlog = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
+  const year = dateType === "type1" ? false : true;
+
+  console.log("items", items);
+
   return (
     <div className="row">
       <div className="beacon-county-publication-blogs">
@@ -121,12 +130,15 @@ const CountyPublicationsBlog = ({ customFields }) => {
                           </h4>
                         </a>
                         <div className="banner-news-details">
-                          <p>{findCategory(item)}</p>
-                          <p>
-                            {formatToDayLabel(
-                              item?.first_publish_date || item?.display_date
-                            )}
-                          </p>
+                          {enablePublicationName && <p>{findParent(item)}</p>}
+                          {enableCategoryName && <p>{findCategory(item)}</p>}
+                          {enableDate && (
+                            <p>
+                              {formatToDayLabel(
+                                item?.publish_date || item?.display_date
+                              )}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -155,12 +167,16 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     </h4>
                   </a>
                   <div className="banner-news-details vertical-news-details">
-                    <p>{findCategory(item)}</p>
-                    <p>
-                      {formatToDayLabel(
-                        item?.first_publish_date || item?.display_date
-                      )}
-                    </p>
+                    {enablePublicationName && <p>{findParent(item)}</p>}
+                    {enableCategoryName && <p>{findCategory(item)}</p>}
+                    {enableDate && (
+                      <p>
+                        {formatToDayLabel(
+                          item?.publish_date || item?.display_date,
+                          year
+                        )}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -199,6 +215,23 @@ CountyPublicationsBlog.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
+    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+      label: "Date Type",
+      description: "Type 1(Month Date), Type 2(Month Date, Year)",
+      defaultValue: "type1",
+    }),
+    enablePublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+      defaultValue: false,
+    }),
+    enableCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+      defaultValue: true,
+    }),
+    enableDate: PropTypes.bool.tag({
+      label: "Enable Date",
+      defaultValue: true,
+    }),
   }),
 };
 

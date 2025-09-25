@@ -88,7 +88,7 @@ const Story = ({ customFields }) => {
     );
     const year = dateType === "type1" ? false : true;
     const date = formatToDayLabel(
-      item?.first_publish_date || item?.display_date,
+      item?.publish_date || item?.display_date,
       year
     );
 
