@@ -13,7 +13,15 @@ import "./style.scss";
 import DefaultImage from "~/resources/images/default-image.svg";
 
 const CategoryFeaturePost = ({ customFields }) => {
-  const { contentSource, size, offset } = customFields;
+  const {
+    contentSource,
+    size,
+    offset,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
+  } = customFields;
   const { requestUri } = useFusionContext();
   const postDetails = useContent({
     source: contentSource,
@@ -27,13 +35,14 @@ const CategoryFeaturePost = ({ customFields }) => {
 
   const firstTwo = postDetails?.content_elements.slice(0, 2);
   const remaining = postDetails?.content_elements.slice(2);
+  const year = dateType === "type1" ? false : true;
 
   return (
     <div className="beacon-publication-specific-news margin-top">
       <div className="container">
         <div className="tbn-publication-main-news">
           {firstTwo?.map((obj, index) => {
-            const date = formatToDayLabel(obj?.publish_date);
+            const date = formatToDayLabel(obj?.publish_date, year);
             return (
               <div
                 key={index}
@@ -46,24 +55,30 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-header line-height mb-0 margin-top">
-                    {truncateByCharacters(obj?.headlines?.basic, 70)}
+                    {obj?.headlines?.basic}
                   </h4>
                 </a>
                 <p className="publication-news-description line-height mb-0 ">
                   {truncateByCharacters(obj?.description, 150)}
                 </p>
                 <div className="d-flex align-center gap margin-top">
-                  <p className=" d-flex align-center line-height common-description mb-0 ">
-                    {findParent(obj)}
-                  </p>
+                  {enablePublicationName && (
+                    <p className=" d-flex align-center line-height common-description mb-0 ">
+                      {findParent(obj)}
+                    </p>
+                  )}
 
-                  <p className=" d-flex align-center line-height common-description mb-0 ">
-                    {findCategory(obj)}
-                  </p>
+                  {enableCategoryName && (
+                    <p className=" d-flex align-center line-height common-description mb-0 ">
+                      {findCategory(obj)}
+                    </p>
+                  )}
 
-                  <p className=" d-flex align-center line-height common-description mb-0 ">
-                    {date}
-                  </p>
+                  {enableDate && (
+                    <p className=" d-flex align-center line-height common-description mb-0 ">
+                      {date}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -71,7 +86,7 @@ const CategoryFeaturePost = ({ customFields }) => {
         </div>
         <div className="tbn-publication-sub-news margin-top d-flex flex-wrap">
           {remaining?.map((obj, index) => {
-            const date = formatToDayLabel(obj?.publish_date);
+            const date = formatToDayLabel(obj?.publish_date, year);
             return (
               <div
                 key={index}
@@ -80,24 +95,30 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-header  line-height  mb-0">
-                    {truncateByCharacters(obj?.headlines?.basic, 50)}
+                    {obj?.headlines?.basic}
                   </h4>
                 </a>
                 <p className="publication-news-description line-height common-description mb-0">
                   {truncateByCharacters(obj?.description, 50)}
                 </p>
                 <div className="d-flex align-center gap margin-top">
-                  <p className=" d-flex align-center  common-description mb-0">
-                    {findParent(obj)}
-                  </p>
+                  {enablePublicationName && (
+                    <p className=" d-flex align-center  common-description mb-0">
+                      {findParent(obj)}
+                    </p>
+                  )}
 
-                  <p className=" d-flex align-center  common-description mb-0">
-                    {findCategory(obj)}
-                  </p>
+                  {enableCategoryName && (
+                    <p className=" d-flex align-center  common-description mb-0">
+                      {findCategory(obj)}
+                    </p>
+                  )}
 
-                  <p className=" d-flex align-center  common-description mb-0">
-                    {date}
-                  </p>
+                  {enableDate && (
+                    <p className=" d-flex align-center  common-description mb-0">
+                      {date}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -119,6 +140,23 @@ CategoryFeaturePost.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
+    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+      label: "Date Type",
+      description: "Type 1(Month Date), Type 2(Month Date, Year)",
+      defaultValue: "type1",
+    }),
+    enablePublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+      defaultValue: true,
+    }),
+    enableCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+      defaultValue: true,
+    }),
+    enableDate: PropTypes.bool.tag({
+      label: "Enable Date",
+      defaultValue: true,
+    }),
   }),
 };
 

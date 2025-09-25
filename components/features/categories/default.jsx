@@ -12,7 +12,16 @@ import {
 import DefaultImage from "~/resources/images/default-image.svg";
 
 const Categories = ({ customFields }) => {
-  const { contentSource, size, offset, sectionId } = customFields;
+  const {
+    contentSource,
+    size,
+    offset,
+    sectionId,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
+  } = customFields;
 
   const story = useContent({
     source: contentSource,
@@ -23,6 +32,8 @@ const Categories = ({ customFields }) => {
     },
   });
 
+  const year = dateType === "type1" ? false : true;
+
   return (
     <div className="beacon-article-blogs">
       <div className="container">
@@ -31,7 +42,7 @@ const Categories = ({ customFields }) => {
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
               <img
                 src={
-                  story?.content_elements[0]?.promo_items?.basic?.url ||
+                  story?.content_elements?.[0]?.promo_items?.basic?.url ||
                   DefaultImage
                 }
                 // alt={"image"}
@@ -39,24 +50,31 @@ const Categories = ({ customFields }) => {
               />
               <h3 className="tbn-featured-article-header">
                 {truncateByCharacters(
-                  story?.content_elements[0]?.headlines?.basic,
+                  story?.content_elements?.[0]?.headlines?.basic,
                   70
                 )}
               </h3>
               <p className="tbn-featured-article-description">
                 {truncateByCharacters(
-                  story?.content_elements[0]?.promo_items?.basic?.subtitle,
+                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
                   70
                 )}
               </p>
               <span className="banner-news-details no-wrap ">
-                <p>{findParent(story?.content_elements[0])}</p>
-                <p>{findCategory(story?.content_elements[0])}</p>
-                <p>
-                  {formatToDayLabel(
-                    story?.content_elements[0]?.first_publish_date
-                  )}
-                </p>
+                {enablePublicationName && (
+                  <p>{findParent(story?.content_elements[0])}</p>
+                )}
+                {enableCategoryName && (
+                  <p>{findCategory(story?.content_elements[0])}</p>
+                )}
+                {enableDate && (
+                  <p>
+                    {formatToDayLabel(
+                      story?.content_elements?.[0]?.publish_date,
+                      year
+                    )}
+                  </p>
+                )}
               </span>
             </div>
             {/* Side List */}
@@ -72,9 +90,11 @@ const Categories = ({ customFields }) => {
                       </p>
                     </a>
                     <span className="banner-news-details no-wrap">
-                      <p>{findParent(item)}</p>
-                      <p>{findCategory(item)}</p>
-                      <p>{formatToDayLabel(item?.first_publish_date)}</p>
+                      {enablePublicationName && <p>{findParent(item)}</p>}
+                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enableDate && (
+                        <p>{formatToDayLabel(item?.publish_date, year)}</p>
+                      )}
                     </span>
                   </li>
                 ))}
@@ -101,6 +121,23 @@ Categories.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
+    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+      label: "Date Type",
+      description: "Type 1(Month Date), Type 2(Month Date, Year)",
+      defaultValue: "type1",
+    }),
+    enablePublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+      defaultValue: true,
+    }),
+    enableCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+      defaultValue: true,
+    }),
+    enableDate: PropTypes.bool.tag({
+      label: "Enable Date",
+      defaultValue: true,
+    }),
   }),
 };
 

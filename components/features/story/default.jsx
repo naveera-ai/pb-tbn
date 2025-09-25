@@ -25,6 +25,13 @@ const Story = ({ customFields }) => {
     excludeSections,
     type,
     enableLoadMore,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
+    enableSocialIcons,
+    enableDescription,
+    enableImageCount,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -65,99 +72,88 @@ const Story = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
+  const renderItem = (item, index) => {
+    const isVertical = layouts[layout].vertical;
+    const showImage = layouts[layout].image;
+    const showNumber = layouts[layout].number;
+    const showCategory = layouts[layout].category;
+    const showSubcategory = layouts[layout].subcategory;
+    const showDivider = layouts[layout].divider;
+
+    const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
+    const headline = truncateByCharacters(item?.headlines?.basic, 70);
+    const subtitle = truncateByCharacters(
+      item?.promo_items?.basic?.subtitle,
+      50
+    );
+    const year = dateType === "type1" ? false : true;
+    const date = formatToDayLabel(
+      item?.publish_date || item?.display_date,
+      year
+    );
+
+    if (!isVertical) {
+      return (
+        <div key={item._id || index} className={layouts[layout].classes}>
+          {showImage && <img src={imageUrl} alt={headline} />}
+          <a className="redirect-link" href={generatePath(item?.canonical_url)}>
+            <h4>{headline}</h4>
+          </a>
+          <div className="banner-news-details">
+            {enablePublicationName && <p>{findParent(item)}</p>}
+            {enableCategoryName && <p>{findCategory(item)}</p>}
+            {enableDate && <p>{date}</p>}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div key={item._id || index} className={layouts[layout].classes}>
+        <div className="btn-most-popular-news-item row">
+          {!showNumber && (
+            <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
+              {showImage && <img src={imageUrl} alt={headline} />}
+            </div>
+          )}
+          <div
+            className={
+              showNumber
+                ? "col-md-12 vertical-section-content latest-news-index"
+                : "col-xs-12 col-sm-10 col-md-8 vertical-section-content"
+            }>
+            {showNumber && <h2 className="latest-news-id">{index + 1}</h2>}
+            <a
+              className="redirect-link"
+              href={generatePath(item?.canonical_url)}>
+              <h4
+                className={`vertical-news-header${
+                  showNumber ? " headline-unboned" : ""
+                }`}>
+                {headline}
+              </h4>
+            </a>
+            {!showNumber && showSubcategory && <p>{subtitle}</p>}
+            {showCategory && (
+              <div className="banner-news-details vertical-news-details">
+                {enablePublicationName && <p>{findParent(item)}</p>}
+                {enableCategoryName && <p>{findCategory(item)}</p>}
+                {enableDate && <p>{date}</p>}
+              </div>
+            )}
+          </div>
+          <div className="col-xs-12 col-md-12 full-width-divider">
+            {showDivider && <div className="divider-icon"></div>}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="container">
       <div className="d-flex flex-wrap row news-section">
-        {layouts[layout].vertical === false
-          ? items.map((item, index) => (
-              <div key={index} className={layouts[layout].classes}>
-                {layouts[layout].image && (
-                  <img src={item?.promo_items?.basic?.url || DefaultImage} />
-                )}
-                <a
-                  className="redirect-link"
-                  href={generatePath(item?.canonical_url)}>
-                  <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
-                </a>
-                <div className="banner-news-details">
-                  <p>{findParent(item)}</p>
-                  <p>{findCategory(item)}</p>
-                  <p>
-                    {formatToDayLabel(
-                      item?.first_publish_date || item?.display_date
-                    )}
-                  </p>
-                </div>
-              </div>
-            ))
-          : items.map((item, index) => (
-              <div key={index} className={layouts[layout].classes}>
-                <div
-                  className={
-                    layouts[layout].divider
-                      ? "btn-most-popular-news-item row"
-                      : "btn-most-popular-news-item row"
-                  }>
-                  {layouts[layout].number === false && (
-                    <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
-                      {layouts[layout].image && (
-                        <img
-                          src={item?.promo_items?.basic?.url || DefaultImage}
-                        />
-                      )}
-                    </div>
-                  )}
-                  <div
-                    className={
-                      layouts[layout].number
-                        ? "col-md-12 vertical-section-content latest-news-index"
-                        : "col-xs-12 col-sm-10 col-md-8 vertical-section-content"
-                    }>
-                    {layouts[layout].number && (
-                      <h2 className="latest-news-id">{index + 1}</h2>
-                    )}
-                    <a
-                      className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4
-                        className={`${
-                          layouts[layout].number
-                            ? "vertical-news-header headline-unboned"
-                            : "vertical-news-header"
-                        }`}>
-                        {truncateByCharacters(item?.headlines?.basic, 70)}
-                      </h4>
-                    </a>
-                    {layouts[layout].number === false &&
-                      layouts[layout].subcategory === true && (
-                        <p>
-                          {truncateByCharacters(
-                            item?.promo_items?.basic?.subtitle,
-                            50
-                          )}
-                        </p>
-                      )}
-                    {layouts[layout].category && (
-                      <div className="banner-news-details vertical-news-details">
-                        {/* This is third part */}
-                        <p>{findParent(item)}</p>
-                        <p>{findCategory(item)}</p>
-                        <p>
-                          {formatToDayLabel(
-                            item?.first_publish_date || item?.display_date
-                          )}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                  <div className="col-xs-12 col-md-12 full-width-divider">
-                    {layouts[layout].divider && (
-                      <div className="divider-icon"></div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
+        {items.map(renderItem)}
       </div>
       {hasMore && enableLoadMore && (
         <div className="col-md-12 load-more">
@@ -175,18 +171,63 @@ Story.propTypes = {
       "stories-by-section",
       "latest-post",
       "clavis",
-    ]),
-    layout: PropTypes.oneOf(Object.keys(layouts)),
+    ]).tag({
+      label: "Content Source",
+    }),
+    layout: PropTypes.oneOf(Object.keys(layouts)).tag({
+      label: "Layout",
+    }),
     enableLoadMore: PropTypes.bool.tag({
       label: "Enable Load More",
       defaultValue: false,
     }),
-    sectionId: PropTypes.string,
-    collectionId: PropTypes.string,
-    excludeSections: PropTypes.string,
-    type: PropTypes.string,
-    size: PropTypes.string.isRequired,
-    offset: PropTypes.string.isRequired,
+    sectionId: PropTypes.string.tag({
+      label: "Section Id",
+    }),
+    collectionId: PropTypes.string.tag({
+      label: "Collection Id",
+    }),
+    excludeSections: PropTypes.string.tag({
+      label: "Exclude Sections",
+    }),
+    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+      label: "Date Type",
+      description: "Type 1(Month Date), Type 2(Month Date, Year)",
+      defaultValue: "type1",
+    }),
+    type: PropTypes.string.tag({
+      label: "Type",
+    }),
+    size: PropTypes.string.isRequired.tag({
+      label: "Size",
+    }),
+    offset: PropTypes.string.isRequired.tag({
+      label: "Offset",
+    }),
+    enablePublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+      defaultValue: true,
+    }),
+    enableCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+      defaultValue: true,
+    }),
+    enableDate: PropTypes.bool.tag({
+      label: "Enable Date",
+      defaultValue: true,
+    }),
+    enableSocialIcons: PropTypes.bool.tag({
+      label: "Enable Social Icons",
+      defaultValue: false,
+    }),
+    enableDescription: PropTypes.bool.tag({
+      label: "Enable Description",
+      defaultValue: false,
+    }),
+    enableImageCount: PropTypes.bool.tag({
+      label: "Enable Image Count",
+      defaultValue: false,
+    }),
   }),
 };
 
