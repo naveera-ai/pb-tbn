@@ -17,10 +17,12 @@ import {
 import { sections } from "~/config/section-data";
 import "./default.scss";
 import DefaultImage from "~/resources/images/default-image.svg";
+import CountIcon from "~/resources/images/Camera.png";
 
 const CountyPublicationsBlog = ({ customFields }) => {
   const {
     contentSource,
+    sectionId,
     size,
     offset: initialOffset,
     layout,
@@ -29,6 +31,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
+    enableSubcategory,
   } = customFields;
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
@@ -37,9 +40,8 @@ const CountyPublicationsBlog = ({ customFields }) => {
   const { requestUri } = useFusionContext();
   let path = getFullPath(requestUri).replace(/\/$/, "");
   const sectionData = findByUrl(sections, path);
-  const isVertical = layouts[layout].vertical == true;
 
-  const query = { section: path, size, offset: currentOffset };
+  const query = { section: sectionId || path, size, offset: currentOffset };
 
   const result = useContent({
     source: contentSource,
@@ -149,39 +151,62 @@ const CountyPublicationsBlog = ({ customFields }) => {
           ))}
 
         {layouts[layout].vertical == true &&
-          items?.map((item, index) => (
-            <div className="btn-most-popular-news-item row">
-              <div key={index} className={layouts[layout].classes}>
-                <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                  <img
-                    src={item?.promo_items?.basic?.url || DefaultImage}
-                    alt="image"
-                  />
-                </div>
-                <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
-                  <a
-                    className="redirect-link"
-                    href={generatePath(item?.canonical_url)}>
-                    <h4 className="vertical-news-header">
-                      {item?.headlines?.basic}
-                    </h4>
-                  </a>
-                  <div className="banner-news-details vertical-news-details">
-                    {enablePublicationName && <p>{findParent(item)}</p>}
-                    {enableCategoryName && <p>{findCategory(item)}</p>}
-                    {enableDate && (
+          items?.map((item, index) => {
+            const urls = item.content_elements
+              .map((el) => el.url)
+              .filter(Boolean);
+            return (
+              <div className="btn-most-popular-news-item row">
+                <div key={index} className={layouts[layout].classes}>
+                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
+                    <img
+                      src={item?.promo_items?.basic?.url || DefaultImage}
+                      alt="image"
+                    />
+                    {layouts[layout].count == true && (
+                      <div className="count-list">
+                        <img
+                          src={CountIcon}
+                          alt="count"
+                          className="count-icon"
+                        />
+                        <p>{urls?.length}</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <h4 className="vertical-news-header">
+                        {item?.headlines?.basic}
+                      </h4>
+                    </a>
+                    {enableSubcategory && (
                       <p>
-                        {formatToDayLabel(
-                          item?.publish_date || item?.display_date,
-                          year
+                        {truncateByCharacters(
+                          item?.promo_items?.basic?.subtitle,
+                          50
                         )}
                       </p>
                     )}
+                    <div className="banner-news-details vertical-news-details">
+                      {enablePublicationName && <p>{findParent(item)}</p>}
+                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enableDate && (
+                        <p>
+                          {formatToDayLabel(
+                            item?.publish_date || item?.display_date,
+                            year
+                          )}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         {hasMore && enableLoadMore && (
           <div className="col-md-12 load-more">
             <button onClick={handleLoadMore}>Load More</button>
@@ -201,13 +226,12 @@ CountyPublicationsBlog.propTypes = {
     ]).tag({
       label: "Content Source",
     }),
+    sectionId: PropTypes.string.tag({
+      label: "Section Id",
+    }),
     layout: PropTypes.select(Object.keys(layouts)).tag({
       label: "Layout",
       defaultValue: Object.keys(layouts)[0],
-    }),
-    enableLoadMore: PropTypes.bool.tag({
-      label: "Enable Load More",
-      defaultValue: false,
     }),
     size: PropTypes.string.tag({
       label: "Size",
@@ -219,6 +243,14 @@ CountyPublicationsBlog.propTypes = {
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
       defaultValue: "type1",
+    }),
+    enableLoadMore: PropTypes.bool.tag({
+      label: "Enable Load More",
+      defaultValue: false,
+    }),
+    enableSubcategory: PropTypes.bool.tag({
+      label: "Enable Subcategory",
+      defaultValue: false,
     }),
     enablePublicationName: PropTypes.bool.tag({
       label: "Enable Publication Name",

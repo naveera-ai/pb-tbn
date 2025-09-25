@@ -13,6 +13,10 @@ import {
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
+import ArticleFacebook from "~/resources/icons/ArticleFacebook";
+import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
+import ArticleInstagram from "~/resources/icons/ArticleInstagram";
+import ArticleTwitter from "~/resources/icons/ArticleTwitter";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -26,6 +30,8 @@ const FeatureStory = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
+    enableSubcategory,
+    enableSocialMedia,
   } = customFields;
 
   let postDetails;
@@ -53,7 +59,7 @@ const FeatureStory = ({ customFields }) => {
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: section,
+        section: sectionId || section,
         collectionId: collectionId,
         size: size,
         offset: offset,
@@ -82,6 +88,11 @@ const FeatureStory = ({ customFields }) => {
               )}>
               <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
             </a>
+            {enableSubcategory && (
+              <p>
+                {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
+              </p>
+            )}
             <div className="banner-news-details">
               {enablePublicationName && (
                 <p>{findParent(postDetails?.content_elements?.[0])}</p>
@@ -89,7 +100,7 @@ const FeatureStory = ({ customFields }) => {
               {enablePublicationName && (
                 <p>{findCategory(postDetails?.content_elements?.[0])}</p>
               )}
-              {enablePublicationName && (
+              {enableDate && (
                 <p>
                   {formatToDayLabel(
                     postDetails?.content_elements?.[0]?.publish_date,
@@ -98,6 +109,12 @@ const FeatureStory = ({ customFields }) => {
                 </p>
               )}
             </div>
+            {enableSocialMedia && (
+              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+                <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
+                <ArticleInstagram />
+              </div>
+            )}
           </div>
           <div className="row">
             {postDetails?.content_elements.slice(1).map((item, index) => {
@@ -162,6 +179,10 @@ FeatureStory.propTypes = {
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
       defaultValue: "type1",
     }),
+    enableSubcategory: PropTypes.bool.tag({
+      label: "Enable Subcategory",
+      defaultValue: false,
+    }),
     enablePublicationName: PropTypes.bool.tag({
       label: "Enable Publication Name",
       defaultValue: true,
@@ -173,6 +194,10 @@ FeatureStory.propTypes = {
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
       defaultValue: true,
+    }),
+    enableSocialMedia: PropTypes.bool.tag({
+      label: "Enable Social Media",
+      defaultValue: false,
     }),
   }),
 };
