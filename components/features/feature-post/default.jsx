@@ -97,7 +97,7 @@ const FeatureStory = ({ customFields }) => {
               {enablePublicationName && (
                 <p>{findParent(postDetails?.content_elements?.[0])}</p>
               )}
-              {enablePublicationName && (
+              {enableCategoryName && (
                 <p>{findCategory(postDetails?.content_elements?.[0])}</p>
               )}
               {enableDate && (
