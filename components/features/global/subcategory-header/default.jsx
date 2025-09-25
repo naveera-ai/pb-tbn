@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { generatePath } from "~/helpers/utils";
+import { useFusionContext } from "fusion:context";
 import "../county-header/styles.scss";
 
 export default function SubCategoryHeader({ headerMenus = [], url = "", categoryName = "" }) {
+  const fusionContext = useFusionContext();
+  
   if (!headerMenus.length) return null;
-
-  const currentPath = window.location.pathname;
+  
+  const currentPath = fusionContext?.requestUri || fusionContext?.path || "";
 
   const isSubcategoryActive = (subUrl) => {
     const subSlug = subUrl.split("/").filter(Boolean).pop();

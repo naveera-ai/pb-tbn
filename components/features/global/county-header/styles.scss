@@ -436,7 +436,7 @@
   }
 }
 .sub-tertiary-bg {
-  background: #cfcbcb;
+  background: $tertiary-nav-bg;
   border-top: 1px solid #ddd;
   border-bottom: 1px solid #ddd;
   width: 100%;
@@ -472,7 +472,7 @@
             font-weight: bold;
             font-weight: 600;
             color: $common-text-color;
-            background-color: #cfcbcb;
+            background-color: $tertiary-nav-bg;
             border: 1px solid $divider-color;
             padding: 6px 12px;
             border-radius: 6px;
@@ -548,15 +548,15 @@
 
 /* Hover states */
 .beacon-secondary-menu > li:hover{
-  background-color: #ed9d12;
-  border: 1px solid #eb9e18;
+  background-color: $secondary-nav-dark-bg;
+  border: 1px solid $secondary-nav-line-bg;
 }
 
 .beacon-secondary-menu > li.active{
   font-weight: bold;
   font-weight: 600;
   background-color:$secondary-nav-bg;
-  border-color: 1px solid #ed9d12;
+  border-color: 1px solid $secondary-nav-dark-bg;
   color:$text-color-white;
   border-radius: 6px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
