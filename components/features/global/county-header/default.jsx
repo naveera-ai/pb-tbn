@@ -50,7 +50,9 @@ export default function CountyHeader({ headerMenus, url }) {
             {headerMenus.map((c) => (
               <li
                 key={c.id || c.url}
-                className="beacon-secondary-item">
+                className={`beacon-secondary-item ${
+                  url.startsWith(c.url) ? "active" : ""
+                }`}>
                 <div className="nav-parent-menu">
                   <a href={generatePath(c.url)} className="nav-text">
                     {c.name}
@@ -60,7 +62,8 @@ export default function CountyHeader({ headerMenus, url }) {
                       <BeaconDropdownArrow className="dropdown-arrow" />
                       <ul className="sub-links-dropdown">
                         {c.publication.map((pub) => (
-                          <li key={pub.id || pub.url}>
+                          <li key={pub.id || pub.url} 
+                          className={url.startsWith(pub.url) ? "active" : ""}>
                             <a href={generatePath(pub.url)}>{pub.name}</a>
                           </li>
                         ))}
@@ -71,7 +74,10 @@ export default function CountyHeader({ headerMenus, url }) {
               </li>
             ))}
             {staticItems.map((item) => (
-              <li key={item.id} className="beacon-secondary-item">
+              <li key={item.id} 
+              className={`beacon-secondary-item ${
+                  url.startsWith(item.url) ? "active" : ""
+                }`}>
                 <div className="nav-parent-menu">
                   <a href={generatePath(item.url)} className="nav-text">
                     {item.name}

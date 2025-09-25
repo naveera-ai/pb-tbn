@@ -38,6 +38,25 @@ export default function CategoryHeader({ headerMenus, url }) {
   const county = sections.find(c => c.url === countyUrl);
   const publicationName = county?.publication?.find(p => p.url === publicationUrl)?.name ?? null;
 
+  const currentPath = fusionContext?.requestUri || url?.split("?")[0];
+  const isCategoryActive = (categoryUrl) => {
+  if (!currentPath || !categoryUrl) return false;
+
+  const cleanCurrent = currentPath.split("?")[0].replace(/\/+$/, "");
+  const cleanCategory = categoryUrl.replace(/\/+$/, "");
+  const publicationBasePath = publicationUrl?.replace(/\/+$/, "");
+
+  // Highlight Home only
+  if (cleanCategory === publicationBasePath) {
+    return cleanCurrent === publicationBasePath || cleanCurrent === `${publicationBasePath}/`;
+  }
+
+  return (
+    cleanCurrent === cleanCategory ||
+    cleanCurrent.startsWith(cleanCategory + "/")
+  );
+};
+
   return (
     <div>
       <HamburgerMenu
@@ -59,8 +78,10 @@ export default function CategoryHeader({ headerMenus, url }) {
           </button>
           
           <ul className="beacon-secondary-menu">
-            {visibleCategories.map((cat) => (
-              <li key={cat.url} className="nav-parent-menu">
+          {visibleCategories.map((cat, index) => {
+            return (
+              <li key={cat.url} 
+              className={`nav-parent-menu ${isCategoryActive(cat.url) ? "active" : ""}`}>
                 <a href={generatePath(cat.url)} className="nav-text">
                   {cat.name}
                 </a>
@@ -71,7 +92,9 @@ export default function CategoryHeader({ headerMenus, url }) {
                     <BeaconDropdownArrow className="dropdown-arrow" />
                     <ul className="sub-links-dropdown">
                       {cat.subcategory.map((sub) => (
-                        <li key={sub.url}>
+                        <li key={sub.url}
+                        className={url.startsWith(sub.url) ? "active" : ""}
+                        >
                           <a href={generatePath(sub.url)}>{sub.name}</a>
                         </li>
                       ))}
@@ -79,12 +102,21 @@ export default function CategoryHeader({ headerMenus, url }) {
                   </div>
                 )}
               </li>
-            ))}
+            );
+          })}
             
             {/* More Categories Dropdown - FIXED */}
             {moreCategories.length > 0 && (
               <li
-                className="nav-parent-menu more-item"
+                  className={`nav-parent-menu more-item ${
+                  moreCategories.some(
+                    (cat) =>
+                      url.startsWith(cat.url) ||
+                      cat.subcategory?.some((sub) => url.startsWith(sub.url))
+                  )
+                    ? "active"
+                    : ""
+                }`}
                 onMouseEnter={() => setIsMoreOpen(true)}
                 onMouseLeave={() => setIsMoreOpen(false)}
               >
@@ -110,7 +142,13 @@ export default function CategoryHeader({ headerMenus, url }) {
                 <div className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
                   <ul className="sub-links-dropdown">
                     {moreCategories.map((cat) => (
-                      <li key={cat.url}>
+                      <li key={cat.url}
+                        className={`nav-parent-menu ${
+                          url.startsWith(cat.url) ||
+                          cat.subcategory?.some((sub) => url.startsWith(sub.url))
+                            ? "active"
+                            : ""
+                        }`}>
                         <a href={generatePath(cat.url)} className="nav-text">
                           {cat.name}
                         </a>
@@ -123,9 +161,11 @@ export default function CategoryHeader({ headerMenus, url }) {
             
             {/* Static Items */}
             {staticItemscat.map((item) => (
-              <li key={item.id} className="beacon-secondary-item">
+              <li key={item.id} className={`beacon-secondary-item ${
+                  url.startsWith(item.url) ? "active" : ""
+                }`}>
                 <div className="nav-parent-menu">
-                  <a href={generatePath(item.href)} className="nav-text">
+                  <a href={generatePath(item.url)} className="nav-text">
                     {item.name}
                   </a>
                 </div>
