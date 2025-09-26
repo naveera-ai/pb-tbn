@@ -4,9 +4,9 @@
 
 .beacon-publication-specific-news {
   .container {
-      display: flex;
-      flex-direction: column;
-    }
+    display: flex;
+    flex-direction: column;
+  }
   .tbn-publication-main-news {
     margin: 30px 0px;
     .banner-image {
@@ -31,9 +31,7 @@
 }
 
 @media (max-width: $mobile-breakpoint) {
-  .beacon-publication-specific-news
-  .container
-  .tbn-publication-main-news {
+  .beacon-publication-specific-news .container .tbn-publication-main-news {
     .banner-image {
       height: auto;
     }
@@ -41,9 +39,7 @@
 }
 
 @media (max-width: $small-mobile-breakpoint) {
-  .beacon-publication-specific-news
-  .container
-  .tbn-publication-main-news {
+  .beacon-publication-specific-news .container .tbn-publication-main-news {
     display: flex;
     flex-direction: column;
     gap: 3rem;

@@ -82,5 +82,16 @@
     "articleSummary": false,
     "date": false,
     "subheading": false
+  },
+  "one-col-with-image-count-vertical": {
+    "classes": "col-xs-12 col-md-12 news-description-vertical",
+    "articleImage": true,
+    "vertical": true,
+    "divider": true,
+    "articleCount": false,
+    "articleSummary": false,
+    "date": false,
+    "subheading": false,
+    "count": true
   }
 }

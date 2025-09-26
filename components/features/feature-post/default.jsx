@@ -13,6 +13,10 @@ import {
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
+import ArticleFacebook from "~/resources/icons/ArticleFacebook";
+import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
+import ArticleInstagram from "~/resources/icons/ArticleInstagram";
+import ArticleTwitter from "~/resources/icons/ArticleTwitter";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -22,6 +26,12 @@ const FeatureStory = ({ customFields }) => {
     sectionId,
     collectionId,
     collectionIds,
+    enableCategoryName,
+    enablePublicationName,
+    enableDate,
+    dateType,
+    enableSubcategory,
+    enableSocialMedia,
   } = customFields;
 
   let postDetails;
@@ -49,13 +59,15 @@ const FeatureStory = ({ customFields }) => {
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: section,
+        section: sectionId || section,
         collectionId: collectionId,
         size: size,
         offset: offset,
       },
     });
   }
+
+  const year = dateType === "type1" ? false : true;
 
   return (
     <div className="banner-news">
@@ -76,23 +88,37 @@ const FeatureStory = ({ customFields }) => {
               )}>
               <h1 className="beacon-feature-heading">{postDetails?.content_elements[0]?.headlines?.basic}</h1>
             </a>
+            {enableSubcategory && (
+              <p>
+                {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
+              </p>
+            )}
             <div className="beacon-article-summary">
-              <p>{findParent(postDetails?.content_elements[0])}</p>
-              {findCategory(postDetails?.content_elements[0]) && (
-                <p>{findCategory(postDetails?.content_elements[0])}</p>
+              {enablePublicationName && (
+                <p>{findParent(postDetails?.content_elements?.[0])}</p>
               )}
-              {postDetails?.content_elements[0]?.publish_date && (
+              {enableCategoryName && (
+                <p>{findCategory(postDetails?.content_elements?.[0])}</p>
+              )}
+              {enableDate && (
                 <p>
                   {formatToDayLabel(
-                    postDetails?.content_elements[0]?.publish_date
+                    postDetails?.content_elements?.[0]?.publish_date,
+                    year
                   )}
                 </p>
               )}
             </div>
+            {enableSocialMedia && (
+              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+                <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
+                <ArticleInstagram />
+              </div>
+            )}
           </div>
           <div className="row">
             {postDetails?.content_elements.slice(1).map((item, index) => {
-              const date = formatToDayLabel(item?.publish_date);
+              const date = formatToDayLabel(item?.publish_date, year);
               return (
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
@@ -110,8 +136,9 @@ const FeatureStory = ({ customFields }) => {
                       </h4>
                     </a>
                     <div className="beacon-article-summary">
-                      <p>{findParent(item)}</p> <p>{findCategory(item)}</p>
-                      <p>{date}</p>
+                      {enablePublicationName && <p>{findParent(item)}</p>}
+                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enableDate && <p>{date}</p>}
                     </div>
                   </div>
                 </div>
@@ -147,6 +174,31 @@ FeatureStory.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
+    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+      label: "Date Type",
+      description: "Type 1(Month Date), Type 2(Month Date, Year)",
+      defaultValue: "type1",
+    }),
+    enableSubcategory: PropTypes.bool.tag({
+      label: "Enable Subcategory",
+      defaultValue: false,
+    }),
+    enablePublicationName: PropTypes.bool.tag({
+      label: "Enable Publication Name",
+      defaultValue: true,
+    }),
+    enableCategoryName: PropTypes.bool.tag({
+      label: "Enable Category Name",
+      defaultValue: true,
+    }),
+    enableDate: PropTypes.bool.tag({
+      label: "Enable Date",
+      defaultValue: true,
+    }),
+    enableSocialMedia: PropTypes.bool.tag({
+      label: "Enable Social Media",
+      defaultValue: false,
+    }),
   }),
 };
 
