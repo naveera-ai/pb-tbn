@@ -39,7 +39,7 @@ export default function CategoryHeader({ headerMenus = [], url, publicationName 
   // Case 2: Current path starts with category (for subpages)
   if (cleanCurrent.startsWith(cleanCat + "/")) return true;
 
-  // Case 3: Home → only active when you're at the publication base
+  // Case 3: Home → only active when at the publication base
   if (headerMenus.length > 0 && cleanCat === headerMenus[0].url.replace(/\/+$/, "").toLowerCase()) {
     return headerMenus.some(c => cleanCurrent.startsWith(c.url.toLowerCase())) === false;
   }
