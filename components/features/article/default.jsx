@@ -1,31 +1,79 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
 import "./default.scss";
 import Consumer from "fusion:consumer";
 import PropTypes from "prop-types";
+import ArticleBody from "@arc-core-components/feature_article-body";
+
 import {
   findCategory,
   findParent,
   formatToDayLabel,
-  truncateByCharacters,
 } from "../../../helpers/utils";
 import ArticleFacebook from "../../../resources/icons/ArticleFacebook";
 import ArticleInstagram from "../../../resources/icons/ArticleInstagram";
 import ArticleTwitter from "../../../resources/icons/ArticleTwitter";
 import ArticleLinkedIn from "../../../resources/icons/ArticleLinkedIn";
-import DefaultImage from "~/resources/images/default-image.svg";
+import inlineAdLogic from "./inlineAdLogic";
+import { linkTopicPages } from "./helpers";
 
-const Article = ({ globalContent }) => {
-  console.log("globalContent", globalContent);
+const Article = (props) => {
+  const {
+    globalContent: {
+      content_elements: contentElements,
+      publish_date: publishDate,
+      revision: { published },
+      taxonomy: { tags },
+      subtype = null,
+    },
+  } = props;
+
+  const { globalContent } = props;
+  const { disableAds = false, continuousScroll1Ads = 15 } =
+    props && props.customFields;
+
+  const { topicPages = null } = props.customFields;
+
+  const articleBody = useRef(null);
+  const [showTopMedRect, setShowTopMedRect] = useState(false);
+
+  const articleBodyElements = disableAds
+    ? contentElements
+    : inlineAdLogic(
+        contentElements,
+        globalContent,
+        showTopMedRect,
+        continuousScroll1Ads
+      );
+
+  useEffect(() => {
+    if (
+      articleBody.current &&
+      articleBody.current.lastChild &&
+      articleBody.current.lastChild.childNodes &&
+      articleBody.current.lastChild.childNodes.length > 0
+    ) {
+      linkTopicPages(topicPages, articleBody, tags);
+    }
+  }, [articleBodyElements]);
+
+  const authors = globalContent?.credits?.by
+    .map((author) => {
+      return author.name;
+    })
+    .join(",");
+
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container p-0 margin-top d-flex flex-column">
         <div className="tbn-publication-main-news d-flex flex-wrap">
           <div className="row">
             <div className="col-xs-12  col-md-12  article-news-blog">
-              <img
-                src={globalContent?.promo_items?.basic?.url || DefaultImage}
-                className="w-100 tbn-specific-article-image"
-              />
+              {globalContent?.promo_items?.basic?.url && (
+                <img
+                  src={globalContent?.promo_items?.basic?.url}
+                  className="w-100 tbn-specific-article-image"
+                />
+              )}
               <h2 className="tbn-specific-article-header  mb-0 margin-top">
                 <b>{globalContent?.headlines?.basic}</b>
               </h2>
@@ -33,7 +81,7 @@ const Article = ({ globalContent }) => {
                 {globalContent?.description}
               </p>
               <p className="tbn-specific-article-description common-description line-height mb-0 ">
-                {globalContent?.ownership}
+                By {authors}
               </p>
               <div className="d-flex align-center gap margin-top">
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
@@ -46,8 +94,7 @@ const Article = ({ globalContent }) => {
 
                 <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                   {formatToDayLabel(
-                    globalContent?.first_publish_date ||
-                      globalContent?.display_date
+                    globalContent?.publish_date || globalContent?.display_date
                   )}
                 </p>
               </div>
@@ -56,9 +103,147 @@ const Article = ({ globalContent }) => {
                 <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
                 <ArticleInstagram />
               </div>
-              <p className="tbn-specific-article-description secondary-article-description line-height mb-0 ">
-                {globalContent?.article_description}
-              </p>
+              {articleBodyElements && (
+                <ArticleBody
+                  data={articleBodyElements}
+                  elementClasses={elementClasses}
+                  alignmentClasses={alignmentClasses}
+                  renderElement={(element) => {
+                    const {
+                      type,
+                      alignment,
+                      block_properties: blockProperties,
+                      content,
+                      additional_properties: additionalProperties,
+                    } = element;
+                    const alignmentClassName = alignmentClasses
+                      ? getAlignmentClassName(alignmentClasses, alignment)
+                      : null;
+
+                    const addAlignmentClass = (className) => {
+                      return classnames(alignmentClassName, className);
+                    };
+
+                    if (
+                      type === "text" &&
+                      content === "<br/>" &&
+                      additionalProperties.inline_comments &&
+                      additionalProperties.inline_comments.length > 0
+                    )
+                      /* If the element contains a single <br> generated by an inline comment made in ARC
+                don't render anything. */
+                      return null;
+
+                    if (
+                      type === "text" &&
+                      blockProperties &&
+                      blockProperties.dropcap &&
+                      blockProperties.dropcap === "letter"
+                    ) {
+                      return (
+                        <p
+                          className={`dropcap`}
+                          dangerouslySetInnerHTML={{ __html: element.content }}
+                        />
+                      );
+                    }
+                    if (type === "header" && element.level === 1)
+                      return (
+                        <h2
+                          className="h1"
+                          dangerouslySetInnerHTML={{ __html: element.content }}
+                        />
+                      );
+                    if (type === "correction")
+                      return (
+                        <div
+                          className={`article__body-correction type-${element.correction_type}`}>
+                          <p>
+                            <span>{`${element.correction_type}: `}</span>
+                            {element.text}
+                          </p>
+                        </div>
+                      );
+                    if (type === "interstitial_link")
+                      return (
+                        <div
+                          className={addAlignmentClass(
+                            elementClasses.interstitialClasses
+                          )}>
+                          <span className={`article__body-interstitial-span`}>
+                            Related:{" "}
+                          </span>
+                          <a href={`${element.url}`}>{element.content}</a>
+                        </div>
+                      );
+                    if (type === "link_list") {
+                      return (
+                        <div
+                          className={addAlignmentClass(
+                            elementClasses.linkListClasses
+                          )}>
+                          <LinkList element={element} />
+                        </div>
+                      );
+                    }
+                    if (type === "table") {
+                      return (
+                        <div
+                          className={addAlignmentClass(
+                            elementClasses.tableClasses
+                          )}>
+                          <table className={"element-table"}>
+                            <Table element={element} />
+                          </table>
+                        </div>
+                      );
+                    }
+                    if (type === "divider")
+                      return <div className="article__body-divider">• • •</div>;
+                    if (type === "image") {
+                      return (
+                        <InlineImages
+                          imageClasses={addAlignmentClass(
+                            elementClasses.imageClasses
+                          )}
+                          imageObject={element}
+                          publishDate={publishDate}
+                          published={published}
+                          subtype={subtype}
+                        />
+                      );
+                    }
+                    if (type === "gallery") {
+                      return <InlineGallery element={element} />;
+                    }
+                    if (type === "raw_html") {
+                      return (
+                        <RawHTML
+                          rawHTMLClasses={addAlignmentClass(
+                            elementClasses.rawHTMLClasses
+                          )}
+                          content={element.content}
+                          id={element._id}
+                          subtype={subtype}
+                        />
+                      );
+                    }
+                    if (
+                      type === "oembed_response" &&
+                      element.raw_oembed.provider_name === "YouTube"
+                    ) {
+                      return (
+                        <div
+                          className="article__body-video"
+                          data-oembed-type="youtube">
+                          <Video video={element.raw_oembed._id} />
+                        </div>
+                      );
+                    }
+                    return undefined;
+                  }}
+                />
+              )}
             </div>
           </div>
         </div>
