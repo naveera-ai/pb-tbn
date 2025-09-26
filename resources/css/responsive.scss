@@ -5,7 +5,7 @@
 @media only screen and (max-width: 1440px) {
   .beacon-feature-heading {
     font-size: 33px;
-    line-height: 50px;
+    line-height: $common-line-height-lg;
   }
 
   .around-web-wrapper {
@@ -20,7 +20,7 @@
 @media only screen and (max-width: 1200px) {
   .beacon-feature-heading {
     font-size: 35px;
-    line-height: 50px;
+    line-height: $common-line-height-lg;
   }
   .beacon-feature-title {
     font-size: 24px;
@@ -86,7 +86,7 @@
 @media only screen and (max-width: 768px) {
   .beacon-feature-heading {
     font-size: 26px;
-    line-height: 50px;
+    line-height: $common-line-height-lg;
   }
   .section-content {
     gap: 1rem;

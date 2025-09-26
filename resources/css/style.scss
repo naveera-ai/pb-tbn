@@ -85,7 +85,7 @@ body {
     margin-top: $gap;
     padding: 0;
     @include mix.font-title($font-size-h1);
-    line-height: 55px;
+    line-height: $common-line-height-lg;
   }
 .banner-news {
   margin-top: 40px;
@@ -199,43 +199,6 @@ body {
   line-height: 22px;
   font-size: $font-size-h6;
   font-weight: 400;
-}
-
-/* Opinion Section */
-.opinions-wrapper {
-  .opinions-header {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid $primary-color;
-    .see-all {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      color: $primary-color;
-    }
-  }
-  .opinions-cards {
-    .opinion-card {
-      display: flex;
-      gap: $gap;
-      .opinion-content {
-        font-size: $font-size-h3;
-        .opinion-title {
-          margin: 13px 0;
-        }
-        .opinion-description {
-          line-height: 22px;
-          color: #313131;
-          font-size: $font-size-h4;
-        }
-        .opinion-meta {
-          span {
-            font-size: $font-size-h4;
-          }
-        }
-      }
-    }
-  }
 }
 
 /* Around the Web Styles */

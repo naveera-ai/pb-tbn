@@ -14,7 +14,7 @@
     font-size: $font-size-h4;
     margin: $gap 0;
     min-height: $common-min-height;
-    line-height: $common-line-height-lg;
+    line-height: $common-line-height-md;
   }
 
   &:not(.beacon-article-summary)>p {
@@ -182,7 +182,6 @@
 
 .social-icons {
   display: flex;
-  margin: 20px 0;
 
   a {
     color: #666;
@@ -337,10 +336,10 @@
 
   .social-icons {
     justify-content: center;
-    margin: 15px 0;
+    margin: 10px 0;
   }
 
-  .story-description p {
+  .story-description p {  
     font-size: 14px;
   }
 }

@@ -83,9 +83,9 @@ const CategoryFeaturePost = ({ customFields }) => {
                     {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
-                <p className="publication-news-description">
-                  {truncateByCharacters(obj?.description, 70)} A change to the strike zone, Steinbrenner Field conditions and bad luck on batted balls are also hurdles.
-                </p>
+                {obj?.description && <p className="publication-news-description">
+                  {truncateByCharacters(obj?.description, 70)}
+                </p>}
                 <div className="beacon-article-summary">
                   <p>
                     {findParent(obj)}
