@@ -82,7 +82,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-  const year = dateType === "type1" ? false : true;
+  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
 
   console.log("items", items);
 
@@ -239,10 +239,13 @@ CountyPublicationsBlog.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
     enableLoadMore: PropTypes.bool.tag({
       label: "Enable Load More",
@@ -267,6 +270,6 @@ CountyPublicationsBlog.propTypes = {
   }),
 };
 
-CountyPublicationsBlog.label = "CountyPublicationsBlog";
+CountyPublicationsBlog.label = "Story Dynamic";
 
 export default Consumer(CountyPublicationsBlog);

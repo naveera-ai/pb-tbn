@@ -86,7 +86,7 @@ const Story = ({ customFields }) => {
       item?.promo_items?.basic?.subtitle,
       50
     );
-    const year = dateType === "type1" ? false : true;
+    const year = dateType === "Date Format 2 (DD MMMM YYYY)";
     const date = formatToDayLabel(
       item?.publish_date || item?.display_date,
       year
@@ -190,10 +190,13 @@ Story.propTypes = {
     excludeSections: PropTypes.string.tag({
       label: "Exclude Sections",
     }),
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
     type: PropTypes.string.tag({
       label: "Type",
@@ -231,6 +234,6 @@ Story.propTypes = {
   }),
 };
 
-Story.label = "Story";
+Story.label = "Story Feed";
 
 export default Story;

@@ -1579,118 +1579,118 @@ export const sections = [
       {
         order: 1,
         name: "Spring Hill",
-        url: "/hernando/spring-hill",
+        url: "/hernando/springhill",
         category: [
           {
             order: 1,
             name: "Home",
-            url: "/hernando/spring-hill",
+            url: "/hernando/springhill",
             html: "home",
           },
           {
             order: 2,
             name: "News",
-            url: "/hernando/spring-hill/news",
+            url: "/hernando/springhill/news",
             html: "news",
           },
           {
             order: 3,
             name: "Sports",
-            url: "/hernando/spring-hill/sports",
+            url: "/hernando/springhill/sports",
             html: "sports",
             "subcategory": [
-                { "order": 1, "name": "Football", "url": "/hernando/spring-hill/sports/football" },
-                { "order": 2, "name": "Baseball", "url": "/hernando/spring-hill/sports/baseball" },
-                { "order": 3, "name": "Basketball", "url": "/hernando/spring-hill/sports/basketball" },
-                { "order": 4, "name": "Soccer", "url": "/hernando/spring-hill/sports/soccer" },
-                { "order": 5, "name": "Hockey", "url": "/hernando/spring-hill/sports/hockey" },
-                { "order": 6, "name": "Tennis", "url": "/hernando/spring-hill/sports/tennis" },
-                { "order": 7, "name": "High School", "url": "/hernando/spring-hill/sports/high-school" },
-                { "order": 8, "name": "College", "url": "/hernando/spring-hill/sports/college" },
-                { "order": 9, "name": "Leagues", "url": "/hernando/spring-hill/sports/leagues" }
+                { "order": 1, "name": "Football", "url": "/hernando/springhill/sports/football" },
+                { "order": 2, "name": "Baseball", "url": "/hernando/springhill/sports/baseball" },
+                { "order": 3, "name": "Basketball", "url": "/hernando/springhill/sports/basketball" },
+                { "order": 4, "name": "Soccer", "url": "/hernando/springhill/sports/soccer" },
+                { "order": 5, "name": "Hockey", "url": "/hernando/springhill/sports/hockey" },
+                { "order": 6, "name": "Tennis", "url": "/hernando/springhill/sports/tennis" },
+                { "order": 7, "name": "High School", "url": "/hernando/springhill/sports/high-school" },
+                { "order": 8, "name": "College", "url": "/hernando/springhill/sports/college" },
+                { "order": 9, "name": "Leagues", "url": "/hernando/springhill/sports/leagues" }
               ]
           },
           {
             order: 4,
             name: "Business",
-            url: "/hernando/spring-hill/business",
+            url: "/hernando/springhill/business",
             html: "business",
             "subcategory": [
-              { "order": 1, "name": "Economy", "url": "/hernando/spring-hill/business/economy" },
-              { "order": 2, "name": "Real Estate", "url": "/hernando/spring-hill/business/real-estate" },
-              { "order": 3, "name": "Startups", "url": "/hernando/spring-hill/business/startups" },
-              { "order": 4, "name": "Small Business", "url": "/hernando/spring-hill/business/small-business" },
-              { "order": 5, "name": "Finance", "url": "/hernando/spring-hill/business/finance" },
-              { "order": 6, "name": "Banking", "url": "/hernando/spring-hill/business/banking" },
-              { "order": 7, "name": "Jobs", "url": "/hernando/spring-hill/business/jobs" },
-              { "order": 8, "name": "Employment", "url": "/hernando/spring-hill/business/employment" },
-              { "order": 9, "name": "Market Trends", "url": "/hernando/spring-hill/business/market-trends" }
+              { "order": 1, "name": "Economy", "url": "/hernando/springhill/business/economy" },
+              { "order": 2, "name": "Real Estate", "url": "/hernando/springhill/business/real-estate" },
+              { "order": 3, "name": "Startups", "url": "/hernando/springhill/business/startups" },
+              { "order": 4, "name": "Small Business", "url": "/hernando/springhill/business/small-business" },
+              { "order": 5, "name": "Finance", "url": "/hernando/springhill/business/finance" },
+              { "order": 6, "name": "Banking", "url": "/hernando/springhill/business/banking" },
+              { "order": 7, "name": "Jobs", "url": "/hernando/springhill/business/jobs" },
+              { "order": 8, "name": "Employment", "url": "/hernando/springhill/business/employment" },
+              { "order": 9, "name": "Market Trends", "url": "/hernando/springhill/business/market-trends" }
             ]
           },
           {
             order: 5,
             name: "Food",
-            url: "/hernando/spring-hill/food",
+            url: "/hernando/springhill/food",
             html: "food",
             "subcategory": [
-              { "order": 1, "name": "Restaurants", "url": "/hernando/spring-hill/food/restaurants" },
-              { "order": 2, "name": "Reviews", "url": "/hernando/spring-hill/food/reviews" },
-              { "order": 3, "name": "Recipes", "url": "/hernando/spring-hill/food/recipes" },
-              { "order": 4, "name": "Dining Guides", "url": "/hernando/spring-hill/food/dining-guides" },
-              { "order": 5, "name": "Food Events", "url": "/hernando/spring-hill/food/food-events" },
-              { "order": 6, "name": "Local Chefs", "url": "/hernando/spring-hill/food/local-chefs" },
-              { "order": 7, "name": "Beverages", "url": "/hernando/spring-hill/food/beverages" }
+              { "order": 1, "name": "Restaurants", "url": "/hernando/springhill/food/restaurants" },
+              { "order": 2, "name": "Reviews", "url": "/hernando/springhill/food/reviews" },
+              { "order": 3, "name": "Recipes", "url": "/hernando/springhill/food/recipes" },
+              { "order": 4, "name": "Dining Guides", "url": "/hernando/springhill/food/dining-guides" },
+              { "order": 5, "name": "Food Events", "url": "/hernando/springhill/food/food-events" },
+              { "order": 6, "name": "Local Chefs", "url": "/hernando/springhill/food/local-chefs" },
+              { "order": 7, "name": "Beverages", "url": "/hernando/springhill/food/beverages" }
             ]
           },
           {
             "order": 6,
             "name": "Schools",
-            "url": "/hernando/spring-hill/schools",
+            "url": "/hernando/springhill/schools",
             "html": "schools",
             "subcategory": [
-              { "order": 1, "name": "Elementary", "url": "/hernando/spring-hill/schools/elementary" },
-              { "order": 2, "name": "Middle School", "url": "/hernando/spring-hill/schools/middle-school" },
-              { "order": 3, "name": "High School", "url": "/hernando/spring-hill/schools/high-school" },
-              { "order": 4, "name": "College", "url": "/hernando/spring-hill/schools/college" },
-              { "order": 5, "name": "University", "url": "/hernando/spring-hill/schools/university" },
-              { "order": 6, "name": "Achievements", "url": "/hernando/spring-hill/schools/achievements" },
-              { "order": 7, "name": "School Events", "url": "/hernando/spring-hill/schools/school-events" },
-              { "order": 8, "name": "Education", "url": "/hernando/spring-hill/schools/education" }
+              { "order": 1, "name": "Elementary", "url": "/hernando/springhill/schools/elementary" },
+              { "order": 2, "name": "Middle School", "url": "/hernando/springhill/schools/middle-school" },
+              { "order": 3, "name": "High School", "url": "/hernando/springhill/schools/high-school" },
+              { "order": 4, "name": "College", "url": "/hernando/springhill/schools/college" },
+              { "order": 5, "name": "University", "url": "/hernando/springhill/schools/university" },
+              { "order": 6, "name": "Achievements", "url": "/hernando/springhill/schools/achievements" },
+              { "order": 7, "name": "School Events", "url": "/hernando/springhill/schools/school-events" },
+              { "order": 8, "name": "Education", "url": "/hernando/springhill/schools/education" }
             ]
           },
           {
             "order": 7,
             "name": "Pet",
-            "url": "/hernando/spring-hill/pet",
+            "url": "/hernando/springhill/pet",
             "html": "pet",
             "subcategory": [
-              { "order": 1, "name": "Adoption", "url": "/hernando/spring-hill/pet/adoption" },
-              { "order": 2, "name": "Care Tips", "url": "/hernando/spring-hill/pet/care-tips" },
-              { "order": 3, "name": "Lost & Found", "url": "/hernando/spring-hill/pet/lost-found" },
-              { "order": 4, "name": "Pet Events", "url": "/hernando/spring-hill/pet/pet-events" },
-              { "order": 5, "name": "Veterinary Advice", "url": "/hernando/spring-hill/pet/veterinary-advice" },
-              { "order": 6, "name": "Pet Stories", "url": "/hernando/spring-hill/pet/pet-stories" }
+              { "order": 1, "name": "Adoption", "url": "/hernando/springhill/pet/adoption" },
+              { "order": 2, "name": "Care Tips", "url": "/hernando/springhill/pet/care-tips" },
+              { "order": 3, "name": "Lost & Found", "url": "/hernando/springhill/pet/lost-found" },
+              { "order": 4, "name": "Pet Events", "url": "/hernando/springhill/pet/pet-events" },
+              { "order": 5, "name": "Veterinary Advice", "url": "/hernando/springhill/pet/veterinary-advice" },
+              { "order": 6, "name": "Pet Stories", "url": "/hernando/springhill/pet/pet-stories" }
             ]
           },
           {
             "order": 8,
             "name": "Outdoors",
-            "url": "/hernando/spring-hill/outdoors",
+            "url": "/hernando/springhill/outdoors",
             "html": "outdoors",
             "subcategory": [
-              { "order": 1, "name": "Fishing", "url": "/hernando/spring-hill/outdoors/fishing" },
-              { "order": 2, "name": "Boating", "url": "/hernando/spring-hill/outdoors/boating" },
-              { "order": 3, "name": "Hiking", "url": "/hernando/spring-hill/outdoors/hiking" },
+              { "order": 1, "name": "Fishing", "url": "/hernando/springhill/outdoors/fishing" },
+              { "order": 2, "name": "Boating", "url": "/hernando/springhill/outdoors/boating" },
+              { "order": 3, "name": "Hiking", "url": "/hernando/springhill/outdoors/hiking" },
               { "order": 4, "name": "Wildlife", "url": "/pasco/port-richey/outdoors/wildlife" },
-              { "order": 5, "name": "Parks & Recreation", "url": "/hernando/spring-hill/outdoors/parks-recreation" },
-              { "order": 6, "name": "Camping", "url": "/hernando/spring-hill/outdoors/camping" },
-              { "order": 7, "name": "Gardening", "url": "/hernando/spring-hill/outdoors/gardening" }
+              { "order": 5, "name": "Parks & Recreation", "url": "/hernando/springhill/outdoors/parks-recreation" },
+              { "order": 6, "name": "Camping", "url": "/hernando/springhill/outdoors/camping" },
+              { "order": 7, "name": "Gardening", "url": "/hernando/springhill/outdoors/gardening" }
             ]
           },
           {
             order: 9,
             name: "Multimedia",
-            url: "/hernando/spring-hill/multimedia",
+            url: "/hernando/springhill/multimedia",
             html: "multimedia",
           },
         ],
