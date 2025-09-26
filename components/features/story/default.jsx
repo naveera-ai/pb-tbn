@@ -71,7 +71,7 @@ const Story = ({ customFields }) => {
         {layouts[layout].vertical === false
           ? items.map((item, index) => (
               <div key={index} className={layouts[layout].classes}>
-                {layouts[layout].image && (
+                {layouts[layout].articleImage && (
                   <img src={item?.promo_items?.basic?.url || DefaultImage} />
                 )}
                 <a
@@ -79,7 +79,7 @@ const Story = ({ customFields }) => {
                   href={generatePath(item?.canonical_url)}>
                   <h4>{truncateByCharacters(item?.headlines?.basic, 70)}</h4>
                 </a>
-                <div className="banner-news-details">
+                <div className="beacon-article-summary">
                   <p>{findParent(item)}</p>
                   <p>{findCategory(item)}</p>
                   <p>
@@ -98,9 +98,9 @@ const Story = ({ customFields }) => {
                       ? "btn-most-popular-news-item row"
                       : "btn-most-popular-news-item row"
                   }>
-                  {layouts[layout].number === false && (
+                  {layouts[layout].articleCount === false && (
                     <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
-                      {layouts[layout].image && (
+                      {layouts[layout].articleImage && (
                         <img
                           src={item?.promo_items?.basic?.url || DefaultImage}
                         />
@@ -109,11 +109,11 @@ const Story = ({ customFields }) => {
                   )}
                   <div
                     className={
-                      layouts[layout].number
+                      layouts[layout].articleCount
                         ? "col-md-12 vertical-section-content latest-news-index"
                         : "col-xs-12 col-sm-10 col-md-8 vertical-section-content"
                     }>
-                    {layouts[layout].number && (
+                    {layouts[layout].articleCount && (
                       <h2 className="latest-news-id">{index + 1}</h2>
                     )}
                     <a
@@ -121,15 +121,15 @@ const Story = ({ customFields }) => {
                       href={generatePath(item?.canonical_url)}>
                       <h4
                         className={`${
-                          layouts[layout].number
+                          layouts[layout].articleCount
                             ? "vertical-news-header headline-unboned"
                             : "vertical-news-header"
                         }`}>
                         {truncateByCharacters(item?.headlines?.basic, 70)}
                       </h4>
                     </a>
-                    {layouts[layout].number === false &&
-                      layouts[layout].subcategory === true && (
+                    {layouts[layout].articleCount === false &&
+                      layouts[layout].subheading === true && (
                         <p>
                           {truncateByCharacters(
                             item?.promo_items?.basic?.subtitle,
@@ -137,8 +137,8 @@ const Story = ({ customFields }) => {
                           )}
                         </p>
                       )}
-                    {layouts[layout].category && (
-                      <div className="banner-news-details vertical-news-details">
+                    {layouts[layout].articleSummary && (
+                      <div className="beacon-article-summary vertical-news-details">
                         {/* This is third part */}
                         <p>{findParent(item)}</p>
                         <p>{findCategory(item)}</p>

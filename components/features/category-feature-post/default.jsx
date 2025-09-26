@@ -45,23 +45,23 @@ const CategoryFeaturePost = ({ customFields }) => {
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
-                  <h4 className="publication-news-header line-height mb-0 margin-top">
+                  <h4 className="publication-news-header line-height m-2">
                     {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
-                <p className="publication-news-description line-height mb-0 ">
+                {obj?.description && <p className="publication-news-description line-height mb-2 ">
                   {truncateByCharacters(obj?.description, 150)}
-                </p>
-                <div className="d-flex align-center gap margin-top">
-                  <p className=" d-flex align-center line-height common-description mb-0 ">
+                </p>}
+                <div className="beacon-article-summary">
+                  <p>
                     {findParent(obj)}
                   </p>
 
-                  <p className=" d-flex align-center line-height common-description mb-0 ">
+                  <p>
                     {findCategory(obj)}
                   </p>
 
-                  <p className=" d-flex align-center line-height common-description mb-0 ">
+                  <p>
                     {date}
                   </p>
                 </div>
@@ -75,27 +75,27 @@ const CategoryFeaturePost = ({ customFields }) => {
             return (
               <div
                 key={index}
-                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 news-blog">
+                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 beacon-small-layout news-blog">
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
-                  <h4 className="publication-news-header  line-height  mb-0">
-                    {truncateByCharacters(obj?.headlines?.basic, 50)}
+                  <h4 className="publication-news-headr line-height mb-0">
+                    {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
-                <p className="publication-news-description line-height common-description mb-0">
-                  {truncateByCharacters(obj?.description, 50)}
+                <p className="publication-news-description">
+                  {truncateByCharacters(obj?.description, 70)} A change to the strike zone, Steinbrenner Field conditions and bad luck on batted balls are also hurdles.
                 </p>
-                <div className="d-flex align-center gap margin-top">
-                  <p className=" d-flex align-center  common-description mb-0">
+                <div className="beacon-article-summary">
+                  <p>
                     {findParent(obj)}
                   </p>
 
-                  <p className=" d-flex align-center  common-description mb-0">
+                  <p>
                     {findCategory(obj)}
                   </p>
 
-                  <p className=" d-flex align-center  common-description mb-0">
+                  <p>
                     {date}
                   </p>
                 </div>

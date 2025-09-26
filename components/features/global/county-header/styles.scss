@@ -2,14 +2,11 @@
 @use "../../../../resources/css/variables" as *;
 @use "../../../../resources/css/mixins" as mix;
 
-.main-county-header {
-  background: $secondary-nav-bg;
-}
+
 // Secondary Navigation
 .beacon-secondary-navigation {
   @include mix.display-flex;
   padding: 12px 20px;
-  background-color: $secondary-nav-bg;
   position: relative;
   z-index: 1;
   margin-top: 3px;
@@ -95,21 +92,6 @@
 @media (max-width: $mobile-breakpoint) {
   .search-icon {
     display: none !important;
-  }
-}
-
-.close-button {
-  background: none;
-  border: none;
-  color: $text-color-white;
-  font-size: 20px;
-  cursor: pointer;
-  align-self: flex-end;
-  margin-bottom: $gap;
-
-  &:hover,
-  &:focus {
-    opacity: $hover-opacity;
   }
 }
 
@@ -262,179 +244,12 @@
   }
 }
 
-// Popup Menu (Mobile)
-.popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 10000; // Increased z-index
-  display: flex !important;
-  overflow: auto; // Prevent clipping
-
-  &.open {
-    display: flex !important;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: 20px;
-  }
-
-  @media (min-width: $mobile-breakpoint) {
-    display: none !important; // Hide on desktop
-  }
-}
-
-.popup-menu {
-  background: #1a1a1a;
-  color: $text-color-white;
-  width: 90%;
-  max-width: 300px;
-  padding: 20px;
-  border-radius: 8px;
-  position: relative;
-  max-height: 80vh;
-  overflow-y: auto;
-  border: 5px solid yellow; // Stronger debugging border
-  opacity: 1 !important; // Force visibility
-  visibility: visible !important; // Force visibility
-
-  .popup-menu-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .popup-menu-item {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    .popup-nav-text {
-      color: $text-color-white;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 500;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px;
-
-      &:hover,
-      &:focus {
-        opacity: $hover-opacity;
-        text-decoration: underline;
-      }
-    }
-
-    .popup-sub-links {
-      list-style: none;
-      padding-left: 20px;
-      margin-top: 5px;
-      display: none;
-
-      li {
-        padding: 5px 0;
-
-        a {
-          color: #ccc;
-          text-decoration: none;
-          font-size: 14px;
-
-          &:hover,
-          &:focus {
-            color: $text-color-white;
-            text-decoration: underline;
-          }
-        }
-      }
-
-      &.active {
-        display: block;
-      }
-    }
-
-    &:hover .popup-sub-links,
-    &:focus-within .popup-sub-links {
-      display: block;
-    }
-  }
-}
 .publication-item {
   margin: 0 15px;
   position: relative;
 }
 
-.more-item {
-  position: relative;
 
-  .nav-text.more-link {
-    // background: none;
-    // border: none;
-    color: $text-color-white;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    transition: opacity $transition-speed ease;
-
-    &:focus,
-    &:hover {
-      opacity: $hover-opacity;
-      color: $text-color-white;
-    }
-
-    .dropdown-arrow {
-      width: 12px;
-      height: 12px;
-      transition: transform $transition-speed ease;
-    }
-  }
-
-  .beacon-dropdown-wrapper {
-    display: none;
-    position: absolute;
-    top: calc(100% + 2px);
-    left:0;
-    background-color: rgba(0, 0, 0, 0.8);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
-    z-index: 10001;
-    min-width: 200px;
-
-    &.open {
-      display: block;
-    }
-
-    .sub-links-dropdown {
-      list-style: none;
-      padding: 10px 0;
-      margin: 0;
-
-      li {
-        a {
-          display: block;
-          padding: 8px 20px;
-          text-decoration: none;
-          color: $text-color-white;
-          font-size: 14px;
-
-          &:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-          }
-        }
-      }
-    }
-  }
-}
 .sub-tertiary-bg {
   background: #cfcbcb;
   border-top: 1px solid #ddd;
@@ -524,3 +339,7 @@
 .subcategory-scroll::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+.more-item {
+    cursor: pointer;
+  }
