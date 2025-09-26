@@ -51,6 +51,12 @@
   justify-content: space-between;
   gap: $gap-lg;
 
+  & > * {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
   @media (max-width: $tablet-breakpoint) {
     flex-direction: row;
     @include mix.align-items(flex-start);
@@ -485,6 +491,7 @@
           background-color: $divider-color;
           border-color: $color-grey-300;
           color: $common-text-color;
+          padding: 6px 12px;
         }
 
         &.main-category {
@@ -492,12 +499,17 @@
           font-weight: 700 !important;
           color: #000 !important;
           text-transform: capitalize;
+          position: relative;
 
           &:after {
             content: "|";
             margin-left: 12px;
             color: #999;
             font-weight: 400;
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
           }
           
           &.active {
@@ -561,4 +573,52 @@
   border-radius: 6px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   transition: all 0.3s ease;
+}
+
+//Inline more item styles
+.more-inline-item { display: none; }
+
+@media (max-width: $mobile-breakpoint),
+       (max-width: $small-mobile-breakpoint),
+       (max-width: $small-laptop-breakpoint) {
+
+  .more-item { display: none !important; }
+  .more-inline-item { display: inline-flex !important; flex: 0 0 auto;}
+
+  .beacon-secondary-menu {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    align-items: center;
+    padding: 6px 8px;
+  }
+
+  .beacon-secondary-menu > li { flex: 0 0 auto; }
+
+  /* inherit desktop nav-text styles */
+  .more-inline-item .nav-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-color-white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: opacity $transition-speed ease;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus {
+      opacity: $hover-opacity;
+      background-color: $secondary-nav-dark-bg;
+      border: 1px solid $secondary-nav-line-bg;
+      border-radius: 4px;
+    }
+  }
+
+  /* active state same as desktop */
+  .more-inline-item.active .nav-text {
+    font-weight: 800;
+    text-underline-offset: 4px;
+  }
 }

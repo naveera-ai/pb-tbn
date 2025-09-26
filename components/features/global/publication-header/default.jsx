@@ -84,6 +84,12 @@ export default function PublicationHeader({ headerMenus, url }) {
                 </div>
               </li>
             )}
+            {/* Inline items for mobile */}
+            {morePublications.map((pub) => (
+              <li key={`inline-${pub.url}`} className="beacon-secondary-item more-inline-item">
+                <a href={generatePath(pub.url)} className="nav-text">{pub.name}</a>
+              </li>
+            ))}
             
             {staticItemspub.map((item) => (
               <li key={item.id} 

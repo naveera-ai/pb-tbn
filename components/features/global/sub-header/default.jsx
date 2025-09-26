@@ -71,6 +71,7 @@ export default function SubHeader() {
           <CategoryHeader
             headerMenus={headerMenus}
             url={`/${countyName}/${publicationName}`}
+            publicationName={publicationName}
           />
         )}
       </div>
