@@ -1,23 +1,25 @@
 import React, { useState, useEffect } from "react";
+import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import "./carousel.scss";
 
-const slides = [
-  { id: 1, color: "#74C390" },
-  { id: 2, color: "#51BCE8" },
-  { id: 3, color: "#E46653" },
-  { id: 4, color: "#D1A954" },
-  { id: 5, color: "#7A4EAB" },
-];
-
-export default function Carousel() {
+export default function Carousel({ galleryId }) {
+  const { arcSite } = useFusionContext();
   const [activeIndex, setActiveIndex] = useState(0);
+  const { content_elements: slides = [] } =
+    useContent({
+      source: "gallery-by-id",
+      query: { id: galleryId, website: arcSite },
+    }) || {};
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      goToNext();
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [activeIndex]);
+    if (slides.length > 0) {
+      const interval = setInterval(() => {
+        goToNext();
+      }, 3000);
+      return () => clearInterval(interval);
+    }
+  }, [slides, activeIndex]);
 
   const goToPrev = () => {
     setActiveIndex((prev) =>
@@ -31,21 +33,28 @@ export default function Carousel() {
     );
   };
 
+  if (!slides || slides.length === 0) {
+    return <div className="carousel">Loading gallery...</div>;
+  }
+
   return (
     <div className="carousel">
       <div className="carousel-inner">
         {slides.map((slide, index) => (
           <div
-            key={slide.id}
+            key={slide._id || index}
             className={`carousel-item ${
               index === activeIndex ? "active" : ""
             }`}
-            style={{ backgroundColor: slide.color }}
+            style={{
+              backgroundImage: `url(${slide.url})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
           />
         ))}
       </div>
 
-      {/* Navigation bar like in your screenshot */}
       <div className="carousel-nav">
         <button className="nav-btn prev" onClick={goToPrev}>
           ←
