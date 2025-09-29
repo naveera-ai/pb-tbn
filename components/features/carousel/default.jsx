@@ -69,3 +69,7 @@ export default function Carousel({ galleryId }) {
     </div>
   );
 }
+
+Carousel.propTypes = {
+  galleryId: PropTypes.string.isRequired,
+};
