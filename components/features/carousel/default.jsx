@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
+import PropTypes from "prop-types";
 import "./carousel.scss";
 
 export default function Carousel({ galleryId }) {
