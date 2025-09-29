@@ -1,15 +1,18 @@
 export default {
-    params: {
-        id: "text",
-        website: "text",
+  //Let PB know what fields are valid
+  params: {
+    id: "text",
+    website: "beacon-media",
+  },
 
-    resolve: (query = {}) => {
-        const { id, website } = query;
-        if (!id) return null;
-        return `/photo/api/v2/gallery/${id}${website ? `?website=${website}` : ""}`;
-    },
+  //  Build the API endpoint
+  resolve: (query = {}) => {
+    const { id, website } = query;
+    if (!id) return null;
+    return `/photo/api/v2/gallery/${id}${website ? `?website=${website}` : ""}`;
+  },
 
-
+  // Normalize the data
   transform: (data = {}) => {
     if (!data) return null;
 
