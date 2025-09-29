@@ -5,25 +5,21 @@
   overflow: hidden;
   margin-top: 40px;
 
-  .carousel-inner {
-    width: 100%;
+.carousel-inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+  position: relative;
+
+  .carousel-item {
+    flex: 0 0 100%;
     height: 100%;
-    position: relative;
-
-    .carousel-item {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
-
-      &.active {
-        opacity: 1;
-      }
-    }
+    background-size: cover;
+    background-position: center;
   }
+}
 
-  // Remove old dots completely
   .carousel-indicators {
     display: none;
   }

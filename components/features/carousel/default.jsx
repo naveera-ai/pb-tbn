@@ -43,22 +43,20 @@ function Carousel({ customFields = {} }) {
   }
 
   return (
-    <div className="carousel">
-      <div className="carousel-inner">
-        {slides.map((slide, index) => (
-          <div
-            key={slide._id || index}
-            className={`carousel-item ${
-              index === activeIndex ? "active" : ""
-            }`}
-            style={{
-              backgroundImage: `url(${slide.url})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          />
-        ))}
-      </div>
+      <div className="carousel">
+          <div className="carousel-inner" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
+              {slides.map((slide, index) => (
+                  <div
+                      key={slide._id || index}
+                      className="carousel-item"
+                      style={{
+                          backgroundImage: `url(${slide.url})`,
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
+                      }}
+                  />
+              ))}
+          </div>
 
       <div className="carousel-nav">
         <button className="nav-btn prev" onClick={goToPrev}>
