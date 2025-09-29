@@ -13,6 +13,7 @@ function Carousel({ galleryId }) {
       source: "gallery-by-id",
       query: { id: galleryId, website: arcSite },
     }) || {};
+    console.log(slides)
 
   useEffect(() => {
     if (slides.length > 0) {
