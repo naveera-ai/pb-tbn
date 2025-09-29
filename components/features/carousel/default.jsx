@@ -4,16 +4,18 @@ import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import "./carousel.scss";
 
-function Carousel({ galleryId }) {
+function Carousel({ customFields = {} }) {
+  const { galleryId } = customFields;
   const { arcSite } = useFusionContext();
   const [activeIndex, setActiveIndex] = useState(0);
+
+  console.log("query sent to gallery-by-id:", { id: galleryId, website: arcSite });
 
   const { content_elements: slides = [] } =
     useContent({
       source: "gallery-by-id",
       query: { id: galleryId, website: arcSite },
     }) || {};
-    console.log(slides)
 
   useEffect(() => {
     if (slides.length > 0) {
@@ -74,7 +76,9 @@ function Carousel({ galleryId }) {
 }
 
 Carousel.propTypes = {
-  galleryId: PropTypes.string.isRequired,
+  customFields: PropTypes.shape({
+    galleryId: PropTypes.string,
+  }),
 };
 
 Carousel.label = "Gallery Carousel";
