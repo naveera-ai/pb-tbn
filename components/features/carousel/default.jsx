@@ -8,18 +8,6 @@ export default function Carousel({ galleryId }) {
   const { arcSite } = useFusionContext();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const goToPrev = () => {
-    setActiveIndex((prev) =>
-      prev === 0 ? slides.length - 1 : prev - 1
-    );
-  };
-
-  const goToNext = () => {
-    setActiveIndex((prev) =>
-      prev === slides.length - 1 ? 0 : prev + 1
-    );
-  };
-
   const { content_elements: slides = [] } =
     useContent({
       source: "gallery-by-id",
@@ -35,6 +23,18 @@ export default function Carousel({ galleryId }) {
     }
   }, [slides, activeIndex]);
 
+  const goToPrev = () => {
+    setActiveIndex((prev) =>
+      prev === 0 ? slides.length - 1 : prev - 1
+    );
+  };
+
+  const goToNext = () => {
+    setActiveIndex((prev) =>
+      prev === slides.length - 1 ? 0 : prev + 1
+    );
+  };
+
   if (!slides || slides.length === 0) {
     return <div className="carousel">Loading gallery...</div>;
   }
@@ -49,9 +49,7 @@ export default function Carousel({ galleryId }) {
               index === activeIndex ? "active" : ""
             }`}
             style={{
-              backgroundImage: `url(${
-                slide.url || slide.additional_properties?.originalUrl
-              })`,
+              backgroundImage: `url(${slide.url})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
@@ -78,7 +76,10 @@ Carousel.propTypes = {
   galleryId: PropTypes.string.isRequired,
 };
 
+// 👇 This part makes "galleryId" appear in PageBuilder
 Carousel.label = "Gallery Carousel";
+
+Carousel.icon = "image"; // optional, picks a PB icon
 
 Carousel.customFields = {
   galleryId: {
