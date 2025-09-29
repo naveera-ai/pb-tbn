@@ -21,6 +21,7 @@ const CategoryFeaturePost = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
+    enableSubheading,
   } = customFields;
   const { requestUri } = useFusionContext();
   const postDetails = useContent({
@@ -58,27 +59,20 @@ const CategoryFeaturePost = ({ customFields }) => {
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                {obj?.description && <p className="publication-news-description line-height mb-2 ">
-                  {truncateByCharacters(obj?.description, 150)}
-                </p>}
+                {enableSubheading && obj?.promo_items?.basic?.subtitle && (
+                  <p className="publication-news-description line-height mb-2 ">
+                    {truncateByCharacters(
+                      obj?.promo_items?.basic?.subtitle,
+                      150
+                    )}
+                  </p>
+                )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && (
-                    <p>
-                      {findParent(obj)}
-                    </p>
-                  )}
+                  {enablePublicationName && <p>{findParent(obj)}</p>}
 
-                  {enableCategoryName && (
-                    <p>
-                      {findCategory(obj)}
-                    </p>
-                  )}
+                  {enableCategoryName && <p>{findCategory(obj)}</p>}
 
-                  {enableDate && (
-                    <p>
-                      {date}
-                    </p>
-                  )}
+                  {enableDate && <p>{date}</p>}
                 </div>
               </div>
             );
@@ -98,27 +92,20 @@ const CategoryFeaturePost = ({ customFields }) => {
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                <p className="publication-news-description line-height common-description mb-0">
-                  {truncateByCharacters(obj?.description, 50)}
-                </p>
+                {enableSubheading && (
+                  <p className="publication-news-description line-height common-description mb-0">
+                    {truncateByCharacters(
+                      obj?.promo_items?.basic?.subtitle,
+                      50
+                    )}
+                  </p>
+                )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && (
-                    <p>
-                      {findParent(obj)}
-                    </p>
-                  )}
+                  {enablePublicationName && <p>{findParent(obj)}</p>}
 
-                  {enableCategoryName && (
-                    <p>
-                      {findCategory(obj)}
-                    </p>
-                  )}
+                  {enableCategoryName && <p>{findCategory(obj)}</p>}
 
-                  {enableDate && (
-                    <p>
-                      {date}
-                    </p>
-                  )}
+                  {enableDate && <p>{date}</p>}
                 </div>
               </div>
             );
@@ -159,6 +146,10 @@ CategoryFeaturePost.propTypes = {
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
       defaultValue: true,
+    }),
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
+      defaultValue: false,
     }),
   }),
 };

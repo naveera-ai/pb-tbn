@@ -31,7 +31,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
-    enableSubcategory,
+    enableSubheading,
   } = customFields;
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
@@ -99,9 +99,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                 {section?.story?.content_elements.length > 0 && (
                   <div className="row tbn-section-header d-flex align-center flex-wrap">
                     <div className="col-xs-8 col-md-9 col-lg-10">
-                      <h2 className="beacon-feature-title">
-                        {section.name}
-                      </h2>
+                      <h2 className="beacon-feature-title">{section.name}</h2>
                     </div>
                     <div className="col-xs-4 col-md-3 col-lg-2 see-all-link">
                       <a
@@ -131,6 +129,14 @@ const CountyPublicationsBlog = ({ customFields }) => {
                             {truncateByCharacters(item?.headlines?.basic, 70)}
                           </h4>
                         </a>
+                        {enableSubheading && (
+                          <p>
+                            {truncateByCharacters(
+                              item?.promo_items?.basic?.subtitle,
+                              50
+                            )}
+                          </p>
+                        )}
                         <div className="beacon-article-summary">
                           {enablePublicationName && <p>{findParent(item)}</p>}
                           {enableCategoryName && <p>{findCategory(item)}</p>}
@@ -182,7 +188,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         {item?.headlines?.basic}
                       </h4>
                     </a>
-                    {enableSubcategory && (
+                    {enableSubheading && (
                       <p>
                         {truncateByCharacters(
                           item?.promo_items?.basic?.subtitle,
@@ -251,8 +257,8 @@ CountyPublicationsBlog.propTypes = {
       label: "Enable Load More",
       defaultValue: false,
     }),
-    enableSubcategory: PropTypes.bool.tag({
-      label: "Enable Subcategory",
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
       defaultValue: false,
     }),
     enablePublicationName: PropTypes.bool.tag({
