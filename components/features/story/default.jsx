@@ -29,9 +29,7 @@ const Story = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
-    enableSocialIcons,
-    enableDescription,
-    enableImageCount,
+    enableSubheading,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -99,6 +97,7 @@ const Story = ({ customFields }) => {
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
+          {(showSubcategory || enableSubheading) && <p>{subtitle}</p>}
           <div className="beacon-article-summary">
             {enablePublicationName}
             {enablePublicationName && <p>{findParent(item)}</p>}
@@ -134,7 +133,9 @@ const Story = ({ customFields }) => {
                 {headline}
               </h4>
             </a>
-            {!showNumber && showSubcategory && <p>{subtitle}</p>}
+            {!showNumber && (showSubcategory || enableSubheading) && (
+              <p>{subtitle}</p>
+            )}
             {showCategory && (
               <div className="beacon-article-summary vertical-news-details">
                 {enablePublicationName && <p>{findParent(item)}</p>}
@@ -220,16 +221,8 @@ Story.propTypes = {
       label: "Enable Date",
       defaultValue: true,
     }),
-    enableSocialIcons: PropTypes.bool.tag({
-      label: "Enable Social Icons",
-      defaultValue: false,
-    }),
-    enableDescription: PropTypes.bool.tag({
-      label: "Enable Description",
-      defaultValue: false,
-    }),
-    enableImageCount: PropTypes.bool.tag({
-      label: "Enable Image Count",
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
       defaultValue: false,
     }),
   }),
