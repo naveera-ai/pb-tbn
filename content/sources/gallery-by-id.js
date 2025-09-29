@@ -1,8 +1,23 @@
 export default {
-  resolve: (key = {}) => {
-    const { id } = key;
-    if (!id) return null;
+  params: {
+    id: "text",
+    website: "text",
+  },
 
-    return `/photo/api/v2/gallery/${id}`;
+  resolve: (query = {}) => {
+    const { id, website } = query;
+    if (!id || !website) return null;
+
+    return `/photo/api/v2/gallery/${id}?website=${website}`;
+  },
+
+  transform: (data) => {
+    if (!data) return null;
+
+    return {
+      content_elements: data.content_elements || [],
+      headlines: data.headlines || {},
+      description: data.description || "",
+    };
   },
 };

@@ -77,3 +77,13 @@ export default function Carousel({ galleryId }) {
 Carousel.propTypes = {
   galleryId: PropTypes.string.isRequired,
 };
+
+Carousel.label = "Gallery Carousel";
+
+Carousel.customFields = {
+  galleryId: {
+    label: "Gallery ID",
+    type: "text",
+    description: "Paste the ArcXP gallery ID (from Photo Center URL).",
+  },
+};
