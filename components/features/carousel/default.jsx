@@ -4,7 +4,7 @@ import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import "./carousel.scss";
 
-export default function Carousel({ galleryId }) {
+function Carousel({ galleryId }) {
   const { arcSite } = useFusionContext();
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -77,13 +77,13 @@ Carousel.propTypes = {
 };
 
 Carousel.label = "Gallery Carousel";
-
 Carousel.icon = "image";
-
 Carousel.customFields = {
   galleryId: {
-    label: "Gallery ID",
     type: "text",
+    label: "Gallery ID",
     description: "Paste the ArcXP gallery ID (from Photo Center URL).",
   },
 };
+
+export default Carousel;
