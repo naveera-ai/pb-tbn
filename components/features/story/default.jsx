@@ -74,10 +74,10 @@ const Story = ({ customFields }) => {
 
   const renderItem = (item, index) => {
     const isVertical = layouts[layout].vertical;
-    const showImage = layouts[layout].image;
-    const showNumber = layouts[layout].number;
-    const showCategory = layouts[layout].category;
-    const showSubcategory = layouts[layout].subcategory;
+    const showImage = layouts[layout].articleImage;
+    const showNumber = layouts[layout].articleCount;
+    const showCategory = layouts[layout].articleSummary;
+    const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
 
     const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
@@ -99,7 +99,8 @@ const Story = ({ customFields }) => {
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
-          <div className="banner-news-details">
+          <div className="beacon-article-summary">
+            {enablePublicationName}
             {enablePublicationName && <p>{findParent(item)}</p>}
             {enableCategoryName && <p>{findCategory(item)}</p>}
             {enableDate && <p>{date}</p>}
@@ -135,7 +136,7 @@ const Story = ({ customFields }) => {
             </a>
             {!showNumber && showSubcategory && <p>{subtitle}</p>}
             {showCategory && (
-              <div className="banner-news-details vertical-news-details">
+              <div className="beacon-article-summary vertical-news-details">
                 {enablePublicationName && <p>{findParent(item)}</p>}
                 {enableCategoryName && <p>{findCategory(item)}</p>}
                 {enableDate && <p>{date}</p>}

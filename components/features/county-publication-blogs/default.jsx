@@ -3,7 +3,7 @@ import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
-import ArrowRight from "../../../resources/icons/ArrowRightIcon";
+import ArrowRight from "~/resources/images/arrow-right.svg";
 import layouts from "../../../components/features/story/layouts.json";
 import {
   findByUrl,
@@ -99,20 +99,20 @@ const CountyPublicationsBlog = ({ customFields }) => {
                 {section?.story?.content_elements.length > 0 && (
                   <div className="row tbn-section-header d-flex align-center flex-wrap">
                     <div className="col-xs-8 col-md-9 col-lg-10">
-                      <h2 className="tbn-county-publication-header">
+                      <h2 className="beacon-feature-title">
                         {section.name}
                       </h2>
                     </div>
-                    <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
+                    <div className="col-xs-4 col-md-3 col-lg-2 see-all-link">
                       <a
                         href={generatePath(section.seeAllLink)}
                         className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap">
-                        See all <ArrowRight />
+                        See all <img src={ArrowRight} alt="Arrow Right" />
                       </a>
                     </div>
                     <div className="col-xs-12">
                       <div>
-                        <div className="divider-icon w-100"></div>
+                        <div className="beacon-divider-icon w-100"></div>
                       </div>
                     </div>
                   </div>
@@ -131,7 +131,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                             {truncateByCharacters(item?.headlines?.basic, 70)}
                           </h4>
                         </a>
-                        <div className="banner-news-details">
+                        <div className="beacon-article-summary">
                           {enablePublicationName && <p>{findParent(item)}</p>}
                           {enableCategoryName && <p>{findCategory(item)}</p>}
                           {enableDate && (
@@ -190,7 +190,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         )}
                       </p>
                     )}
-                    <div className="banner-news-details vertical-news-details">
+                    <div className="beacon-article-summary vertical-news-details">
                       {enablePublicationName && <p>{findParent(item)}</p>}
                       {enableCategoryName && <p>{findCategory(item)}</p>}
                       {enableDate && (

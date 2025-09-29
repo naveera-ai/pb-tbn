@@ -86,14 +86,14 @@ const FeatureStory = ({ customFields }) => {
               href={generatePath(
                 postDetails?.content_elements[0]?.canonical_url
               )}>
-              <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
+              <h1 className="beacon-feature-heading">{postDetails?.content_elements[0]?.headlines?.basic}</h1>
             </a>
             {enableSubcategory && (
               <p>
                 {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
               </p>
             )}
-            <div className="banner-news-details">
+            <div className="beacon-article-summary">
               {enablePublicationName && (
                 <p>{findParent(postDetails?.content_elements?.[0])}</p>
               )}
@@ -121,7 +121,7 @@ const FeatureStory = ({ customFields }) => {
               const date = formatToDayLabel(item?.publish_date, year);
               return (
                 <div
-                  className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
+                  className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
                   <img
                     src={item?.promo_items?.basic?.url || DefaultImage}
@@ -135,7 +135,7 @@ const FeatureStory = ({ customFields }) => {
                         {truncateByCharacters(item?.headlines?.basic, 40)}
                       </h4>
                     </a>
-                    <div className="banner-news-details">
+                    <div className="beacon-article-summary">
                       {enablePublicationName && <p>{findParent(item)}</p>}
                       {enableCategoryName && <p>{findCategory(item)}</p>}
                       {enableDate && <p>{date}</p>}

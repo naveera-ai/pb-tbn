@@ -42,8 +42,15 @@ $border-radius: 10px;
 $banner-image-max-height: 500px;
 $gap: 10px;
 $gap-lg: 16px;
-$common-line-height: 25px;
+$common-line-height-lg: 50px;
+$common-line-height-md: 25px;
 $lg-line-height: 50px;
+
+$common-min-height: 25px;
+
+$spacing-lg: 20px;
+$spacing-md: 15px;
+$spacing-sm: 12px;
 
 $color-grey-25: #f8f8f8;
 $color-grey-300: #b3b3b3;
@@ -57,6 +64,11 @@ $mobile-breakpoint: 768px;
 $tablet-breakpoint: 1024px;
 $small-mobile-breakpoint: 600px;
 $small-laptop-breakpoint: 991px;
+
+$font-size-ham-lg: 24px;
+$font-size-ham-md: 20px;
+$font-size-ham-sm: 16px;
+$font-size-ham-xs: 14px;
 
 // Margin gap styles
 

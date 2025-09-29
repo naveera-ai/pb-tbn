@@ -54,28 +54,28 @@ const CategoryFeaturePost = ({ customFields }) => {
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
-                  <h4 className="publication-news-header line-height mb-0 margin-top">
+                  <h4 className="publication-news-header line-height m-2">
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                <p className="publication-news-description line-height mb-0 ">
+                {obj?.description && <p className="publication-news-description line-height mb-2 ">
                   {truncateByCharacters(obj?.description, 150)}
-                </p>
-                <div className="d-flex align-center gap margin-top">
+                </p>}
+                <div className="beacon-article-summary">
                   {enablePublicationName && (
-                    <p className=" d-flex align-center line-height common-description mb-0 ">
+                    <p>
                       {findParent(obj)}
                     </p>
                   )}
 
                   {enableCategoryName && (
-                    <p className=" d-flex align-center line-height common-description mb-0 ">
+                    <p>
                       {findCategory(obj)}
                     </p>
                   )}
 
                   {enableDate && (
-                    <p className=" d-flex align-center line-height common-description mb-0 ">
+                    <p>
                       {date}
                     </p>
                   )}
@@ -90,32 +90,32 @@ const CategoryFeaturePost = ({ customFields }) => {
             return (
               <div
                 key={index}
-                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 news-blog">
+                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 beacon-small-layout news-blog">
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
-                  <h4 className="publication-news-header  line-height  mb-0">
+                  <h4 className="publication-news-headr line-height  mb-0">
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
                 <p className="publication-news-description line-height common-description mb-0">
                   {truncateByCharacters(obj?.description, 50)}
                 </p>
-                <div className="d-flex align-center gap margin-top">
+                <div className="beacon-article-summary">
                   {enablePublicationName && (
-                    <p className=" d-flex align-center  common-description mb-0">
+                    <p>
                       {findParent(obj)}
                     </p>
                   )}
 
                   {enableCategoryName && (
-                    <p className=" d-flex align-center  common-description mb-0">
+                    <p>
                       {findCategory(obj)}
                     </p>
                   )}
 
                   {enableDate && (
-                    <p className=" d-flex align-center  common-description mb-0">
+                    <p>
                       {date}
                     </p>
                   )}

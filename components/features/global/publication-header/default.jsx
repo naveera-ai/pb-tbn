@@ -62,13 +62,13 @@ export default function PublicationHeader({ headerMenus, url }) {
                 <div className="nav-parent-menu">
                   <span className="nav-text more-link">
                     More
-                    <BeaconDropdownArrow className="dropdown-arrow" />
                   </span>
                   <div 
                     className={`beacon-dropdown-wrapper ${
                       isMoreHovered ? "open" : ""
                     }`}
                   >
+                    <BeaconDropdownArrow className="dropdown-arrow" />
                     <ul className="sub-links-dropdown">
                       {morePublications.map((pub) => (
                         <li key={pub.url}>

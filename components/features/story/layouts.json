@@ -1,97 +1,97 @@
 {
   "one-col": {
-    "classes": "col-xs-12 col-md-12 heading-lg-font",
-    "image": false,
+    "classes": "col-xs-12 col-md-12 beacon-large-layout",
+    "articleImage": false,
     "vertical": false,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true
   },
   "two-col": {
-    "classes": "col-xs-12 col-md-6 heading-md-font",
-    "image": false,
+    "classes": "col-xs-12 col-md-6 beacon-small-layout",
+    "articleImage": false,
     "vertical": false,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true
   },
   "three-col": {
-    "classes": "col-xs-12 col-md-4 heading-xs-font three-col",
-    "image": false,
+    "classes": "col-xs-12 col-md-4 beacon-small-layout three-col",
+    "articleImage": false,
     "vertical": false,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true
   },
   "one-col-with-image": {
-    "classes": "col-xs-12 col-sm-6 col-md-12 heading-lg-font",
-    "image": true,
+    "classes": "col-xs-12 col-sm-6 col-md-12 beacon-large-layout",
+    "articleImage": true,
     "vertical": false,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true
   },
   "two-col-with-image": {
-    "classes": "col-xs-12 col-sm-6 col-md-6 heading-md-font",
-    "image": true,
+    "classes": "col-xs-12 col-sm-6 col-md-6 beacon-small-layout",
+    "articleImage": true,
     "vertical": false,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true
   },
   "three-col-with-image": {
-    "classes": "col-xs-12  col-sm-6 col-md-4 heading-xs-font",
-    "image": true,
+    "classes": "col-xs-12  col-sm-6 col-md-4 beacon-small-layout",
+    "articleImage": true,
     "vertical": false,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true
   },
   "one-col-with-image-vertical": {
     "classes": "col-xs-12 col-md-12 news-description-vertical",
-    "image": true,
+    "articleImage": true,
     "vertical": true,
     "divider": true,
-    "number": false,
-    "category": false,
+    "articleCount": false,
+    "articleSummary": false,
     "date": false,
-    "subcategory": false
+    "subheading": false
   },
   "two-col-with-image-vertical": {
     "classes": "col-xs-12 col-md-6 news-description-vertical",
-    "image": true,
+    "articleImage": true,
     "vertical": true,
     "divider": false,
-    "number": false,
-    "category": true,
+    "articleCount": false,
+    "articleSummary": true,
     "date": true,
-    "subcategory": true
+    "subheading": true
   },
   "one-col-without-image-vertical": {
     "classes": "col-xs-12 col-md-12 news-description-vertical vertical-news",
-    "image": false,
+    "articleImage": false,
     "vertical": true,
     "divider": true,
-    "number": true,
-    "category": false,
+    "articleCount": true,
+    "articleSummary": false,
     "date": false,
-    "subcategory": false
+    "subheading": false
   },
   "one-col-with-image-count-vertical": {
     "classes": "col-xs-12 col-md-12 news-description-vertical",
-    "image": true,
+    "articleImage": true,
     "vertical": true,
     "divider": true,
-    "number": false,
-    "category": false,
+    "articleCount": false,
+    "articleSummary": false,
     "date": false,
-    "subcategory": false,
+    "subheading": false,
     "count": true
   }
 }
