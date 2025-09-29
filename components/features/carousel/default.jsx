@@ -76,10 +76,9 @@ Carousel.propTypes = {
   galleryId: PropTypes.string.isRequired,
 };
 
-// 👇 This part makes "galleryId" appear in PageBuilder
 Carousel.label = "Gallery Carousel";
 
-Carousel.icon = "image"; // optional, picks a PB icon
+Carousel.icon = "image";
 
 Carousel.customFields = {
   galleryId: {
