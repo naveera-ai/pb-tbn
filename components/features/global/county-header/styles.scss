@@ -282,8 +282,23 @@
         padding: 6px 0;
         border-bottom: 2px solid transparent;
 
+      &.active {
+          font-weight: bold;
+          font-weight: 600;
+          color: $common-text-color;
+          background-color: #cfcbcb;
+          border: 1px solid $divider-color;
+          padding: 6px 12px;
+          border-radius: 6px;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+          transition: all 0.3s ease;
+        }
+
         &:hover {
-          color: #000;
+          border-radius: 8px;
+          background-color: $divider-color;
+          border-color: $color-grey-300;
+          color: $common-text-color;
         }
 
         &.main-category {
@@ -291,12 +306,17 @@
           font-weight: 700 !important;
           color: #000 !important;
           text-transform: capitalize;
+          position: relative;
 
           &:after {
             content: "|";
             margin-left: 12px;
             color: #999;
             font-weight: 400;
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
           }
           
           &.active {
@@ -343,3 +363,25 @@
 .more-item {
     cursor: pointer;
   }
+
+  .beacon-secondary-menu li {
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  border-radius: 6px;
+}
+
+/* Hover states */
+.beacon-secondary-menu > li:hover{
+  background-color: #ed9d12;
+  border: 1px solid #eb9e18;
+}
+
+.beacon-secondary-menu > li.active{
+  font-weight: bold;
+  font-weight: 600;
+  background-color:$secondary-nav-bg;
+  border-color: 1px solid #ed9d12;
+  color:$text-color-white;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
