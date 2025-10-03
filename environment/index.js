@@ -1,4 +1,5 @@
 export default {
+    DEBUG: "*",
     GTM_ID: "GTM-WCNWZV6",
     GTM_AUTH: "eAmoZRO_gM9ZYRI_iYRm_A",
     GTM_PREVIEW: "env-5",

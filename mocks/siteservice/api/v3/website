@@ -1,7 +1,9 @@
 [
     {
         "_id": "beacon-media",
-        "display_name": "Tampa Bay Projects",
-        "is_default_website": true
+        "display_name": "Beacon Media",
+        "base_path": "https://www.beaconmedia.com",
+        "domains": [],
+        "default_language": ""
     }
 ]
