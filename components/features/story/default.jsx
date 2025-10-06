@@ -13,6 +13,12 @@ import {
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
+import CountIcon from "~/resources/images/Camera.png";
+import ArticleFacebook from "~/resources/icons/ArticleFacebook";
+import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
+import ArticleInstagram from "~/resources/icons/ArticleInstagram";
+import ArticleTwitter from "~/resources/icons/ArticleTwitter";
+import { SOCIAL_SHARE_BASE } from "fusion:environment";
 
 const Story = ({ customFields }) => {
   const {
@@ -30,6 +36,8 @@ const Story = ({ customFields }) => {
     enableDate,
     dateType,
     enableSubheading,
+    enableMultimedia,
+    enableSocialMedia,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -52,8 +60,11 @@ const Story = ({ customFields }) => {
     query,
   });
 
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
   useEffect(() => {
     const newItems = story?.content_elements || [];
+
     setHasMore(newItems.length === Number(size));
     setItems((prev) => {
       // Avoid duplicates by _id
@@ -70,6 +81,49 @@ const Story = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
+  const handleSocialShare = (item, network) => {
+    const canonicalWebsite = item.canonical_website;
+    const canonicalUrl = item.canonical_url;
+    const title = item.headlines?.basic || "";
+
+    if (!canonicalWebsite || !canonicalUrl) return;
+
+    const fullUrl = `https://${canonicalWebsite}.com${canonicalUrl}`;
+    const baseUrl = SOCIAL_SHARE_BASE[network];
+
+    if (!baseUrl) return;
+
+    if (network === "instagram") {
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        
+        window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
+
+        setTimeout(() => {
+          navigator.clipboard.writeText(fullUrl)
+            .then(() => console.log("Link copied! Share it on Instagram manually."))
+            .catch(() => console.log("Could not copy link."));
+        }, 500);
+      }
+      return;
+    }
+    
+    const shareUrl =
+      network === "twitter"
+        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(title)}`
+        : `${baseUrl}${encodeURIComponent(fullUrl)}`;
+
+    const width = 600;
+    const height = 500;
+    const left = window.screenX + (window.outerWidth - width) / 2;
+    const top = window.screenY + (window.outerHeight - height) / 2;
+
+    window.open(
+      shareUrl,
+      `${network}-share-dialog`,
+      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+  };
+
   const renderItem = (item, index) => {
     const isVertical = layouts[layout].vertical;
     const showImage = layouts[layout].articleImage;
@@ -78,7 +132,11 @@ const Story = ({ customFields }) => {
     const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
 
-    const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
+    const urls = item?.content_elements
+               .map((el) => el.url)
+               .filter(Boolean);
+
+    const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
       item?.promo_items?.basic?.subtitle,
@@ -94,6 +152,16 @@ const Story = ({ customFields }) => {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage && <img src={imageUrl} alt={headline} />}
+          {layouts[layout].count === true && (
+              <div className="count-list">
+                <img
+                  src={CountIcon}
+                  alt="count"
+                  className="count-icon"
+                />
+                <p>{urls?.length}</p>
+              </div>
+            )}
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
@@ -104,6 +172,26 @@ const Story = ({ customFields }) => {
             {enableCategoryName && <p>{findCategory(item)}</p>}
             {enableDate && <p>{date}</p>}
           </div>
+          {enableSocialMedia && (
+              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+                <div onClick={() => handleSocialShare(item, "facebook")} className="more-item">
+                  <ArticleFacebook />
+                </div>
+
+                <div onClick={() => handleSocialShare(item, "twitter")}  className="more-item">
+                  <ArticleTwitter />
+                </div>
+
+                <div onClick={() => handleSocialShare(item, "linkedin")}  className="more-item">
+                  <ArticleLinkedIn />
+                </div>
+                {isMobile && (
+                  <div onClick={() => handleSocialShare(item, "instagram")}  className="more-item">
+                    <ArticleInstagram />
+                  </div>
+                )}
+              </div>
+          )}
         </div>
       );
     }
@@ -223,6 +311,14 @@ Story.propTypes = {
     }),
     enableSubheading: PropTypes.bool.tag({
       label: "Enable Sub Heading",
+      defaultValue: false,
+    }),
+    enableMultimedia: PropTypes.bool.tag({
+      label: "Enable Multimedia",
+      defaultValue: false,
+    }),
+    enableSocialMedia: PropTypes.bool.tag({
+      label: "Enable Social Media",
       defaultValue: false,
     }),
   }),
