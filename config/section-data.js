@@ -1816,27 +1816,28 @@ export const sections = [
       },
     ],
   },
-];
-
-export const hamburgerAdditionalData = [
-  {
+   {
     name: "Topics",
     order: 5,
     type: "additional",
     publication: [
-      { name: "A&E", order: 1, url: "/a&e" },
-      { name: "Beacon Bites", order: 2, url: "/beaconBites" },
+      { name: "Arts & Entertainment", order: 1, url: "/ae" },
+      { name: "Beacon Bites", order: 2, url: "/beaconbites" },
       { name: "Business", order: 3, url: "/business" },
       { name: "Community", order: 4, url: "/community" },
       { name: "Crime & Cops", order: 5, url: "/crime-cops" },
       { name: "Health", order: 6, url: "/health" },
-      { name: "Local Government", order: 7, url: "/localGovernment" },
+      { name: "Local Government", order: 7, url: "/local-government" },
       { name: "Schools", order: 8, url: "/schools" },
       { name: "Sports", order: 9, url: "/sports" },
       { name: "Transportation", order: 10, url: "/transportation" },
       { name: "Viewpoints", order: 11, url: "/viewpoints" },
     ],
   },
+];
+
+export const hamburgerAdditionalData = [
+
   {
     name: "Special Sections",
     order: 6,

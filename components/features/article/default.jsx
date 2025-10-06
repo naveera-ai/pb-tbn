@@ -15,7 +15,6 @@ import ArticleLinkedIn from "../../../resources/icons/ArticleLinkedIn";
 import DefaultImage from "~/resources/images/default-image.svg";
 
 const Article = ({ globalContent }) => {
-  console.log("globalContent", globalContent);
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container p-0 margin-top d-flex flex-column">

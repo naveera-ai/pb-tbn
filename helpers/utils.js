@@ -233,15 +233,12 @@ export function findNodeBySiteUrl(node, target) {
 
 export function findByUrl(sections, path) {
   for (const section of sections) {
-    // 1. Match county level
     if (section.url === path) return section;
 
-    // 2. Check publications
     if (section.publication) {
       for (const pub of section.publication) {
         if (pub.url === path) return pub;
 
-        // 3. Check categories inside publication
         if (pub.category) {
           for (const cat of pub.category) {
             if (cat.url === path) return cat;
