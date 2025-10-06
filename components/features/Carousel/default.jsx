@@ -4,18 +4,16 @@ import "react-image-gallery/styles/css/image-gallery.css";
 import "./style.scss";
 
 const images = [
-  {
-    original: "https://picsum.photos/id/1018/1000/600/",
-    thumbnail: "https://picsum.photos/id/1018/250/150/",
-  },
-  {
-    original: "https://picsum.photos/id/1015/1000/600/",
-    thumbnail: "https://picsum.photos/id/1015/250/150/",
-  },
-  {
-    original: "https://picsum.photos/id/1019/1000/600/",
-    thumbnail: "https://picsum.photos/id/1019/250/150/",
-  },
+  { original: "https://picsum.photos/id/1018/1000/600/", thumbnail: "https://picsum.photos/id/1018/250/150/" },
+  { original: "https://picsum.photos/id/1015/1000/600/", thumbnail: "https://picsum.photos/id/1015/250/150/" },
+  { original: "https://picsum.photos/id/1019/1000/600/", thumbnail: "https://picsum.photos/id/1019/250/150/" },
+  { original: "https://picsum.photos/id/1020/1000/600/", thumbnail: "https://picsum.photos/id/1020/250/150/" },
+  { original: "https://picsum.photos/id/1021/1000/600/", thumbnail: "https://picsum.photos/id/1021/250/150/" },
+  { original: "https://picsum.photos/id/1022/1000/600/", thumbnail: "https://picsum.photos/id/1022/250/150/" },
+  { original: "https://picsum.photos/id/1023/1000/600/", thumbnail: "https://picsum.photos/id/1023/250/150/" },
+  { original: "https://picsum.photos/id/1024/1000/600/", thumbnail: "https://picsum.photos/id/1024/250/150/" },
+  { original: "https://picsum.photos/id/1025/1000/600/", thumbnail: "https://picsum.photos/id/1025/250/150/" },
+  { original: "https://picsum.photos/id/1026/1000/600/", thumbnail: "https://picsum.photos/id/1026/250/150/" }
 ];
 
 const Carousel = () => {
@@ -44,6 +42,7 @@ const Carousel = () => {
         isRTL={false}
         swipeThreshold={30}
         useBrowserFullscreen={false}
+        autoPlay={true}
       />
 
       <div className="pill-nav">

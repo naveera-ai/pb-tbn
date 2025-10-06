@@ -20,9 +20,10 @@
     "@arc-core-components/feature_article-body": "^1.0.3-beta.0",
     "intersection-observer": "^0.7.0",
     "prop-types": "^15.8.1",
-    "request-promise-native": "^1.0.9",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "react-gtm-module": "^2.0.8"
+    "react-gtm-module": "^2.0.8",
+    "react-image-gallery": "^1.4.0",
+    "request-promise-native": "^1.0.9"
   }
 }
