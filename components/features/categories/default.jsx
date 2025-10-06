@@ -62,7 +62,7 @@ const Categories = ({ customFields }) => {
               </h3>
               <p className="tbn-featured-article-description">
                 {truncateByCharacters(
-                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
+                  story?.content_elements?.[0]?.subheadlines?.basic,
                   70
                 )}
               </p>

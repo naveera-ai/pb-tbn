@@ -97,9 +97,7 @@ const FeatureStory = ({ customFields }) => {
               </h1>
             </a>
             {enableSubheading && (
-              <p>
-                {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
-              </p>
+              <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
             )}
             <div className="beacon-article-summary">
               {enablePublicationName && (

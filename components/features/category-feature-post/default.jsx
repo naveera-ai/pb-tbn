@@ -63,12 +63,9 @@ const CategoryFeaturePost = ({ customFields }) => {
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                {enableSubheading && obj?.promo_items?.basic?.subtitle && (
+                {enableSubheading && obj?.subheadlines?.basic && (
                   <p className="publication-news-description line-height mb-2 ">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      150
-                    )}
+                    {truncateByCharacters(obj?.subheadlines?.basic, 150)}
                   </p>
                 )}
                 <div className="beacon-article-summary">
@@ -98,10 +95,7 @@ const CategoryFeaturePost = ({ customFields }) => {
                 </a>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      50
-                    )}
+                    {truncateByCharacters(obj?.subheadlines?.basic, 50)}
                   </p>
                 )}
                 <div className="beacon-article-summary">

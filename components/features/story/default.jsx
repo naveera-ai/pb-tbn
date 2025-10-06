@@ -80,10 +80,7 @@ const Story = ({ customFields }) => {
 
     const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
-    const subtitle = truncateByCharacters(
-      item?.promo_items?.basic?.subtitle,
-      50
-    );
+    const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
     const year = dateType === "Date Format 2 (DD MMMM YYYY)";
     const date = formatToDayLabel(
       item?.publish_date || item?.display_date,
