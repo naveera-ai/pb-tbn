@@ -13,6 +13,11 @@ import {
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
+import CountIcon from "~/resources/images/Camera.png";
+import ArticleFacebook from "~/resources/icons/ArticleFacebook";
+import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
+import ArticleInstagram from "~/resources/icons/ArticleInstagram";
+import ArticleTwitter from "~/resources/icons/ArticleTwitter";
 
 const Story = ({ customFields }) => {
   const {
@@ -30,6 +35,8 @@ const Story = ({ customFields }) => {
     enableDate,
     dateType,
     enableSubheading,
+    enableMultimedia,
+    enableSocialMedia,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -54,6 +61,7 @@ const Story = ({ customFields }) => {
 
   useEffect(() => {
     const newItems = story?.content_elements || [];
+
     setHasMore(newItems.length === Number(size));
     setItems((prev) => {
       // Avoid duplicates by _id
@@ -61,6 +69,14 @@ const Story = ({ customFields }) => {
       const uniqueItems = Array.from(
         new Map(allItems.map((item) => [item._id, item])).values()
       );
+      //console.log(JSON.stringify(newItems) + '+++items+++');
+
+
+      // {story.content_elements.map((item, index) => {
+      //     const urls = item.content_elements
+      //         .map((el) => el.url)
+      //         .filter(Boolean);
+      // })}
       return uniqueItems;
     });
     // eslint-disable-next-line
@@ -78,7 +94,14 @@ const Story = ({ customFields }) => {
     const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
 
-    const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
+    const urls = item?.content_elements
+               .map((el) => el.url)
+               .filter(Boolean);
+    console.log(JSON.stringify(enableMultimedia) + '+++multimedia+++');
+
+    const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
+
+    //const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
       item?.promo_items?.basic?.subtitle,
@@ -94,6 +117,16 @@ const Story = ({ customFields }) => {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage && <img src={imageUrl} alt={headline} />}
+          {layouts[layout].count === true && (
+              <div className="count-list">
+                <img
+                  src={CountIcon}
+                  alt="count"
+                  className="count-icon"
+                />
+                <p>{urls?.length}</p>
+              </div>
+            )}
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
@@ -104,6 +137,12 @@ const Story = ({ customFields }) => {
             {enableCategoryName && <p>{findCategory(item)}</p>}
             {enableDate && <p>{date}</p>}
           </div>
+          {enableSocialMedia && (
+              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+                <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
+                <ArticleInstagram />
+              </div>
+          )}
         </div>
       );
     }
@@ -223,6 +262,14 @@ Story.propTypes = {
     }),
     enableSubheading: PropTypes.bool.tag({
       label: "Enable Sub Heading",
+      defaultValue: false,
+    }),
+    enableMultimedia: PropTypes.bool.tag({
+      label: "Enable Multimedia",
+      defaultValue: false,
+    }),
+    enableSocialMedia: PropTypes.bool.tag({
+      label: "Enable Social Media",
       defaultValue: false,
     }),
   }),
