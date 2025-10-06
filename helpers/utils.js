@@ -3,7 +3,7 @@ import { func } from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { sections, socialLinksBasedOnPublication } from "~/config/section-data";
 
-export const formatToDayLabel = (date) => {
+export const formatToDayLabel = (date, year) => {
   if (!date) return null;
   const updateDate = new Date(date);
   const currentDate = new Date();
@@ -49,7 +49,7 @@ export const formatToDayLabel = (date) => {
     "December",
   ];
   let text = `${months[updateDate.getMonth()]} ${updateDate.getDate()}`;
-  if (updateDate.getFullYear() !== currentDate.getFullYear()) {
+  if (updateDate.getFullYear() !== currentDate.getFullYear() || year) {
     text = `${text}, ${updateDate.getFullYear()}`;
   }
 
@@ -80,7 +80,13 @@ export const notLodashGet = (obj, path, defValue) => {
 
 export function truncateByCharacters(text, charLimit) {
   if (!text || typeof text !== "string") return "";
-  return text.length > charLimit ? text.slice(0, charLimit) + "..." : text;
+  if (text.length <= charLimit) return text;
+  let truncated = text.slice(0, charLimit);
+  const lastSpaceIndex = truncated.lastIndexOf(" ");
+  if (lastSpaceIndex > 0) {
+    truncated = truncated.slice(0, lastSpaceIndex);
+  }
+  return truncated + " ...";
 }
 
 export const findCategory = (item) => {

@@ -29,9 +29,7 @@ const Story = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
-    enableSocialIcons,
-    enableDescription,
-    enableImageCount,
+    enableSubheading,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -74,10 +72,10 @@ const Story = ({ customFields }) => {
 
   const renderItem = (item, index) => {
     const isVertical = layouts[layout].vertical;
-    const showImage = layouts[layout].image;
-    const showNumber = layouts[layout].number;
-    const showCategory = layouts[layout].category;
-    const showSubcategory = layouts[layout].subcategory;
+    const showImage = layouts[layout].articleImage;
+    const showNumber = layouts[layout].articleCount;
+    const showCategory = layouts[layout].articleSummary;
+    const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
 
     const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
@@ -86,7 +84,7 @@ const Story = ({ customFields }) => {
       item?.promo_items?.basic?.subtitle,
       50
     );
-    const year = dateType === "type1" ? false : true;
+    const year = dateType === "Date Format 2 (DD MMMM YYYY)";
     const date = formatToDayLabel(
       item?.publish_date || item?.display_date,
       year
@@ -99,7 +97,9 @@ const Story = ({ customFields }) => {
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
-          <div className="banner-news-details">
+          {(showSubcategory || enableSubheading) && <p>{subtitle}</p>}
+          <div className="beacon-article-summary">
+            {enablePublicationName}
             {enablePublicationName && <p>{findParent(item)}</p>}
             {enableCategoryName && <p>{findCategory(item)}</p>}
             {enableDate && <p>{date}</p>}
@@ -133,9 +133,11 @@ const Story = ({ customFields }) => {
                 {headline}
               </h4>
             </a>
-            {!showNumber && showSubcategory && <p>{subtitle}</p>}
+            {!showNumber && (showSubcategory || enableSubheading) && (
+              <p>{subtitle}</p>
+            )}
             {showCategory && (
-              <div className="banner-news-details vertical-news-details">
+              <div className="beacon-article-summary vertical-news-details">
                 {enablePublicationName && <p>{findParent(item)}</p>}
                 {enableCategoryName && <p>{findCategory(item)}</p>}
                 {enableDate && <p>{date}</p>}
@@ -190,10 +192,13 @@ Story.propTypes = {
     excludeSections: PropTypes.string.tag({
       label: "Exclude Sections",
     }),
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
     type: PropTypes.string.tag({
       label: "Type",
@@ -216,21 +221,13 @@ Story.propTypes = {
       label: "Enable Date",
       defaultValue: true,
     }),
-    enableSocialIcons: PropTypes.bool.tag({
-      label: "Enable Social Icons",
-      defaultValue: false,
-    }),
-    enableDescription: PropTypes.bool.tag({
-      label: "Enable Description",
-      defaultValue: false,
-    }),
-    enableImageCount: PropTypes.bool.tag({
-      label: "Enable Image Count",
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
       defaultValue: false,
     }),
   }),
 };
 
-Story.label = "Story";
+Story.label = "Story Feed";
 
 export default Story;

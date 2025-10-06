@@ -32,7 +32,7 @@ const Categories = ({ customFields }) => {
     },
   });
 
-  const year = dateType === "type1" ? false : true;
+  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
 
   return (
     <div className="beacon-article-blogs">
@@ -60,7 +60,7 @@ const Categories = ({ customFields }) => {
                   70
                 )}
               </p>
-              <span className="banner-news-details no-wrap ">
+              <span className="beacon-article-summary no-wrap ">
                 {enablePublicationName && (
                   <p>{findParent(story?.content_elements[0])}</p>
                 )}
@@ -81,15 +81,15 @@ const Categories = ({ customFields }) => {
             <div className="col-xs-12 col-md-6 tbn-featured-article">
               <ul className="tbn-side-articles">
                 {story.content_elements?.slice(1).map((item, index) => (
-                  <li className="heading-md-font" key={index}>
+                  <li className="beacon-small-layout" key={index}>
                     <a
                       className="redirect-link"
                       href={generatePath(item?.canonical_url)}>
-                      <p className="tbn-featured-article-header">
+                      <h4 className="">
                         {truncateByCharacters(item?.headlines?.basic, 70)}
-                      </p>
+                      </h4>
                     </a>
-                    <span className="banner-news-details no-wrap">
+                    <span className="beacon-article-summary no-wrap">
                       {enablePublicationName && <p>{findParent(item)}</p>}
                       {enableCategoryName && <p>{findCategory(item)}</p>}
                       {enableDate && (
@@ -121,10 +121,13 @@ Categories.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
     enablePublicationName: PropTypes.bool.tag({
       label: "Enable Publication Name",

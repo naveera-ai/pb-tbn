@@ -30,7 +30,7 @@ const FeatureStory = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
-    enableSubcategory,
+    enableSubheading,
     enableSocialMedia,
   } = customFields;
 
@@ -67,7 +67,7 @@ const FeatureStory = ({ customFields }) => {
     });
   }
 
-  const year = dateType === "type1" ? false : true;
+  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
 
   return (
     <div className="banner-news">
@@ -86,14 +86,16 @@ const FeatureStory = ({ customFields }) => {
               href={generatePath(
                 postDetails?.content_elements[0]?.canonical_url
               )}>
-              <h1>{postDetails?.content_elements[0]?.headlines?.basic}</h1>
+              <h1 className="beacon-feature-heading">
+                {postDetails?.content_elements[0]?.headlines?.basic}
+              </h1>
             </a>
-            {enableSubcategory && (
+            {enableSubheading && (
               <p>
                 {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
               </p>
             )}
-            <div className="banner-news-details">
+            <div className="beacon-article-summary">
               {enablePublicationName && (
                 <p>{findParent(postDetails?.content_elements?.[0])}</p>
               )}
@@ -121,7 +123,7 @@ const FeatureStory = ({ customFields }) => {
               const date = formatToDayLabel(item?.publish_date, year);
               return (
                 <div
-                  className="col-xs-12 col-sm-4 col-md-4 heading-xs-font btn-feature-sub-news"
+                  className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
                   <img
                     src={item?.promo_items?.basic?.url || DefaultImage}
@@ -135,7 +137,7 @@ const FeatureStory = ({ customFields }) => {
                         {truncateByCharacters(item?.headlines?.basic, 40)}
                       </h4>
                     </a>
-                    <div className="banner-news-details">
+                    <div className="beacon-article-summary">
                       {enablePublicationName && <p>{findParent(item)}</p>}
                       {enableCategoryName && <p>{findCategory(item)}</p>}
                       {enableDate && <p>{date}</p>}
@@ -174,13 +176,16 @@ FeatureStory.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
-    enableSubcategory: PropTypes.bool.tag({
-      label: "Enable Subcategory",
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
       defaultValue: false,
     }),
     enablePublicationName: PropTypes.bool.tag({

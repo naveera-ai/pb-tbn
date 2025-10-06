@@ -22,7 +22,7 @@ export default function Edition() {
   return (
     <div className="beacon-most-popular-news">
       <div className="container">
-        <h2>
+        <h2 className="beacon-feature-title">
           <b>Last Week’s e-Edition </b>{" "}
         </h2>
         <div className="divider-icon"></div>

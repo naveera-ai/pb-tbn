@@ -7,22 +7,6 @@
     font-size: 25px;
   }
 
-  .load-more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 0;
-    font-weight: 600;
-    button {
-      background: #1b62b7;
-      color: white;
-      padding: 12px 26px;
-      border-radius: 16px;
-      font-size: 14px;
-      border: none;
-    }
-  }
-
   .news-description-vertical {
     display: flex;
     align-items: center;
@@ -62,7 +46,7 @@
   .beacon-county-publication-blogs {
     .tbn-county-publication-header {
       font-size: $font-size-h3;
-      line-height: $common-line-height;
+      line-height: $common-line-height-md;
     }
   }
 }
@@ -71,7 +55,7 @@
   .beacon-county-publication-blogs {
     .tbn-county-publication-header {
       font-size: $font-size-h3;
-      line-height: $common-line-height;
+      line-height: $common-line-height-md;
     }
   }
 }

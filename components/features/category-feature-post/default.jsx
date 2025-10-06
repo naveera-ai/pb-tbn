@@ -21,6 +21,7 @@ const CategoryFeaturePost = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
+    enableSubheading,
   } = customFields;
   const { requestUri } = useFusionContext();
   const postDetails = useContent({
@@ -35,7 +36,7 @@ const CategoryFeaturePost = ({ customFields }) => {
 
   const firstTwo = postDetails?.content_elements.slice(0, 2);
   const remaining = postDetails?.content_elements.slice(2);
-  const year = dateType === "type1" ? false : true;
+  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
 
   return (
     <div className="beacon-publication-specific-news margin-top">
@@ -54,31 +55,24 @@ const CategoryFeaturePost = ({ customFields }) => {
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
-                  <h4 className="publication-news-header line-height mb-0 margin-top">
+                  <h4 className="publication-news-header line-height m-2">
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                <p className="publication-news-description line-height mb-0 ">
-                  {truncateByCharacters(obj?.description, 150)}
-                </p>
-                <div className="d-flex align-center gap margin-top">
-                  {enablePublicationName && (
-                    <p className=" d-flex align-center line-height common-description mb-0 ">
-                      {findParent(obj)}
-                    </p>
-                  )}
+                {enableSubheading && obj?.promo_items?.basic?.subtitle && (
+                  <p className="publication-news-description line-height mb-2 ">
+                    {truncateByCharacters(
+                      obj?.promo_items?.basic?.subtitle,
+                      150
+                    )}
+                  </p>
+                )}
+                <div className="beacon-article-summary">
+                  {enablePublicationName && <p>{findParent(obj)}</p>}
 
-                  {enableCategoryName && (
-                    <p className=" d-flex align-center line-height common-description mb-0 ">
-                      {findCategory(obj)}
-                    </p>
-                  )}
+                  {enableCategoryName && <p>{findCategory(obj)}</p>}
 
-                  {enableDate && (
-                    <p className=" d-flex align-center line-height common-description mb-0 ">
-                      {date}
-                    </p>
-                  )}
+                  {enableDate && <p>{date}</p>}
                 </div>
               </div>
             );
@@ -90,35 +84,28 @@ const CategoryFeaturePost = ({ customFields }) => {
             return (
               <div
                 key={index}
-                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 news-blog">
+                className="col-xs-12 col-sm-6 col-md-4 col-lg-4 beacon-small-layout news-blog">
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
-                  <h4 className="publication-news-header  line-height  mb-0">
+                  <h4 className="publication-news-headr line-height  mb-0">
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                <p className="publication-news-description line-height common-description mb-0">
-                  {truncateByCharacters(obj?.description, 50)}
-                </p>
-                <div className="d-flex align-center gap margin-top">
-                  {enablePublicationName && (
-                    <p className=" d-flex align-center  common-description mb-0">
-                      {findParent(obj)}
-                    </p>
-                  )}
+                {enableSubheading && (
+                  <p className="publication-news-description line-height common-description mb-0">
+                    {truncateByCharacters(
+                      obj?.promo_items?.basic?.subtitle,
+                      50
+                    )}
+                  </p>
+                )}
+                <div className="beacon-article-summary">
+                  {enablePublicationName && <p>{findParent(obj)}</p>}
 
-                  {enableCategoryName && (
-                    <p className=" d-flex align-center  common-description mb-0">
-                      {findCategory(obj)}
-                    </p>
-                  )}
+                  {enableCategoryName && <p>{findCategory(obj)}</p>}
 
-                  {enableDate && (
-                    <p className=" d-flex align-center  common-description mb-0">
-                      {date}
-                    </p>
-                  )}
+                  {enableDate && <p>{date}</p>}
                 </div>
               </div>
             );
@@ -140,10 +127,13 @@ CategoryFeaturePost.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
     enablePublicationName: PropTypes.bool.tag({
       label: "Enable Publication Name",
@@ -156,6 +146,10 @@ CategoryFeaturePost.propTypes = {
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
       defaultValue: true,
+    }),
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
+      defaultValue: false,
     }),
   }),
 };

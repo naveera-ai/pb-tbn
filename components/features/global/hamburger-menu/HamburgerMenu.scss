@@ -1,8 +1,13 @@
 // =========================
 // Variables
 // =========================
+
+@use '../../../../resources/css/variables' as *;
+@use '../../../../resources/css/mixins' as *;
 @use "sass:color";
+
 $menu-width: 350px;
+$menu-width-sm: 285px;
 $transition-speed: 0.3s;
 $dark-bg: #1a252f;
 $darker-bg: #000;
@@ -12,32 +17,47 @@ $text-color: #fff;
 $text-secondary: rgba(255, 255, 255, 0.7);
 
 // =========================
-// Mixins & Placeholders
+// Mixins
 // =========================
 @mixin flex-center-between {
-  display: flex;
+  display: flex !important;
   justify-content: space-between;
   align-items: center;
 }
 
-%menu-link-base {
-  padding: 12px 20px;
-  color: $text-color;
-  cursor: pointer;
-
-  &:hover {
-    background-color: $highlight-bg;
-  }
-}
-
-%button-base {
+@mixin button-base {
   background: none;
   border: none;
   color: $text-color;
   cursor: pointer;
 
+  &:hover { opacity: 0.8; }
+}
+
+@mixin circle-btn($size, $font-size: 15px) {
+  @include button-base;
+  width: $size;
+  height: $size;
+  font-size: $font-size;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-left: auto;
+  background: transparent;
+}
+
+@mixin menu-link-base {
+  display: block;
+  padding: $spacing-sm $spacing-lg;
+  color: $text-color;
+  cursor: pointer;
+  text-decoration: none;
+
   &:hover {
-    opacity: 0.8;
+    background-color: $highlight-bg;
   }
 }
 
@@ -54,12 +74,11 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   background: $darker-bg;
   transition: left $transition-speed ease;
   z-index: 1000;
-  font-family: 'Open Sans', sans-serif;
+  font-family: $primary-font;
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
   overflow-y: auto;
-  color: $text-color;
-  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  color: $text-color;
 
   &.open { left: 0; }
 
@@ -68,35 +87,24 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 
   .menu-header {
     @include flex-center-between;
-    padding: 20px;
+    padding: $spacing-lg;
     font-weight: bold;
-    font-size: 24px;
+    font-size: $font-size-ham-lg;
     color: $text-color;
     background: $dark-bg;
     text-transform: uppercase;
-    border-bottom: 1px solid #fff;
+    border-bottom: 1px solid $border-color;
   }
 
-  .close-btn, .back-button { @extend %button-base; }
-
   .close-btn {
-    font-size: 15px;
-    width: 20px;
-    height: 20px;
-    border: 1px solid $border-color;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    padding: 0;
-    margin-left: auto;
+    @include circle-btn(20px, 15px);
     color: $text-secondary;
 
     &:hover { color: $text-color; }
   }
 
   .back-button {
+    @include button-base;
     font-size: 25px;
     padding: 8px 12px;
     margin-right: 10px;
@@ -104,11 +112,15 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 
   .menu-item {
     @include flex-center-between;
-    @extend %menu-link-base;
+    @include menu-link-base;
     padding: 10px 15px;
-    font-size: 16px;
+    font-size: $font-size-ham-sm;
 
-    .chevron { font-size: 25px; opacity: 0.7; transition: transform 0.3s ease; }
+    .chevron { 
+      font-size: 25px; 
+      opacity: 0.7; 
+      transition: transform $transition-speed ease; 
+    }
 
     .chevron.open { transform: rotate(90deg); }
   }
@@ -119,7 +131,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   li.active > .menu-item,
   li.active > .menu-item a,
   .dropdown .active > a {
-    color: #fff;
+    color: $text-color;
     font-weight: bold;
     background-color: $highlight-bg;
   }
@@ -135,25 +147,17 @@ $text-secondary: rgba(255, 255, 255, 0.7);
       border: none;
 
       .dropdown-link {
-        display: block;
+        @include menu-link-base;
         padding: 10px 30px;
+        font-size: $font-size-h5;
         color: $text-secondary;
-        font-size: 14px;
-        text-decoration: none;
 
-        &:hover {
-          color: $text-color;
-          background: $highlight-bg;
-        }
+        &:hover { color: $text-color; }
       }
     }
   }
 
-  .publication-link {
-    display: block;
-    @extend %menu-link-base;
-    text-decoration: none;
-  }
+  .publication-link { @include menu-link-base; }
 
   .menu-section {
     h1 {
@@ -172,7 +176,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     background: $border-color;
     text-transform: uppercase;
     font-size: 15px;
-    padding: 12px 20px;
+    padding: $spacing-sm $spacing-lg;
     color: #ecf0f1;
   }
 
@@ -199,24 +203,24 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 // =========================
 // Responsive Styles
 // =========================
-@media (max-width: 768px) {
+@include breakpoint-down('md') {
   .global-slide-out-nav {
-    max-width: 285px;
-    left: -285px;
+    max-width: $menu-width-sm;
+    left: -$menu-width-sm;
 
-    .menu-header { font-size: 20px; padding: 15px; }
-    .close-btn { width: 30px; height: 30px; font-size: 16px; }
+    .menu-header { font-size: $font-size-ham-md; padding: $spacing-md; }
+    .close-btn { @include circle-btn(30px, 16px); }
     .back-button { font-size: 20px; padding: 8px 12px; }
-    .menu-item { font-size: 16px; }
+    .menu-item { font-size: $font-size-ham-sm; }
     .chevron { font-size: 20px; }
   }
 }
 
 @media (max-width: 480px) {
   .global-slide-out-nav {
-    .menu-header { font-size: 18px; padding: 12px; }
-    .menu-item { padding: 10px 15px; font-size: 16px; }
+    .menu-header { font-size: 18px; padding: $spacing-sm; }
+    .menu-item { padding: 10px 15px; font-size: $font-size-ham-sm; }
     .menu-section h1 { font-size: 18px; }
-    .close-btn { width: 28px; height: 28px; font-size: 14px; }
+    .close-btn { @include circle-btn(28px, 14px); }
   }
 }

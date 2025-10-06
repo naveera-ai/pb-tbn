@@ -11,9 +11,9 @@ const NewsHeader = ({ customFields }) => {
   return (
     <div className="container">
       <div className="row news-details-header">
-        <div className="col-xs-6 col-md-10 news-details-header-title">
-          <h2>
-            <b>{newsHeader}</b>
+        <div className={`${newsUrl ? 'col-xs-6' : 'col-xs-12'} col-md-10 news-details-header-title`}>
+          <h2 className="beacon-feature-title">
+            {newsHeader}
           </h2>
         </div>
         {newsUrl && (

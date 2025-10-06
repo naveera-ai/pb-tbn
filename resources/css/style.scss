@@ -73,7 +73,7 @@ body {
   width: 20px;
 }
 /* Banner Component Styles */
-.banner-news-details {
+.beacon-article-summary {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -81,15 +81,14 @@ body {
   align-items: center;
   font-size: $font-size-h6;
 }
-
-.banner-news {
-  margin-top: 40px;
-  h1 {
+.beacon-feature-heading {
     margin-top: $gap;
     padding: 0;
     @include mix.font-title($font-size-h1);
-    line-height: 55px;
+    line-height: $common-line-height-lg;
   }
+.banner-news {
+  margin-top: 40px;
   div {
     margin: $gap 0 15px 0;
   }
@@ -114,10 +113,6 @@ body {
     align-items: center;
     font-size: $font-size-h5;
   }
-  h2 {
-    margin-bottom: 16px;
-    font-size: $font-size-h2;
-  }
   .btn-most-popular-news-item {
     display: flex;
     align-items: center;
@@ -136,12 +131,30 @@ body {
   }
 }
 .news-description-vertical {
+  .vertical-news-header {
+    font-size: $font-size-h4;
+    line-height: 23px;
+    min-height: 25px;
+  }
+
+  .vertical-news-header,
+  .vertical-news-description,
+  .vertical-news-details {
+    margin: 0;
+    font-weight: $font-weight-bold;
+  }
+
+  .headline-unboned {
+    font-weight: normal;
+  }
+
   .btn-most-popular-news-item {
     display: flex;
     font-size: $font-size-h5;
     flex-wrap: wrap;
     align-items: center;
   }
+
   .vertical-section-content {
     h4 {
       margin-top: 0px !important;
@@ -149,11 +162,14 @@ body {
       align-items: center;
     }
   }
+
   .vertical-section-content:not(.latest-news-index) {
     padding: 0px !important;
   }
+
   .viewpoint-images {
     margin: $gap 0px;
+
     img {
       width: 90%;
       border-radius: $border-radius;
@@ -162,8 +178,10 @@ body {
       object-fit: cover;
     }
   }
+
   .blog-viewpoint-images {
     margin: $gap 0px;
+
     img {
       width: 100%;
       border-radius: $border-radius;
@@ -183,43 +201,6 @@ body {
   font-weight: 400;
 }
 
-/* Opinion Section */
-.opinions-wrapper {
-  .opinions-header {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid $primary-color;
-    .see-all {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      color: $primary-color;
-    }
-  }
-  .opinions-cards {
-    .opinion-card {
-      display: flex;
-      gap: $gap;
-      .opinion-content {
-        font-size: $font-size-h3;
-        .opinion-title {
-          margin: 13px 0;
-        }
-        .opinion-description {
-          line-height: 22px;
-          color: #313131;
-          font-size: $font-size-h4;
-        }
-        .opinion-meta {
-          span {
-            font-size: $font-size-h4;
-          }
-        }
-      }
-    }
-  }
-}
-
 /* Around the Web Styles */
 .around-web-wrapper {
   display: grid;
@@ -227,196 +208,32 @@ body {
   gap: $gap-lg;
 }
 
-/* responsive styles */
-@media only screen and (max-width: 1440px) {
-  .banner-news {
-    h1 {
-      font-size: 33px;
-      line-height: 50px;
-    }
-  }
-  .beacon-most-popular-news {
-    h2 {
-      font-size: 25px;
-    }
-  }
-  .around-web-wrapper {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  }
-  .beacon-most-popular-news {
-    h2 {
-      font-size: 25px;
-    }
-  }
+.beacon-feature-title {
+  margin: 10px 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 25px;
 }
 
-@media only screen and (max-width: 1200px) {
-  .banner-news {
-    h1 {
-      font-size: 35px;
-      line-height: 50px;
-    }
-  }
-  .beacon-most-popular-news {
-    h2 {
-      font-size: 24px;
-    }
-  }
-}
-
-@media only screen and (max-width: 1024px) {
-  .sub-news,
-  .opinions-cards {
-    flex-direction: column;
-  }
-  .section-content {
-    grid-template-columns: 1fr;
-  }
-
-  .banner-news {
-    h1 {
-      font-size: 25px;
-      line-height: 35px;
-    }
-    .banner-news-details {
-      p {
-        font-size: 13px;
-      }
-    }
-  }
-
-  .banner-sub-news {
-    width: 100%;
-  }
-  .around-web-wrapper {
-    grid-template-columns: repeat(5, 1fr);
-  }
-
-  .banner-sub-news h4 {
-    margin: $gap 0;
-    font-size: 20px;
-  }
-  .article-grid .article-item .title {
-    line-height: 23px;
-  }
-  .btn-most-popular-news-item {
-    img {
-      height: 70px;
-      width: 70px;
-    }
-    p {
-      line-height: 20px;
-      font-size: 13px;
-    }
-    h1 {
-      font-size: 45px;
-    }
-    .vertical-news-header {
-      font-size: 14px;
-    }
-  }
-}
-
-@media only screen and (max-width: 768px) {
-  .banner-news {
-    h1 {
-      font-size: 26px;
-      line-height: 50px;
-    }
-  }
-  .section-content {
-    gap: 1rem;
-  }
-  .around-web-wrapper {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .beacon-most-popular-news {
-    h2 {
-      font-size: 20px;
-    }
-  }
-
-  // .banner-adds-media,
-  // .beacon-most-popular-news {
-  //   padding: 0 20px;
-  // }
-}
-
-@media (max-width: 520px) {
-  .news-description-vertical {
-    .btn-most-popular-news-item {
-      flex-direction: column;
-      align-items: start;
-      p {
-        font-size: 13px;
-      }
-    }
-    .viewpoint-images, .blog-viewpoint-images {
-      img {
-        width: 100%;
-        height: auto;
-      }
-    }
-  }
-  .beacon-most-popular-news {
-    h2 {
-      font-size: 20px;
-    }
-    p {
-      line-height: 20px;
-      font-size: 13px;
-    }
-    h1 {
-      font-size: 40px;
-    }
-    img {
-      height: 60px;
-      width: 60px;
-    }
-  }
-
-  .banner-sub-news {
-    width: 100%;
-    margin: $gap 0;
-  }
-
-  .banner-news {
-    h1 {
-      font-size: 18px;
-      line-height: 27px;
-    }
-    p {
-      font-size: 12px;
-    }
-  }
-
-  .article-item .meta {
-    font-size: 15px;
-  }
-
-  .section-content {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .side-articles li {
-    margin-bottom: 0;
-  }
-  .most-popular-news h2 {
-    font-size: 20px;
-  }
-  .btn-most-popular-news-item {
-    margin: 0 0 $gap 0;
-  }
-
-  .around-web-wrapper {
-    grid-template-columns: 1fr;
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  button {
+    background: #1b62b7;
+    color: white;
+    padding: 12px 26px;
+    border-radius: 16px;
+    font-size: 14px;
+    border: none;
+    font-weight: 600;
   }
 }
 .output-type--default {
   min-height: 100%;
 }
-
 .common-header {
   padding: 0px !important;
 }
+@import "./responsive";

@@ -3,7 +3,7 @@ import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
-import ArrowRight from "../../../resources/icons/ArrowRightIcon";
+import ArrowRight from "~/resources/images/arrow-right.svg";
 import layouts from "../../../components/features/story/layouts.json";
 import {
   findByUrl,
@@ -31,7 +31,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
-    enableSubcategory,
+    enableSubheading,
   } = customFields;
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
@@ -82,7 +82,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-  const year = dateType === "type1" ? false : true;
+  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
 
   console.log("items", items);
 
@@ -99,20 +99,18 @@ const CountyPublicationsBlog = ({ customFields }) => {
                 {section?.story?.content_elements.length > 0 && (
                   <div className="row tbn-section-header d-flex align-center flex-wrap">
                     <div className="col-xs-8 col-md-9 col-lg-10">
-                      <h2 className="tbn-county-publication-header">
-                        {section.name}
-                      </h2>
+                      <h2 className="beacon-feature-title">{section.name}</h2>
                     </div>
-                    <div className="col-xs-4 col-md-3 col-lg-2 tbn-text-end">
+                    <div className="col-xs-4 col-md-3 col-lg-2 see-all-link">
                       <a
                         href={generatePath(section.seeAllLink)}
                         className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap">
-                        See all <ArrowRight />
+                        See all <img src={ArrowRight} alt="Arrow Right" />
                       </a>
                     </div>
                     <div className="col-xs-12">
                       <div>
-                        <div className="divider-icon w-100"></div>
+                        <div className="beacon-divider-icon w-100"></div>
                       </div>
                     </div>
                   </div>
@@ -131,7 +129,15 @@ const CountyPublicationsBlog = ({ customFields }) => {
                             {truncateByCharacters(item?.headlines?.basic, 70)}
                           </h4>
                         </a>
-                        <div className="banner-news-details">
+                        {enableSubheading && (
+                          <p>
+                            {truncateByCharacters(
+                              item?.promo_items?.basic?.subtitle,
+                              50
+                            )}
+                          </p>
+                        )}
+                        <div className="beacon-article-summary">
                           {enablePublicationName && <p>{findParent(item)}</p>}
                           {enableCategoryName && <p>{findCategory(item)}</p>}
                           {enableDate && (
@@ -182,7 +188,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         {item?.headlines?.basic}
                       </h4>
                     </a>
-                    {enableSubcategory && (
+                    {enableSubheading && (
                       <p>
                         {truncateByCharacters(
                           item?.promo_items?.basic?.subtitle,
@@ -190,7 +196,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         )}
                       </p>
                     )}
-                    <div className="banner-news-details vertical-news-details">
+                    <div className="beacon-article-summary vertical-news-details">
                       {enablePublicationName && <p>{findParent(item)}</p>}
                       {enableCategoryName && <p>{findCategory(item)}</p>}
                       {enableDate && (
@@ -239,17 +245,20 @@ CountyPublicationsBlog.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
-    dateType: PropTypes.oneOf(["type1", "type2"]).tag({
+    dateType: PropTypes.oneOf([
+      "Date Format 1 (MM/DD/YYYY)",
+      "Date Format 2 (DD MMMM YYYY)",
+    ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
-      defaultValue: "type1",
+      defaultValue: "Date Format 1 (MM/DD/YYYY)",
     }),
     enableLoadMore: PropTypes.bool.tag({
       label: "Enable Load More",
       defaultValue: false,
     }),
-    enableSubcategory: PropTypes.bool.tag({
-      label: "Enable Subcategory",
+    enableSubheading: PropTypes.bool.tag({
+      label: "Enable Sub Heading",
       defaultValue: false,
     }),
     enablePublicationName: PropTypes.bool.tag({
@@ -267,6 +276,6 @@ CountyPublicationsBlog.propTypes = {
   }),
 };
 
-CountyPublicationsBlog.label = "CountyPublicationsBlog";
+CountyPublicationsBlog.label = "Story Dynamic";
 
 export default Consumer(CountyPublicationsBlog);
