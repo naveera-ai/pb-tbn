@@ -1,0 +1,95 @@
+@mixin dropdown-content {
+  .dropdown-content {
+    ul {
+      @include display-flex();
+
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        a {
+          @extend %nav__link;
+          @extend %nav__link--type-two;
+
+          amp-img,
+          img {
+            margin: 0 0.8rem 0 0;
+          }
+        }
+      }
+    }
+
+    &__list {
+      &--one-column {
+        @include flex(0, 0, auto);
+        @include flex-direction(column);
+        @include prefix(flex-wrap, nowrap, ms);
+      }
+
+      &--two-column {
+        @include flex(0, 0, 28rem);
+        @include flex-direction(row);
+        @include prefix(flex-wrap, wrap, ms);
+
+        width: 28rem;
+
+        li {
+          @include flex(0, 0, 50%);
+        }
+      }
+    }
+
+    &__header {
+      color: $color-grey-500;
+      font-family: $font-sans-serif-condensed;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin: 0 0 0.4rem;
+      text-transform: uppercase;
+    }
+
+    &__separator {
+      @include flex(0, 0, 0.1rem);
+
+      background-color: $color-grey-200;
+      height: 0.1rem;
+      margin: 0.8rem 0.4rem;
+    }
+
+    &--news,
+    &--sports {
+      @include display-flex();
+    }
+
+    &--news {
+      ul {
+        &:first-child {
+          margin: 0 4.8rem 0 0;
+        }
+      }
+    }
+
+    &--sports {
+      ul {
+        &:first-child {
+          margin: 0 4.8rem 2.4rem 0;
+        }
+      }
+    }
+  }
+
+  .nav {
+    &__link {
+      &--pulitzerwinners {
+        @extend %nav__link--pulitzerwinners;
+      }
+      &--politifact {
+        @extend %nav__link--politifact;
+      }
+      &--centro {
+        @extend %nav__link--centro;
+      }
+    }
+  }
+}

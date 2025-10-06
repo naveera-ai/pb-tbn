@@ -74,13 +74,19 @@ const FeatureStory = ({ customFields }) => {
       {postDetails?.content_elements?.length > 0 && (
         <>
           <div className="banner-image-container">
-            <img
-              src={
-                postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-                DefaultImage
-              }
-              className="banner-image"
-            />
+            <a
+              className="redirect-link"
+              href={generatePath(
+                postDetails?.content_elements[0]?.canonical_url
+              )}>
+              <img
+                src={
+                  postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+                  DefaultImage
+                }
+                className="banner-image"
+              />
+            </a>
             <a
               className="redirect-link"
               href={generatePath(
@@ -125,10 +131,14 @@ const FeatureStory = ({ customFields }) => {
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
-                  <img
-                    src={item?.promo_items?.basic?.url || DefaultImage}
-                    alt={item.title}
-                  />
+                  <a
+                    className="redirect-link"
+                    href={generatePath(item?.canonical_url)}>
+                    <img
+                      src={item?.promo_items?.basic?.url || DefaultImage}
+                      alt={item.title}
+                    />
+                  </a>
                   <div className="sub-news-content">
                     <a
                       className="redirect-link"

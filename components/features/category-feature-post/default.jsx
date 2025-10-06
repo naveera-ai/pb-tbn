@@ -48,10 +48,14 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
-                <img
-                  src={obj?.promo_items?.basic?.url || DefaultImage}
-                  className="banner-image"
-                />
+                <a
+                  className="redirect-link"
+                  href={generatePath(obj?.canonical_url)}>
+                  <img
+                    src={obj?.promo_items?.basic?.url || DefaultImage}
+                    className="banner-image"
+                  />
+                </a>
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>

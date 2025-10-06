@@ -165,10 +165,14 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                    <img
-                      src={item?.promo_items?.basic?.url || DefaultImage}
-                      alt="image"
-                    />
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <img
+                        src={item?.promo_items?.basic?.url || DefaultImage}
+                        alt="image"
+                      />
+                    </a>
                     {layouts[layout].count == true && (
                       <div className="count-list">
                         <img

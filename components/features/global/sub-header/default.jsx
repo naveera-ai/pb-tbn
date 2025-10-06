@@ -87,10 +87,9 @@ export default function SubHeader() {
         </div>
       )}
 
-        <div className="sub-header-border">
-          <div className="container nav-container">
-          </div>
-        </div>
+      <div className="sub-header-border">
+        <div className="container nav-container"></div>
       </div>
+    </div>
   );
 }

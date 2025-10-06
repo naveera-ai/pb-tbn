@@ -1,0 +1,43 @@
+@import "./../imports";
+
+button.Auth0Login,
+button.Auth0Logout,
+span.Auth0Login,
+span.Auth0Logout,
+a.Auth0Profile,
+a.Auth0Subscribe {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+[data-mg2-action="logout"] {
+  display: flex !important;
+}
+
+// Only reveal the Subscribe button in the topNav
+// on screens wider then 768px.
+.nav-bar__tools a.Auth0Subscribe {
+  @media (max-width: 540px) {
+    display: none;
+  }
+}
+
+// Only reveal the Subscribe link in the account dropdown
+// on screens thinner than 769px;
+a.account-link--subscribe.Auth0Subscribe {
+  @media (min-width: 541px) {
+    display: none;
+  }
+}
+
+// Once authentication has been sorted out, reveal tools in the topNav.
+.nav-bar__tools,
+.nav-bar__tools {
+  opacity: 1;
+  pointer-events: all;
+  -webkit-user-select: auto;
+  -moz-user-select: auto;
+  -ms-user-select: auto;
+  user-select: auto;
+}

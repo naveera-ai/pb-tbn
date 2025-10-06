@@ -112,9 +112,13 @@ const Story = ({ customFields }) => {
       <div key={item._id || index} className={layouts[layout].classes}>
         <div className="btn-most-popular-news-item row">
           {!showNumber && (
-            <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
-              {showImage && <img src={imageUrl} alt={headline} />}
-            </div>
+            <a
+              className="redirect-link"
+              href={generatePath(item?.canonical_url)}>
+              <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
+                {showImage && <img src={imageUrl} alt={headline} />}
+              </div>
+            </a>
           )}
           <div
             className={

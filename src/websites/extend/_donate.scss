@@ -1,0 +1,62 @@
+.tmm-donate {
+  border-bottom: 1px solid #000;
+  border-top: 1px solid #000;
+  font-family:
+    Roboto,
+    gotham,
+    Helvetica Neue,
+    Helvetica,
+    Arial,
+    "sans-serif";
+  padding: 40px;
+  max-width: 620px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tmm-donate h2 {
+  font-size: 24px;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.tmm-donate p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.tmm-donate p a {
+  color: #0777b3;
+  text-decoration: none;
+}
+
+.tmm-donate__button-row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+  margin: 27px auto 0 auto;
+}
+
+.tmm-donate__button-row a {
+  display: flex;
+  margin: auto;
+}
+
+@media screen and (min-width: 480px) {
+  .tmm-donate__button-row {
+    flex-direction: row;
+    gap: unset;
+  }
+}
+
+.tmm-donate__button-row a {
+  background-color: #238e74;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 18px 24px;
+  text-decoration: none;
+}

@@ -1,0 +1,62 @@
+@import "./../variables";
+@import "./../mixins";
+
+@mixin screen-width--normalize {
+  left: auto;
+  margin-left: auto;
+  margin-right: auto;
+  position: static;
+  right: auto;
+  width: 100%;
+}
+
+.screen-width {
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  position: relative;
+  right: 50%;
+  width: 100vw;
+
+  @include breakpoint(xxs) {
+    &.xxs {
+      @include screen-width--normalize;
+    }
+  }
+
+  @include breakpoint(xs) {
+    &.xs {
+      @include screen-width--normalize;
+    }
+  }
+
+  @include breakpoint(sm) {
+    &.sm {
+      @include screen-width--normalize;
+    }
+  }
+
+  @include breakpoint(xmd) {
+    &.xmd {
+      @include screen-width--normalize;
+    }
+  }
+
+  @include breakpoint(md) {
+    &.md {
+      @include screen-width--normalize;
+    }
+  }
+
+  @include breakpoint(lg) {
+    &.lg {
+      @include screen-width--normalize;
+    }
+  }
+
+  @include breakpoint(xl) {
+    &.xl {
+      @include screen-width--normalize;
+    }
+  }
+}

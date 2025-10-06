@@ -1,0 +1,338 @@
+@import "variables";
+@import "mixins/breakpoints";
+@import "mixins/footer";
+
+/* * * * * GRADIENTS * * * * */
+@mixin bigtop-header-gradient {
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#000000+0,000000+100&0+0,0.8+80 */
+  background: -o-linear-gradient(
+    top,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.8) 80%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  background: -webkit-gradient(
+    linear,
+    left top,
+    left bottom,
+    from(rgba(0, 0, 0, 0)),
+    color-stop(80%, rgba(0, 0, 0, 0.8)),
+    to(rgba(0, 0, 0, 0.8))
+  );
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.8) 80%,
+    rgba(0, 0, 0, 0.8) 100%
+  ); /* W3C,  IE10+,  FF16+,  Chrome26+,  Opera12+,  Safari7+ */
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000',  endColorstr='#cc000000', GradientType=0 ); /* IE6-9 */
+}
+
+/* * * * * ASPECT RATIOS * * * * */
+@mixin aspect-ratio($width, $height) {
+  position: relative;
+  &:before {
+    display: block;
+    content: "";
+    width: 100%;
+    padding-top: ($height / $width) * 100%;
+  }
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+/* * * * * VENDOR PREFIXES * * * * */
+/* * * Standard * * */
+@mixin prefix($property, $value, $prefixes: ()) {
+  @each $prefix in $prefixes {
+    #{'-' + $prefix + '-' + $property}: $value;
+  }
+
+  #{$property}: $value;
+}
+
+/* * * Keyframes * * */
+@mixin prefix-keyframes($animationName) {
+  @-webkit-keyframes #{$animationName} {
+    @content;
+  }
+  @keyframes #{$animationName} {
+    @content;
+  }
+}
+
+/* * * Flexbox * * */
+@mixin full-flex-center {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-line-pack: center;
+  align-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+@mixin display-flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+@mixin display-inline-flex {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+}
+
+@mixin flex($grow, $shrink, $size) {
+  -webkit-box-flex: $grow;
+  -ms-flex-positive: $grow;
+  flex-grow: $grow;
+  -ms-flex-negative: $shrink;
+  flex-shrink: $shrink;
+  -ms-flex-preferred-size: $size;
+  flex-basis: $size;
+}
+
+@mixin align-content($align) {
+  -ms-flex-line-pack: $align;
+  align-content: $align;
+}
+
+@mixin align-items($align) {
+  -webkit-box-align: $align;
+  -ms-flex-align: $align;
+  align-items: $align;
+}
+
+@mixin align-self($align) {
+  -webkit-align-self: $align;
+  -ms-flex-item-align: $align;
+  -ms-grid-row-align: $align;
+  align-self: $align;
+}
+
+@mixin flex-basis($basis) {
+  -ms-flex-preferred-size: $basis;
+  flex-basis: $basis;
+}
+
+@mixin flex-direction($direction) {
+  @if $direction == column {
+    -moz-flex-direction: vertical;
+    -ms-flex-direction: column;
+    -webkit-box-orient: vertical;
+    flex-direction: column;
+  } @else if $direction == column-reverse {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+  } @else if $direction == row-reverse {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: reverse;
+    -ms-flex-direction: row-reverse;
+    flex-direction: row-reverse;
+  } @else {
+    -moz-flex-direction: horizontal;
+    -ms-flex-direction: row;
+    -webkit-box-orient: horizontal;
+    flex-direction: row;
+  }
+}
+
+@mixin flex-grow($value) {
+  -webkit-box-flex: $value;
+  -ms-flex-positive: $value;
+  flex-grow: $value;
+}
+
+@mixin justify-content($align) {
+  -webkit-box-pack: $align;
+  -ms-flex-pack: $align;
+  justify-content: $align;
+}
+
+@mixin order($order) {
+  -webkit-box-ordinal-group: $order;
+  -ms-flex-order: $order;
+  order: $order;
+}
+
+@function t-prefix($property, $prefixes: (webkit moz o ms)) {
+  $vendor-prefixed-properties: transform background-clip background-size;
+  $result: ();
+  @each $prefix in $prefixes {
+    @if index($vendor-prefixed-properties, $property) {
+      $property: -#{$prefix}-#{$property};
+    }
+    $result: append($result, $property);
+  }
+  @return $result;
+}
+
+@function trans-prefix($transition, $prefix: moz) {
+  $prefixed: ();
+  @each $trans in $transition {
+    $prop-name: nth($trans, 1);
+    $vendor-prop-name: t-prefix($prop-name, $prefix);
+    $prop-vals: nth($trans, 2);
+    $prefixed: append($prefixed, ($vendor-prop-name $prop-vals), comma);
+  }
+
+  @return $prefixed;
+}
+
+@mixin transition($values...) {
+  $transitions: ();
+  @each $declaration in $values {
+    $prop: nth($declaration, 1);
+    $prop-opts: ();
+    $length: length($declaration);
+    @for $i from 2 through $length {
+      $prop-opts: append($prop-opts, nth($declaration, $i));
+    }
+    $trans: ($prop, $prop-opts);
+    $transitions: append($transitions, $trans, comma);
+  }
+
+  -webkit-transition: trans-prefix($transitions, webkit);
+  -o-transition: trans-prefix($transitions, o);
+  -webkit-transition: $values;
+  -o-transition: $values;
+  transition: $values;
+}
+
+@mixin headlines {
+  &__headline-container {
+    max-width: $article-body-width;
+    margin: 0 auto;
+  }
+
+  &__headline {
+    font-family: $font-sans-serif-condensed;
+    font-size: 3.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 1.6rem;
+
+    @include breakpoint(xmd) {
+      font-size: 4rem;
+    }
+  }
+
+  &__summary {
+    color: $color-grey-800;
+    font-family: $font-sans-serif;
+    font-size: 1.8rem;
+    font-weight: 100;
+    line-height: 1.33;
+    margin: 0 0 1.6rem;
+    max-width: $article-body-width;
+
+    @include breakpoint(xmd) {
+      font-size: 2rem;
+    }
+  }
+}
+
+@mixin breadcrumbs {
+  @include display-flex();
+
+  border-bottom: 0.1rem solid $color-grey-200;
+  font-family: $font-sans-serif-condensed;
+  font-size: 1.6rem;
+  line-height: 1.6rem;
+  margin: 2.4rem auto;
+  text-transform: uppercase;
+  max-width: $article-body-width;
+
+  ol {
+    @include display-flex();
+
+    -webkit-box-orient: horizontal;
+
+    -webkit-box-direction: normal;
+
+    -ms-flex-flow: row wrap;
+
+    flex-flow: row wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      @include flex(0, 0, auto);
+
+      padding: 0 0.8rem 0.4rem 0;
+      width: auto;
+
+      a {
+        &:hover {
+          color: $color-grey-600;
+        }
+
+        color: $color-grey-800;
+        font-weight: 400;
+        text-decoration: none;
+        @include transition(border 0.25s ease, color 0.25s ease);
+      }
+
+      &:last-child {
+        a {
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+  &--slash {
+    pointer-events: none;
+    @include prefix(user-select, none, moz ms webkit);
+  }
+}
+
+@mixin separators {
+  .separator {
+    @for $i from 1 through 8 {
+      &--#{$i * 4} {
+        display: block;
+        margin: 0.2rem * $i 0 0;
+        padding: 0 0 0.2rem * $i;
+      }
+    }
+
+    &--64 {
+      display: block;
+      margin: 3.2rem 0 0;
+      padding: 0 0 3.2rem;
+    }
+
+    &--128 {
+      display: block;
+      margin: 6.4rem 0 0;
+      padding: 0 0 6.4rem;
+    }
+
+    &.line {
+      border-bottom: 0.1rem solid $color-light-rule;
+    }
+  }
+}
+
+@import "mixins/breakpoints";
+@import "mixins/buttons";
+@import "mixins/dropdown-content";
+@import "mixins/flyout";
+@import "mixins/hover";
+@import "mixins/inline-gallery";
+@import "mixins/viewpoints";
