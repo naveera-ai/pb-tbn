@@ -138,11 +138,9 @@ const Story = ({ customFields }) => {
 
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
-    const imageUrl =
-      (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) ||
-      DefaultImage;
-    const headline = truncateByCharacters(item?.headlines?.basic, 70);
-    const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
+    const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
+    const headline = item?.headlines?.basic;
+    const subtitle = item?.promo_items?.basic?.subtitle;
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
     const date = formatToDayLabel(
       item?.publish_date || item?.display_date,
@@ -162,11 +160,10 @@ const Story = ({ customFields }) => {
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
-          {(showSubcategory || enableSubheading) && <p>{subtitle}</p>}
+          {(showSubcategory || enableSubheading) && subtitle && <p>{subtitle}</p>}
           <div className="beacon-article-summary">
-            {enablePublicationName}
-            {enablePublicationName && <p>{findParent(item)}</p>}
-            {enableCategoryName && <p>{findCategory(item)}</p>}
+            {enablePublicationName && findParent(item) && <p>{findParent(item)}</p>}
+            {enableCategoryName && findCategory(item)  && <p>{findCategory(item)}</p>}
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (

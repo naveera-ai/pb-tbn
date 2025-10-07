@@ -155,3 +155,12 @@
     + "Available breakpoints are: #{map-keys($breakpoints)}.";
   }
 }
+
+// overflow lines mixin
+@mixin overflow-lines($lines: 2) {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

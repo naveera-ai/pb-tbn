@@ -25,7 +25,7 @@ const Multimedia = ({ customFields }) => {
               .map((el) => el.url)
               .filter(Boolean);
             return (
-              <div key={index + 1} className="multi-media-items col-md-2 col-sm-6">
+              <div key={index + 1} className="multi-media-items col-md-2 col-xs-12 col-sm-4">
                 <img
                   src={urls[0]}
                   alt="multimedia"

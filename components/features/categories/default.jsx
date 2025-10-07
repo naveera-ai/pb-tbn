@@ -49,22 +49,16 @@ const Categories = ({ customFields }) => {
                 className="tbn-featured-article-img"
               />
               <h3 className="tbn-featured-article-header">
-                {truncateByCharacters(
-                  story?.content_elements?.[0]?.headlines?.basic,
-                  70
-                )}
+                {story?.content_elements?.[0]?.headlines?.basic}
               </h3>
               <p className="tbn-featured-article-description">
-                {truncateByCharacters(
-                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
-                  70
-                )}
+                {story?.content_elements?.[0]?.promo_items?.basic?.subtitle}
               </p>
               <span className="beacon-article-summary no-wrap ">
-                {enablePublicationName && (
+                {enablePublicationName && findParent(story?.content_elements[0]) && (
                   <p>{findParent(story?.content_elements[0])}</p>
                 )}
-                {enableCategoryName && (
+                {enableCategoryName && findCategory(story?.content_elements[0]) && (
                   <p>{findCategory(story?.content_elements[0])}</p>
                 )}
                 {enableDate && (
@@ -86,12 +80,12 @@ const Categories = ({ customFields }) => {
                       className="redirect-link"
                       href={generatePath(item?.canonical_url)}>
                       <h4 className="">
-                        {truncateByCharacters(item?.headlines?.basic, 70)}
+                        {item?.headlines?.basic}
                       </h4>
                     </a>
                     <span className="beacon-article-summary no-wrap">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && <p>{findParent(item)}</p>}
+                      {enableCategoryName && findCategory(item) && <p>{findCategory(item)}</p>}
                       {enableDate && (
                         <p>{formatToDayLabel(item?.publish_date, year)}</p>
                       )}

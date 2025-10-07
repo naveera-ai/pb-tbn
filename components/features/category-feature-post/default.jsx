@@ -61,16 +61,21 @@ const CategoryFeaturePost = ({ customFields }) => {
                 </a>
                 {enableSubheading && obj?.promo_items?.basic?.subtitle && (
                   <p className="publication-news-description line-height mb-2 ">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      150
-                    )}
+                    {obj?.promo_items?.basic?.subtitle}
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && <p>{findParent(obj)}</p>}
+                  {enablePublicationName && findParent(obj) && (
+                    <p>
+                      {findParent(obj)}
+                    </p>
+                  )}
 
-                  {enableCategoryName && <p>{findCategory(obj)}</p>}
+                  {enableCategoryName && findCategory(obj) && (
+                    <p>
+                      {findCategory(obj)}
+                    </p>
+                  )}
 
                   {enableDate && <p>{date}</p>}
                 </div>
@@ -94,16 +99,21 @@ const CategoryFeaturePost = ({ customFields }) => {
                 </a>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      50
-                    )}
+                    {obj?.promo_items?.basic?.subtitle} jinfkjngdfijg iudf godfgd fghudfhgi hdfhgiuhdfiughuid fhghiudf hgd fg dfuhiudfhghidufhg dg dhghduifhguidf
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && <p>{findParent(obj)}</p>}
+                  {enablePublicationName && findParent(obj) && (
+                    <p>
+                      {findParent(obj)}
+                    </p>
+                  )}
 
-                  {enableCategoryName && <p>{findCategory(obj)}</p>}
+                  {enableCategoryName && findCategory(obj) && (
+                    <p>
+                      {findCategory(obj)}
+                    </p>
+                  )}
 
                   {enableDate && <p>{date}</p>}
                 </div>

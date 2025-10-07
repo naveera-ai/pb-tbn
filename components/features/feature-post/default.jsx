@@ -96,10 +96,10 @@ const FeatureStory = ({ customFields }) => {
               </p>
             )}
             <div className="beacon-article-summary">
-              {enablePublicationName && (
+              {enablePublicationName && findParent(postDetails?.content_elements) && (
                 <p>{findParent(postDetails?.content_elements?.[0])}</p>
               )}
-              {enableCategoryName && (
+              {enableCategoryName && findCategory(postDetails?.content_elements?.[0]) && (
                 <p>{findCategory(postDetails?.content_elements?.[0])}</p>
               )}
               {enableDate && (
@@ -134,12 +134,12 @@ const FeatureStory = ({ customFields }) => {
                       className="redirect-link"
                       href={generatePath(item?.canonical_url)}>
                       <h4>
-                        {truncateByCharacters(item?.headlines?.basic, 40)}
+                        {item?.headlines?.basic}
                       </h4>
                     </a>
                     <div className="beacon-article-summary">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && <p>{findParent(item)}</p>}
+                      {enableCategoryName && findCategory(item) && <p>{findCategory(item)}</p>}
                       {enableDate && <p>{date}</p>}
                     </div>
                   </div>

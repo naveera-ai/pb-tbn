@@ -157,10 +157,12 @@ body {
 
   .vertical-section-content {
     h4 {
+      @include mix.overflow-lines();
       margin-top: 0px !important;
       display: flex;
       align-items: center;
     }
+    p { @include mix.overflow-lines(); }
   }
 
   .vertical-section-content:not(.latest-news-index) {
@@ -181,7 +183,6 @@ body {
 
   .blog-viewpoint-images {
     margin: $gap 0px;
-
     img {
       width: 100%;
       border-radius: $border-radius;
@@ -191,6 +192,13 @@ body {
     }
   }
 }
+
+.vertical-section {
+    img { 
+      height: 9rem !important;
+      width: 100% !important;
+    }
+  }
 
 .with-divider {
   @include mix.divider;

@@ -125,15 +125,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
                           className="redirect-link"
                           href={generatePath(item?.canonical_url)}>
                           <h4>
-                            {truncateByCharacters(item?.headlines?.basic, 70)}
+                            {item?.headlines?.basic}
                           </h4>
                         </a>
                         {enableSubheading && (
                           <p>
-                            {truncateByCharacters(
-                              item?.promo_items?.basic?.subtitle,
-                              50
-                            )}
+                            {item?.promo_items?.basic?.subtitle}
                           </p>
                         )}
                         <div className="beacon-article-summary">
@@ -189,10 +186,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     </a>
                     {enableSubheading && (
                       <p>
-                        {truncateByCharacters(
-                          item?.promo_items?.basic?.subtitle,
-                          50
-                        )}
+                        {item?.promo_items?.basic?.subtitle}
                       </p>
                     )}
                     <div className="beacon-article-summary vertical-news-details">
