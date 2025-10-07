@@ -131,7 +131,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         {enableSubheading && (
                           <p>
                             {truncateByCharacters(
-                              item?.promo_items?.basic?.subtitle,
+                              item?.subheadlines?.basic,
                               50
                             )}
                           </p>
@@ -164,10 +164,14 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                    <img
-                      src={item?.promo_items?.basic?.url || DefaultImage}
-                      alt="image"
-                    />
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <img
+                        src={item?.promo_items?.basic?.url || DefaultImage}
+                        alt="image"
+                      />
+                    </a>
                     {layouts[layout].count == true && (
                       <div className="count-list">
                         <img
@@ -189,10 +193,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     </a>
                     {enableSubheading && (
                       <p>
-                        {truncateByCharacters(
-                          item?.promo_items?.basic?.subtitle,
-                          50
-                        )}
+                        {truncateByCharacters(item?.subheadlines?.basic, 50)}
                       </p>
                     )}
                     <div className="beacon-article-summary vertical-news-details">

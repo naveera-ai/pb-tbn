@@ -21,6 +21,8 @@ import ArticleTwitter from "~/resources/icons/ArticleTwitter";
 import { SOCIAL_SHARE_BASE } from "fusion:environment";
 
 const Story = ({ customFields }) => {
+  const { globalContent } = useFusionContext();
+
   const {
     contentSource,
     layout,
@@ -38,6 +40,7 @@ const Story = ({ customFields }) => {
     enableSubheading,
     enableMultimedia,
     enableSocialMedia,
+    isArticle,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -53,7 +56,10 @@ const Story = ({ customFields }) => {
     size,
     offset: currentOffset,
     limit: size,
+    documentID: isArticle ? globalContent?._id ?? null : null,
   };
+
+  isArticle && console.log("documentID", query.documentID);
 
   const story = useContent({
     source: contentSource,
@@ -206,7 +212,13 @@ const Story = ({ customFields }) => {
         <div className="btn-most-popular-news-item row">
           {!showNumber && (
             <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
-              {showImage && <img src={imageUrl} alt={headline} />}
+              {showImage && (
+                <a
+                  className="redirect-link"
+                  href={generatePath(item?.canonical_url)}>
+                  <img src={imageUrl} alt={headline} />
+                </a>
+              )}
             </div>
           )}
           <div
@@ -260,6 +272,7 @@ const Story = ({ customFields }) => {
 };
 
 Story.propTypes = {
+  globalContent: PropTypes.object,
   customFields: PropTypes.shape({
     contentSource: PropTypes.oneOf([
       "collections",
@@ -324,6 +337,10 @@ Story.propTypes = {
     }),
     enableSocialMedia: PropTypes.bool.tag({
       label: "Enable Social Media",
+      defaultValue: false,
+    }),
+    isArticle: PropTypes.bool.tag({
+      label: "Article",
       defaultValue: false,
     }),
   }),

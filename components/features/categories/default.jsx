@@ -40,14 +40,20 @@ const Categories = ({ customFields }) => {
         <div className="section">
           <div className="tbn-section-content row">
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
-              <img
-                src={
-                  story?.content_elements?.[0]?.promo_items?.basic?.url ||
-                  DefaultImage
-                }
-                // alt={"image"}
-                className="tbn-featured-article-img"
-              />
+              <a
+                className="redirect-link"
+                href={generatePath(
+                  story?.content_elements?.[0]?.canonical_url
+                )}>
+                <img
+                  src={
+                    story?.content_elements?.[0]?.promo_items?.basic?.url ||
+                    DefaultImage
+                  }
+                  // alt={"image"}
+                  className="tbn-featured-article-img"
+                />
+              </a>
               <h3 className="tbn-featured-article-header">
                 {truncateByCharacters(
                   story?.content_elements?.[0]?.headlines?.basic,
@@ -56,7 +62,7 @@ const Categories = ({ customFields }) => {
               </h3>
               <p className="tbn-featured-article-description">
                 {truncateByCharacters(
-                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
+                  story?.content_elements?.[0]?.subheadlines?.basic,
                   70
                 )}
               </p>

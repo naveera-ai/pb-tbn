@@ -1,64 +1,309 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
+import classnames from "classnames";
 import "./default.scss";
 import Consumer from "fusion:consumer";
 import PropTypes from "prop-types";
+import ArticleBody from "@arc-core-components/feature_article-body";
+
 import {
   findCategory,
   findParent,
   formatToDayLabel,
-  truncateByCharacters,
 } from "../../../helpers/utils";
 import ArticleFacebook from "../../../resources/icons/ArticleFacebook";
 import ArticleInstagram from "../../../resources/icons/ArticleInstagram";
 import ArticleTwitter from "../../../resources/icons/ArticleTwitter";
 import ArticleLinkedIn from "../../../resources/icons/ArticleLinkedIn";
-import DefaultImage from "~/resources/images/default-image.svg";
+import inlineAdLogic from "./inlineAdLogic";
+import { getAlignmentClassName, linkTopicPages } from "./helpers";
+import InlineImages from "./inlineImages";
+import InlineGallery from "./gallery";
+import RawHTML from "./rawHTML";
+import Video from "./video";
+import Table from "./table";
+import LinkList from "./linkList";
 
-const Article = ({ globalContent }) => {
+const Article = (props) => {
+  const {
+    globalContent: {
+      content_elements: contentElements,
+      publish_date: publishDate,
+      revision,
+      taxonomy: { tags } = {},
+      subtype = null,
+    } = {},
+  } = props;
+  const published = revision?.published ?? false;
+  const { globalContent } = props;
+  console.log("globalContent", globalContent);
+  const { disableAds = false, continuousScroll1Ads = 15 } =
+    props && props.customFields;
+
+  const { topicPages = null } = props.customFields;
+
+  const articleBody = useRef(null);
+  const [showTopMedRect, setShowTopMedRect] = useState(false);
+
+  const elementClasses = {
+    imageClasses: "article__body-image",
+    oembedClasses: "article__body-oembed",
+    blockquoteClasses: "article__body-blockquote",
+    pullquoteClasses: "article__body-pullquote",
+    rawHTMLClasses: "article__body-html",
+    tableClasses: "article__body-table",
+    interstitialClasses: "article__body-interstitial",
+    linkListClasses: "article__body-linklist",
+  };
+
+  const alignmentClasses = {
+    left: "article__body-float article__body-float-left",
+    right: "article__body-float article__body-float-right",
+    center: "article__body-align article__body-align-center",
+  };
+
+  const articleBodyElements = disableAds
+    ? contentElements
+    : inlineAdLogic(
+        contentElements,
+        globalContent,
+        showTopMedRect,
+        continuousScroll1Ads
+      );
+
+  useEffect(() => {
+    if (
+      articleBody.current &&
+      articleBody.current.lastChild &&
+      articleBody.current.lastChild.childNodes &&
+      articleBody.current.lastChild.childNodes.length > 0
+    ) {
+      linkTopicPages(topicPages, articleBody, tags);
+    }
+  }, [articleBodyElements]);
+
+  const authors = globalContent?.credits?.by
+    .map((author) => {
+      return author.name;
+    })
+    .join(",");
+
+  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+
   return (
     <div className="beacon-publication-specific-article ">
-      <div className="container p-0 margin-top d-flex flex-column">
-        <div className="tbn-publication-main-news d-flex flex-wrap">
-          <div className="row">
-            <div className="col-xs-12  col-md-12  article-news-blog">
+      <div className="container">
+        <div className="row">
+          <div className="col-xs-12  col-md-12  article-news-blog">
+            {globalContent?.promo_items?.basic?.url && (
               <img
-                src={globalContent?.promo_items?.basic?.url || DefaultImage}
+                src={globalContent?.promo_items?.basic?.url}
                 className="w-100 tbn-specific-article-image"
               />
-              <h2 className="tbn-specific-article-header  mb-0 margin-top">
-                <b>{globalContent?.headlines?.basic}</b>
-              </h2>
-              <p className="tbn-specific-article-description margin-bottom line-height  ">
-                {globalContent?.description}
+            )}
+            <h2 className="tbn-specific-article-header  mb-0 margin-top">
+              <b>{globalContent?.headlines?.basic}</b>
+            </h2>
+            <p className="tbn-specific-article-description margin-bottom line-height  ">
+              {globalContent?.subheadlines?.basic}
+            </p>
+            <p className="tbn-specific-article-description common-description line-height mb-0 ">
+              By {authors}
+            </p>
+            <div className="d-flex align-center gap margin-top">
+              <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
+                {findParent(globalContent)}
               </p>
-              <p className="tbn-specific-article-description common-description line-height mb-0 ">
-                {globalContent?.ownership}
+
+              <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
+                {findCategory(globalContent)}
               </p>
-              <div className="d-flex align-center gap margin-top">
-                <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
-                  {findParent(globalContent)}
-                </p>
 
-                <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
-                  {findCategory(globalContent)}
-                </p>
-
-                <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
-                  {formatToDayLabel(
-                    globalContent?.first_publish_date ||
-                      globalContent?.display_date
-                  )}
-                </p>
-              </div>
-
-              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-                <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
-                <ArticleInstagram />
-              </div>
-              <p className="tbn-specific-article-description secondary-article-description line-height mb-0 ">
-                {globalContent?.article_description}
+              <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
+                {formatToDayLabel(
+                  globalContent?.publish_date || globalContent?.display_date
+                )}
               </p>
             </div>
+
+            <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                  shareUrl
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on Facebook">
+                <ArticleFacebook />
+              </a>
+              <a
+                href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
+                  shareUrl
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on LinkedIn">
+                <ArticleLinkedIn />
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
+                  shareUrl
+                )}&text=${encodeURIComponent(
+                  globalContent?.headlines?.basic || ""
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on Twitter">
+                <ArticleTwitter />
+              </a>
+              <a
+                href={`https://www.instagram.com/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on Instagram">
+                <ArticleInstagram />
+              </a>
+            </div>
+            {articleBodyElements && (
+              <ArticleBody
+                data={articleBodyElements}
+                elementClasses={elementClasses}
+                alignmentClasses={alignmentClasses}
+                renderElement={(element) => {
+                  const {
+                    type,
+                    alignment,
+                    block_properties: blockProperties,
+                    content,
+                    additional_properties: additionalProperties,
+                  } = element;
+                  const alignmentClassName = alignmentClasses
+                    ? getAlignmentClassName(alignmentClasses, alignment)
+                    : null;
+
+                  const addAlignmentClass = (className) => {
+                    return classnames(alignmentClassName, className);
+                  };
+
+                  if (
+                    type === "text" &&
+                    content === "<br/>" &&
+                    additionalProperties.inline_comments &&
+                    additionalProperties.inline_comments.length > 0
+                  )
+                    /* If the element contains a single <br> generated by an inline comment made in ARC
+                don't render anything. */
+                    return null;
+
+                  if (
+                    type === "text" &&
+                    blockProperties &&
+                    blockProperties.dropcap &&
+                    blockProperties.dropcap === "letter"
+                  ) {
+                    return (
+                      <p
+                        className={`dropcap`}
+                        dangerouslySetInnerHTML={{ __html: element.content }}
+                      />
+                    );
+                  }
+                  if (type === "header" && element.level === 1)
+                    return (
+                      <h2
+                        className="h1"
+                        dangerouslySetInnerHTML={{ __html: element.content }}
+                      />
+                    );
+                  if (type === "correction")
+                    return (
+                      <div
+                        className={`article__body-correction type-${element.correction_type}`}>
+                        <p>
+                          <span>{`${element.correction_type}: `}</span>
+                          {element.text}
+                        </p>
+                      </div>
+                    );
+                  if (type === "interstitial_link")
+                    return (
+                      <div
+                        className={addAlignmentClass(
+                          elementClasses.interstitialClasses
+                        )}>
+                        <span className={`article__body-interstitial-span`}>
+                          Related:{" "}
+                        </span>
+                        <a href={`${element.url}`}>{element.content}</a>
+                      </div>
+                    );
+                  if (type === "link_list") {
+                    return (
+                      <div
+                        className={addAlignmentClass(
+                          elementClasses.linkListClasses
+                        )}>
+                        <LinkList element={element} />
+                      </div>
+                    );
+                  }
+                  if (type === "table") {
+                    return (
+                      <div
+                        className={addAlignmentClass(
+                          elementClasses.tableClasses
+                        )}>
+                        <table className={"element-table"}>
+                          <Table element={element} />
+                        </table>
+                      </div>
+                    );
+                  }
+                  if (type === "divider")
+                    return <div className="article__body-divider">• • •</div>;
+                  if (type === "image") {
+                    return (
+                      <InlineImages
+                        imageClasses={addAlignmentClass(
+                          elementClasses.imageClasses
+                        )}
+                        imageObject={element}
+                        publishDate={publishDate}
+                        published={published}
+                        subtype={subtype}
+                      />
+                    );
+                  }
+                  if (type === "gallery") {
+                    return <InlineGallery element={element} />;
+                  }
+                  if (type === "raw_html") {
+                    return (
+                      <RawHTML
+                        rawHTMLClasses={addAlignmentClass(
+                          elementClasses.rawHTMLClasses
+                        )}
+                        content={element.content}
+                        id={element._id}
+                        subtype={subtype}
+                      />
+                    );
+                  }
+                  if (
+                    type === "oembed_response" &&
+                    element.raw_oembed.provider_name === "YouTube"
+                  ) {
+                    return (
+                      <div
+                        className="article__body-video"
+                        data-oembed-type="youtube">
+                        <Video video={element.raw_oembed._id} />
+                      </div>
+                    );
+                  }
+                  return undefined;
+                }}
+              />
+            )}
           </div>
         </div>
       </div>

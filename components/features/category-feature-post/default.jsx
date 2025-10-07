@@ -48,10 +48,14 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
-                <img
-                  src={obj?.promo_items?.basic?.url || DefaultImage}
-                  className="banner-image"
-                />
+                <a
+                  className="redirect-link"
+                  href={generatePath(obj?.canonical_url)}>
+                  <img
+                    src={obj?.promo_items?.basic?.url || DefaultImage}
+                    className="banner-image"
+                  />
+                </a>
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
@@ -59,12 +63,9 @@ const CategoryFeaturePost = ({ customFields }) => {
                     {obj?.headlines?.basic}
                   </h4>
                 </a>
-                {enableSubheading && obj?.promo_items?.basic?.subtitle && (
+                {enableSubheading && obj?.subheadlines?.basic && (
                   <p className="publication-news-description line-height mb-2 ">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      150
-                    )}
+                    {truncateByCharacters(obj?.subheadlines?.basic, 150)}
                   </p>
                 )}
                 <div className="beacon-article-summary">
@@ -94,10 +95,7 @@ const CategoryFeaturePost = ({ customFields }) => {
                 </a>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      50
-                    )}
+                    {truncateByCharacters(obj?.subheadlines?.basic, 50)}
                   </p>
                 )}
                 <div className="beacon-article-summary">
