@@ -76,7 +76,7 @@ body {
 .beacon-article-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: $gap-sm;
   color: $primary-color;
   align-items: center;
   font-size: $font-size-h6;
