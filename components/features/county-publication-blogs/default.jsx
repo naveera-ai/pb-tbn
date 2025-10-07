@@ -43,11 +43,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
   const query = { section: sectionId || path, size, offset: currentOffset };
 
-  const result = useContent({
-    source: contentSource,
-    query,
-  });
-
+  let result = "";
   let pageDetails = [];
 
   if (!layouts[layout].vertical) {
@@ -60,6 +56,11 @@ const CountyPublicationsBlog = ({ customFields }) => {
           query: { section: pub.url, size, initialOffset },
         }),
       })) || [];
+  } else {
+    result = useContent({
+      source: contentSource,
+      query,
+    });
   }
 
   useEffect(() => {
@@ -83,8 +84,6 @@ const CountyPublicationsBlog = ({ customFields }) => {
   };
 
   const year = dateType === "Date Format 2 (DD MMMM YYYY)";
-
-  console.log("items", items);
 
   return (
     <div className="row">
