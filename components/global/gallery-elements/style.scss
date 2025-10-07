@@ -1,6 +1,6 @@
-@import "../../../src/websites/extend/variables.scss";
-@import "../../../src/websites/extend/placeholders";
-@import "../../../src/websites/extend/mixins";
+@use "../../../resources/css/variables" as *;
+@import "../../../resources/css/placeholders";
+@import "../../../resources/css/mixins";
 
 .gallery {
   &__image-wrapper {
@@ -35,7 +35,7 @@
 
     figcaption {
       color: #333;
-      font-family: $font-serif;
+      font-family: $primary-font;
       font-size: 1.7rem;
       line-height: 150%;
       margin: 0.8rem 1.6rem 0;
@@ -51,7 +51,7 @@
       &__credit {
         color: #666;
         display: block;
-        font-family: $font-sans-serif-condensed;
+        font-family: $primary-font;
         font-size: 1.6rem;
         font-weight: 400;
         margin: 0.8rem 0 0;
@@ -69,7 +69,7 @@
     border-top: 0.1rem solid $color-grey-200;
     color: $color-grey-400;
     display: inline-block;
-    font-family: $font-sans-serif;
+    font-family: $primary-font;
     font-size: 1.4rem;
     padding: 3.2rem;
 

@@ -1,7 +1,10 @@
-%react-modal {
-  @include prefix(box-shadow, 0 0 3.2rem $translucent-black-50, webkit);
+@use "./variables" as var;
+@use "./mixins" as mix;
 
-  background-color: $color-white;
+%react-modal {
+  @include mix.prefix(box-shadow, 0 0 3.2rem var.$translucent-black-50, webkit);
+
+  background-color: var.$text-color-white;
   border-radius: 0.4rem;
   max-height: calc(100% - 3.2rem - 6.4rem);
   max-width: calc(100% - 3.2rem);
@@ -9,24 +12,24 @@
   overflow: hidden;
   transform: translateY(-2.5rem);
 
-  @include breakpoint(md) {
+  @include mix.breakpoint(md) {
     max-height: calc(100% - 6.4rem - 6.4rem);
     max-width: calc(100% - 6.4rem);
   }
 
-  @include breakpoint(lg) {
+  @include mix.breakpoint(lg) {
     max-height: calc(100% - 12.8rem);
     max-width: calc(100% - 12.8rem);
   }
 }
 
 %react-modal__overlay {
-  @include align-content(center);
-  @include align-items(center);
-  @include display-flex();
-  @include justify-content(center);
+  @include mix.align-content(center);
+  @include mix.align-items(center);
+  @include mix.display-flex();
+  @include mix.justify-content(center);
 
-  background-color: $translucent-black-50;
+  background-color: var.$translucent-black-50;
   height: 100vh;
   left: 0;
   margin: 6.4rem 0 0;
@@ -37,10 +40,10 @@
 }
 
 %react-modal__close-icon {
-  @include transition(opacity 0.25s ease, transform 0.25s ease);
+  @include mix.transition(opacity 0.25s ease, transform 0.25s ease);
 
   cursor: pointer;
-  fill: $color-white;
+  fill: var.$text-color-white;
   height: 3.6rem;
   opacity: 0.62;
   position: absolute;
@@ -49,7 +52,7 @@
   transform: scale(0.62);
   width: 3.6rem;
 
-  @include hover {
+  @include mix.hover {
     &:hover {
       opacity: 1;
       transform: scale(1);

@@ -23,7 +23,7 @@ $footer-rect-img-padding: 23.1px 33px;
 $feature-post-col-height: 305px;
 $feature-post-sm-col-height: 403px;
 $primary-font: "Open Sans", sans-serif;
-$nav-primary-color: #1B62B7;
+$nav-primary-color: #1b62b7;
 $nav-secondary-color: #666;
 $primary-color: #787878;
 $divider-color: #adadad;
@@ -70,13 +70,32 @@ $font-size-ham-md: 20px;
 $font-size-ham-sm: 16px;
 $font-size-ham-xs: 14px;
 
-// Margin gap styles
-
 $common-margin: 0;
 $common-margin-xs: 10px;
 $common-margin-sm: 15px;
 $common-margin-md: 30px;
 $common-margin-lg: 50px;
+$color-grey-50: #f2f2f2;
+
+// article
+$translucent-black-50: rgba(0, 0, 0, 0.5);
+$color-grey-600: #666;
+$article-body-width: 62rem;
+$translucent-black-33: rgba(0, 0, 0, 0.33);
+$button-transition: 0.15s ease;
+$color-link: #039;
+$color-grey-800: #333;
+$color-grey-500: #808080;
+$color-grey-700: #4d4d4d;
+$color-black: #000;
+$color-primary: #238e74;
+$color-grey-100: #e6e6e6;
+$color-pulitzer: #a69452;
+$color-politifact-blue: #2a75f9;
+$color-politifact-red: #fd1246;
+$color-centro-red: #bd2b42;
+$color-centro-yellow: #ffd203;
+$color-grey-400: #999;
 
 $breakpoints: (
   "base": 0,
