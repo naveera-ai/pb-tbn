@@ -60,7 +60,7 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-header line-height m-2">
-                    {obj?.headlines?.basic}
+                    {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
                 {enableSubheading && obj?.subheadlines?.basic && (
@@ -69,9 +69,13 @@ const CategoryFeaturePost = ({ customFields }) => {
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && <p>{findParent(obj)}</p>}
+                  {enablePublicationName && findParent(obj) && (
+                    <p>{findParent(obj)}</p>
+                  )}
 
-                  {enableCategoryName && <p>{findCategory(obj)}</p>}
+                  {enableCategoryName && findCategory(obj) && (
+                    <p>{findCategory(obj)}</p>
+                  )}
 
                   {enableDate && <p>{date}</p>}
                 </div>
@@ -90,7 +94,7 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-headr line-height  mb-0">
-                    {obj?.headlines?.basic}
+                    {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
                 {enableSubheading && (
@@ -99,9 +103,13 @@ const CategoryFeaturePost = ({ customFields }) => {
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && <p>{findParent(obj)}</p>}
+                  {enablePublicationName && findParent(obj) && (
+                    <p>{findParent(obj)}</p>
+                  )}
 
-                  {enableCategoryName && <p>{findCategory(obj)}</p>}
+                  {enableCategoryName && findCategory(obj) && (
+                    <p>{findCategory(obj)}</p>
+                  )}
 
                   {enableDate && <p>{date}</p>}
                 </div>

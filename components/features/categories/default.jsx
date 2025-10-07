@@ -67,12 +67,14 @@ const Categories = ({ customFields }) => {
                 )}
               </p>
               <span className="beacon-article-summary no-wrap ">
-                {enablePublicationName && (
-                  <p>{findParent(story?.content_elements[0])}</p>
-                )}
-                {enableCategoryName && (
-                  <p>{findCategory(story?.content_elements[0])}</p>
-                )}
+                {enablePublicationName &&
+                  findParent(story?.content_elements[0]) && (
+                    <p>{findParent(story?.content_elements[0])}</p>
+                  )}
+                {enableCategoryName &&
+                  findCategory(story?.content_elements[0]) && (
+                    <p>{findCategory(story?.content_elements[0])}</p>
+                  )}
                 {enableDate && (
                   <p>
                     {formatToDayLabel(
@@ -96,8 +98,12 @@ const Categories = ({ customFields }) => {
                       </h4>
                     </a>
                     <span className="beacon-article-summary no-wrap">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && (
+                        <p>{findParent(item)}</p>
+                      )}
+                      {enableCategoryName && findCategory(item) && (
+                        <p>{findCategory(item)}</p>
+                      )}
                       {enableDate && (
                         <p>{formatToDayLabel(item?.publish_date, year)}</p>
                       )}

@@ -93,19 +93,24 @@ const FeatureStory = ({ customFields }) => {
                 postDetails?.content_elements[0]?.canonical_url
               )}>
               <h1 className="beacon-feature-heading">
-                {postDetails?.content_elements[0]?.headlines?.basic}
+                {truncateByCharacters(
+                  postDetails?.content_elements[0]?.headlines?.basic,
+                  70
+                )}
               </h1>
             </a>
             {enableSubheading && (
               <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
             )}
             <div className="beacon-article-summary">
-              {enablePublicationName && (
-                <p>{findParent(postDetails?.content_elements?.[0])}</p>
-              )}
-              {enableCategoryName && (
-                <p>{findCategory(postDetails?.content_elements?.[0])}</p>
-              )}
+              {enablePublicationName &&
+                findParent(postDetails?.content_elements) && (
+                  <p>{findParent(postDetails?.content_elements?.[0])}</p>
+                )}
+              {enableCategoryName &&
+                findCategory(postDetails?.content_elements?.[0]) && (
+                  <p>{findCategory(postDetails?.content_elements?.[0])}</p>
+                )}
               {enableDate && (
                 <p>
                   {formatToDayLabel(
@@ -142,12 +147,16 @@ const FeatureStory = ({ customFields }) => {
                       className="redirect-link"
                       href={generatePath(item?.canonical_url)}>
                       <h4>
-                        {truncateByCharacters(item?.headlines?.basic, 40)}
+                        {truncateByCharacters(item?.headlines?.basic, 70)}
                       </h4>
                     </a>
                     <div className="beacon-article-summary">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && (
+                        <p>{findParent(item)}</p>
+                      )}
+                      {enableCategoryName && findCategory(item) && (
+                        <p>{findCategory(item)}</p>
+                      )}
                       {enableDate && <p>{date}</p>}
                     </div>
                   </div>

@@ -15,8 +15,8 @@ const HomeLayout = (props) => {
         ></meta>
         <div className="container">
           <div className="row">
-            <div className="col-md-8">{main}</div>
-            <div className="col-md-4 right-side-section ">{rail}</div>
+            <div className="col-md-8 col-custom-md">{main}</div>
+            <div className="col-md-4 col-custom-md right-side-section ">{rail}</div>
           </div>
           <div className="row">
             <div className="col-md-12">{section}</div>
