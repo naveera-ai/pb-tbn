@@ -124,7 +124,9 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         <a
                           className="redirect-link"
                           href={generatePath(item?.canonical_url)}>
-                          <h4>{item?.headlines?.basic}</h4>
+                          <h4>
+                            {truncateByCharacters(item?.headlines?.basic, 70)}
+                          </h4>
                         </a>
                         {enableSubheading && (
                           <p>

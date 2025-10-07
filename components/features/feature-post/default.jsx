@@ -147,7 +147,7 @@ const FeatureStory = ({ customFields }) => {
                       className="redirect-link"
                       href={generatePath(item?.canonical_url)}>
                       <h4>
-                        {truncateByCharacters(item?.headlines?.basic, 70)}
+                        {truncateByCharacters(item?.headlines?.basic, 40)}
                       </h4>
                     </a>
                     <div className="beacon-article-summary">

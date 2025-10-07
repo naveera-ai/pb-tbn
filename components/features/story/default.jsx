@@ -145,8 +145,8 @@ const Story = ({ customFields }) => {
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
     const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
-    const headline = item?.headlines?.basic;
-    const subtitle = item?.promo_items?.basic?.subtitle;
+    const headline = truncateByCharacters(item?.headlines?.basic, 70);
+    const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
     const date = formatToDayLabel(
       item?.publish_date || item?.display_date,
