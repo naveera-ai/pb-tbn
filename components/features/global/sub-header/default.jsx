@@ -43,7 +43,7 @@ export default function SubHeader() {
       (p) => p.url === `/${countyName}/${publicationName}`
     );
     headerMenus = currentPublication?.category || [];
-  } else if (checkHeaderType >= 3) {
+  } else if (checkHeaderType >= 3 && isNaN(categoryName)) {
     const currentCounty =
       sections.find((c) => c.url === `/${countyName}`) || {};
     const currentPublication = currentCounty.publication?.find(

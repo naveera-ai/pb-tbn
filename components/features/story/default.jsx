@@ -21,6 +21,8 @@ import ArticleTwitter from "~/resources/icons/ArticleTwitter";
 import { SOCIAL_SHARE_BASE } from "fusion:environment";
 
 const Story = ({ customFields }) => {
+  const { globalContent } = useFusionContext();
+
   const {
     contentSource,
     layout,
@@ -38,6 +40,7 @@ const Story = ({ customFields }) => {
     enableSubheading,
     enableMultimedia,
     enableSocialMedia,
+    isArticle,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -53,7 +56,10 @@ const Story = ({ customFields }) => {
     size,
     offset: currentOffset,
     limit: size,
+    documentID: isArticle ? globalContent?._id ?? null : null,
   };
+
+  isArticle && console.log("documentID", query.documentID);
 
   const story = useContent({
     source: contentSource,
@@ -95,21 +101,25 @@ const Story = ({ customFields }) => {
 
     if (network === "instagram") {
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        
         window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
 
         setTimeout(() => {
-          navigator.clipboard.writeText(fullUrl)
-            .then(() => console.log("Link copied! Share it on Instagram manually."))
+          navigator.clipboard
+            .writeText(fullUrl)
+            .then(() =>
+              console.log("Link copied! Share it on Instagram manually.")
+            )
             .catch(() => console.log("Could not copy link."));
         }, 500);
       }
       return;
     }
-    
+
     const shareUrl =
       network === "twitter"
-        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(title)}`
+        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(
+            title
+          )}`
         : `${baseUrl}${encodeURIComponent(fullUrl)}`;
 
     const width = 600;
@@ -132,11 +142,11 @@ const Story = ({ customFields }) => {
     const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
 
-    const urls = item?.content_elements
-               .map((el) => el.url)
-               .filter(Boolean);
+    const urls = item?.content_elements?.map((el) => el.url)?.filter(Boolean);
 
-    const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
+    const imageUrl =
+      (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) ||
+      DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
     const year = dateType === "Date Format 2 (DD MMMM YYYY)";
@@ -150,15 +160,11 @@ const Story = ({ customFields }) => {
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage && <img src={imageUrl} alt={headline} />}
           {layouts[layout].count === true && (
-              <div className="count-list">
-                <img
-                  src={CountIcon}
-                  alt="count"
-                  className="count-icon"
-                />
-                <p>{urls?.length}</p>
-              </div>
-            )}
+            <div className="count-list">
+              <img src={CountIcon} alt="count" className="count-icon" />
+              <p>{urls?.length}</p>
+            </div>
+          )}
           <a className="redirect-link" href={generatePath(item?.canonical_url)}>
             <h4>{headline}</h4>
           </a>
@@ -170,24 +176,32 @@ const Story = ({ customFields }) => {
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (
-              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-                <div onClick={() => handleSocialShare(item, "facebook")} className="more-item">
-                  <ArticleFacebook />
-                </div>
-
-                <div onClick={() => handleSocialShare(item, "twitter")}  className="more-item">
-                  <ArticleTwitter />
-                </div>
-
-                <div onClick={() => handleSocialShare(item, "linkedin")}  className="more-item">
-                  <ArticleLinkedIn />
-                </div>
-                {isMobile && (
-                  <div onClick={() => handleSocialShare(item, "instagram")}  className="more-item">
-                    <ArticleInstagram />
-                  </div>
-                )}
+            <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+              <div
+                onClick={() => handleSocialShare(item, "facebook")}
+                className="more-item">
+                <ArticleFacebook />
               </div>
+
+              <div
+                onClick={() => handleSocialShare(item, "twitter")}
+                className="more-item">
+                <ArticleTwitter />
+              </div>
+
+              <div
+                onClick={() => handleSocialShare(item, "linkedin")}
+                className="more-item">
+                <ArticleLinkedIn />
+              </div>
+              {isMobile && (
+                <div
+                  onClick={() => handleSocialShare(item, "instagram")}
+                  className="more-item">
+                  <ArticleInstagram />
+                </div>
+              )}
+            </div>
           )}
         </div>
       );
@@ -197,13 +211,15 @@ const Story = ({ customFields }) => {
       <div key={item._id || index} className={layouts[layout].classes}>
         <div className="btn-most-popular-news-item row">
           {!showNumber && (
-            <a
-              className="redirect-link"
-              href={generatePath(item?.canonical_url)}>
-              <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
-                {showImage && <img src={imageUrl} alt={headline} />}
-              </div>
-            </a>
+            <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
+              {showImage && (
+                <a
+                  className="redirect-link"
+                  href={generatePath(item?.canonical_url)}>
+                  <img src={imageUrl} alt={headline} />
+                </a>
+              )}
+            </div>
           )}
           <div
             className={
@@ -256,6 +272,7 @@ const Story = ({ customFields }) => {
 };
 
 Story.propTypes = {
+  globalContent: PropTypes.object,
   customFields: PropTypes.shape({
     contentSource: PropTypes.oneOf([
       "collections",
@@ -320,6 +337,10 @@ Story.propTypes = {
     }),
     enableSocialMedia: PropTypes.bool.tag({
       label: "Enable Social Media",
+      defaultValue: false,
+    }),
+    isArticle: PropTypes.bool.tag({
+      label: "Article",
       defaultValue: false,
     }),
   }),
