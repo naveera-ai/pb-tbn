@@ -101,7 +101,7 @@ const Article = (props) => {
               />
             )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
-              <b>{globalContent?.headlines?.basic}</b>
+              <b>{truncateByCharacters(globalContent?.headlines?.basic, 70)}</b>
             </h2>
             <p className="tbn-specific-article-description margin-bottom line-height  ">
               {globalContent?.subheadlines?.basic}

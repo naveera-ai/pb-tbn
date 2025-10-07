@@ -17,7 +17,7 @@
 .beacon-article-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: $gap-sm;
 }
 
 .beacon-article-summary p {
