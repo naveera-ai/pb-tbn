@@ -58,6 +58,8 @@ export default function SubHeader() {
     checkHeaderType = 0;
   }
 
+  headerMenus = headerMenus.filter((menu) => menu.name !== "Topics");
+
   return (
     <div className="beacon-sub-header">
       <div className="container nav-container sub-header-bg">
