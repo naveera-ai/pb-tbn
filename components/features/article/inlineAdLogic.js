@@ -1,7 +1,6 @@
 import {
   additionalMediumRectangleInline,
   newsletterInline,
-  vfEngagementStarter,
   continuousScroll1Inline
 } from "./inlineAdTypes";
 import helper from "./inlineAdLogicHelper";
@@ -12,11 +11,7 @@ const insertLog = [];
 const insertInline = (acc, adCount, maxContinuousScroll1Ads, globalContent, index) => {
   const log = { index, adCount, type: "insertInline" };
 
-  if (adCount === 1) {
-    const ad = vfEngagementStarter(globalContent);
-    acc.push(ad);
-    log.adType = "vfEngagementStarter";
-  } else if (maxContinuousScroll1Ads < 0 || adCount <= maxContinuousScroll1Ads) {
+  if (maxContinuousScroll1Ads < 0 || adCount <= maxContinuousScroll1Ads) {
     const ad = continuousScroll1Inline(adCount);
     acc.push(ad);
     log.adType = "continuousScroll1Inline";
