@@ -36,7 +36,7 @@ const CategoryFeaturePost = ({ customFields }) => {
 
   const firstTwo = postDetails?.content_elements.slice(0, 2);
   const remaining = postDetails?.content_elements.slice(2);
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="beacon-publication-specific-news margin-top">
@@ -129,7 +129,7 @@ CategoryFeaturePost.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
