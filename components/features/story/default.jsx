@@ -142,14 +142,14 @@ const Story = ({ customFields }) => {
     const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
 
-    const urls = item?.content_elements?.map((el) => el.url)?.filter(Boolean);
+    const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
     const imageUrl =
       (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) ||
       DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
-    const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+    const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
     const date = formatToDayLabel(
       item?.publish_date || item?.display_date,
       year
@@ -300,7 +300,7 @@ Story.propTypes = {
     }),
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
