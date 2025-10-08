@@ -18,7 +18,7 @@ import {
 } from "../../../helpers/utils";
 import { sections } from "~/config/section-data";
 import "./default.scss";
-import DefaultImage from "~/resources/images/default-image.svg";
+import DefaultImage from "~/resources/images/default-image_5000x3333.svg";
 import CountIcon from "~/resources/images/Camera.png";
 
 const CountyPublicationsBlog = ({ customFields }) => {
@@ -40,6 +40,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   const { requestUri } = useFusionContext();
   let path = getFullPath(requestUri).replace(/\/$/, "");
@@ -174,11 +175,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
             return (
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
-                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
+                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images" style={{ minHeight: !loaded ? '180px' : "0px" }}>
                     <img
                       className="redirect-link"
                       src={item?.promo_items?.basic?.url || DefaultImage}
                       alt="image"
+                      onLoad={() => setTimeout (() => setLoaded(true),2000)}
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }

@@ -181,7 +181,7 @@ const Article = (props) => {
               </a>
             </div>
 
-            {inlineImages.length > 0 && <Carousel images={inlineImages} />}
+            {/* {inlineImages.length > 0 && <Carousel images={inlineImages} />} */}
 
             {articleBodyElements && (
               <article className="article__body" id="articleBody" ref={articleBody}>

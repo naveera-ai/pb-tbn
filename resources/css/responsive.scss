@@ -122,9 +122,9 @@
   .news-description-vertical {
     .btn-most-popular-news-item {
       padding: 0 15px;
-      .vertical-news-header {
-        @include mix.overflow-lines();
-      }
+      // .vertical-news-header {
+      //   @include mix.overflow-lines();
+      // }
     }
   }
 
