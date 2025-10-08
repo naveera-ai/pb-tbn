@@ -41,16 +41,13 @@ export default function CountyHeader({ headerMenus, url }) {
             className="hamburger-icon"
             onClick={toggleNav}
             aria-label="Toggle navigation menu"
-            aria-expanded={isNavOpen}
-          >
+            aria-expanded={isNavOpen}>
             <BeaconHamburgerMenu className="hamburger-icon" />
           </button>
 
           <ul className="beacon-secondary-menu">
             {headerMenus.map((c) => (
-              <li
-                key={c.id || c.url}
-                className="beacon-secondary-item">
+              <li key={c.id || c.url} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
                   <a href={generatePath(c.url)} className="nav-text">
                     {c.name}
