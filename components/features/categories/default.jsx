@@ -91,7 +91,7 @@ const Categories = ({ customFields }) => {
             {/* Side List */}
             <div className="col-xs-12 col-md-6 tbn-featured-article">
               <ul className="tbn-side-articles">
-                {story.content_elements?.slice(1).map((item, index) => (
+                {story?.content_elements?.slice(1).map((item, index) => (
                   <li className="beacon-small-layout" key={index}>
                     <h4
                       className="redirect-link"

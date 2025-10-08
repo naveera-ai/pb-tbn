@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "../county-header/styles.scss";
-import { staticItemspub } from "~/config/section-data";
+import { publicationMenuStatic } from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
@@ -76,7 +76,7 @@ export default function PublicationHeader({ headerMenus, url }) {
               </li>
             )}
 
-            {staticItemspub.map((item) => (
+            {publicationMenuStatic.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
                   <a href={generatePath(item.url)} className="nav-text">

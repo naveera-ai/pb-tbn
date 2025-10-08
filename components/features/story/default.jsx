@@ -118,7 +118,9 @@ const Story = ({ customFields }) => {
     if (!isVertical) {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
-          {showImage && <img src={imageUrl} alt={headline} />}
+          {showImage && <img src={imageUrl}
+            onClick={() => handleRedirect(requestUri, newPath)}
+            className="redirect-link" alt={headline} />}
           {layouts[layout].count === true && (
             <div className="count-list">
               <img src={CountIcon} alt="count" className="count-icon" />
