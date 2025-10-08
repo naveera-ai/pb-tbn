@@ -14,11 +14,9 @@ import {
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
 import CountIcon from "~/resources/images/Camera.png";
-import ArticleFacebook from "~/resources/icons/ArticleFacebook";
-import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
-import ArticleInstagram from "~/resources/icons/ArticleInstagram";
-import ArticleTwitter from "~/resources/icons/ArticleTwitter";
-import { SOCIAL_SHARE_BASE } from "fusion:environment";
+import properties from '../../../properties/index.json';
+import SocialShare from "../social-share/default";
+
 
 const Story = ({ customFields }) => {
   const {
@@ -36,7 +34,6 @@ const Story = ({ customFields }) => {
     enableDate,
     dateType,
     enableSubheading,
-    enableMultimedia,
     enableSocialMedia,
   } = customFields;
 
@@ -89,7 +86,7 @@ const Story = ({ customFields }) => {
     if (!canonicalWebsite || !canonicalUrl) return;
 
     const fullUrl = `https://${canonicalWebsite}.com${canonicalUrl}`;
-    const baseUrl = SOCIAL_SHARE_BASE[network];
+    const baseUrl = properties.SOCIAL_SHARE_BASE[network];
 
     if (!baseUrl) return;
 
@@ -133,10 +130,10 @@ const Story = ({ customFields }) => {
     const showDivider = layouts[layout].divider;
 
     const urls = item?.content_elements
-               .map((el) => el.url)
-               .filter(Boolean);
+      .map((el) => el.url)
+      .filter(Boolean);
 
-    const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
+    const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
       item?.promo_items?.basic?.subtitle,
@@ -173,24 +170,10 @@ const Story = ({ customFields }) => {
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (
-              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-                <div onClick={() => handleSocialShare(item, "facebook")} className="more-item">
-                  <ArticleFacebook />
-                </div>
-
-                <div onClick={() => handleSocialShare(item, "twitter")}  className="more-item">
-                  <ArticleTwitter />
-                </div>
-
-                <div onClick={() => handleSocialShare(item, "linkedin")}  className="more-item">
-                  <ArticleLinkedIn />
-                </div>
-                {isMobile && (
-                  <div onClick={() => handleSocialShare(item, "instagram")}  className="more-item">
-                    <ArticleInstagram />
-                  </div>
-                )}
-              </div>
+          <SocialShare item={item} customFields={{
+            networks: ["facebook", "twitter", "linkedin", "instagram"],
+          }}
+        />
           )}
         </div>
       );
@@ -311,10 +294,6 @@ Story.propTypes = {
     }),
     enableSubheading: PropTypes.bool.tag({
       label: "Enable Sub Heading",
-      defaultValue: false,
-    }),
-    enableMultimedia: PropTypes.bool.tag({
-      label: "Enable Multimedia",
       defaultValue: false,
     }),
     enableSocialMedia: PropTypes.bool.tag({

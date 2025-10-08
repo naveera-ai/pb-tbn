@@ -1,0 +1,99 @@
+import React, { useState, useEffect } from "react";
+import ArticleFacebook from "~/resources/icons/ArticleFacebook";
+import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
+import ArticleInstagram from "~/resources/icons/ArticleInstagram";
+import ArticleTwitter from "~/resources/icons/ArticleTwitter";
+import properties from '../../../properties/index.json';
+
+const SocialShare = ({ customFields, item }) => {
+  const { networks } = customFields;
+
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+  }, []);
+
+  const handleSocialShare = (item, network) => {
+    const canonicalWebsite = item.canonical_website;
+    const canonicalUrl = item.canonical_url;
+    const title = item.headlines?.basic || "";
+
+    if (!canonicalWebsite || !canonicalUrl) return;
+
+    const fullUrl = `https://${canonicalWebsite}.com${canonicalUrl}`;
+    const baseUrl = properties.SOCIAL_SHARE_BASE[network];
+
+    if (!baseUrl) return;
+
+    if (network === "instagram" && isMobile) {
+      window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
+      setTimeout(() => {
+        navigator.clipboard
+          .writeText(fullUrl)
+          .then(() =>
+            console.log("Link copied! Share it on Instagram manually.")
+          )
+          .catch(() => console.log("Could not copy link."));
+      }, 500);
+      return;
+    }
+
+    const shareUrl =
+      network === "twitter"
+        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(
+            title
+          )}`
+        : `${baseUrl}${encodeURIComponent(fullUrl)}`;
+
+    const width = 600;
+    const height = 500;
+    const left = window.screenX + (window.outerWidth - width) / 2;
+    const top = window.screenY + (window.outerHeight - height) / 2;
+
+    window.open(
+      shareUrl,
+      `${network}-share-dialog`,
+      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+  };
+
+  return (
+    <div className="d-flex align-center gap margin-top tbn-social-media-icons">
+      {networks.includes("facebook") && (
+        <div
+          onClick={() => handleSocialShare(item, "facebook")}
+          className="more-item"
+        >
+          <ArticleFacebook />
+        </div>
+      )}
+      {networks.includes("twitter") && (
+        <div
+          onClick={() => handleSocialShare(item, "twitter")}
+          className="more-item"
+        >
+          <ArticleTwitter />
+        </div>
+      )}
+      {networks.includes("linkedin") && (
+        <div
+          onClick={() => handleSocialShare(item, "linkedin")}
+          className="more-item"
+        >
+          <ArticleLinkedIn />
+        </div>
+      )}
+      {isMobile && networks.includes("instagram") && (
+        <div
+          onClick={() => handleSocialShare(item, "instagram")}
+          className="more-item"
+        >
+          <ArticleInstagram />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default SocialShare;
