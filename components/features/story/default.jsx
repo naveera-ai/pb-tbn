@@ -15,11 +15,8 @@ import {
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
 import CountIcon from "~/resources/images/Camera.png";
-import ArticleFacebook from "~/resources/icons/ArticleFacebook";
-import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
-import ArticleInstagram from "~/resources/icons/ArticleInstagram";
-import ArticleTwitter from "~/resources/icons/ArticleTwitter";
-import { SOCIAL_SHARE_BASE } from "fusion:environment";
+import SocialShare from "../social-share/default";
+
 
 const Story = ({ customFields }) => {
   const { globalContent } = useFusionContext();
@@ -39,7 +36,6 @@ const Story = ({ customFields }) => {
     enableDate,
     dateType,
     enableSubheading,
-    enableMultimedia,
     enableSocialMedia,
     enableAuthorName,
     isArticle,
@@ -93,58 +89,6 @@ const Story = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-  const handleSocialShare = (item, network) => {
-    const canonicalWebsite = item.canonical_website;
-    const canonicalUrl = item.canonical_url;
-    const title = item.headlines?.basic || "";
-
-    if (!canonicalWebsite || !canonicalUrl) return;
-
-    const fullUrl = `https://${canonicalWebsite}.com${canonicalUrl}`;
-    const baseUrl = SOCIAL_SHARE_BASE[network];
-
-    if (!baseUrl) return;
-
-    if (network === "instagram") {
-      if (
-        typeof navigator !== "undefined" &&
-        /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
-      ) {
-        window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
-
-        setTimeout(() => {
-          if (typeof navigator !== "undefined" && navigator.clipboard) {
-            navigator.clipboard
-              .writeText(fullUrl)
-              .then(() =>
-                console.log("Link copied! Share it on Instagram manually.")
-              )
-              .catch(() => console.log("Could not copy link."));
-          }
-        }, 500);
-      }
-      return;
-    }
-
-    const shareUrl =
-      network === "twitter"
-        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(
-            title
-          )}`
-        : `${baseUrl}${encodeURIComponent(fullUrl)}`;
-
-    const width = 600;
-    const height = 500;
-    const left = window.screenX + (window.outerWidth - width) / 2;
-    const top = window.screenY + (window.outerHeight - height) / 2;
-
-    window.open(
-      shareUrl,
-      `${network}-share-dialog`,
-      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
-    );
-  };
-
   const renderItem = (item, index) => {
     const isVertical = layouts[layout].vertical;
     const showImage = layouts[layout].articleImage;
@@ -156,9 +100,7 @@ const Story = ({ customFields }) => {
 
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
-    const imageUrl =
-      (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) ||
-      DefaultImage;
+    const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
@@ -166,6 +108,12 @@ const Story = ({ customFields }) => {
       item?.publish_date || item?.display_date,
       year
     );
+
+    const path = item?.canonical_url;
+    const isGalleryPage = window.location.href.includes("/gallery/");
+    const newPath = path && typeof path === "string" && isGalleryPage
+      ? path.replace(/^\/photos/, "")
+      : path || "";
 
     if (!isVertical) {
       return (
@@ -179,7 +127,7 @@ const Story = ({ customFields }) => {
           )}
           <h4
             className="redirect-link"
-            onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
+            onClick={() => handleRedirect(requestUri, newPath)}>
             {headline}
           </h4>
 
@@ -199,32 +147,10 @@ const Story = ({ customFields }) => {
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (
-            <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-              <div
-                onClick={() => handleSocialShare(item, "facebook")}
-                className="more-item">
-                <ArticleFacebook />
-              </div>
-
-              <div
-                onClick={() => handleSocialShare(item, "twitter")}
-                className="more-item">
-                <ArticleTwitter />
-              </div>
-
-              <div
-                onClick={() => handleSocialShare(item, "linkedin")}
-                className="more-item">
-                <ArticleLinkedIn />
-              </div>
-              {isMobile && (
-                <div
-                  onClick={() => handleSocialShare(item, "instagram")}
-                  className="more-item">
-                  <ArticleInstagram />
-                </div>
-              )}
-            </div>
+            <SocialShare item={item} customFields={{
+              networks: ["facebook", "twitter", "linkedin", "instagram"],
+            }}
+            />
           )}
         </div>
       );
@@ -368,10 +294,6 @@ Story.propTypes = {
     }),
     enableSubheading: PropTypes.bool.tag({
       label: "Enable Sub Heading",
-      defaultValue: false,
-    }),
-    enableMultimedia: PropTypes.bool.tag({
-      label: "Enable Multimedia",
       defaultValue: false,
     }),
     enableSocialMedia: PropTypes.bool.tag({

@@ -3,5 +3,11 @@
   "siteName": "Beacon Media",
   "og_site_name": "Tampa Bay Times",
   "arcSite": "beacon-media",
-  "sites": ["beacon-media"]
+  "sites": ["beacon-media"],
+  "SOCIAL_SHARE_BASE": {
+        "facebook": "https://www.facebook.com/sharer/sharer.php?u=",
+        "twitter": "https://twitter.com/intent/tweet?url=",
+        "linkedin": "https://www.linkedin.com/sharing/share-offsite/?url=",
+        "instagram": "instagram://share?url="
+    }
 }

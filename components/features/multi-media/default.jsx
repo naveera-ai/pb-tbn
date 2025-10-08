@@ -3,6 +3,7 @@ import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import CountIcon from "../../../resources/images/Camera.png";
 import "./default.scss";
+import DefaultImage from "~/resources/images/default-image.svg";
 
 const Multimedia = ({ customFields }) => {
   const { size, offset } = customFields;
@@ -21,13 +22,11 @@ const Multimedia = ({ customFields }) => {
       <div className="container">
         <div className="row news-section">
           {story.content_elements.map((item, index) => {
-            const urls = item.content_elements
-              .map((el) => el.url)
-              .filter(Boolean);
+            const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
             return (
               <div key={index + 1} className="multi-media-items col-md-2 col-xs-12 col-sm-4">
                 <img
-                  src={urls[0]}
+                  src={imageUrl}
                   alt="multimedia"
                   className="multimedia-img"
                 />
