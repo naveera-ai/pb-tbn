@@ -128,7 +128,7 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
             {staticItemscat.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
-                  <a href={generatePath(item.href)} className="nav-text">
+                  <a href={generatePath(item.url)} className="nav-text">
                     {item.name}
                   </a>
                 </div>

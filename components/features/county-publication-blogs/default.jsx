@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Consumer from "fusion:consumer";
+import { ENVIRONMENT } from "fusion:environment";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
@@ -33,10 +34,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
     enableDate,
     dateType,
     enableSubheading,
+    enableImageCount,
   } = customFields;
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const { requestUri } = useFusionContext();
   let path = getFullPath(requestUri).replace(/\/$/, "");
@@ -77,14 +80,21 @@ const CountyPublicationsBlog = ({ customFields }) => {
         );
         return uniqueItems;
       });
+      setLoading(false);
     }
   }, [result]);
 
   const handleLoadMore = () => {
+    setLoading(true);
     setCurrentOffset((prev) => prev + Number(size));
   };
 
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
+
+  const basePath =
+    ENVIRONMENT === "localhost" || ENVIRONMENT?.includes("sandbox")
+      ? "/pf"
+      : "";
 
   return (
     <div className="row">
@@ -173,16 +183,18 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         handleRedirect(requestUri, item?.canonical_url)
                       }
                     />
-                    {layouts[layout].count == true && (
-                      <div className="count-list">
-                        <img
-                          src={CountIcon}
-                          alt="count"
-                          className="count-icon"
-                        />
-                        <p>{urls?.length}</p>
-                      </div>
-                    )}
+                    {layouts[layout].count == true &&
+                      enableImageCount &&
+                      path == "/ae" && (
+                        <div className="count-list">
+                          <img
+                            src={CountIcon}
+                            alt="count"
+                            className="count-icon"
+                          />
+                          <p>{urls?.length}</p>
+                        </div>
+                      )}
                   </div>
                   <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
                     <h4
@@ -214,9 +226,19 @@ const CountyPublicationsBlog = ({ customFields }) => {
               </div>
             );
           })}
-        {hasMore && enableLoadMore && (
+        {hasMore && enableLoadMore && !loading && (
           <div className="col-md-12 load-more">
             <button onClick={handleLoadMore}>Load More</button>
+          </div>
+        )}
+
+        {loading && (
+          <div className="col-md-12 load-more">
+            <img
+              src={`${basePath}/resources/icons/DoubleCircularLoader.gif`}
+              alt="Loading..."
+              className="loading-gif"
+            />
           </div>
         )}
       </div>
@@ -273,6 +295,10 @@ CountyPublicationsBlog.propTypes = {
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
       defaultValue: true,
+    }),
+    enableImageCount: PropTypes.bool.tag({
+      label: "Enable Image Count",
+      defaultValue: false,
     }),
   }),
 };

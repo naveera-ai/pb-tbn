@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
+import { ENVIRONMENT } from "fusion:environment";
 import layouts from "./layouts.json";
 import "./style.scss";
 import {
@@ -47,6 +48,7 @@ const Story = ({ customFields }) => {
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const { requestUri } = useFusionContext();
   const query = {
@@ -73,7 +75,6 @@ const Story = ({ customFields }) => {
 
   useEffect(() => {
     const newItems = story?.content_elements || [];
-
     setHasMore(newItems.length === Number(size));
     setItems((prev) => {
       // Avoid duplicates by _id
@@ -83,10 +84,12 @@ const Story = ({ customFields }) => {
       );
       return uniqueItems;
     });
+    setLoading(false);
     // eslint-disable-next-line
   }, [story]);
 
   const handleLoadMore = () => {
+    setLoading(true);
     setCurrentOffset((prev) => prev + Number(size));
   };
 
@@ -279,14 +282,28 @@ const Story = ({ customFields }) => {
     );
   };
 
+  const basePath =
+    ENVIRONMENT === "localhost" || ENVIRONMENT?.includes("sandbox")
+      ? "/pf"
+      : "";
+
   return (
     <div className="container">
       <div className="d-flex flex-wrap row news-section">
         {items.map(renderItem)}
       </div>
-      {hasMore && enableLoadMore && (
+      {hasMore && enableLoadMore && !loading && (
         <div className="col-md-12 load-more">
           <button onClick={handleLoadMore}>Load More</button>
+        </div>
+      )}
+      {loading && (
+        <div className="col-md-12 load-more">
+          <img
+            src={`${basePath}/resources/icons/DoubleCircularLoader.gif`}
+            alt="Loading..."
+            className="loading-gif"
+          />
         </div>
       )}
     </div>
