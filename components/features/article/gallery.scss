@@ -87,6 +87,13 @@
 }
 
 .react-modal {
+  padding: 1.6rem;
+
+  img {
+    height: 80vh;
+    width: 100%;
+  }
+  
   @extend %react-modal;
 
   &__overlay {
