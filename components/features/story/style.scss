@@ -1,24 +1,45 @@
 @use "../../../resources/css/variables" as *;
 @use "../../../resources/css/mixins" as mix;
 
-
 // Common beacon layout styles
+
+.tbn-side-articles {
+  .beacon-large-layout:not(:first-child),
+  .beacon-medium-layout:not(:first-child),
+  .beacon-small-layout:not(:first-child) {
+    margin: 7px 0 !important;
+  }
+
+  .beacon-large-layout:first-child,
+  .beacon-medium-layout:first-child,
+  .beacon-small-layout:first-child {
+    margin: 0 0 7px 0 !important;
+    h4 {
+      margin-top: 0px !important;
+    }
+  }
+}
+
 .beacon-large-layout,
 .beacon-medium-layout,
 .beacon-small-layout {
-  margin: $gap 0;
+  margin: 12px 0;
   font-size: $font-size-h4;
 
   h4 {
+    @include mix.overflow-lines();
     font-weight: $font-weight-bold;
     font-size: $font-size-h4;
-    margin: $gap 0;
+    margin: 7px 0;
     min-height: $common-min-height;
     line-height: $common-line-height-md;
   }
+  p {
+    @include mix.overflow-lines();
+  }
 
-  &:not(.beacon-article-summary)>p {
-    padding-bottom: 10px;
+  &:not(.beacon-article-summary) > p {
+    margin-bottom: 7px;
   }
 }
 
@@ -80,7 +101,6 @@
   }
 }
 
-
 .vertical-news {
   // Common styles moved to resources/css/style.scss
   padding: 5px 0;
@@ -125,19 +145,12 @@
 }
 
 .redirect-link {
-  color: #333 !important;
+  cursor: pointer;
 }
 
 .redirect-link:hover {
   text-decoration: none;
-}
-
-.btn-most-popular-news-item p {
-  line-height: 18px !important;
-  font-size: 13px;
-  font-weight: 400;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  cursor: pointer;
 }
 
 // Image wrapper with CountIcon
@@ -205,7 +218,6 @@
   display: flex;
   justify-content: flex-start;
 
-
   .social-icons-inline {
     margin-top: 15px;
   }
@@ -232,12 +244,11 @@
 }
 
 @media only screen and (max-width: 1440px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
     h4 {
-      margin-top: $gap;
+      margin-top: 5px;
       min-height: $common-min-height;
       font-size: $font-size-h4;
     }
@@ -249,13 +260,12 @@
 }
 
 @media only screen and (max-width: 1200px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
     h4 {
       font-size: $font-size-h5;
-      margin-top: $gap;
+      margin-top: 5px;
       min-height: $common-min-height;
     }
   }
@@ -282,7 +292,6 @@
 }
 
 @media only screen and (max-width: 991px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -299,13 +308,12 @@
 }
 
 @media only screen and (max-width: 768px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
     h4 {
-      font-size: 15px;
-      margin-top: $gap;
+      font-size: $font-size-h5;
+      margin-top: 5px;
       min-height: 25px;
     }
   }
@@ -326,7 +334,7 @@
     padding: 0 !important;
 
     .latest-news-id {
-      margin-top: $gap;
+      margin: $gap 0;
     }
   }
 
@@ -341,19 +349,18 @@
     margin: 10px 0;
   }
 
-  .story-description p {  
+  .story-description p {
     font-size: 14px;
   }
 }
 
 @media only screen and (max-width: 520px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
     h4 {
       font-size: 14px;
-      margin-top: $gap;
+      margin-top: 5px;
     }
   }
 
@@ -378,4 +385,16 @@
       min-height: $feature-post-col-height;
     }
   }
+
+  .image-wrapper {
+    .count-list {
+      top: 180px;
+    }
+  }
+}
+
+  .story-author {
+  font-size: 14px;
+  color: $nav-secondary-color;
+  margin: 0;
 }

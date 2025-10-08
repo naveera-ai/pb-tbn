@@ -143,11 +143,20 @@ export const itemsToArray = (itemString = "") => {
   });
 };
 
+export const handleRedirect = (url, path) => {
+  const newUrl = generatePath(path);
+  if (typeof window !== "undefined" && typeof sessionStorage !== "undefined") {
+    sessionStorage.setItem("previousUrl", url);
+  }
+  window.location.href = newUrl;
+};
+
 export const generatePath = (path) => {
   const basePath =
     ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
       ? "/pf"
       : "";
+
   return `${basePath}${path}/?_website=beacon-media&mxId=${
     ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
   }`;
@@ -184,10 +193,11 @@ export const getRotatorId = (sections, requestUri = "") => {
  * - In production, looks after the base URL.
  * Returns { publication, category } or null if not enough segments.
  */
-export function getPublicationAndCategoryFromUrl(requestUri) {
+export function getPublicationAndCategoryFromUrl(requestUri, isArticle) {
   let path;
   if (requestUri) path = requestUri.split("?")[0];
   if (!path) return null; // Guard: if path is undefined/null, return null
+  if (isArticle) path = sessionStorage.getItem("previousUrl") || "/";
   let segments = path.replace(/^\//, "").split("/").filter(Boolean);
 
   if (segments.length >= 2) {
@@ -201,7 +211,7 @@ export function getPublicationAndCategoryFromUrl(requestUri) {
 }
 export function bindMxIdwithUrl(url) {
   const mxId = ARC_MX_ID || "2a693e6d";
-  
+
   if (url && url.includes("?")) {
     return `${url}&mxId=${mxId}`;
   } else if (url) {
@@ -233,15 +243,12 @@ export function findNodeBySiteUrl(node, target) {
 
 export function findByUrl(sections, path) {
   for (const section of sections) {
-    // 1. Match county level
     if (section.url === path) return section;
 
-    // 2. Check publications
     if (section.publication) {
       for (const pub of section.publication) {
         if (pub.url === path) return pub;
 
-        // 3. Check categories inside publication
         if (pub.category) {
           for (const cat of pub.category) {
             if (cat.url === path) return cat;

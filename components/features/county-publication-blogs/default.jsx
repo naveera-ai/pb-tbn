@@ -11,6 +11,7 @@ import {
   findParent,
   formatToDayLabel,
   generatePath,
+  handleRedirect,
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -43,11 +44,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
   const query = { section: sectionId || path, size, offset: currentOffset };
 
-  const result = useContent({
-    source: contentSource,
-    query,
-  });
-
+  let result = "";
   let pageDetails = [];
 
   if (!layouts[layout].vertical) {
@@ -60,6 +57,11 @@ const CountyPublicationsBlog = ({ customFields }) => {
           query: { section: pub.url, size, initialOffset },
         }),
       })) || [];
+  } else {
+    result = useContent({
+      source: contentSource,
+      query,
+    });
   }
 
   useEffect(() => {
@@ -82,9 +84,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
-
-  console.log("items", items);
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="row">
@@ -104,7 +104,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     <div className="col-xs-4 col-md-3 col-lg-2 see-all-link">
                       <a
                         href={generatePath(section.seeAllLink)}
-                        className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap">
+                        className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap redirect-link">
                         See all <img src={ArrowRight} alt="Arrow Right" />
                       </a>
                     </div>
@@ -122,17 +122,17 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       className={`${layouts[layout].classes} tbn-featured-article`}
                       key={index}>
                       <div className="news-section">
-                        <a
+                        <h4
                           className="redirect-link"
-                          href={generatePath(item?.canonical_url)}>
-                          <h4>
-                            {truncateByCharacters(item?.headlines?.basic, 70)}
-                          </h4>
-                        </a>
+                          onClick={() =>
+                            handleRedirect(requestUri, item?.canonical_url)
+                          }>
+                          {truncateByCharacters(item?.headlines?.basic, 70)}
+                        </h4>
                         {enableSubheading && (
                           <p>
                             {truncateByCharacters(
-                              item?.promo_items?.basic?.subtitle,
+                              item?.subheadlines?.basic,
                               50
                             )}
                           </p>
@@ -166,8 +166,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
                 <div key={index} className={layouts[layout].classes}>
                   <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
                     <img
+                      className="redirect-link"
                       src={item?.promo_items?.basic?.url || DefaultImage}
                       alt="image"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }
                     />
                     {layouts[layout].count == true && (
                       <div className="count-list">
@@ -181,19 +185,16 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     )}
                   </div>
                   <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
-                    <a
-                      className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4 className="vertical-news-header">
-                        {item?.headlines?.basic}
-                      </h4>
-                    </a>
+                    <h4
+                      className="vertical-news-header redirect-link"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {item?.headlines?.basic}
+                    </h4>
                     {enableSubheading && (
                       <p>
-                        {truncateByCharacters(
-                          item?.promo_items?.basic?.subtitle,
-                          50
-                        )}
+                        {truncateByCharacters(item?.subheadlines?.basic, 50)}
                       </p>
                     )}
                     <div className="beacon-article-summary vertical-news-details">
@@ -247,7 +248,7 @@ CountyPublicationsBlog.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",

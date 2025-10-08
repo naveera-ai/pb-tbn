@@ -1,12 +1,13 @@
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import "./default.scss";
 import {
   findCategory,
   findParent,
   formatToDayLabel,
-  generatePath,
+  handleRedirect,
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
@@ -32,7 +33,9 @@ const Categories = ({ customFields }) => {
     },
   });
 
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
+
+  const { requestUri } = useFusionContext();
 
   return (
     <div className="beacon-article-blogs">
@@ -45,8 +48,14 @@ const Categories = ({ customFields }) => {
                   story?.content_elements?.[0]?.promo_items?.basic?.url ||
                   DefaultImage
                 }
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    story?.content_elements?.[0]?.canonical_url
+                  )
+                }
                 // alt={"image"}
-                className="tbn-featured-article-img"
+                className="tbn-featured-article-img redirect-link"
               />
               <h3 className="tbn-featured-article-header">
                 {truncateByCharacters(
@@ -56,17 +65,19 @@ const Categories = ({ customFields }) => {
               </h3>
               <p className="tbn-featured-article-description">
                 {truncateByCharacters(
-                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
+                  story?.content_elements?.[0]?.subheadlines?.basic,
                   70
                 )}
               </p>
               <span className="beacon-article-summary no-wrap ">
-                {enablePublicationName && (
-                  <p>{findParent(story?.content_elements[0])}</p>
-                )}
-                {enableCategoryName && (
-                  <p>{findCategory(story?.content_elements[0])}</p>
-                )}
+                {enablePublicationName &&
+                  findParent(story?.content_elements[0]) && (
+                    <p>{findParent(story?.content_elements[0])}</p>
+                  )}
+                {enableCategoryName &&
+                  findCategory(story?.content_elements[0]) && (
+                    <p>{findCategory(story?.content_elements[0])}</p>
+                  )}
                 {enableDate && (
                   <p>
                     {formatToDayLabel(
@@ -82,16 +93,20 @@ const Categories = ({ customFields }) => {
               <ul className="tbn-side-articles">
                 {story.content_elements?.slice(1).map((item, index) => (
                   <li className="beacon-small-layout" key={index}>
-                    <a
+                    <h4
                       className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4 className="">
-                        {truncateByCharacters(item?.headlines?.basic, 70)}
-                      </h4>
-                    </a>
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {truncateByCharacters(item?.headlines?.basic, 70)}
+                    </h4>
                     <span className="beacon-article-summary no-wrap">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && (
+                        <p>{findParent(item)}</p>
+                      )}
+                      {enableCategoryName && findCategory(item) && (
+                        <p>{findCategory(item)}</p>
+                      )}
                       {enableDate && (
                         <p>{formatToDayLabel(item?.publish_date, year)}</p>
                       )}
@@ -123,7 +138,7 @@ Categories.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",

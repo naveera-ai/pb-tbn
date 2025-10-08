@@ -7,7 +7,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
-  generatePath,
+  handleRedirect,
   getFullPath,
   getPathName,
   truncateByCharacters,
@@ -35,6 +35,7 @@ const FeatureStory = ({ customFields }) => {
   } = customFields;
 
   let postDetails;
+  const { requestUri } = useFusionContext();
   if (collectionId && !collectionIds) {
     postDetails = useContent({
       source: contentSource,
@@ -46,7 +47,6 @@ const FeatureStory = ({ customFields }) => {
       },
     });
   } else {
-    const { requestUri } = useFusionContext();
     let section = "";
     let collectionId = "";
     if (contentSource === "stories-by-section") {
@@ -67,7 +67,7 @@ const FeatureStory = ({ customFields }) => {
     });
   }
 
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="banner-news">
@@ -79,29 +79,39 @@ const FeatureStory = ({ customFields }) => {
                 postDetails?.content_elements[0]?.promo_items?.basic?.url ||
                 DefaultImage
               }
-              className="banner-image"
+              className="banner-image redirect-link"
+              onClick={() =>
+                handleRedirect(
+                  requestUri,
+                  postDetails?.content_elements[0]?.canonical_url
+                )
+              }
             />
-            <a
-              className="redirect-link"
-              href={generatePath(
-                postDetails?.content_elements[0]?.canonical_url
-              )}>
-              <h1 className="beacon-feature-heading">
-                {postDetails?.content_elements[0]?.headlines?.basic}
-              </h1>
-            </a>
+            <h1
+              className="beacon-feature-heading redirect-link"
+              onClick={() =>
+                handleRedirect(
+                  requestUri,
+                  postDetails?.content_elements[0]?.canonical_url
+                )
+              }>
+              {truncateByCharacters(
+                postDetails?.content_elements[0]?.headlines?.basic,
+                70
+              )}
+            </h1>
             {enableSubheading && (
-              <p>
-                {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
-              </p>
+              <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
             )}
             <div className="beacon-article-summary">
-              {enablePublicationName && (
-                <p>{findParent(postDetails?.content_elements?.[0])}</p>
-              )}
-              {enableCategoryName && (
-                <p>{findCategory(postDetails?.content_elements?.[0])}</p>
-              )}
+              {enablePublicationName &&
+                findParent(postDetails?.content_elements) && (
+                  <p>{findParent(postDetails?.content_elements?.[0])}</p>
+                )}
+              {enableCategoryName &&
+                findCategory(postDetails?.content_elements?.[0]) && (
+                  <p>{findCategory(postDetails?.content_elements?.[0])}</p>
+                )}
               {enableDate && (
                 <p>
                   {formatToDayLabel(
@@ -128,18 +138,26 @@ const FeatureStory = ({ customFields }) => {
                   <img
                     src={item?.promo_items?.basic?.url || DefaultImage}
                     alt={item.title}
+                    className="redirect-link"
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
                   />
                   <div className="sub-news-content">
-                    <a
+                    <h4
                       className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4>
-                        {truncateByCharacters(item?.headlines?.basic, 40)}
-                      </h4>
-                    </a>
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {truncateByCharacters(item?.headlines?.basic, 40)}
+                    </h4>
                     <div className="beacon-article-summary">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && (
+                        <p>{findParent(item)}</p>
+                      )}
+                      {enableCategoryName && findCategory(item) && (
+                        <p>{findCategory(item)}</p>
+                      )}
                       {enableDate && <p>{date}</p>}
                     </div>
                   </div>
@@ -178,7 +196,7 @@ FeatureStory.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",

@@ -24,7 +24,7 @@ const Multimedia = ({ customFields }) => {
           {story.content_elements.map((item, index) => {
             const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
             return (
-              <div key={index + 1} className="multi-media-items col-md-2 col-sm-6">
+              <div key={index + 1} className="multi-media-items col-md-2 col-xs-12 col-sm-4">
                 <img
                   src={imageUrl}
                   alt="multimedia"

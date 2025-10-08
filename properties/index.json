@@ -1,13 +1,6 @@
 {
   "dfp_id": "4605/TPC",
   "siteName": "Beacon Media",
-  "weatherDefaultZipCode": 33607,
-  "iptcCaptionConversionDate": "2019-08-20T04:00:00Z",
-  "resizerUrl": "https://www.tampabay.com/resizer",
-  "resizerSecretKeyEnvVar": "Fmkgru2rZ2uPZ5wXs7B2HbVDHS2SZuA7",
-  "twitter_site": "@TB_Times",
-  "twitter_creator": "@TB_Times",
-  "twitter_domain": "www.tampabay.com",
   "og_site_name": "Tampa Bay Times",
   "arcSite": "beacon-media",
   "sites": ["beacon-media"],
