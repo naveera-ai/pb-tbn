@@ -27,8 +27,6 @@ const generatePath = (path, query = "") => {
 const Header = () => {
   const { customFields, deployment, contextPath } = useFusionContext();
 
-  console.log("customFields:", customFields);
-
   const [showSocialIcons, setShowSocialIcons] = useState(false);
   const [socialLinks, setSocialLinks] = useState(null);
   const [publicationName, setPublicationName] = useState("");

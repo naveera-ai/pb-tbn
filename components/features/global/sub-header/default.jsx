@@ -39,14 +39,26 @@ const SubHeader = ({ customFields }) => {
 
   let subCategoryMenus = [];
 
-  if (
-    countyName != "about" &&
-    countyName != "contact" &&
-    countyName != "e-edition" &&
-    countyName != "beacon-delivery" &&
-    countyName != "arts-entertainment" &&
-    checkHeaderType === 1
-  ) {
+  const excludedCounties = [
+    "about",
+    "contact",
+    "e-edition",
+    "beacon-delivery",
+    "arts-entertainment",
+    "ae",
+    "beaconbites",
+    "business",
+    "community",
+    "crime-cops",
+    "health",
+    "local-government",
+    "schools",
+    "sports",
+    "transportation",
+    "viewpoints",
+  ];
+
+  if (!excludedCounties.includes(countyName) && checkHeaderType === 1) {
     const currentCounty =
       sections.find((c) => c.url === `/${countyName}`) || {};
     headerMenus = currentCounty.publication || [];

@@ -1,15 +1,17 @@
+@use "../../../resources/css/mixins" as mix;
+@use "../../../resources/css/placeholders" as *;
 @import "../../../resources/css/variables";
 
 .beacon-publication-specific-article {
   margin-top: $common-margin-lg;
   .article-news-blog {
+    padding-right: 0px !important;
     .tbn-specific-article-header {
       font-size: 28px;
       line-height: 40px;
       margin-bottom: $common-margin-xs;
     }
     .tbn-specific-article-image {
-      max-height: 300px;
       object-fit: cover;
       object-position: top;
     }
@@ -28,6 +30,450 @@
     font-size: 14px;
     line-height: 24px;
   }
+}
+
+// Article description styles
+
+.article__body {
+  @include mix.breakpoint(lg) {
+    font-size: 14px;
+  }
+
+  color: $color-grey-800;
+  font-family: $primary-font;
+  font-size: 1.7rem;
+  line-height: 1.6;
+  margin: auto;
+  position: relative;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    clear: both;
+    margin: 2.4rem auto;
+    line-height: 1.23;
+  }
+
+  .vert__slug {
+    clear: both;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 2.4rem;
+    display: flow-root;
+  }
+
+  ul li {
+    list-style: disc;
+
+    li {
+      list-style: circle;
+    }
+  }
+
+  ol li {
+    list-style: decimal;
+  }
+
+  section > a,
+  section > p {
+    margin: 2.4rem 0;
+  }
+
+  p a {
+     @extend %text-link;;
+
+    color: $color-primary;
+
+    @include mix.hover {
+      &:hover {
+        color: $color-grey-600;
+      }
+    }
+  }
+
+  img {
+    display: block;
+    height: inherit;
+    width: 100%;
+  }
+
+  &-image {
+    clear: both;
+    margin-block-start: 1rem;
+    margin-block-end: 1rem;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+
+  &-oembed {
+    max-width: 100%;
+    margin: 2.4rem auto;
+
+    twitter-widget {
+      margin: 0 auto;
+    }
+
+    iframe {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .instagram-media {
+      margin: 0 auto !important; // stylelint-disable-line declaration-no-important
+    }
+
+    &[data-oembed-type="youtube"] {
+      iframe {
+        width: calc(100vw - 3.2rem);
+        height: calc(56.25vw - 1.3rem);
+        max-width: 620px;
+        max-height: 350px;
+      }
+    }
+  }
+
+  &-blockquote {
+    background-color: $color-grey-50;
+    border-radius: 1.5rem;
+    padding: 2rem 3rem;
+
+    cite {
+      display: block;
+      font-style: italic;
+      text-align: right;
+
+      &:before {
+        content: "\2014 \00A0";
+      }
+    }
+  }
+
+  &-pullquote {
+    font-style: italic;
+    font-weight: 300;
+    background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSIxNHB4IiBoZWlnaHQ9IjEwcHgiIHZpZXdCb3g9IjAgMCAxNCAxMCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4gICAgICAgIDx0aXRsZT5TaGFwZTwvdGl0bGU+ICAgIDxkZXNjPkNyZWF0ZWQgd2l0aCBTa2V0Y2guPC9kZXNjPiAgICA8ZGVmcz48L2RlZnM+ICAgIDxnIGlkPSJQYWdlLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPiAgICAgICAgPGcgaWQ9InB1bGxxdW90ZS1ncmFwaGljIiBmaWxsPSIjRTZFNkU2IiBmaWxsLXJ1bGU9Im5vbnplcm8iPiAgICAgICAgICAgIDxwYXRoIGQ9Ik02LDEwIEwyLjk5OTkxNTA4LDEwIEwwLDYgTDAsMCBMNiwwIEw2LDYgTDMuMDAzNTY2NTgsNiBMNiwxMCBaIE0xNCwxMCBMMTAuOTk5OTE1MSwxMCBMOCw2IEw4LDAgTDE0LDAgTDE0LDYgTDExLjAwMzU2NjYsNiBMMTQsMTAgWiIgaWQ9IlNoYXBlIj48L3BhdGg+ICAgICAgICA8L2c+ICAgIDwvZz48L3N2Zz4=");
+    background-repeat: no-repeat;
+    background-size: 3.5rem;
+    background-position: 2.5rem 2.5rem;
+    padding: 1.6rem 8rem;
+
+    blockquote {
+      margin: 0;
+
+      cite {
+        display: block;
+        font-size: 1.4rem;
+        text-align: right;
+        hyphens: auto;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+
+        &:before {
+          content: "\2014 \00A0";
+        }
+      }
+    }
+  }
+
+  &-pullquote,
+  &-blockquote {
+    clear: both;
+  }
+
+  &-align-center {
+    text-align: center;
+  }
+
+  &-float-left {
+    text-align: left;
+  }
+
+  &-float-right {
+    text-align: right;
+  }
+
+  &-float-left,
+  &-float-right {
+    margin-top: 2.4rem;
+    margin-bottom: 2.4rem;
+  }
+
+  &-divider {
+    width: auto;
+    margin: 0 0 2rem;
+    text-align: center;
+    font-size: 1.9rem;
+    letter-spacing: 0.4rem;
+  }
+
+  &-correction {
+    font-style: italic;
+
+    span {
+      text-transform: capitalize;
+      font-weight: 700;
+    }
+  }
+
+  &-interstitial,
+  &-linklist {
+    font-family: $primary-font;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    text-align: left;
+    border: 0.1rem solid $color-grey-200;
+    border-style: solid none;
+    padding-top: 1rem;
+    margin: 1.6rem 0;
+    display: flow-root;
+
+    &-span,
+    &__header {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      font-size: 1.4rem;
+    }
+
+    &__header {
+      margin: 0.5rem 0 0.6rem;
+    }
+
+    &-span {
+      margin-right: 0.5rem;
+    }
+
+    &__list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      padding-left: 2.4rem;
+    }
+
+    &__item {
+      padding-bottom: 0.5rem;
+    }
+
+    &__item:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &-interstitial {
+    padding-bottom: 1rem;
+
+    &:not(.article__body-float) {
+      span {
+        display: inline;
+      }
+    }
+
+    a {
+      color: $color-primary;
+      border-bottom: 1px dotted;
+    }
+  }
+
+  &-linklist {
+    padding-bottom: 1rem;
+  }
+
+  &-video {
+    height: 53vw;
+
+    @media screen and (max-width: 652px) {
+      .youtubeplayer > iframe {
+        width: calc(100vw - 32px);
+        height: calc(60vw - 32px);
+      }
+    }
+
+    @include mix.breakpoint-up(md) {
+      height: 38rem;
+    }
+  }
+
+  &-table {
+    overflow: auto;
+    margin: 2.4rem 0;
+  }
+
+  &-html {
+    margin: 2.4rem 0;
+  }
+}
+
+div,
+figure,
+table {
+  &.article__body {
+    &-float {
+      @include mix.prefix(box-sizing, border-box, webkit);
+
+      margin-block-start: 0.7rem;
+      max-width: 100%;
+      clear: both;
+      width: 16rem;
+      text-align: left;
+
+      @include mix.breakpoint(xmd) {
+        width: 20rem;
+      }
+
+      &-left {
+        float: left;
+        margin-right: 1.6rem;
+      }
+
+      &-right {
+        float: right;
+        margin-left: 1.6rem;
+      }
+    }
+
+    &-align-center:not(.article__body-interstitial):not(
+        .article__body-linklist
+      ) {
+      overflow-x: auto; // This is to keep tables from pushing out the article
+      max-width: calc(100vw - 3.2rem);
+
+      figcaption {
+        text-align: left;
+      }
+
+      &.subtype-full-width {
+        margin-left: -1.6rem;
+        margin-right: -1.6rem;
+        max-width: 100vw;
+        width: 100vw;
+
+        .lazy-container {
+          height: 90vh;
+
+          img {
+            height: 90vh;
+            object-fit: cover;
+            object-position: 50% 50%;
+          }
+        }
+
+        figcaption {
+          margin-left: auto;
+          margin-right: auto;
+          max-width: calc(100vw - 3.2rem);
+        }
+      }
+
+      @media screen and (min-width: 652px) {
+        margin-left: calc((100vw - 652px) / -2);
+        margin-right: calc((100vw - 652px) / -2);
+
+        &.subtype-full-width {
+          margin-left: calc((100vw - 620px) / -2);
+        }
+      }
+
+      @media screen and (min-width: 930px) {
+        margin-left: -14rem;
+        width: 90rem;
+      }
+    }
+  }
+}
+
+.element-table {
+  border-collapse: collapse;
+  width: 100%;
+  word-wrap: break-word;
+  background-color: #fcfcfc;
+  font-family: $primary-font;
+  font-size: 1.4rem;
+  line-height: 1.4;
+
+  tr:nth-of-type(even) {
+    background-color: rgba(74, 144, 226, 0.04);
+  }
+
+  td,
+  th {
+    border: 0.1rem solid #d8d8d8;
+    text-align: left;
+    padding: 0.4rem;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: rgba(74, 144, 226, 0.1);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding-right: 1rem;
+  }
+
+  caption {
+    font-family: $primary-font;
+    color: inherit;
+    font-size: 1.5rem;
+    margin: 1rem 0;
+  }
+}
+
+.sloppy-ad {
+  height: auto;
+  left: 69.4rem;
+  position: absolute;
+  top: 0;
+  width: 30rem;
+}
+
+p.dropcap::first-letter {
+  font-size: 8.6rem;
+  float: left;
+  margin: 0;
+  padding: 0 0.8rem 0 0;
+  line-height: 8rem;
+}
+
+// Extremely specific CSS to make the problematic
+// elements that push the Zephr paywall inline modal
+// down oddly disappear when the modal shows up.
+.layout--md:has(div.zephr__inline)
+  > div
+  > article
+  > section
+  > div.article__body-float-right,
+.layout--md:has(div.zephr__inline)
+  > div
+  > article
+  > section
+  > div.figure.article__body-float-right,
+.layout--md:has(div.zephr__inline)
+  > div
+  > article
+  > section
+  > div.table.article__body-float-right {
+  display: none;
+}
+
+// Extremely specific CSS to deal with
+// float-right and float-left images
+// pushing down the registration wall that
+// disappears everything past the second
+// paragraph of the article.
+div
+  > div:has(~ .zephr__inline)
+  > article
+  > section
+  > figure.article__body-float {
+  height: 8.4rem;
+  overflow: hidden;
 }
 
 @media only screen and (max-width: 1200px) {
