@@ -3,10 +3,21 @@ import { generatePath } from "~/helpers/utils";
 import { useFusionContext } from "fusion:context";
 import "../county-header/styles.scss";
 
-export default function SubCategoryHeader({ headerMenus = [], url = "", categoryName = "", mainCategoryUrl = "" }) {
-    if (!headerMenus?.length) return null;
+export default function SubCategoryHeader({ headerMenus = [], url = "", categoryName = "" }) {
+   const fusionContext = useFusionContext();
+  if (!headerMenus.length) return null;
 
     const currentPath = fusionContext?.requestUri || fusionContext?.path || "";
+
+    const isSubcategoryActive = (subUrl) => {
+    const subSlug = subUrl.split("/").filter(Boolean).pop();
+    return currentPath.includes(subSlug);
+  };
+
+  const isMainCategoryActive = () => {
+    const mainSlug = url.split("/").filter(Boolean).pop();
+    return currentPath.includes(mainSlug) && !headerMenus.some(sub => isSubcategoryActive(sub.url));
+  };
 
   return (
     <div className="sub-tertiary-bg">
@@ -15,24 +26,22 @@ export default function SubCategoryHeader({ headerMenus = [], url = "", category
         <div className="subcategory-scroll">
           <a
             key="main-category"
-            href={generatePath(mainCategoryUrl)}
-            className={`subcategory-link main-category ${url === mainCategoryUrl ? "active" : ""}`}
-          >
+              href={generatePath(url)}
+              className={`subcategory-link main-category ${isMainCategoryActive() ? "active" : ""}`}
+            >
             {categoryName}
           </a>
           {/* Subcategories */}
-          {headerMenus.map((sub) => (
-            <a
-              key={sub.url}
-              href={generatePath(sub.url)}
-              className={`subcategory-link ${
-                url === sub.url ? "active" : ""
-              }`}
-            >
-              {sub.name}
-            </a>
-          ))}
-        </div>
+            {headerMenus.map((sub) => (
+              <a
+                key={sub.url}
+                href={generatePath(sub.url)}
+                className={`subcategory-link ${isSubcategoryActive(sub.url) ? "active" : ""}`}
+              >
+                {sub.name}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>

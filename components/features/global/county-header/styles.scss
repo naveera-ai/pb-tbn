@@ -221,6 +221,7 @@
           display: block;
           padding: 4px 8px;
           border-radius: 4px;
+          width: 100%;
 
           &:hover,
           &:focus {
@@ -279,7 +280,7 @@
         font-size: 14px;
         color: #333;
         text-decoration: none;
-        padding: 6px 0;
+        padding: 6px 8px;
         border-bottom: 2px solid transparent;
 
         &.active {
