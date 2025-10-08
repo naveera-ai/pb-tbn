@@ -1,22 +1,22 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/css/image-gallery.css";
 import "./style.scss";
 
-const images = [
-  { original: "https://picsum.photos/id/1018/1000/600/", thumbnail: "https://picsum.photos/id/1018/250/150/" },
-  { original: "https://picsum.photos/id/1015/1000/600/", thumbnail: "https://picsum.photos/id/1015/250/150/" },
-  { original: "https://picsum.photos/id/1019/1000/600/", thumbnail: "https://picsum.photos/id/1019/250/150/" },
-  { original: "https://picsum.photos/id/1020/1000/600/", thumbnail: "https://picsum.photos/id/1020/250/150/" },
-  { original: "https://picsum.photos/id/1021/1000/600/", thumbnail: "https://picsum.photos/id/1021/250/150/" },
-  { original: "https://picsum.photos/id/1022/1000/600/", thumbnail: "https://picsum.photos/id/1022/250/150/" },
-  { original: "https://picsum.photos/id/1023/1000/600/", thumbnail: "https://picsum.photos/id/1023/250/150/" },
-  { original: "https://picsum.photos/id/1024/1000/600/", thumbnail: "https://picsum.photos/id/1024/250/150/" },
-  { original: "https://picsum.photos/id/1025/1000/600/", thumbnail: "https://picsum.photos/id/1025/250/150/" },
-  { original: "https://picsum.photos/id/1026/1000/600/", thumbnail: "https://picsum.photos/id/1026/250/150/" }
-];
+// const images = [
+//   { original: "https://picsum.photos/id/1018/1000/600/", thumbnail: "https://picsum.photos/id/1018/250/150/" },
+//   { original: "https://picsum.photos/id/1015/1000/600/", thumbnail: "https://picsum.photos/id/1015/250/150/" },
+//   { original: "https://picsum.photos/id/1019/1000/600/", thumbnail: "https://picsum.photos/id/1019/250/150/" },
+//   { original: "https://picsum.photos/id/1020/1000/600/", thumbnail: "https://picsum.photos/id/1020/250/150/" },
+//   { original: "https://picsum.photos/id/1021/1000/600/", thumbnail: "https://picsum.photos/id/1021/250/150/" },
+//   { original: "https://picsum.photos/id/1022/1000/600/", thumbnail: "https://picsum.photos/id/1022/250/150/" },
+//   { original: "https://picsum.photos/id/1023/1000/600/", thumbnail: "https://picsum.photos/id/1023/250/150/" },
+//   { original: "https://picsum.photos/id/1024/1000/600/", thumbnail: "https://picsum.photos/id/1024/250/150/" },
+//   { original: "https://picsum.photos/id/1025/1000/600/", thumbnail: "https://picsum.photos/id/1025/250/150/" },
+//   { original: "https://picsum.photos/id/1026/1000/600/", thumbnail: "https://picsum.photos/id/1026/250/150/" }
+// ];
 
-const Carousel = () => {
+const Carousel = ({ images }) => {
   const galleryRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -24,6 +24,8 @@ const Carousel = () => {
 
   const prevSlide = () => galleryRef.current.slideToIndex(currentIndex - 1);
   const nextSlide = () => galleryRef.current.slideToIndex(currentIndex + 1);
+
+  if (!images || images.length === 0) return null;
 
   return (
     <div className="carousel-wrapper">
@@ -62,6 +64,15 @@ const Carousel = () => {
       </div>
     </div>
   );
+};
+
+Carousel.propTypes = {
+  images: PropTypes.arrayOf(
+    PropTypes.shape({
+      original: PropTypes.string.isRequired,
+      thumbnail: PropTypes.string,
+    })
+  ),
 };
 
 export default Carousel;

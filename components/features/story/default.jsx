@@ -32,6 +32,7 @@ const Story = ({ customFields }) => {
     enableSocialIcons,
     enableDescription,
     enableImageCount,
+    enableAuthorName,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -79,6 +80,7 @@ const Story = ({ customFields }) => {
     const showCategory = layouts[layout].category;
     const showSubcategory = layouts[layout].subcategory;
     const showDivider = layouts[layout].divider;
+    const authorName = item?.credits?.by?.[0]?.name;
 
     const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
@@ -100,6 +102,9 @@ const Story = ({ customFields }) => {
             <h4>{headline}</h4>
           </a>
           <div className="banner-news-details">
+            {enableAuthorName && authorName && (
+              <p className="story-author">By {authorName}</p>
+            )}
             {enablePublicationName && <p>{findParent(item)}</p>}
             {enableCategoryName && <p>{findCategory(item)}</p>}
             {enableDate && <p>{date}</p>}
@@ -227,6 +232,10 @@ Story.propTypes = {
     enableImageCount: PropTypes.bool.tag({
       label: "Enable Image Count",
       defaultValue: false,
+    }),
+    enableAuthorName: PropTypes.bool.tag({
+      label: "Enable Author Name",
+      defaultValue: true,
     }),
   }),
 };
