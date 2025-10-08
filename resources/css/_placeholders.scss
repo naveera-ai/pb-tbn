@@ -32,7 +32,6 @@
   background-color: var.$translucent-black-50;
   height: 100vh;
   left: 0;
-  margin: 6.4rem 0 0;
   position: fixed;
   top: 0;
   width: 100vw;
@@ -87,4 +86,24 @@
 
 %ReactModal__Body--open {
   overflow: hidden;
+}
+
+%text-link {
+  color: var.$color-link;
+  text-decoration: none;
+  border-bottom: 1px dashed;
+  -webkit-transition: color 0.25s ease, -webkit-text-decoration 0.25s ease;
+  transition: color 0.25s ease, -webkit-text-decoration 0.25s ease;
+  -o-transition: color 0.25s ease, text-decoration 0.25s ease;
+  transition: color 0.25s ease, text-decoration 0.25s ease;
+  transition: color 0.25s ease, text-decoration 0.25s ease,
+    -webkit-text-decoration 0.25s ease;
+  transition: color 0.25s ease, text-decoration 0.25s ease,
+    -webkit-text-decoration 0.25s ease;
+
+  @include mix.hover {
+    &:hover {
+      color: var.$color-grey-800;
+    }
+  }
 }
