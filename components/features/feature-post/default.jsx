@@ -13,10 +13,7 @@ import {
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image_1024×640.svg";
-import ArticleFacebook from "~/resources/icons/ArticleFacebook";
-import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
-import ArticleInstagram from "~/resources/icons/ArticleInstagram";
-import ArticleTwitter from "~/resources/icons/ArticleTwitter";
+import SocialShare from "../social-share/default";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -122,10 +119,10 @@ const FeatureStory = ({ customFields }) => {
               )}
             </div>
             {enableSocialMedia && (
-              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-                <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
-                <ArticleInstagram />
-              </div>
+              <SocialShare item={item} customFields={{
+                networks: ["facebook", "twitter", "linkedin", "instagram"],
+              }}
+              />
             )}
           </div>
           <div className="row">
