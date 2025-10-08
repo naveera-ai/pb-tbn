@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { useFusionContext } from "fusion:context";
+import PropTypes from "prop-types";
+
 import CountyHeader from "../county-header/default";
 import PublicationHeader from "../publication-header/default";
 import CategoryHeader from "../category-header/default";
@@ -6,10 +9,21 @@ import SubCategoryHeader from "../subcategory-header/default";
 import { sections } from "../../../../config/section-data";
 import "./header.scss";
 
-export default function SubHeader() {
+const SubHeader = ({ customFields }) => {
   const { requestUri } = useFusionContext();
+  const [previousUrl, setPreviousUrl] = useState(
+    sessionStorage.getItem("previousUrl")
+  );
 
-  const path = requestUri?.split("?")[0] || "/";
+  useEffect(() => {
+    const lastUrl = sessionStorage.getItem("previousUrl");
+    setPreviousUrl(lastUrl || "");
+  }, [requestUri]);
+
+  const path = customFields.isArticle
+    ? previousUrl?.split("?")[0] || "/"
+    : requestUri?.split("?")[0] || "/";
+
   const segments = path
     .replace(/^\/+|\/+$/g, "")
     .split("/")
@@ -73,6 +87,7 @@ export default function SubHeader() {
           <CategoryHeader
             headerMenus={headerMenus}
             url={`/${countyName}/${publicationName}`}
+            isArticle={customFields.isArticle}
           />
         )}
       </div>
@@ -94,4 +109,17 @@ export default function SubHeader() {
       </div>
     </div>
   );
-}
+};
+
+SubHeader.propTypes = {
+  customFields: PropTypes.shape({
+    isArticle: PropTypes.bool.tag({
+      label: "Article",
+      defaultValue: false,
+    }),
+  }),
+};
+
+SubHeader.label = "Sub Header";
+
+export default SubHeader;

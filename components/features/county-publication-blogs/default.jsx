@@ -11,6 +11,7 @@ import {
   findParent,
   formatToDayLabel,
   generatePath,
+  handleRedirect,
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -103,7 +104,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     <div className="col-xs-4 col-md-3 col-lg-2 see-all-link">
                       <a
                         href={generatePath(section.seeAllLink)}
-                        className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap">
+                        className="tbn-county-see-all common-description d-flex align-center gap justify-end no-wrap redirect-link">
                         See all <img src={ArrowRight} alt="Arrow Right" />
                       </a>
                     </div>
@@ -121,13 +122,13 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       className={`${layouts[layout].classes} tbn-featured-article`}
                       key={index}>
                       <div className="news-section">
-                        <a
+                        <h4
                           className="redirect-link"
-                          href={generatePath(item?.canonical_url)}>
-                          <h4>
-                            {truncateByCharacters(item?.headlines?.basic, 70)}
-                          </h4>
-                        </a>
+                          onClick={() =>
+                            handleRedirect(requestUri, item?.canonical_url)
+                          }>
+                          {truncateByCharacters(item?.headlines?.basic, 70)}
+                        </h4>
                         {enableSubheading && (
                           <p>
                             {truncateByCharacters(
@@ -164,14 +165,14 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                    <a
+                    <img
                       className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <img
-                        src={item?.promo_items?.basic?.url || DefaultImage}
-                        alt="image"
-                      />
-                    </a>
+                      src={item?.promo_items?.basic?.url || DefaultImage}
+                      alt="image"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }
+                    />
                     {layouts[layout].count == true && (
                       <div className="count-list">
                         <img
@@ -184,13 +185,13 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     )}
                   </div>
                   <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
-                    <a
-                      className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4 className="vertical-news-header">
-                        {item?.headlines?.basic}
-                      </h4>
-                    </a>
+                    <h4
+                      className="vertical-news-header redirect-link"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {item?.headlines?.basic}
+                    </h4>
                     {enableSubheading && (
                       <p>
                         {truncateByCharacters(item?.subheadlines?.basic, 50)}

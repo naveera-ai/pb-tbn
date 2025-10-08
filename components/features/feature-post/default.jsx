@@ -7,7 +7,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
-  generatePath,
+  handleRedirect,
   getFullPath,
   getPathName,
   truncateByCharacters,
@@ -35,6 +35,7 @@ const FeatureStory = ({ customFields }) => {
   } = customFields;
 
   let postDetails;
+  const { requestUri } = useFusionContext();
   if (collectionId && !collectionIds) {
     postDetails = useContent({
       source: contentSource,
@@ -46,7 +47,6 @@ const FeatureStory = ({ customFields }) => {
       },
     });
   } else {
-    const { requestUri } = useFusionContext();
     let section = "";
     let collectionId = "";
     if (contentSource === "stories-by-section") {
@@ -74,31 +74,32 @@ const FeatureStory = ({ customFields }) => {
       {postDetails?.content_elements?.length > 0 && (
         <>
           <div className="banner-image-container">
-            <a
-              className="redirect-link"
-              href={generatePath(
-                postDetails?.content_elements[0]?.canonical_url
-              )}>
-              <img
-                src={
-                  postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-                  DefaultImage
-                }
-                className="banner-image"
-              />
-            </a>
-            <a
-              className="redirect-link"
-              href={generatePath(
-                postDetails?.content_elements[0]?.canonical_url
-              )}>
-              <h1 className="beacon-feature-heading">
-                {truncateByCharacters(
-                  postDetails?.content_elements[0]?.headlines?.basic,
-                  70
-                )}
-              </h1>
-            </a>
+            <img
+              src={
+                postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+                DefaultImage
+              }
+              className="banner-image redirect-link"
+              onClick={() =>
+                handleRedirect(
+                  requestUri,
+                  postDetails?.content_elements[0]?.canonical_url
+                )
+              }
+            />
+            <h1
+              className="beacon-feature-heading redirect-link"
+              onClick={() =>
+                handleRedirect(
+                  requestUri,
+                  postDetails?.content_elements[0]?.canonical_url
+                )
+              }>
+              {truncateByCharacters(
+                postDetails?.content_elements[0]?.headlines?.basic,
+                70
+              )}
+            </h1>
             {enableSubheading && (
               <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
             )}
@@ -134,22 +135,22 @@ const FeatureStory = ({ customFields }) => {
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
-                  <a
+                  <img
+                    src={item?.promo_items?.basic?.url || DefaultImage}
+                    alt={item.title}
                     className="redirect-link"
-                    href={generatePath(item?.canonical_url)}>
-                    <img
-                      src={item?.promo_items?.basic?.url || DefaultImage}
-                      alt={item.title}
-                    />
-                  </a>
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
                   <div className="sub-news-content">
-                    <a
+                    <h4
                       className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4>
-                        {truncateByCharacters(item?.headlines?.basic, 40)}
-                      </h4>
-                    </a>
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {truncateByCharacters(item?.headlines?.basic, 40)}
+                    </h4>
                     <div className="beacon-article-summary">
                       {enablePublicationName && findParent(item) && (
                         <p>{findParent(item)}</p>

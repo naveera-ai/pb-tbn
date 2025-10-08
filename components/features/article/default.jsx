@@ -120,7 +120,8 @@ const Article = (props) => {
 
               <p className="tbn-specific-article-description d-flex align-center line-height common-description mb-0 ">
                 {formatToDayLabel(
-                  globalContent?.publish_date || globalContent?.display_date
+                  globalContent?.publish_date || globalContent?.display_date,
+                  true
                 )}
               </p>
             </div>

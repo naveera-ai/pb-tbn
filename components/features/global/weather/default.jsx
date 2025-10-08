@@ -3,13 +3,17 @@ import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import PartyCloudIcon from "~/resources/images/icons/PartlyCloudy.svg";
-import { getPublicationAndCategoryFromUrl, bindMxIdwithUrl } from "~/helpers/utils";
+import {
+  getPublicationAndCategoryFromUrl,
+  bindMxIdwithUrl,
+} from "~/helpers/utils";
 import "./style.scss";
 
-const Weather = ({ customFields }) => {
-  const { requestUri, request_path, deployment, contextPath } = useFusionContext();
-  const getBaseURL = getPublicationAndCategoryFromUrl(requestUri);
-  const county = (getBaseURL.county || "hillsborough");
+const Weather = ({ isArticle }) => {
+  const { requestUri, request_path, deployment, contextPath } =
+    useFusionContext();
+  const getBaseURL = getPublicationAndCategoryFromUrl(requestUri, isArticle);
+  const county = getBaseURL.county || "hillsborough";
 
   // Fetch weather data
   const weatherData = useContent({
@@ -29,18 +33,22 @@ const Weather = ({ customFields }) => {
   return (
     <>
       {temperature !== null && weather !== null && (
-      <>
-      <div className="beacon-weather-card">
-        <img 
-          src={bindMxIdwithUrl(deployment(`${contextPath}/resources/images/icons/weather/${icon}.png`))} 
-          alt="Weather Icon"
-        />
-      
-        <div className="beacon-temperature"><p className="temperature-text">
-          {Math.floor(temperature)}° F</p></div>
-      </div>
-      
-      </>
+        <>
+          <div className="beacon-weather-card">
+            <img
+              src={bindMxIdwithUrl(
+                deployment(
+                  `${contextPath}/resources/images/icons/weather/${icon}.png`
+                )
+              )}
+              alt="Weather Icon"
+            />
+
+            <div className="beacon-temperature">
+              <p className="temperature-text">{Math.floor(temperature)}° F</p>
+            </div>
+          </div>
+        </>
       )}
     </>
   );
