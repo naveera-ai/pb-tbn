@@ -12,7 +12,7 @@ import {
   getPathName,
   truncateByCharacters,
 } from "../../../helpers/utils";
-import DefaultImage from "~/resources/images/default-image.svg";
+import DefaultImage from "~/resources/images/default-image_1024×640.svg";
 import SocialShare from "../social-share/default";
 
 const FeatureStory = ({ customFields }) => {

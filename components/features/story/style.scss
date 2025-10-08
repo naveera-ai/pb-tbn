@@ -27,16 +27,16 @@
   font-size: $font-size-h4;
 
   h4 {
-    @include mix.overflow-lines();
+    // @include mix.overflow-lines();
     font-weight: $font-weight-bold;
     font-size: $font-size-h4;
     margin: 7px 0;
     min-height: $common-min-height;
     line-height: $common-line-height-md;
   }
-  p {
-    @include mix.overflow-lines();
-  }
+  // p {
+  //   @include mix.overflow-lines();
+  // }
 
   &:not(.beacon-article-summary) > p {
     margin-bottom: 7px;

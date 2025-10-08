@@ -8,7 +8,7 @@
     flex-direction: column;
   }
   .tbn-publication-main-news {
-    margin: 30px 0px;
+    margin: 15px 0px;
     .banner-image {
       width: 100%;
       border-radius: $border-radius;
@@ -18,14 +18,14 @@
   }
 
   .publication-news-header {
-    @include mix.overflow-lines();
+    // @include mix.overflow-lines();
     font-size: 15px;
     font-weight: 600;
     line-height: 2.5rem;
   }
-  .publication-news-description {
-    @include mix.overflow-lines();
-  }
+  // .publication-news-description {
+  //   @include mix.overflow-lines();
+  // }
   .tbn-publication-sub-news {
     row-gap: 2rem;
   }
