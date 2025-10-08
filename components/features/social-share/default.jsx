@@ -21,7 +21,11 @@ const SocialShare = ({ customFields, item }) => {
 
     if (!canonicalWebsite || !canonicalUrl) return;
 
-    const fullUrl = `https://${canonicalWebsite}.com${canonicalUrl}`;
+    const newPath = canonicalUrl && typeof canonicalUrl === "string"
+      ? canonicalUrl.replace(/^\/photos/, "")
+      : canonicalUrl || "";
+
+    const fullUrl = `https://${canonicalWebsite}.com${newPath}`;
     const baseUrl = properties.SOCIAL_SHARE_BASE[network];
 
     if (!baseUrl) return;

@@ -14,7 +14,6 @@ import {
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
 import CountIcon from "~/resources/images/Camera.png";
-import properties from '../../../properties/index.json';
 import SocialShare from "../social-share/default";
 
 
@@ -87,58 +86,6 @@ const Story = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-  const handleSocialShare = (item, network) => {
-    const canonicalWebsite = item.canonical_website;
-    const canonicalUrl = item.canonical_url;
-    const title = item.headlines?.basic || "";
-
-    if (!canonicalWebsite || !canonicalUrl) return;
-
-    const fullUrl = `https://${canonicalWebsite}.com${canonicalUrl}`;
-    const baseUrl = properties.SOCIAL_SHARE_BASE[network];
-
-    if (!baseUrl) return;
-
-    if (network === "instagram") {
-      if (
-        typeof navigator !== "undefined" &&
-        /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
-      ) {
-        window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
-
-        setTimeout(() => {
-          if (typeof navigator !== "undefined" && navigator.clipboard) {
-            navigator.clipboard
-              .writeText(fullUrl)
-              .then(() =>
-                console.log("Link copied! Share it on Instagram manually.")
-              )
-              .catch(() => console.log("Could not copy link."));
-          }
-        }, 500);
-      }
-      return;
-    }
-
-    const shareUrl =
-      network === "twitter"
-        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(
-            title
-          )}`
-        : `${baseUrl}${encodeURIComponent(fullUrl)}`;
-
-    const width = 600;
-    const height = 500;
-    const left = window.screenX + (window.outerWidth - width) / 2;
-    const top = window.screenY + (window.outerHeight - height) / 2;
-
-    window.open(
-      shareUrl,
-      `${network}-share-dialog`,
-      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
-    );
-  };
-
   const renderItem = (item, index) => {
     const isVertical = layouts[layout].vertical;
     const showImage = layouts[layout].articleImage;
@@ -159,6 +106,12 @@ const Story = ({ customFields }) => {
       year
     );
 
+    const path = item?.canonical_url;
+    const isGalleryPage = window.location.href.includes("/gallery/");
+    const newPath = path && typeof path === "string" && isGalleryPage
+      ? path.replace(/^\/photos/, "")
+      : path || "";
+
     if (!isVertical) {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
@@ -171,7 +124,7 @@ const Story = ({ customFields }) => {
           )}
           <h4
             className="redirect-link"
-            onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
+            onClick={() => handleRedirect(requestUri, newPath)}>
             {headline}
           </h4>
 
@@ -191,10 +144,10 @@ const Story = ({ customFields }) => {
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (
-          <SocialShare item={item} customFields={{
-            networks: ["facebook", "twitter", "linkedin", "instagram"],
-          }}
-        />
+            <SocialShare item={item} customFields={{
+              networks: ["facebook", "twitter", "linkedin", "instagram"],
+            }}
+            />
           )}
         </div>
       );

@@ -23,6 +23,7 @@ import Video from "./video";
 import Table from "./table";
 import LinkList from "./linkList";
 import Carousel from "../carousel/default";
+import SocialShare from "../social-share/default";
 
 const Article = (props) => {
   const {
@@ -142,44 +143,10 @@ const Article = (props) => {
               </p>
             </div>
 
-            <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-              <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                  shareUrl
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Facebook">
-                <ArticleFacebook />
-              </a>
-              <a
-                href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-                  shareUrl
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on LinkedIn">
-                <ArticleLinkedIn />
-              </a>
-              <a
-                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
-                  shareUrl
-                )}&text=${encodeURIComponent(
-                  globalContent?.headlines?.basic || ""
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Twitter">
-                <ArticleTwitter />
-              </a>
-              <a
-                href={`https://www.instagram.com/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Instagram">
-                <ArticleInstagram />
-              </a>
-            </div>
+            <SocialShare item={globalContent} customFields={{
+              networks: ["facebook", "twitter", "linkedin", "instagram"],
+            }}
+            />
 
             {inlineImages.length > 0 && <Carousel images={inlineImages} />}
 
