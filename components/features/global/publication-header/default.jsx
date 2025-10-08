@@ -38,8 +38,7 @@ export default function PublicationHeader({ headerMenus, url }) {
             className="hamburger-icon"
             onClick={toggleNav}
             aria-label="Toggle navigation menu"
-            aria-expanded={isNavOpen}
-          >
+            aria-expanded={isNavOpen}>
             <BeaconHamburgerMenu className="hamburger-icon" />
           </button>
           <ul className="beacon-secondary-menu">
@@ -54,20 +53,16 @@ export default function PublicationHeader({ headerMenus, url }) {
             ))}
 
             {morePublications.length > 0 && (
-              <li 
+              <li
                 className="beacon-secondary-item more-item"
                 onMouseEnter={() => setIsMoreHovered(true)}
-                onMouseLeave={() => setIsMoreHovered(false)}
-              >
+                onMouseLeave={() => setIsMoreHovered(false)}>
                 <div className="nav-parent-menu">
-                  <span className="nav-text more-link">
-                    More
-                  </span>
-                  <div 
+                  <span className="nav-text more-link">More</span>
+                  <div
                     className={`beacon-dropdown-wrapper ${
                       isMoreHovered ? "open" : ""
-                    }`}
-                  >
+                    }`}>
                     <BeaconDropdownArrow className="dropdown-arrow" />
                     <ul className="sub-links-dropdown">
                       {morePublications.map((pub) => (
@@ -80,11 +75,11 @@ export default function PublicationHeader({ headerMenus, url }) {
                 </div>
               </li>
             )}
-            
+
             {staticItemspub.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
-                  <a href={generatePath(item.href)} className="nav-text">
+                  <a href={generatePath(item.url)} className="nav-text">
                     {item.name}
                   </a>
                 </div>
