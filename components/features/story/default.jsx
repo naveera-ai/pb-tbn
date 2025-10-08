@@ -8,7 +8,7 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
-  generatePath,
+  handleRedirect,
   getFullPath,
   truncateByCharacters,
 } from "../../../helpers/utils";
@@ -66,7 +66,9 @@ const Story = ({ customFields }) => {
     query,
   });
 
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  const isMobile =
+    typeof navigator !== "undefined" &&
+    /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
   useEffect(() => {
     const newItems = story?.content_elements || [];
@@ -100,16 +102,21 @@ const Story = ({ customFields }) => {
     if (!baseUrl) return;
 
     if (network === "instagram") {
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      if (
+        typeof navigator !== "undefined" &&
+        /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+      ) {
         window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
 
         setTimeout(() => {
-          navigator.clipboard
-            .writeText(fullUrl)
-            .then(() =>
-              console.log("Link copied! Share it on Instagram manually.")
-            )
-            .catch(() => console.log("Could not copy link."));
+          if (typeof navigator !== "undefined" && navigator.clipboard) {
+            navigator.clipboard
+              .writeText(fullUrl)
+              .then(() =>
+                console.log("Link copied! Share it on Instagram manually.")
+              )
+              .catch(() => console.log("Could not copy link."));
+          }
         }, 500);
       }
       return;
@@ -144,7 +151,9 @@ const Story = ({ customFields }) => {
 
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
-    const imageUrl = (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) || DefaultImage;
+    const imageUrl =
+      (enableMultimedia ? urls[0] : item?.promo_items?.basic?.url) ||
+      DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
@@ -163,13 +172,22 @@ const Story = ({ customFields }) => {
               <p>{urls?.length}</p>
             </div>
           )}
-          <a className="redirect-link" href={generatePath(item?.canonical_url)}>
-            <h4>{headline}</h4>
-          </a>
-          {(showSubcategory || enableSubheading) && subtitle && <p>{subtitle}</p>}
+          <h4
+            className="redirect-link"
+            onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
+            {headline}
+          </h4>
+
+          {(showSubcategory || enableSubheading) && subtitle && (
+            <p>{subtitle}</p>
+          )}
           <div className="beacon-article-summary">
-            {enablePublicationName && findParent(item) && <p>{findParent(item)}</p>}
-            {enableCategoryName && findCategory(item)  && <p>{findCategory(item)}</p>}
+            {enablePublicationName && findParent(item) && (
+              <p>{findParent(item)}</p>
+            )}
+            {enableCategoryName && findCategory(item) && (
+              <p>{findCategory(item)}</p>
+            )}
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (
@@ -210,11 +228,14 @@ const Story = ({ customFields }) => {
           {!showNumber && (
             <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
               {showImage && (
-                <a
+                <img
+                  src={imageUrl}
+                  alt={headline}
                   className="redirect-link"
-                  href={generatePath(item?.canonical_url)}>
-                  <img src={imageUrl} alt={headline} />
-                </a>
+                  onClick={() =>
+                    handleRedirect(requestUri, item?.canonical_url)
+                  }
+                />
               )}
             </div>
           )}
@@ -225,16 +246,15 @@ const Story = ({ customFields }) => {
                 : "col-xs-12 col-sm-10 col-md-8 vertical-section-content"
             }>
             {showNumber && <h2 className="latest-news-id">{index + 1}</h2>}
-            <a
-              className="redirect-link"
-              href={generatePath(item?.canonical_url)}>
-              <h4
-                className={`vertical-news-header${
-                  showNumber ? " headline-unboned" : ""
-                }`}>
-                {headline}
-              </h4>
-            </a>
+
+            <h4
+              className={`redirect-link vertical-news-header${
+                showNumber ? " headline-unboned" : ""
+              }`}
+              onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
+              {headline}
+            </h4>
+
             {!showNumber && (showSubcategory || enableSubheading) && (
               <p>{subtitle}</p>
             )}

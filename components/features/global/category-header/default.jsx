@@ -10,9 +10,9 @@ import useSlideOutNav from "~/hooks/useSlideOutNav";
 import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
 import { useFusionContext } from "fusion:context";
 import PointOnMap from "~/resources/images/icons/pointOnMap.svg";
-import './style.scss';
+import "./style.scss";
 
-export default function CategoryHeader({ headerMenus, url }) {
+export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const {
     isNavOpen,
     currentView,
@@ -26,17 +26,22 @@ export default function CategoryHeader({ headerMenus, url }) {
   const visibleCategories = headerMenus.slice(0, 5);
   const moreCategories = headerMenus.slice(5);
   const fusionContext = useFusionContext();
-  
+
   const handleMoreToggle = () => {
     const newState = !isMoreOpen;
     setIsMoreOpen(newState);
   };
 
-  const pathName = fusionContext?.requestUri ? getPublicationAndCategoryFromUrl(fusionContext.requestUri) : null;
+  const pathName = fusionContext?.requestUri
+    ? getPublicationAndCategoryFromUrl(fusionContext.requestUri, isArticle)
+    : null;
   const countyUrl = pathName?.county ? `/${pathName.county}` : "";
-  const publicationUrl = pathName?.publication ? `${countyUrl}/${pathName.publication}` : "";
-  const county = sections.find(c => c.url === countyUrl);
-  const publicationName = county?.publication?.find(p => p.url === publicationUrl)?.name ?? null;
+  const publicationUrl = pathName?.publication
+    ? `${countyUrl}/${pathName.publication}`
+    : "";
+  const county = sections.find((c) => c.url === countyUrl);
+  const publicationName =
+    county?.publication?.find((p) => p.url === publicationUrl)?.name ?? null;
 
   return (
     <div>
@@ -53,11 +58,10 @@ export default function CategoryHeader({ headerMenus, url }) {
             className="hamburger-icon"
             onClick={toggleNav}
             aria-label="Toggle navigation menu"
-            aria-expanded={isNavOpen}
-          >
+            aria-expanded={isNavOpen}>
             <BeaconHamburgerMenu className="hamburger-icon" />
           </button>
-          
+
           <ul className="beacon-secondary-menu">
             {visibleCategories.map((cat) => (
               <li key={cat.url} className="nav-parent-menu">
@@ -80,14 +84,13 @@ export default function CategoryHeader({ headerMenus, url }) {
                 )}
               </li>
             ))}
-            
+
             {/* More Categories Dropdown - FIXED */}
             {moreCategories.length > 0 && (
               <li
                 className="nav-parent-menu more-item"
                 onMouseEnter={() => setIsMoreOpen(true)}
-                onMouseLeave={() => setIsMoreOpen(false)}
-              >
+                onMouseLeave={() => setIsMoreOpen(false)}>
                 <span
                   className="nav-text more-link"
                   onClick={handleMoreToggle}
@@ -99,26 +102,28 @@ export default function CategoryHeader({ headerMenus, url }) {
                     if (e.key === "Enter" || e.key === " ") {
                       handleMoreToggle();
                     }
-                  }}
-                >
+                  }}>
                   More
                 </span>
-                
-                <div className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""}`}>
-                  <BeaconDropdownArrow className={`dropdown-arrow ${isMoreOpen ? "open" : ""}`}/>
+
+                <div
+                  className={`beacon-dropdown-wrapper ${
+                    isMoreOpen ? "open" : ""
+                  }`}>
+                  <BeaconDropdownArrow
+                    className={`dropdown-arrow ${isMoreOpen ? "open" : ""}`}
+                  />
                   <ul className="sub-links-dropdown">
                     {moreCategories.map((cat) => (
                       <li key={cat.url}>
-                        <a href={generatePath(cat.url)}>
-                          {cat.name}
-                        </a>
+                        <a href={generatePath(cat.url)}>{cat.name}</a>
                       </li>
                     ))}
                   </ul>
                 </div>
               </li>
             )}
-            
+
             {/* Static Items */}
             {staticItemscat.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
@@ -130,11 +135,11 @@ export default function CategoryHeader({ headerMenus, url }) {
               </li>
             ))}
           </ul>
-          
+
           <button className="search-icon" aria-label="Search">
             <BeaconSearchIcon className="search-icon" />
           </button>
-          
+
           {/* Publication Name */}
           <div className="beacon-publication-pills-card">
             <img src={PointOnMap} alt="Pointing Map Icon" />

@@ -1,12 +1,13 @@
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
+import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import "./default.scss";
 import {
   findCategory,
   findParent,
   formatToDayLabel,
-  generatePath,
+  handleRedirect,
   truncateByCharacters,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
@@ -34,26 +35,28 @@ const Categories = ({ customFields }) => {
 
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
+  const { requestUri } = useFusionContext();
+
   return (
     <div className="beacon-article-blogs">
       <div className="container">
         <div className="section">
           <div className="tbn-section-content row">
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
-              <a
-                className="redirect-link"
-                href={generatePath(
-                  story?.content_elements?.[0]?.canonical_url
-                )}>
-                <img
-                  src={
-                    story?.content_elements?.[0]?.promo_items?.basic?.url ||
-                    DefaultImage
-                  }
-                  // alt={"image"}
-                  className="tbn-featured-article-img"
-                />
-              </a>
+              <img
+                src={
+                  story?.content_elements?.[0]?.promo_items?.basic?.url ||
+                  DefaultImage
+                }
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    story?.content_elements?.[0]?.canonical_url
+                  )
+                }
+                // alt={"image"}
+                className="tbn-featured-article-img redirect-link"
+              />
               <h3 className="tbn-featured-article-header">
                 {truncateByCharacters(
                   story?.content_elements?.[0]?.headlines?.basic,
@@ -90,13 +93,13 @@ const Categories = ({ customFields }) => {
               <ul className="tbn-side-articles">
                 {story.content_elements?.slice(1).map((item, index) => (
                   <li className="beacon-small-layout" key={index}>
-                    <a
+                    <h4
                       className="redirect-link"
-                      href={generatePath(item?.canonical_url)}>
-                      <h4 className="">
-                        {truncateByCharacters(item?.headlines?.basic, 70)}
-                      </h4>
-                    </a>
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {truncateByCharacters(item?.headlines?.basic, 70)}
+                    </h4>
                     <span className="beacon-article-summary no-wrap">
                       {enablePublicationName && findParent(item) && (
                         <p>{findParent(item)}</p>
