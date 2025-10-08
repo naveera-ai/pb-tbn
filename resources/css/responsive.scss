@@ -17,18 +17,39 @@
   }
 }
 
-@media only screen and (max-width: 1200px) {
-  .beacon-feature-heading {
-    font-size: 35px;
-    line-height: $common-line-height-lg;
-  }
-  .beacon-feature-title {
-    font-size: 24px;
-  }
-  .vertical-news-header {
-    font-size: $font-size-h5;
+@media (min-width: 992px) { 
+  .container {
+    max-width: 850px;
   }
 }
+
+@media (min-width: 1200px) { 
+  .container {
+    max-width: 1170px;
+  }
+}
+
+@media only screen and (max-width: 1200px) {
+//   .beacon-feature-heading {
+//     font-size: 35px;
+//     line-height: $common-line-height-lg;
+//   }
+//   .beacon-feature-title {
+//     font-size: 24px;
+//   }
+//   .vertical-news-header {
+//     font-size: $font-size-h5;
+//   }
+  .col-custom-md { width: 100%; }
+
+  .btn-most-popular-news-item {
+    img {
+      height: 70px;
+      width: 70px;
+    }
+  }
+}
+
 
 @media only screen and (max-width: 1024px) {
   .sub-news,
@@ -101,6 +122,9 @@
   .news-description-vertical {
     .btn-most-popular-news-item {
       padding: 0 15px;
+      .vertical-news-header {
+        @include mix.overflow-lines();
+      }
     }
   }
 
@@ -122,8 +146,8 @@
     }
     .viewpoint-images, .blog-viewpoint-images {
       img {
-        width: 100%;
-        height: auto;
+        width: 100% !important;
+        height: auto !important;
       }
     }
   }
@@ -171,7 +195,7 @@
     font-size: 20px;
   }
   .btn-most-popular-news-item {
-    margin: 0 0 $gap 0;
+    margin: 0 0 5px 0;
   }
 
   .around-web-wrapper {

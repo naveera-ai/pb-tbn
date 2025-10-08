@@ -43,7 +43,7 @@ export default function SubHeader() {
       (p) => p.url === `/${countyName}/${publicationName}`
     );
     headerMenus = currentPublication?.category || [];
-  } else if (checkHeaderType >= 3) {
+  } else if (checkHeaderType >= 3 && isNaN(categoryName)) {
     const currentCounty =
       sections.find((c) => c.url === `/${countyName}`) || {};
     const currentPublication = currentCounty.publication?.find(
@@ -57,6 +57,8 @@ export default function SubHeader() {
   } else {
     checkHeaderType = 0;
   }
+
+  headerMenus = headerMenus.filter((menu) => menu.name !== "Topics");
 
   return (
     <div className="beacon-sub-header">
@@ -87,10 +89,9 @@ export default function SubHeader() {
         </div>
       )}
 
-        <div className="sub-header-border">
-          <div className="container nav-container">
-          </div>
-        </div>
+      <div className="sub-header-border">
+        <div className="container nav-container"></div>
       </div>
+    </div>
   );
 }

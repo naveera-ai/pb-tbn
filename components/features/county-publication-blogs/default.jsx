@@ -43,11 +43,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
   const query = { section: sectionId || path, size, offset: currentOffset };
 
-  const result = useContent({
-    source: contentSource,
-    query,
-  });
-
+  let result = "";
   let pageDetails = [];
 
   if (!layouts[layout].vertical) {
@@ -60,6 +56,11 @@ const CountyPublicationsBlog = ({ customFields }) => {
           query: { section: pub.url, size, initialOffset },
         }),
       })) || [];
+  } else {
+    result = useContent({
+      source: contentSource,
+      query,
+    });
   }
 
   useEffect(() => {
@@ -82,9 +83,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
     setCurrentOffset((prev) => prev + Number(size));
   };
 
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
-
-  console.log("items", items);
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="row">
@@ -132,7 +131,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         {enableSubheading && (
                           <p>
                             {truncateByCharacters(
-                              item?.promo_items?.basic?.subtitle,
+                              item?.subheadlines?.basic,
                               50
                             )}
                           </p>
@@ -165,10 +164,14 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                    <img
-                      src={item?.promo_items?.basic?.url || DefaultImage}
-                      alt="image"
-                    />
+                    <a
+                      className="redirect-link"
+                      href={generatePath(item?.canonical_url)}>
+                      <img
+                        src={item?.promo_items?.basic?.url || DefaultImage}
+                        alt="image"
+                      />
+                    </a>
                     {layouts[layout].count == true && (
                       <div className="count-list">
                         <img
@@ -190,10 +193,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     </a>
                     {enableSubheading && (
                       <p>
-                        {truncateByCharacters(
-                          item?.promo_items?.basic?.subtitle,
-                          50
-                        )}
+                        {truncateByCharacters(item?.subheadlines?.basic, 50)}
                       </p>
                     )}
                     <div className="beacon-article-summary vertical-news-details">
@@ -247,7 +247,7 @@ CountyPublicationsBlog.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",

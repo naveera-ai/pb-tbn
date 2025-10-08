@@ -64,7 +64,7 @@
     "subheading": false
   },
   "two-col-with-image-vertical": {
-    "classes": "col-xs-12 col-md-6 news-description-vertical",
+    "classes": "col-xs-12 col-md-6 news-description-vertical vertical-section",
     "articleImage": true,
     "vertical": true,
     "divider": false,
@@ -92,6 +92,16 @@
     "articleSummary": false,
     "date": false,
     "subheading": false,
+    "count": true
+  },
+  "two-col-with-image-count": {
+    "classes": "col-xs-12 col-sm-6 col-md-6 beacon-small-layout image-wrapper",
+    "articleImage": true,
+    "vertical": false,
+    "divider": false,
+    "articleCount": false,
+    "articleSummary": true,
+    "date": true,
     "count": true
   }
 }

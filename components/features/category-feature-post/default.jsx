@@ -36,7 +36,7 @@ const CategoryFeaturePost = ({ customFields }) => {
 
   const firstTwo = postDetails?.content_elements.slice(0, 2);
   const remaining = postDetails?.content_elements.slice(2);
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="beacon-publication-specific-news margin-top">
@@ -48,29 +48,34 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
-                <img
-                  src={obj?.promo_items?.basic?.url || DefaultImage}
-                  className="banner-image"
-                />
+                <a
+                  className="redirect-link"
+                  href={generatePath(obj?.canonical_url)}>
+                  <img
+                    src={obj?.promo_items?.basic?.url || DefaultImage}
+                    className="banner-image"
+                  />
+                </a>
                 <a
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-header line-height m-2">
-                    {obj?.headlines?.basic}
+                    {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
-                {enableSubheading && obj?.promo_items?.basic?.subtitle && (
+                {enableSubheading && obj?.subheadlines?.basic && (
                   <p className="publication-news-description line-height mb-2 ">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      150
-                    )}
+                    {truncateByCharacters(obj?.subheadlines?.basic, 150)}
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && <p>{findParent(obj)}</p>}
+                  {enablePublicationName && findParent(obj) && (
+                    <p>{findParent(obj)}</p>
+                  )}
 
-                  {enableCategoryName && <p>{findCategory(obj)}</p>}
+                  {enableCategoryName && findCategory(obj) && (
+                    <p>{findCategory(obj)}</p>
+                  )}
 
                   {enableDate && <p>{date}</p>}
                 </div>
@@ -89,21 +94,22 @@ const CategoryFeaturePost = ({ customFields }) => {
                   className="redirect-link"
                   href={generatePath(obj?.canonical_url)}>
                   <h4 className="publication-news-headr line-height  mb-0">
-                    {obj?.headlines?.basic}
+                    {truncateByCharacters(obj?.headlines?.basic, 70)}
                   </h4>
                 </a>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">
-                    {truncateByCharacters(
-                      obj?.promo_items?.basic?.subtitle,
-                      50
-                    )}
+                    {truncateByCharacters(obj?.subheadlines?.basic, 50)}
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && <p>{findParent(obj)}</p>}
+                  {enablePublicationName && findParent(obj) && (
+                    <p>{findParent(obj)}</p>
+                  )}
 
-                  {enableCategoryName && <p>{findCategory(obj)}</p>}
+                  {enableCategoryName && findCategory(obj) && (
+                    <p>{findCategory(obj)}</p>
+                  )}
 
                   {enableDate && <p>{date}</p>}
                 </div>
@@ -129,7 +135,7 @@ CategoryFeaturePost.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",

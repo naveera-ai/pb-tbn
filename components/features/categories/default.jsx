@@ -32,7 +32,7 @@ const Categories = ({ customFields }) => {
     },
   });
 
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="beacon-article-blogs">
@@ -40,14 +40,20 @@ const Categories = ({ customFields }) => {
         <div className="section">
           <div className="tbn-section-content row">
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
-              <img
-                src={
-                  story?.content_elements?.[0]?.promo_items?.basic?.url ||
-                  DefaultImage
-                }
-                // alt={"image"}
-                className="tbn-featured-article-img"
-              />
+              <a
+                className="redirect-link"
+                href={generatePath(
+                  story?.content_elements?.[0]?.canonical_url
+                )}>
+                <img
+                  src={
+                    story?.content_elements?.[0]?.promo_items?.basic?.url ||
+                    DefaultImage
+                  }
+                  // alt={"image"}
+                  className="tbn-featured-article-img"
+                />
+              </a>
               <h3 className="tbn-featured-article-header">
                 {truncateByCharacters(
                   story?.content_elements?.[0]?.headlines?.basic,
@@ -56,17 +62,19 @@ const Categories = ({ customFields }) => {
               </h3>
               <p className="tbn-featured-article-description">
                 {truncateByCharacters(
-                  story?.content_elements?.[0]?.promo_items?.basic?.subtitle,
+                  story?.content_elements?.[0]?.subheadlines?.basic,
                   70
                 )}
               </p>
               <span className="beacon-article-summary no-wrap ">
-                {enablePublicationName && (
-                  <p>{findParent(story?.content_elements[0])}</p>
-                )}
-                {enableCategoryName && (
-                  <p>{findCategory(story?.content_elements[0])}</p>
-                )}
+                {enablePublicationName &&
+                  findParent(story?.content_elements[0]) && (
+                    <p>{findParent(story?.content_elements[0])}</p>
+                  )}
+                {enableCategoryName &&
+                  findCategory(story?.content_elements[0]) && (
+                    <p>{findCategory(story?.content_elements[0])}</p>
+                  )}
                 {enableDate && (
                   <p>
                     {formatToDayLabel(
@@ -90,8 +98,12 @@ const Categories = ({ customFields }) => {
                       </h4>
                     </a>
                     <span className="beacon-article-summary no-wrap">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && (
+                        <p>{findParent(item)}</p>
+                      )}
+                      {enableCategoryName && findCategory(item) && (
+                        <p>{findCategory(item)}</p>
+                      )}
                       {enableDate && (
                         <p>{formatToDayLabel(item?.publish_date, year)}</p>
                       )}
@@ -123,7 +135,7 @@ Categories.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",

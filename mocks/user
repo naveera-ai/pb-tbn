@@ -1,16 +1,27 @@
 {
-  "displayName": "Local Fusion Developer",
+  "displayName": "Developer",
+  "tracking": false,
   "permissions": {
     "PageBuilder": {
       "global": [
+        "AAPP",
         "W",
         "D",
         "P",
+        "UP",
         "VRP",
         "ERP",
         "DT",
         "RE",
-        "RD"
+        "RD",
+        "A",
+        "MSP",
+        "DSP",
+        "ASP",
+        "DASP",
+        "MT",
+        "EA",
+        "MAT"
       ]
     }
   }

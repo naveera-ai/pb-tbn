@@ -1,2 +1,143 @@
-volumes:
-  components:
+version: '3.9'
+
+x-environment: &_environment
+  DB_NAME: ${DB_NAME:-BeaconMedia}
+  MONGO_URL: mongodb://data:27017/${DB_NAME:-BeaconMedia}
+  PB_MONGODB_URI: mongodb://data:27017/${DB_NAME:-BeaconMedia}
+
+  NODE_ENV: development
+  ENVIRONMENT: localhost
+  CONTEXT_PATH: ${CONTEXT_PATH:-pb}
+  DEBUG:
+
+  HTTP_ENGINE: http://engine:8080
+  HTTP_RESOLVER: http://resolver:8080
+
+networks:
+  fusion:
+    driver: bridge
+
+services:
+  data:
+    image: mongo:6.0
+    container_name: arcxp-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${DB_NAME:-BeaconMedia}
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/db:/data/db:rw
+      - ./data/dumps:/data/dumps:rw
+      - ./data/restore:/data/restore:rw
+    networks:
+      - fusion
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  content-cache:
+    image: memcached:1.6
+    command: memcached -I 10m
+    networks:
+      - fusion
+
+  cache-proxy:
+    image: ghcr.io/arcxp/fusion-cache-proxy:${FUSION_RELEASE:-6.0.1}
+    depends_on:
+      - content-cache
+    ports:
+      - "9030:8080"
+    environment:
+      CACHE_PROXY_CREDENTIALS: ${CACHE_PROXY_CREDENTIALS:-localhost:password}
+      CACHE_NODES: content-cache:11211
+    networks:
+      - fusion
+
+  engine:
+    image: ghcr.io/arcxp/fusion-engine:${FUSION_RELEASE:-6.0.1}
+    # If you need to build from source, uncomment:
+    # build:
+    #   context: .
+    #   dockerfile: ./.fusion/docker/engine.Dockerfile
+    depends_on:
+      data:
+        condition: service_healthy
+      cache-proxy:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      <<: *_environment
+      CACHE_PROXY_URL: http://${CACHE_PROXY_CREDENTIALS:-localhost:password}@cache-proxy:8080/cache
+      CACHE_PREFIX: local
+      PORT: 8080
+    ports:
+      - "9010:8080"
+    volumes:
+      - ./src:/workdir/engine/bundle/src:rw
+      - ./.dist:/workdir/engine/bundle/dist:rw
+    networks:
+      - fusion
+
+  resolver:
+    image: ghcr.io/arcxp/fusion-resolver:${FUSION_RELEASE:-6.0.1}
+    depends_on:
+      - data
+      - engine
+    environment:
+      <<: *_environment
+      RESOLVE_FROM_DB: 'true'
+      TRAILING_SLASH_RULE: NOOP
+    ports:
+      - "9020:8080"
+    networks:
+      - fusion
+
+  admin-cache:
+    image: memcached:1.6
+    command: memcached -I 10m
+    networks:
+      - fusion
+
+  admin:
+    image: ghcr.io/arcxp/pagebuilder-nilev1:${PB_RELEASE:-latest}
+    depends_on:
+      - admin-cache
+      - data
+    environment:
+      <<: *_environment
+      TOMCAT_PORT: 8888
+      PB_AUTH_DISABLED: 'true'
+      PB_ASSETS_IMPORT_PATH: /pb/assets
+      PB_ASSETS_IMPORT_METHOD: symlink
+      PB_MEMCACHED_HOST: admin-cache:11211
+      PB_MONGODB_GARBAGE_COLLECTION: 'false'
+      PB_RENDERING_DEBUG: 'true'
+      PB_SYSTEM_LOG_CONFIG: logback-info.xml
+      PB_REPORTING_FUSION: http://origin:8080/${CONTEXT_PATH:-pb}
+    volumes:
+      - ${CLASSIC_REPO:-./.fusion/classic}:/pb/assets
+    ports:
+      - "8888:8888"
+    networks:
+      - fusion
+
+  origin:
+    image: ghcr.io/arcxp/fusion-origin:${FUSION_RELEASE:-6.0.1}
+    depends_on:
+      - engine
+      - resolver
+    environment:
+      <<: *_environment
+      PB_ADMIN: http://admin:8888
+    ports:
+      - "${PORT:-80}:8080"
+      - "8081:8081"
+    volumes:
+      - ./src/resources:/etc/nginx/resources:ro
+      - ./.dist:/etc/nginx/dist:ro
+    networks:
+      - fusion

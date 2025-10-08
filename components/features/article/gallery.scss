@@ -1,0 +1,115 @@
+@import "../../../resources/css/mixins";
+@import "../../../resources/css/placeholders";
+
+@include inline-gallery();
+
+.gallery-modal {
+  &__header {
+    @include align-items(flex-start);
+    @include display-flex();
+    @include justify-content(space-between);
+
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.4rem;
+    padding: 1.6rem 1.6rem 0;
+
+    @media (min-width: 41.4px) {
+      @include align-items(center);
+    }
+  }
+
+  &__count-and-view {
+    @include display-flex();
+    @include flex-direction(column);
+
+    @media (min-width: 41.4px) {
+      @include flex-direction(row);
+    }
+  }
+
+  &__count {
+    color: #666;
+    margin: 0 0 0.4rem;
+    text-decoration: none;
+
+    @media (min-width: 41.4px) {
+      border-right: 0.1rem solid #ccc;
+      margin: 0 0.8rem 0 0;
+      padding: 0 0.8rem 0 0;
+    }
+
+    svg {
+      opacity: 0.66;
+    }
+  }
+
+  &__view {
+    color: #999;
+
+    a {
+      @include transition(color 0.25s ease);
+
+      color: #999;
+      text-decoration: none;
+
+      @include hover {
+        &:hover {
+          color: #333;
+        }
+      }
+    }
+  }
+
+  &__close {
+    @include full-flex-center();
+    @include transition(
+      background 0.25s ease,
+      box-shadow 0.25s ease,
+      color 0.25s ease
+    );
+
+    background-color: #eee;
+    border: 0.1rem solid #ccc;
+    border-radius: 0.4rem;
+    color: #666;
+    cursor: pointer;
+    height: 3.6rem;
+    width: 3.6rem;
+
+    @include hover {
+      &:hover {
+        background-color: #fff;
+        box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
+        color: #333;
+      }
+    }
+  }
+}
+
+.react-modal {
+  @extend %react-modal;
+
+  &__overlay {
+    @extend %react-modal__overlay;
+  }
+
+  &.overflow__y--auto {
+    @extend %react-modal__overflow-y--auto;
+  }
+}
+
+.ReactModal__Overlay {
+  @extend %ReactModal__Overlay;
+}
+
+.ReactModal__Overlay--after-open {
+  @extend %ReactModal__Overlay--after-open;
+}
+
+.ReactModal__Overlay--before-close {
+  @extend %ReactModal__Overlay--before-close;
+}
+
+.ReactModal__Body--open {
+  @extend %ReactModal__Body--open;
+}

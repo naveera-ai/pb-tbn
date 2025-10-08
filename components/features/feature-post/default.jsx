@@ -67,41 +67,50 @@ const FeatureStory = ({ customFields }) => {
     });
   }
 
-  const year = dateType === "Date Format 2 (DD MMMM YYYY)";
+  const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   return (
     <div className="banner-news">
       {postDetails?.content_elements?.length > 0 && (
         <>
           <div className="banner-image-container">
-            <img
-              src={
-                postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-                DefaultImage
-              }
-              className="banner-image"
-            />
+            <a
+              className="redirect-link"
+              href={generatePath(
+                postDetails?.content_elements[0]?.canonical_url
+              )}>
+              <img
+                src={
+                  postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+                  DefaultImage
+                }
+                className="banner-image"
+              />
+            </a>
             <a
               className="redirect-link"
               href={generatePath(
                 postDetails?.content_elements[0]?.canonical_url
               )}>
               <h1 className="beacon-feature-heading">
-                {postDetails?.content_elements[0]?.headlines?.basic}
+                {truncateByCharacters(
+                  postDetails?.content_elements[0]?.headlines?.basic,
+                  70
+                )}
               </h1>
             </a>
             {enableSubheading && (
-              <p>
-                {postDetails?.content_elements[0]?.promo_items?.basic?.subtitle}
-              </p>
+              <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
             )}
             <div className="beacon-article-summary">
-              {enablePublicationName && (
-                <p>{findParent(postDetails?.content_elements?.[0])}</p>
-              )}
-              {enableCategoryName && (
-                <p>{findCategory(postDetails?.content_elements?.[0])}</p>
-              )}
+              {enablePublicationName &&
+                findParent(postDetails?.content_elements) && (
+                  <p>{findParent(postDetails?.content_elements?.[0])}</p>
+                )}
+              {enableCategoryName &&
+                findCategory(postDetails?.content_elements?.[0]) && (
+                  <p>{findCategory(postDetails?.content_elements?.[0])}</p>
+                )}
               {enableDate && (
                 <p>
                   {formatToDayLabel(
@@ -125,10 +134,14 @@ const FeatureStory = ({ customFields }) => {
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
-                  <img
-                    src={item?.promo_items?.basic?.url || DefaultImage}
-                    alt={item.title}
-                  />
+                  <a
+                    className="redirect-link"
+                    href={generatePath(item?.canonical_url)}>
+                    <img
+                      src={item?.promo_items?.basic?.url || DefaultImage}
+                      alt={item.title}
+                    />
+                  </a>
                   <div className="sub-news-content">
                     <a
                       className="redirect-link"
@@ -138,8 +151,12 @@ const FeatureStory = ({ customFields }) => {
                       </h4>
                     </a>
                     <div className="beacon-article-summary">
-                      {enablePublicationName && <p>{findParent(item)}</p>}
-                      {enableCategoryName && <p>{findCategory(item)}</p>}
+                      {enablePublicationName && findParent(item) && (
+                        <p>{findParent(item)}</p>
+                      )}
+                      {enableCategoryName && findCategory(item) && (
+                        <p>{findCategory(item)}</p>
+                      )}
                       {enableDate && <p>{date}</p>}
                     </div>
                   </div>
@@ -178,7 +195,7 @@ FeatureStory.propTypes = {
     }).isRequired,
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
-      "Date Format 2 (DD MMMM YYYY)",
+      "Date Format 2 (MMMM DD,YYYY)",
     ]).tag({
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
