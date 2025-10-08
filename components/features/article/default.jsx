@@ -15,6 +15,7 @@ import ArticleTwitter from "../../../resources/icons/ArticleTwitter";
 import ArticleLinkedIn from "../../../resources/icons/ArticleLinkedIn";
 import inlineAdLogic from "./inlineAdLogic";
 import { linkTopicPages } from "./helpers";
+import Carousel from "../Carousel/default";
 
 const Article = (props) => {
   const {
@@ -62,6 +63,21 @@ const Article = (props) => {
     })
     .join(",");
 
+    const inlineImages =
+    contentElements
+      ?.filter((el) => el.type === "image" && el.url)
+      ?.map((el) => ({
+        original: el.url,
+        thumbnail: el.url,
+      })) || [];
+
+    if (globalContent?.promo_items?.basic?.url) {
+    inlineImages.unshift({
+      original: globalContent.promo_items.basic.url,
+      thumbnail: globalContent.promo_items.basic.url,
+    });
+  }
+
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container p-0 margin-top d-flex flex-column">
@@ -103,6 +119,9 @@ const Article = (props) => {
                 <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
                 <ArticleInstagram />
               </div>
+
+              {inlineImages.length > 0 && <Carousel images={inlineImages} />}
+
               {articleBodyElements && (
                 <ArticleBody
                   data={articleBodyElements}
