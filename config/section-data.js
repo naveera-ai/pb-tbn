@@ -4687,17 +4687,17 @@ export const hamburgerAdditionalData = [
   },
 ];
 
-export const staticItems = [
+export const countyMenuStatic = [
   { id: "A&E", name: "A&E", url: "/ae" },
   { id: "Newsletter", name: "Newsletter", url: "/newsletter" },
 ];
 
-export const staticItemspub = [
+export const publicationMenuStatic = [
   { id: "A&E", name: "A&E", url: "/ae" },
   { id: "Classifieds", name: "Classifieds", url: "/classifieds" },
 ];
 
-export const staticItemscat = [{ id: "A&E", name: "A&E", url: "/ae" }];
+export const categoryMenuStatic = [{ id: "A&E", name: "A&E", url: "/ae" }];
 
 export const socialLinksBasedOnPublication = [
   {
@@ -4717,3 +4717,23 @@ export const socialLinksBasedOnPublication = [
     linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
   },
 ];
+
+export const staticMenuHeader = [
+    "about",
+    "contact",
+    "e-edition",
+    "beacon-delivery",
+    "arts-entertainment",
+    "ae",
+    "beaconbites",
+    "business",
+    "community",
+    "crime-cops",
+    "health",
+    "local-government",
+    "schools",
+    "sports",
+    "transportation",
+    "viewpoints",
+    "gallery"
+  ];

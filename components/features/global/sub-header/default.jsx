@@ -6,7 +6,7 @@ import CountyHeader from "../county-header/default";
 import PublicationHeader from "../publication-header/default";
 import CategoryHeader from "../category-header/default";
 import SubCategoryHeader from "../subcategory-header/default";
-import { sections } from "../../../../config/section-data";
+import { sections, staticMenuHeader} from "../../../../config/section-data";
 import "./header.scss";
 
 const SubHeader = ({ customFields }) => {
@@ -39,26 +39,7 @@ const SubHeader = ({ customFields }) => {
 
   let subCategoryMenus = [];
 
-  const excludedCounties = [
-    "about",
-    "contact",
-    "e-edition",
-    "beacon-delivery",
-    "arts-entertainment",
-    "ae",
-    "beaconbites",
-    "business",
-    "community",
-    "crime-cops",
-    "health",
-    "local-government",
-    "schools",
-    "sports",
-    "transportation",
-    "viewpoints",
-  ];
-
-  if (!excludedCounties.includes(countyName) && checkHeaderType === 1) {
+  if (!staticMenuHeader.includes(countyName) && checkHeaderType === 1) {
     const currentCounty =
       sections.find((c) => c.url === `/${countyName}`) || {};
     headerMenus = currentCounty.publication || [];

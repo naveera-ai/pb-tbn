@@ -119,9 +119,10 @@ const FeatureStory = ({ customFields }) => {
               )}
             </div>
             {enableSocialMedia && (
-              <SocialShare item={item} customFields={{
-                networks: ["facebook", "twitter", "linkedin", "instagram"],
-              }}
+              <SocialShare item={postDetails?.content_elements[0]}
+                customFields={{
+                  networks: ["facebook", "twitter", "linkedin", "instagram"],
+                }}
               />
             )}
           </div>
