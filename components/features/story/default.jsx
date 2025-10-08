@@ -40,6 +40,7 @@ const Story = ({ customFields }) => {
     enableSubheading,
     enableMultimedia,
     enableSocialMedia,
+    enableAuthorName,
     isArticle,
   } = customFields;
 
@@ -148,6 +149,7 @@ const Story = ({ customFields }) => {
     const showCategory = layouts[layout].articleSummary;
     const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
+    const authorName = item?.credits?.by?.[0]?.name;
 
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
@@ -187,6 +189,9 @@ const Story = ({ customFields }) => {
             )}
             {enableCategoryName && findCategory(item) && (
               <p>{findCategory(item)}</p>
+            )}
+            {enableAuthorName && authorName && (
+              <p className="story-author">By {authorName}</p>
             )}
             {enableDate && <p>{date}</p>}
           </div>

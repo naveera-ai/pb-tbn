@@ -1,0 +1,62 @@
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 12px;
+
+  .custom-gallery {
+    .image-gallery-slide img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  .pill-nav {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 9999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+
+    .arrow {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 6px 10px;
+      margin: 0 4px;
+      transition: background 0.2s ease;
+
+      svg {
+      display: block;
+    }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 50%;
+      }
+    }
+
+    .counter {
+      min-width: 60px;
+      text-align: center;
+    }
+  }
+
+  .image-gallery-slide {
+    transition: transform 0.45s ease;
+  }
+}
