@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { generatePath } from "~/helpers/utils";
+import { useFusionContext } from "fusion:context";
 import "../county-header/styles.scss";
 
-export default function SubCategoryHeader({ headerMenus, url, categoryName}) {
+export default function SubCategoryHeader({ headerMenus = [], url = "", categoryName = "", mainCategoryUrl = "" }) {
     if (!headerMenus?.length) return null;
 
-    const mainCategoryUrl = url;
+    const currentPath = fusionContext?.requestUri || fusionContext?.path || "";
 
   return (
     <div className="sub-tertiary-bg">
