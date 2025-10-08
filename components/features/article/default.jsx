@@ -22,7 +22,6 @@ import RawHTML from "./rawHTML";
 import Video from "./video";
 import Table from "./table";
 import LinkList from "./linkList";
-import Carousel from "../carousel/default";
 import SocialShare from "../social-share/default";
 
 const Article = (props) => {
@@ -91,21 +90,6 @@ const Article = (props) => {
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
-   const inlineImages =
-    contentElements
-      ?.filter((el) => el.type === "image" && el.url)
-      ?.map((el) => ({
-        original: el.url,
-        thumbnail: el.url,
-      })) || [];
-
-    if (globalContent?.promo_items?.basic?.url) {
-    inlineImages.unshift({
-      original: globalContent.promo_items.basic.url,
-      thumbnail: globalContent.promo_items.basic.url,
-    });
-  }
-
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container">
@@ -147,8 +131,6 @@ const Article = (props) => {
               networks: ["facebook", "twitter", "linkedin", "instagram"],
             }}
             />
-
-            {/* {inlineImages.length > 0 && <Carousel images={inlineImages} />} */}
 
             {articleBodyElements && (
               <article className="article__body" id="articleBody" ref={articleBody}>
