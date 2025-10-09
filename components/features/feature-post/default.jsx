@@ -122,10 +122,12 @@ const FeatureStory = ({ customFields }) => {
               )}
             </div>
             {enableSocialMedia && (
-              <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-                <ArticleFacebook /> <ArticleLinkedIn /> <ArticleTwitter />
-                <ArticleInstagram />
-              </div>
+              <SocialShare
+                item={postDetails?.content_elements[0]}
+                customFields={{
+                  networks: ["facebook", "twitter", "linkedin", "instagram"],
+                }}
+              />
             )}
           </div>
           <div className="row">

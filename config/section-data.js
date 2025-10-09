@@ -4717,3 +4717,25 @@ export const socialLinksBasedOnPublication = [
     linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
   },
 ];
+
+export const staticMenuHeader = [
+  "about",
+  "contact",
+  "e-edition",
+  "beacon-delivery",
+  "arts-entertainment",
+  "ae",
+  "beaconbites",
+  "business",
+  "community",
+  "crime-cops",
+  "health",
+  "local-government",
+  "schools",
+  "sports",
+  "transportation",
+  "viewpoints",
+  "local-events",
+  "obituaries",
+  "gallery",
+];

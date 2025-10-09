@@ -57,7 +57,14 @@ const Categories = ({ customFields }) => {
                 // alt={"image"}
                 className="tbn-featured-article-img redirect-link"
               />
-              <h3 className="tbn-featured-article-header">
+              <h3
+                className="tbn-featured-article-header redirect-link"
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    story?.content_elements?.[0]?.canonical_url
+                  )
+                }>
                 {truncateByCharacters(
                   story?.content_elements?.[0]?.headlines?.basic,
                   70

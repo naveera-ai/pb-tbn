@@ -126,13 +126,16 @@ const Article = (props) => {
               By {authors}
             </p>
             <div className="beacon-article-summary margin-top">
-              <p className="tbn-specific-article-description">
-                {findParent(globalContent)}
-              </p>
-
-              <p className="tbn-specific-article-description">
-                {findCategory(globalContent)}
-              </p>
+              {findParent(globalContent) && (
+                <p className="tbn-specific-article-description">
+                  {findParent(globalContent)}
+                </p>
+              )}
+              {findCategory(globalContent) && (
+                <p className="tbn-specific-article-description">
+                  {findCategory(globalContent)}
+                </p>
+              )}
 
               <p className="tbn-specific-article-description">
                 {formatToDayLabel(
@@ -142,49 +145,20 @@ const Article = (props) => {
               </p>
             </div>
 
-            <div className="d-flex align-center gap margin-top tbn-social-media-icons">
-              <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                  shareUrl
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Facebook">
-                <ArticleFacebook />
-              </a>
-              <a
-                href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
-                  shareUrl
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on LinkedIn">
-                <ArticleLinkedIn />
-              </a>
-              <a
-                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
-                  shareUrl
-                )}&text=${encodeURIComponent(
-                  globalContent?.headlines?.basic || ""
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Twitter">
-                <ArticleTwitter />
-              </a>
-              <a
-                href={`https://www.instagram.com/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Share on Instagram">
-                <ArticleInstagram />
-              </a>
-            </div>
+            <SocialShare
+              item={globalContent}
+              customFields={{
+                networks: ["facebook", "twitter", "linkedin", "instagram"],
+              }}
+            />
 
             {inlineImages.length > 0 && <Carousel images={inlineImages} />}
 
             {articleBodyElements && (
-              <article className="article__body" id="articleBody" ref={articleBody}>
+              <article
+                className="article__body"
+                id="articleBody"
+                ref={articleBody}>
                 <ArticleBody
                   data={articleBodyElements}
                   elementClasses={elementClasses}
