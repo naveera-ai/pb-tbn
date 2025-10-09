@@ -132,7 +132,6 @@ const ImageCaption = (props) => {
         {caption && <div dangerouslySetInnerHTML={{ __html: caption }} />}
         {captionCredit && (
           <>
-            {" "}
             <span className="caption__credit">[ {captionCredit} ]</span>
           </>
         )}
