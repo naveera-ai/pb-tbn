@@ -6,7 +6,7 @@ import CountyHeader from "../county-header/default";
 import PublicationHeader from "../publication-header/default";
 import CategoryHeader from "../category-header/default";
 import SubCategoryHeader from "../subcategory-header/default";
-import { sections, staticMenuHeader} from "../../../../config/section-data";
+import { sections, staticMenuHeader } from "../../../../config/section-data";
 import "./header.scss";
 
 const SubHeader = ({ customFields }) => {
