@@ -57,6 +57,7 @@ const SubHeader = ({ customFields }) => {
     "transportation",
     "viewpoints",
     "obituaries",
+    "local-events",
   ];
 
   if (!excludedCounties.includes(countyName) && checkHeaderType === 1) {
