@@ -85,7 +85,7 @@
   }
 
   p a {
-     @extend %text-link;;
+    @extend %text-link;
 
     color: $color-primary;
 

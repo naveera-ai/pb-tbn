@@ -111,13 +111,16 @@ const Article = (props) => {
               By {authors}
             </p>
             <div className="beacon-article-summary margin-top">
-              <p className="tbn-specific-article-description">
-                {findParent(globalContent)}
-              </p>
-
-              <p className="tbn-specific-article-description">
-                {findCategory(globalContent)}
-              </p>
+              {findParent(globalContent) && (
+                <p className="tbn-specific-article-description">
+                  {findParent(globalContent)}
+                </p>
+              )}
+              {findCategory(globalContent) && (
+                <p className="tbn-specific-article-description">
+                  {findCategory(globalContent)}
+                </p>
+              )}
 
               <p className="tbn-specific-article-description">
                 {formatToDayLabel(
@@ -127,13 +130,18 @@ const Article = (props) => {
               </p>
             </div>
 
-            <SocialShare item={globalContent} customFields={{
-              networks: ["facebook", "twitter", "linkedin", "instagram"],
-            }}
+            <SocialShare
+              item={globalContent}
+              customFields={{
+                networks: ["facebook", "twitter", "linkedin", "instagram"],
+              }}
             />
 
             {articleBodyElements && (
-              <article className="article__body" id="articleBody" ref={articleBody}>
+              <article
+                className="article__body"
+                id="articleBody"
+                ref={articleBody}>
                 <ArticleBody
                   data={articleBodyElements}
                   elementClasses={elementClasses}
