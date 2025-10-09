@@ -79,13 +79,9 @@ export default function PublicationHeader({ headerMenus, url }) {
             )}
 
             {publicationMenuStatic.map((item) => (
-<<<<<<< HEAD
               <li key={item.id} className={`beacon-secondary-item ${
                   url.startsWith(item.url) ? "active" : ""
                 }`}>
-=======
-              <li key={item.id} className="beacon-secondary-item">
->>>>>>> remotes/origin/dev
                 <div className="nav-parent-menu">
                   <a href={generatePath(item.url)} className="nav-text">
                     {item.name}
