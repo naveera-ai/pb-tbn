@@ -4657,7 +4657,11 @@ export const hamburgerAdditionalData = [
     order: 8,
     type: "additional",
     publication: [
-      { name: "Advertise With Us", order: 1, url: "/advertiseWithUs" },
+      {
+        name: "Advertise With Us",
+        order: 1,
+        url: "https://marketplace.tampabay.com/",
+      },
       { name: "Submit an Ad Request", order: 2, url: "/submitAnAdRequest" },
     ],
   },

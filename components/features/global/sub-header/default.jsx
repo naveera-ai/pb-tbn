@@ -11,13 +11,16 @@ import "./header.scss";
 
 const SubHeader = ({ customFields }) => {
   const { requestUri } = useFusionContext();
-  const [previousUrl, setPreviousUrl] = useState(
-    sessionStorage.getItem("previousUrl")
-  );
+  const [previousUrl, setPreviousUrl] = useState();
 
   useEffect(() => {
-    const lastUrl = sessionStorage.getItem("previousUrl");
-    setPreviousUrl(lastUrl || "");
+    if (
+      typeof window !== "undefined" &&
+      typeof sessionStorage !== "undefined"
+    ) {
+      const lastUrl = sessionStorage.getItem("previousUrl");
+      setPreviousUrl(lastUrl || "");
+    }
   }, [requestUri]);
 
   const path = customFields.isArticle
