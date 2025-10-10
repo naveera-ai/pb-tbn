@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 
-const Caption = props => {
+const Caption = (props) => {
   const { caption } = props;
 
   return caption ? (
@@ -15,8 +15,8 @@ Caption.propTypes = {
   caption: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.func,
-    PropTypes.object
-  ])
+    PropTypes.object,
+  ]),
 };
 
 export default Caption;

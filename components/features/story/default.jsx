@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
+import { ENVIRONMENT } from "fusion:environment";
 import layouts from "./layouts.json";
 import "./style.scss";
 import {
@@ -15,7 +16,7 @@ import {
 import DefaultImage from "~/resources/images/default-image.svg";
 import CountIcon from "~/resources/images/Camera.png";
 import SocialShare from "../social-share/default";
-
+import Loader from "../global/loader";
 
 const Story = ({ customFields }) => {
   const { globalContent } = useFusionContext();
@@ -38,11 +39,13 @@ const Story = ({ customFields }) => {
     enableSocialMedia,
     enableAuthorName,
     isArticle,
+    enablePassedDate,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const { requestUri } = useFusionContext();
   const query = {
@@ -56,20 +59,13 @@ const Story = ({ customFields }) => {
     documentID: isArticle ? globalContent?._id ?? null : null,
   };
 
-  isArticle && console.log("documentID", query.documentID);
-
   const story = useContent({
     source: contentSource,
     query,
   });
 
-  const isMobile =
-    typeof navigator !== "undefined" &&
-    /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
   useEffect(() => {
     const newItems = story?.content_elements || [];
-
     setHasMore(newItems.length === Number(size));
     setItems((prev) => {
       // Avoid duplicates by _id
@@ -79,10 +75,12 @@ const Story = ({ customFields }) => {
       );
       return uniqueItems;
     });
+    setLoading(false);
     // eslint-disable-next-line
   }, [story]);
 
   const handleLoadMore = () => {
+    setLoading(true);
     setCurrentOffset((prev) => prev + Number(size));
   };
 
@@ -99,23 +97,35 @@ const Story = ({ customFields }) => {
 
     const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
-    const subtitle = truncateByCharacters(item?.subheadlines?.basic, 50);
-    const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
-    const date = formatToDayLabel(
-      item?.publish_date || item?.display_date,
-      year
+    const subtitle = truncateByCharacters(
+      item?.subheadlines?.basic,
+      enablePassedDate ? 30 : 50
     );
+    const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
+    const selectedDate = enablePassedDate
+      ? item?.display_date
+      : item?.publish_date || item?.display_date;
+
+    const date = selectedDate ? formatToDayLabel(selectedDate, year) : "";
 
     const path = item?.canonical_url;
     const isGalleryPage = window.location.href.includes("/gallery/");
-    const newPath = path && typeof path === "string" && isGalleryPage
-      ? path.replace(/^\/photos/, "")
-      : path || "";
+    const newPath =
+      path && typeof path === "string" && isGalleryPage
+        ? path.replace(/^\/photos/, "")
+        : path || "";
 
     if (!isVertical) {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
-          {showImage && <img src={imageUrl} alt={headline} />}
+          {showImage && (
+            <img
+              src={imageUrl}
+              onClick={() => handleRedirect(requestUri, newPath)}
+              className="redirect-link"
+              alt={headline}
+            />
+          )}
           {layouts[layout].count === true && (
             <div className="count-list">
               <img src={CountIcon} alt="count" className="count-icon" />
@@ -144,9 +154,11 @@ const Story = ({ customFields }) => {
             {enableDate && <p>{date}</p>}
           </div>
           {enableSocialMedia && (
-            <SocialShare item={item} customFields={{
-              networks: ["facebook", "twitter", "linkedin", "instagram"],
-            }}
+            <SocialShare
+              item={item}
+              customFields={{
+                networks: ["facebook", "twitter", "linkedin", "instagram"],
+              }}
             />
           )}
         </div>
@@ -187,7 +199,12 @@ const Story = ({ customFields }) => {
             </h4>
 
             {!showNumber && (showSubcategory || enableSubheading) && (
-              <p>{subtitle}</p>
+              <p className={enablePassedDate ? "obituaries-subtitle" : ""}>
+                {subtitle}
+              </p>
+            )}
+            {enablePassedDate && (
+              <span className="obituaries-category">{findCategory(item)}</span>
             )}
             {showCategory && (
               <div className="beacon-article-summary vertical-news-details">
@@ -210,9 +227,14 @@ const Story = ({ customFields }) => {
       <div className="d-flex flex-wrap row news-section">
         {items.map(renderItem)}
       </div>
-      {hasMore && enableLoadMore && (
+      {hasMore && enableLoadMore && !loading && (
         <div className="col-md-12 load-more">
           <button onClick={handleLoadMore}>Load More</button>
+        </div>
+      )}
+      {loading && (
+        <div className="col-md-12 load-more">
+          <Loader />
         </div>
       )}
     </div>
@@ -281,6 +303,10 @@ Story.propTypes = {
     }),
     enableSocialMedia: PropTypes.bool.tag({
       label: "Enable Social Media",
+      defaultValue: false,
+    }),
+    enablePassedDate: PropTypes.bool.tag({
+      label: "Enable Passed Date",
       defaultValue: false,
     }),
     isArticle: PropTypes.bool.tag({

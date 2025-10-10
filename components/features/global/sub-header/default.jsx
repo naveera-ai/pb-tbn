@@ -6,18 +6,21 @@ import CountyHeader from "../county-header/default";
 import PublicationHeader from "../publication-header/default";
 import CategoryHeader from "../category-header/default";
 import SubCategoryHeader from "../subcategory-header/default";
-import { sections } from "../../../../config/section-data";
+import { sections, staticMenuHeader } from "../../../../config/section-data";
 import "./header.scss";
 
 const SubHeader = ({ customFields }) => {
   const { requestUri } = useFusionContext();
-  const [previousUrl, setPreviousUrl] = useState(
-    sessionStorage.getItem("previousUrl")
-  );
+  const [previousUrl, setPreviousUrl] = useState();
 
   useEffect(() => {
-    const lastUrl = sessionStorage.getItem("previousUrl");
-    setPreviousUrl(lastUrl || "");
+    if (
+      typeof window !== "undefined" &&
+      typeof sessionStorage !== "undefined"
+    ) {
+      const lastUrl = sessionStorage.getItem("previousUrl");
+      setPreviousUrl(lastUrl || "");
+    }
   }, [requestUri]);
 
   const path = customFields.isArticle
@@ -39,14 +42,7 @@ const SubHeader = ({ customFields }) => {
 
   let subCategoryMenus = [];
 
-  if (
-    countyName != "about" &&
-    countyName != "contact" &&
-    countyName != "e-edition" &&
-    countyName != "beacon-delivery" &&
-    countyName != "arts-entertainment" &&
-    checkHeaderType === 1
-  ) {
+  if (!staticMenuHeader.includes(countyName) && checkHeaderType === 1) {
     const currentCounty =
       sections.find((c) => c.url === `/${countyName}`) || {};
     headerMenus = currentCounty.publication || [];

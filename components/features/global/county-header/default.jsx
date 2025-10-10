@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./styles.scss";
 import { generatePath } from "~/helpers/utils";
-import { staticItems } from "~/config/section-data";
+import { countyMenuStatic } from "~/config/section-data";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
@@ -67,7 +67,7 @@ export default function CountyHeader({ headerMenus, url }) {
                 </div>
               </li>
             ))}
-            {staticItems.map((item) => (
+            {countyMenuStatic.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
                   <a href={generatePath(item.url)} className="nav-text">

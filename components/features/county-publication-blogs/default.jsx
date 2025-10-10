@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Consumer from "fusion:consumer";
+import { ENVIRONMENT } from "fusion:environment";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
@@ -17,8 +18,9 @@ import {
 } from "../../../helpers/utils";
 import { sections } from "~/config/section-data";
 import "./default.scss";
-import DefaultImage from "~/resources/images/default-image.svg";
+import DefaultImage from "~/resources/images/default-image_5000x3333.svg";
 import CountIcon from "~/resources/images/Camera.png";
+import Loader from "../global/loader";
 
 const CountyPublicationsBlog = ({ customFields }) => {
   const {
@@ -33,10 +35,13 @@ const CountyPublicationsBlog = ({ customFields }) => {
     enableDate,
     dateType,
     enableSubheading,
+    enableImageCount,
   } = customFields;
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   const { requestUri } = useFusionContext();
   let path = getFullPath(requestUri).replace(/\/$/, "");
@@ -77,10 +82,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
         );
         return uniqueItems;
       });
+      setLoading(false);
     }
   }, [result]);
 
   const handleLoadMore = () => {
+    setLoading(true);
     setCurrentOffset((prev) => prev + Number(size));
   };
 
@@ -164,25 +171,30 @@ const CountyPublicationsBlog = ({ customFields }) => {
             return (
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
-                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
+                  <div
+                    className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images"
+                    style={{ minHeight: !loaded ? "180px" : "0px" }}>
                     <img
                       className="redirect-link"
                       src={item?.promo_items?.basic?.url || DefaultImage}
                       alt="image"
+                      onLoad={() => setTimeout(() => setLoaded(true), 2000)}
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }
                     />
-                    {layouts[layout].count == true && (
-                      <div className="count-list">
-                        <img
-                          src={CountIcon}
-                          alt="count"
-                          className="count-icon"
-                        />
-                        <p>{urls?.length}</p>
-                      </div>
-                    )}
+                    {layouts[layout].count == true &&
+                      enableImageCount &&
+                      path == "/ae" && (
+                        <div className="count-list">
+                          <img
+                            src={CountIcon}
+                            alt="count"
+                            className="count-icon"
+                          />
+                          <p>{urls?.length}</p>
+                        </div>
+                      )}
                   </div>
                   <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
                     <h4
@@ -214,9 +226,15 @@ const CountyPublicationsBlog = ({ customFields }) => {
               </div>
             );
           })}
-        {hasMore && enableLoadMore && (
+        {hasMore && enableLoadMore && !loading && (
           <div className="col-md-12 load-more">
             <button onClick={handleLoadMore}>Load More</button>
+          </div>
+        )}
+
+        {loading && (
+          <div className="col-md-12 load-more">
+            <Loader />
           </div>
         )}
       </div>
@@ -273,6 +291,10 @@ CountyPublicationsBlog.propTypes = {
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
       defaultValue: true,
+    }),
+    enableImageCount: PropTypes.bool.tag({
+      label: "Enable Image Count",
+      defaultValue: false,
     }),
   }),
 };

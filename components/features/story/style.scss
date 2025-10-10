@@ -27,16 +27,16 @@
   font-size: $font-size-h4;
 
   h4 {
-    @include mix.overflow-lines();
+    // @include mix.overflow-lines();
     font-weight: $font-weight-bold;
     font-size: $font-size-h4;
     margin: 7px 0;
     min-height: $common-min-height;
     line-height: $common-line-height-md;
   }
-  p {
-    @include mix.overflow-lines();
-  }
+  // p {
+  //   @include mix.overflow-lines();
+  // }
 
   &:not(.beacon-article-summary) > p {
     margin-bottom: 7px;
@@ -183,7 +183,6 @@
       min-height: 16px !important;
       object-fit: contain;
       filter: invert(0); // ensure white if icon is dark
-      
     }
 
     .count-text {
@@ -241,6 +240,14 @@
     color: #333;
     margin: 0;
   }
+}
+
+.obituaries-category {
+  font-weight: 600;
+}
+
+.obituaries-subtitle {
+  margin-bottom: 5px;
 }
 
 @media only screen and (max-width: 1440px) {
@@ -387,7 +394,7 @@
   }
 }
 
-  .story-author {
+.story-author {
   font-size: 14px;
   color: $nav-secondary-color;
   margin: 0;

@@ -33,7 +33,7 @@ const Footer = () => {
               <b className="aboutUs">SECTIONS</b>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a href={generatePath("/local-events")} className="ourStory">
+                  <a href={generatePath("/viewpoints")} className="ourStory">
                     Viewpoints
                   </a>
                 </span>
@@ -47,23 +47,23 @@ const Footer = () => {
               </div>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a href={generatePath("/local-events")} className="ourStory">
+                  <a href={generatePath("/")} className="ourStory">
                     Submit an Event
                   </a>
                 </span>
               </div>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a
-                    href={generatePath("/gallery")}
-                    className="ourStory">
+                  <a href={generatePath("/gallery")} className="ourStory">
                     Photo Galleries
                   </a>
                 </span>
               </div>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a href={generatePath("/local-events")} className="ourStory">
+                  <a
+                    href="https://marketplace.tampabay.com/marketplace/category/public-notices/"
+                    className="ourStory">
                     Public Notices
                   </a>
                 </span>

@@ -108,7 +108,6 @@ $nav-gap-sm: 12px;
 .btn-header-container {
   @include flex-center;
   width: 100%;
-  justify-content: space-between;
 
   .tbn-header-left {
     @include flex-center;

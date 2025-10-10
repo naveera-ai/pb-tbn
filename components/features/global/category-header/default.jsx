@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { staticItemscat, sections } from "~/config/section-data";
+import { categoryMenuStatic, sections } from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconDropdownArrow from "~/resources/icons/BeaconDropdownArrow";
@@ -125,10 +125,10 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
             )}
 
             {/* Static Items */}
-            {staticItemscat.map((item) => (
+            {categoryMenuStatic.map((item) => (
               <li key={item.id} className="beacon-secondary-item">
                 <div className="nav-parent-menu">
-                  <a href={generatePath(item.href)} className="nav-text">
+                  <a href={generatePath(item.url)} className="nav-text">
                     {item.name}
                   </a>
                 </div>

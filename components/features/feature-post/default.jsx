@@ -12,7 +12,8 @@ import {
   getPathName,
   truncateByCharacters,
 } from "../../../helpers/utils";
-import DefaultImage from "~/resources/images/default-image.svg";
+import DefaultImage from "~/resources/images/default-image_1024x640.svg";
+import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
 
 const FeatureStory = ({ customFields }) => {
@@ -119,9 +120,11 @@ const FeatureStory = ({ customFields }) => {
               )}
             </div>
             {enableSocialMedia && (
-              <SocialShare item={item} customFields={{
-                networks: ["facebook", "twitter", "linkedin", "instagram"],
-              }}
+              <SocialShare
+                item={postDetails?.content_elements[0]}
+                customFields={{
+                  networks: ["facebook", "twitter", "linkedin", "instagram"],
+                }}
               />
             )}
           </div>
@@ -133,7 +136,7 @@ const FeatureStory = ({ customFields }) => {
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
                   <img
-                    src={item?.promo_items?.basic?.url || DefaultImage}
+                    src={item?.promo_items?.basic?.url || DefaultImageTwo}
                     alt={item.title}
                     className="redirect-link"
                     onClick={() =>

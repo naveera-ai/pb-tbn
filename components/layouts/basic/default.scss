@@ -3,6 +3,15 @@
 }
 .right-side-section {
   margin-top: 10px;
+  .container:first-child {
+    .news-details-header {
+      margin-top: 5px !important;
+    }
+  }
+
+  .beacon-most-popular-news:first-child {
+    margin-top: 5px !important;
+  }
 }
 
 .common-header {

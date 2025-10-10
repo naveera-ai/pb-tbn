@@ -57,7 +57,14 @@ const Categories = ({ customFields }) => {
                 // alt={"image"}
                 className="tbn-featured-article-img redirect-link"
               />
-              <h3 className="tbn-featured-article-header">
+              <h3
+                className="tbn-featured-article-header redirect-link"
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    story?.content_elements?.[0]?.canonical_url
+                  )
+                }>
                 {truncateByCharacters(
                   story?.content_elements?.[0]?.headlines?.basic,
                   70
@@ -91,7 +98,7 @@ const Categories = ({ customFields }) => {
             {/* Side List */}
             <div className="col-xs-12 col-md-6 tbn-featured-article">
               <ul className="tbn-side-articles">
-                {story.content_elements?.slice(1).map((item, index) => (
+                {story?.content_elements?.slice(1).map((item, index) => (
                   <li className="beacon-small-layout" key={index}>
                     <h4
                       className="redirect-link"
