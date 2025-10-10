@@ -11,6 +11,7 @@ import {
   getFullPath,
   getPathName,
   truncateByCharacters,
+  getBusinessIds,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
@@ -33,7 +34,7 @@ const FeatureStory = ({ customFields }) => {
   } = customFields;
 
   let postDetails;
-  const { requestUri } = useFusionContext();
+  const { requestUri, globalContent } = useFusionContext();
   if (collectionId && !collectionIds) {
     postDetails = useContent({
       source: contentSource,
@@ -47,6 +48,7 @@ const FeatureStory = ({ customFields }) => {
   } else {
     let section = "";
     let collectionId = "";
+    let matchedIds = [];
     if (contentSource === "stories-by-section") {
       section = getFullPath(requestUri);
     } else {
@@ -54,10 +56,16 @@ const FeatureStory = ({ customFields }) => {
       collectionId = collectionIds[section];
     }
 
+    if (["/business", "/sports"].includes(section)) {
+      const searchKey = section?.replace("/", "");
+      matchedIds = getBusinessIds(globalContent, searchKey);
+      console.log("matchedIds", matchedIds);
+    }
+
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: sectionId || section,
+        section: (matchedIds.length > 0 && matchedIds) || sectionId || section,
         collectionId: collectionId,
         size: size,
         offset: offset,

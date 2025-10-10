@@ -15,6 +15,7 @@ import {
   handleRedirect,
   getFullPath,
   truncateByCharacters,
+  getBusinessIds,
 } from "../../../helpers/utils";
 import { sections } from "~/config/section-data";
 import "./default.scss";
@@ -43,11 +44,20 @@ const CountyPublicationsBlog = ({ customFields }) => {
   const [loading, setLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
-  const { requestUri } = useFusionContext();
+  const { requestUri, globalContent } = useFusionContext();
   let path = getFullPath(requestUri).replace(/\/$/, "");
   const sectionData = findByUrl(sections, path);
+  let matchedIds = [];
+  if (["/business", "/sports"].includes(path)) {
+    const searchKey = path.replace("/", "");
+    matchedIds = getBusinessIds(globalContent, searchKey);
+  }
 
-  const query = { section: sectionId || path, size, offset: currentOffset };
+  const query = {
+    section: (matchedIds.length > 0 && matchedIds) || sectionId || path,
+    size,
+    offset: currentOffset,
+  };
 
   let result = "";
   let pageDetails = [];

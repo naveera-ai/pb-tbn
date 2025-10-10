@@ -3,27 +3,27 @@ import { CONTENT_BASE } from "fusion:environment";
 import { addResizedUrls } from "~/helpers/resizer/image-helpers";
 import imageSizes from "~/helpers/resizer/resizer-sizes";
 
-const resolve = ({ section, size = 1, offset = 0 }) => {
+const resolve = ({ section, size = 10, offset = 0 }) => {
+  const sections = Array.isArray(section) ? section : [section];
+
   const body = encodeURIComponent(
     JSON.stringify({
       query: {
         bool: {
           must: [
-            {
-              term: {
-                type: "story",
-              },
-            },
+            { term: { type: "story" } },
             {
               nested: {
                 path: "taxonomy.sections",
                 query: {
                   bool: {
-                    must: {
-                      term: {
-                        "taxonomy.sections._id": section,
+                    must: [
+                      {
+                        terms: {
+                          "taxonomy.sections._id": sections,
+                        },
                       },
-                    },
+                    ],
                   },
                 },
               },
@@ -33,6 +33,8 @@ const resolve = ({ section, size = 1, offset = 0 }) => {
       },
     })
   );
+
+  // ✅ No object interpolation in URL
   return `${CONTENT_BASE}/content/v4/search/published/?website=beacon-media&body=${body}&size=${size}&from=${offset}&sort=publish_date:desc`;
 };
 
