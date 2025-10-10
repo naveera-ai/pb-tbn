@@ -4,6 +4,7 @@ import footerImg from "~/resources/images/footer-img.svg";
 import {
   footerPublicationSection,
   footerContactSection,
+  footerStatic,
 } from "~/config/footer-section-data";
 import BeaconLogo from "~/resources/icons/BeaconLogoBlack";
 import { generatePath } from "~/helpers/utils";
@@ -61,9 +62,7 @@ const Footer = () => {
               </div>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a
-                    href="https://marketplace.tampabay.com/marketplace/category/public-notices/"
-                    className="ourStory">
+                  <a href={footerStatic.publicNotices} className="ourStory">
                     Public Notices
                   </a>
                 </span>
