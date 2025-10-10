@@ -11,7 +11,8 @@ const SocialShare = ({ customFields, item }) => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+    const isMobileDevice = /iPhone|iPod|Android/i.test(navigator.userAgent) || (navigator.userAgent.includes("Mac") && "ontouchend" in document);
+    setIsMobile(isMobileDevice);
   }, []);
 
   const handleSocialShare = (item, network) => {
