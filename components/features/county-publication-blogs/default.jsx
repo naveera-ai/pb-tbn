@@ -20,6 +20,7 @@ import { sections } from "~/config/section-data";
 import "./default.scss";
 import DefaultImage from "~/resources/images/default-image_5000x3333.svg";
 import CountIcon from "~/resources/images/Camera.png";
+import Loader from "../global/loader";
 
 const CountyPublicationsBlog = ({ customFields }) => {
   const {
@@ -91,11 +92,6 @@ const CountyPublicationsBlog = ({ customFields }) => {
   };
 
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
-
-  const basePath =
-    ENVIRONMENT === "localhost" || ENVIRONMENT?.includes("sandbox")
-      ? "/pf"
-      : "";
 
   return (
     <div className="row">
@@ -175,12 +171,14 @@ const CountyPublicationsBlog = ({ customFields }) => {
             return (
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
-                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images" style={{ minHeight: !loaded ? '180px' : "0px" }}>
+                  <div
+                    className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images"
+                    style={{ minHeight: !loaded ? "180px" : "0px" }}>
                     <img
                       className="redirect-link"
                       src={item?.promo_items?.basic?.url || DefaultImage}
                       alt="image"
-                      onLoad={() => setTimeout (() => setLoaded(true),2000)}
+                      onLoad={() => setTimeout(() => setLoaded(true), 2000)}
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }
@@ -236,11 +234,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
         {loading && (
           <div className="col-md-12 load-more">
-            <img
-              src={`${basePath}/resources/icons/DoubleCircularLoader.gif`}
-              alt="Loading..."
-              className="loading-gif"
-            />
+            <Loader />
           </div>
         )}
       </div>

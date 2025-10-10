@@ -1,13 +1,13 @@
-import React, { useState, useMemo} from 'react';
-import PropTypes from 'prop-types';
+import React, { useState, useMemo } from "react";
+import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
-import { sections, hamburgerAdditionalData } from '~/config/section-data';
-import { generatePath } from '~/helpers/utils';
-import './HamburgerMenu.scss';
+import { sections, hamburgerAdditionalData } from "~/config/section-data";
+import { generatePath } from "~/helpers/utils";
+import "./HamburgerMenu.scss";
 
 const PublicationList = ({ publications }) => (
   <ul>
-    {publications.map(pub => (
+    {publications.map((pub) => (
       <MenuLink
         key={pub.url}
         label={pub.name}
@@ -30,9 +30,10 @@ const MenuLink = ({ label, url, className = "" }) => {
         role="button"
         tabIndex={0}
         onClick={handleNavigate}
-        onKeyDown={e => e.key === 'Enter' && handleNavigate()}
-      >
-        <a href={generatePath(url)} className={className}>{label}</a>
+        onKeyDown={(e) => e.key === "Enter" && handleNavigate()}>
+        <a href={generatePath(url)} className={className}>
+          {label}
+        </a>
       </div>
     </li>
   );
@@ -41,23 +42,32 @@ const MenuLink = ({ label, url, className = "" }) => {
 // ===========================
 // Menu Content
 // ===========================
-const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }) => {
+const MenuContent = ({
+  viewType,
+  onViewChange,
+  selectedCounty,
+  onBack,
+  onClose,
+}) => {
   const { requestUri } = useFusionContext();
   const currentPath = requestUri || window.location.pathname;
 
   const sortedMenu = useMemo(
-    () => [...sections, ...hamburgerAdditionalData].sort((a, b) => a.order - b.order),
+    () =>
+      [...sections, ...hamburgerAdditionalData].sort(
+        (a, b) => a.order - b.order
+      ),
     []
   );
 
   const [openDropdown, setOpenDropdown] = useState(null);
-  const isActive = url => currentPath.includes(url);
+  const isActive = (url) => currentPath.includes(url);
 
   const handleItemClick = (section) => {
     if (section.publication) {
       setOpenDropdown(openDropdown === section.name ? null : section.name);
-    } else if (section.type === 'county') {
-      onViewChange('county', section.name);
+    } else if (section.type === "county") {
+      onViewChange("county", section.name);
     } else if (section.url) {
       window.location.href = generatePath(section.url);
     } else {
@@ -67,27 +77,35 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
 
   // Sub-view (county / additional sections)
   let menuData = null;
-  let title = '';
+  let title = "";
 
-  if (viewType === 'county' && selectedCounty) {
+  if (viewType === "county" && selectedCounty) {
     menuData = sortedMenu.find(
-      item => item.type === 'county' && item.name.toLowerCase() === selectedCounty.toLowerCase()
+      (item) =>
+        item.type === "county" &&
+        item.name.toLowerCase() === selectedCounty.toLowerCase()
     );
-    title = menuData ? `${menuData.name} County` : '';
-  } else if (viewType !== 'main' && viewType !== 'county') {
+    title = menuData ? `${menuData.name} County` : "";
+  } else if (viewType !== "main" && viewType !== "county") {
     menuData = sortedMenu.find(
-      item => item.type === 'additional' && item.name.toLowerCase() === viewType.toLowerCase()
+      (item) =>
+        item.type === "additional" &&
+        item.name.toLowerCase() === viewType.toLowerCase()
     );
-    title = menuData ? menuData.name : '';
+    title = menuData ? menuData.name : "";
   }
 
   if (menuData) {
     return (
       <div className="menu-section">
         <div className="menu-header">
-          <button onClick={onBack} className="back-button">‹</button>
+          <button onClick={onBack} className="back-button">
+            ‹
+          </button>
           <span className="menu-title">{title}</span>
-          <button className="close-btn" onClick={onClose}>✕</button>
+          <button className="close-btn" onClick={onClose}>
+            ✕
+          </button>
         </div>
         <PublicationList publications={menuData.publication} />
       </div>
@@ -95,23 +113,39 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
   }
 
   // Hidden on desktop, shown only on mobile
-  const hiddenDesktopLinks = ["/about", "/contact", "/e-edition", "/beacon-delivery"];
+  const hiddenDesktopLinks = [
+    "/about",
+    "/contact",
+    "/e-edition",
+    "/beacon-delivery",
+  ];
 
   return (
     <ul>
       <li className="menu-header">
         News
-        <button className="close-btn" onClick={onClose}>✕</button>
+        <button className="close-btn" onClick={onClose}>
+          ✕
+        </button>
       </li>
 
       {sortedMenu
-        .filter(section => !(hiddenDesktopLinks.includes(section.url) && (typeof window !== "undefined" && window.innerWidth > 768)
-      ))
-        .map(section => {
+        .filter(
+          (section) =>
+            !(
+              hiddenDesktopLinks.includes(section.url) &&
+              typeof window !== "undefined" &&
+              window.innerWidth > 768
+            )
+        )
+        .map((section) => {
           const active = isActive(section.url);
           const showChevron =
-            section.publication || section.type === 'county' ||
-            (hiddenDesktopLinks.includes(section.url) && (typeof window !== "undefined" && window.innerWidth <= 768));
+            section.publication ||
+            section.type === "county" ||
+            (hiddenDesktopLinks.includes(section.url) &&
+              typeof window !== "undefined" &&
+              window.innerWidth <= 768);
 
           return (
             <li key={section.name} className={active ? "active" : ""}>
@@ -120,21 +154,37 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
                 role="button"
                 tabIndex={0}
                 onClick={() => handleItemClick(section)}
-                onKeyDown={e => e.key === 'Enter' && handleItemClick(section)}
-              >
+                onKeyDown={(e) =>
+                  e.key === "Enter" && handleItemClick(section)
+                }>
                 <a href={generatePath(section.url)}>
-                  {section.type === 'county' ? `${section.name} County` : section.name}
+                  {section.type === "county"
+                    ? `${section.name} County`
+                    : section.name}
                 </a>
                 {showChevron && (
-                  <span className={`chevron ${openDropdown === section.name ? "open" : ""}`}>›</span>
+                  <span
+                    className={`chevron ${
+                      openDropdown === section.name ? "open" : ""
+                    }`}>
+                    ›
+                  </span>
                 )}
               </div>
 
               {openDropdown === section.name && section.publication && (
                 <ul className="dropdown">
-                  {section.publication.map(pub => (
-                    <li key={pub.url} className={isActive(pub.url) ? "active" : ""}>
-                      <a href={generatePath(pub.url)} className="dropdown-link">
+                  {section.publication.map((pub) => (
+                    <li
+                      key={pub.url}
+                      className={isActive(pub.url) ? "active" : ""}>
+                      <a
+                        href={
+                          section.name === "Advertise"
+                            ? pub.url
+                            : generatePath(pub.url)
+                        }
+                        className="dropdown-link">
                         {pub.name}
                       </a>
                     </li>
@@ -148,13 +198,19 @@ const MenuContent = ({ viewType, onViewChange, selectedCounty, onBack, onClose }
   );
 };
 
-const HamburgerMenu = ({ isOpen, onClose, currentView = 'main', selectedCounty = null, onViewChange }) => (
+const HamburgerMenu = ({
+  isOpen,
+  onClose,
+  currentView = "main",
+  selectedCounty = null,
+  onViewChange,
+}) => (
   <>
-    <nav className={`global-slide-out-nav ${isOpen ? 'open' : ''}`}>
+    <nav className={`global-slide-out-nav ${isOpen ? "open" : ""}`}>
       <MenuContent
         viewType={currentView}
         selectedCounty={selectedCounty}
-        onBack={() => onViewChange('main')}
+        onBack={() => onViewChange("main")}
         onViewChange={onViewChange}
         onClose={onClose}
       />
@@ -163,7 +219,12 @@ const HamburgerMenu = ({ isOpen, onClose, currentView = 'main', selectedCounty =
   </>
 );
 
-const currentViewOptions = ['main', ...sections.map(s => s.name.toLowerCase()), ...hamburgerAdditionalData.map(a => a.name.toLowerCase()), 'county'];
+const currentViewOptions = [
+  "main",
+  ...sections.map((s) => s.name.toLowerCase()),
+  ...hamburgerAdditionalData.map((a) => a.name.toLowerCase()),
+  "county",
+];
 
 HamburgerMenu.propTypes = {
   isOpen: PropTypes.bool.isRequired,
