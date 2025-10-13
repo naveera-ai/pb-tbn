@@ -105,7 +105,8 @@ const Article = (props) => {
               <b>{globalContent?.headlines?.basic}</b>
             </h2>
             <p className="tbn-specific-article-description margin-bottom line-height  ">
-              {globalContent?.subheadlines?.basic}
+              {globalContent?.description?.basic ||
+                globalContent?.subheadlines?.basic}
             </p>
             <p className="tbn-specific-article-description common-description line-height mb-0 ">
               By {authors}

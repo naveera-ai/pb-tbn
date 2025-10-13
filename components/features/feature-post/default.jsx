@@ -16,6 +16,7 @@ import {
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
+import Carousel from "../carousel/default";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -31,6 +32,7 @@ const FeatureStory = ({ customFields }) => {
     dateType,
     enableSubheading,
     enableSocialMedia,
+    enableCarousel,
   } = customFields;
 
   let postDetails;
@@ -80,19 +82,34 @@ const FeatureStory = ({ customFields }) => {
       {postDetails?.content_elements?.length > 0 && (
         <>
           <div className="banner-image-container">
-            <img
-              src={
-                postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-                DefaultImage
-              }
-              className="banner-image redirect-link"
-              onClick={() =>
-                handleRedirect(
-                  requestUri,
-                  postDetails?.content_elements[0]?.canonical_url
-                )
-              }
-            />
+            {enableCarousel ? (
+              <Carousel
+                images={[
+                  {
+                    original:
+                      postDetails?.content_elements[0]?.promo_items?.basic
+                        ?.url || DefaultImage,
+                    thumbnail:
+                      postDetails?.content_elements[0]?.promo_items?.basic
+                        ?.url || DefaultImage,
+                  },
+                ]}
+              />
+            ) : (
+              <img
+                src={
+                  postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+                  DefaultImage
+                }
+                className="banner-image redirect-link"
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    postDetails?.content_elements[0]?.canonical_url
+                  )
+                }
+              />
+            )}
             <h1
               className="beacon-feature-heading redirect-link"
               onClick={() =>
@@ -107,7 +124,10 @@ const FeatureStory = ({ customFields }) => {
               )}
             </h1>
             {enableSubheading && (
-              <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
+              <p>
+                {postDetails?.content_elements[0]?.description?.basic ||
+                  postDetails?.content_elements[0].subheadlines?.basic}
+              </p>
             )}
             <div className="beacon-article-summary">
               {enablePublicationName &&
@@ -228,6 +248,10 @@ FeatureStory.propTypes = {
     }),
     enableSocialMedia: PropTypes.bool.tag({
       label: "Enable Social Media",
+      defaultValue: false,
+    }),
+    enableCarousel: PropTypes.bool.tag({
+      label: "Enable Carousel",
       defaultValue: false,
     }),
   }),

@@ -60,11 +60,15 @@ const CategoryFeaturePost = ({ customFields }) => {
                   }>
                   {truncateByCharacters(obj?.headlines?.basic, 70)}
                 </h4>
-                {enableSubheading && obj?.subheadlines?.basic && (
-                  <p className="publication-news-description line-height mb-2 ">
-                    {truncateByCharacters(obj?.subheadlines?.basic, 150)}
-                  </p>
-                )}
+                {enableSubheading &&
+                  (obj?.description?.basic || obj.subheadlines?.basic) && (
+                    <p className="publication-news-description line-height mb-2 ">
+                      {truncateByCharacters(
+                        obj?.description?.basic || obj.subheadlines?.basic,
+                        150
+                      )}
+                    </p>
+                  )}
                 <div className="beacon-article-summary">
                   {enablePublicationName && findParent(obj) && (
                     <p>{findParent(obj)}</p>
@@ -96,7 +100,10 @@ const CategoryFeaturePost = ({ customFields }) => {
                 </h4>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">
-                    {truncateByCharacters(obj?.subheadlines?.basic, 50)}
+                    {truncateByCharacters(
+                      obj?.description?.basic || obj.subheadlines?.basic,
+                      50
+                    )}
                   </p>
                 )}
                 <div className="beacon-article-summary">

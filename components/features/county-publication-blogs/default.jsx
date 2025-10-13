@@ -149,7 +149,8 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         {enableSubheading && (
                           <p>
                             {truncateByCharacters(
-                              item?.subheadlines?.basic,
+                              item?.description?.basic ||
+                                item.subheadlines?.basic,
                               50
                             )}
                           </p>
@@ -216,7 +217,10 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     </h4>
                     {enableSubheading && (
                       <p>
-                        {truncateByCharacters(item?.subheadlines?.basic, 50)}
+                        {truncateByCharacters(
+                          item?.description?.basic || item.subheadlines?.basic,
+                          50
+                        )}
                       </p>
                     )}
                     <div className="beacon-article-summary vertical-news-details">
