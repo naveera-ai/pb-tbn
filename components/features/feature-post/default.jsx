@@ -11,10 +11,12 @@ import {
   getFullPath,
   getPathName,
   truncateByCharacters,
+  getBusinessIds,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
+import Carousel from "../carousel/default";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -30,10 +32,11 @@ const FeatureStory = ({ customFields }) => {
     dateType,
     enableSubheading,
     enableSocialMedia,
+    enableCarousel,
   } = customFields;
 
   let postDetails;
-  const { requestUri } = useFusionContext();
+  const { requestUri, globalContent } = useFusionContext();
   if (collectionId && !collectionIds) {
     postDetails = useContent({
       source: contentSource,
@@ -47,6 +50,7 @@ const FeatureStory = ({ customFields }) => {
   } else {
     let section = "";
     let collectionId = "";
+    let matchedIds = [];
     if (contentSource === "stories-by-section") {
       section = getFullPath(requestUri);
     } else {
@@ -54,10 +58,16 @@ const FeatureStory = ({ customFields }) => {
       collectionId = collectionIds[section];
     }
 
+    if (["/business", "/sports"].includes(section)) {
+      const searchKey = section?.replace("/", "");
+      matchedIds = getBusinessIds(globalContent, searchKey);
+      console.log("matchedIds", matchedIds);
+    }
+
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: sectionId || section,
+        section: (matchedIds.length > 0 && matchedIds) || sectionId || section,
         collectionId: collectionId,
         size: size,
         offset: offset,
@@ -72,19 +82,34 @@ const FeatureStory = ({ customFields }) => {
       {postDetails?.content_elements?.length > 0 && (
         <>
           <div className="banner-image-container">
-            <img
-              src={
-                postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-                DefaultImage
-              }
-              className="banner-image redirect-link"
-              onClick={() =>
-                handleRedirect(
-                  requestUri,
-                  postDetails?.content_elements[0]?.canonical_url
-                )
-              }
-            />
+            {enableCarousel ? (
+              <Carousel
+                images={[
+                  {
+                    original:
+                      postDetails?.content_elements[0]?.promo_items?.basic
+                        ?.url || DefaultImage,
+                    thumbnail:
+                      postDetails?.content_elements[0]?.promo_items?.basic
+                        ?.url || DefaultImage,
+                  },
+                ]}
+              />
+            ) : (
+              <img
+                src={
+                  postDetails?.content_elements[0]?.promo_items?.basic?.url ||
+                  DefaultImage
+                }
+                className="banner-image redirect-link"
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    postDetails?.content_elements[0]?.canonical_url
+                  )
+                }
+              />
+            )}
             <h1
               className="beacon-feature-heading redirect-link"
               onClick={() =>
@@ -99,7 +124,10 @@ const FeatureStory = ({ customFields }) => {
               )}
             </h1>
             {enableSubheading && (
-              <p>{postDetails?.content_elements[0]?.subheadlines?.basic}</p>
+              <p>
+                {postDetails?.content_elements[0]?.description?.basic ||
+                  postDetails?.content_elements[0].subheadlines?.basic}
+              </p>
             )}
             <div className="beacon-article-summary">
               {enablePublicationName &&
@@ -220,6 +248,10 @@ FeatureStory.propTypes = {
     }),
     enableSocialMedia: PropTypes.bool.tag({
       label: "Enable Social Media",
+      defaultValue: false,
+    }),
+    enableCarousel: PropTypes.bool.tag({
+      label: "Enable Carousel",
       defaultValue: false,
     }),
   }),

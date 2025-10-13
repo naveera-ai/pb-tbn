@@ -98,7 +98,7 @@ const Story = ({ customFields }) => {
     const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
-      item?.subheadlines?.basic,
+      item.description?.basic || item?.subheadlines?.basic,
       enablePassedDate ? 30 : 50
     );
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
@@ -147,9 +147,6 @@ const Story = ({ customFields }) => {
             )}
             {enableCategoryName && findCategory(item) && (
               <p>{findCategory(item)}</p>
-            )}
-            {enableAuthorName && authorName && (
-              <p className="story-author">By {authorName}</p>
             )}
             {enableDate && <p>{date}</p>}
           </div>
@@ -205,6 +202,9 @@ const Story = ({ customFields }) => {
             )}
             {enablePassedDate && (
               <span className="obituaries-category">{findCategory(item)}</span>
+            )}
+            {enableAuthorName && authorName && (
+              <p className="story-author">By {authorName}</p>
             )}
             {showCategory && (
               <div className="beacon-article-summary vertical-news-details">
@@ -311,6 +311,10 @@ Story.propTypes = {
     }),
     isArticle: PropTypes.bool.tag({
       label: "Article",
+      defaultValue: false,
+    }),
+    enableAuthorName: PropTypes.bool.tag({
+      label: "Enable Author Name",
       defaultValue: false,
     }),
   }),

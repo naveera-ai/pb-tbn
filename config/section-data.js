@@ -3620,12 +3620,12 @@ export const sections = [
               {
                 order: 2,
                 name: "Boating",
-                url: "/pasco/port-richey/outdoors/boating",
+                url: "/hillsborough/centro-tampa/outdoors/boating",
               },
               {
                 order: 3,
                 name: "Hiking",
-                url: "/pasco/port-richey/outdoors/hiking",
+                url: "/hillsborough/new-tampa-temple-terrace/outdoors/hiking",
               },
               {
                 order: 4,
@@ -3923,7 +3923,7 @@ export const sections = [
               {
                 order: 2,
                 name: "Boating",
-                url: "/pasco/port-richey/outdoors/boating",
+                url: "/hillsborough/new-tampa-temple-terrace/outdoors/boating",
               },
               {
                 order: 3,
@@ -4244,7 +4244,7 @@ export const sections = [
               {
                 order: 4,
                 name: "Wildlife",
-                url: "/pasco/port-richey/outdoors/wildlife",
+                url: "/hernando/spring-hill/outdoors/wildlife",
               },
               {
                 order: 5,

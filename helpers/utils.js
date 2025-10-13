@@ -266,3 +266,19 @@ export const getFileExtension = (filePath) => {
   const extension = regex.exec(filePath)[1];
   return extension || undefined;
 };
+
+export const getBusinessIds = (node, session) => {
+  let result = [];
+
+  if (node._id && node._id.includes(session)) {
+    result.push(node._id);
+  }
+
+  if (Array.isArray(node.children)) {
+    node.children.forEach((child) => {
+      result = result.concat(getBusinessIds(child, session));
+    });
+  }
+
+  return result;
+};
