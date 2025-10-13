@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
+import { useFusionContext } from "fusion:context";
 import classnames from "classnames";
 import "./default.scss";
 import Consumer from "fusion:consumer";
@@ -10,10 +11,6 @@ import {
   findParent,
   formatToDayLabel,
 } from "../../../helpers/utils";
-import ArticleFacebook from "../../../resources/icons/ArticleFacebook";
-import ArticleInstagram from "../../../resources/icons/ArticleInstagram";
-import ArticleTwitter from "../../../resources/icons/ArticleTwitter";
-import ArticleLinkedIn from "../../../resources/icons/ArticleLinkedIn";
 import inlineAdLogic from "./inlineAdLogic";
 import { getAlignmentClassName, linkTopicPages } from "./helpers";
 import InlineImages from "./inlineImages";
@@ -23,8 +20,10 @@ import Video from "./video";
 import Table from "./table";
 import LinkList from "./linkList";
 import SocialShare from "../social-share/default";
+import Carousel from "../carousel/default";
 
 const Article = (props) => {
+  const { requestUri } = useFusionContext();
   const {
     globalContent: {
       content_elements: contentElements,
@@ -36,7 +35,6 @@ const Article = (props) => {
   } = props;
   const published = revision?.published ?? false;
   const { globalContent } = props;
-  console.log("globalContent", globalContent);
   const { disableAds = false, continuousScroll1Ads = 15 } =
     props && props.customFields;
 
@@ -82,25 +80,57 @@ const Article = (props) => {
     }
   }, [articleBodyElements]);
 
+  const [previousUrl, setPreviousUrl] = useState();
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      typeof sessionStorage !== "undefined"
+    ) {
+      const lastUrl = sessionStorage.getItem("previousUrl");
+      setPreviousUrl(lastUrl || "");
+    }
+  }, [requestUri]);
+
+  const segments = previousUrl
+    ?.split("?")[0]
+    .replace(/^\/+|\/+$/g, "")
+    .split("/")
+    .filter(Boolean);
+
   const authors = globalContent?.credits?.by
     .map((author) => {
       return author.name;
     })
     .join(",");
 
-  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+  const inlineImages =
+    contentElements
+      ?.filter((el) => el.type === "image" && el.url)
+      ?.map((el) => ({
+        original: el.url,
+        thumbnail: el.url,
+      })) || [];
+
+  if (globalContent?.promo_items?.basic?.url) {
+    inlineImages.unshift({
+      original: globalContent.promo_items.basic.url,
+      thumbnail: globalContent.promo_items.basic.url,
+    });
+  }
 
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {globalContent?.promo_items?.basic?.url && (
-              <img
-                src={globalContent?.promo_items?.basic?.url}
-                className="w-100 tbn-specific-article-image"
-              />
-            )}
+            {globalContent?.promo_items?.basic?.url &&
+              segments?.[0] != "viewpoints" && (
+                <img
+                  src={globalContent?.promo_items?.basic?.url}
+                  className="w-100 tbn-specific-article-image"
+                />
+              )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
               <b>{globalContent?.headlines?.basic}</b>
             </h2>
@@ -137,6 +167,14 @@ const Article = (props) => {
                 networks: ["facebook", "twitter", "linkedin", "instagram"],
               }}
             />
+
+            {inlineImages &&
+              inlineImages.length > 0 &&
+              segments?.[0] == "viewpoints" && (
+                <div className="mt-4 mb-4">
+                  <Carousel images={inlineImages} />
+                </div>
+              )}
 
             {articleBodyElements && (
               <article
