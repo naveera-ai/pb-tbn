@@ -12,11 +12,14 @@ import {
   handleRedirect,
   getFullPath,
   truncateByCharacters,
+  imageSizes,
+  getImageValues,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
 import CountIcon from "~/resources/images/Camera.png";
 import SocialShare from "../social-share/default";
 import Loader from "../global/loader";
+import BasicImageV2 from "../../global/images/basic-image-v2/";
 
 const Story = ({ customFields }) => {
   const { globalContent } = useFusionContext();
@@ -115,16 +118,25 @@ const Story = ({ customFields }) => {
         ? path.replace(/^\/photos/, "")
         : path || "";
 
+    const image = getImageValues(item) || DefaultImage;
+
     if (!isVertical) {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage && (
-            <img
-              src={imageUrl}
-              onClick={() => handleRedirect(requestUri, newPath)}
-              className="redirect-link"
-              alt={headline}
+            <BasicImageV2
+              displayCaption={false}
+              imageSizes={imageSizes}
+              imageObject={{ ...image }}
+              published={image?.additional_properties?.published}
+              publishDate={image?.created_date || image?.last_updated_date}
             />
+            // <img
+            //   src={imageUrl}
+            //   onClick={() => handleRedirect(requestUri, newPath)}
+            //   className="redirect-link"
+            //   alt={headline}
+            // />
           )}
           {layouts[layout].count === true && (
             <div className="count-list">
@@ -168,14 +180,21 @@ const Story = ({ customFields }) => {
           {!showNumber && (
             <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
               {showImage && (
-                <img
-                  src={imageUrl}
-                  alt={headline}
-                  className="redirect-link"
-                  onClick={() =>
-                    handleRedirect(requestUri, item?.canonical_url)
-                  }
+                <BasicImageV2
+                  displayCaption={false}
+                  imageSizes={imageSizes}
+                  imageObject={{ ...image }}
+                  published={image?.additional_properties?.published}
+                  publishDate={image?.created_date || image?.last_updated_date}
                 />
+                // <img
+                //   src={imageUrl}
+                //   alt={headline}
+                //   className="redirect-link"
+                //   onClick={() =>
+                //     handleRedirect(requestUri, item?.canonical_url)
+                //   }
+                // />
               )}
             </div>
           )}

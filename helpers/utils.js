@@ -1,7 +1,5 @@
 import { ENVIRONMENT, ARC_MX_ID } from "fusion:environment";
-import { func } from "prop-types";
-import { useFusionContext } from "fusion:context";
-import { sections, socialLinksBasedOnPublication } from "~/config/section-data";
+import { socialLinksBasedOnPublication } from "~/config/section-data";
 
 export const formatToDayLabel = (date, year) => {
   if (!date) return null;
@@ -281,4 +279,22 @@ export const getBusinessIds = (node, session) => {
   }
 
   return result;
+};
+
+export const imageSizes = [
+  { height: 180, width: 320 },
+  { height: 240, width: 425 },
+  { isDefault: true, height: 316, width: 562 },
+  { height: 414, width: 736 },
+];
+
+export const getImageValues = (item) => {
+  return (
+    item?.promo_items?.gallery?.promo_items?.basic ||
+    item?.promo_items?.gallery?.promo_items?.social ||
+    item?.promo_items?.basic ||
+    item?.promo_items?.social ||
+    item?.promo_items?.override ||
+    ""
+  );
 };

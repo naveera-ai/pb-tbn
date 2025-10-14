@@ -16,12 +16,15 @@ import {
   getFullPath,
   truncateByCharacters,
   getBusinessIds,
+  imageSizes,
+  getImageValues,
 } from "../../../helpers/utils";
 import { sections } from "~/config/section-data";
 import "./default.scss";
 import DefaultImage from "~/resources/images/default-image_5000x3333.svg";
 import CountIcon from "~/resources/images/Camera.png";
 import Loader from "../global/loader";
+import BasicImageV2 from "../../global/images/basic-image-v2/";
 
 const CountyPublicationsBlog = ({ customFields }) => {
   const {
@@ -179,13 +182,23 @@ const CountyPublicationsBlog = ({ customFields }) => {
             const urls = item.content_elements
               .map((el) => el.url)
               .filter(Boolean);
+            const image = getImageValues(item) || DefaultImage;
             return (
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div
                     className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images"
                     style={{ minHeight: !loaded ? "180px" : "0px" }}>
-                    <img
+                    <BasicImageV2
+                      displayCaption={false}
+                      imageSizes={imageSizes}
+                      imageObject={{ ...image }}
+                      published={image?.additional_properties?.published}
+                      publishDate={
+                        image?.created_date || image?.last_updated_date
+                      }
+                    />
+                    {/* <img
                       className="redirect-link"
                       src={item?.promo_items?.basic?.url || DefaultImage}
                       alt="image"
@@ -193,7 +206,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }
-                    />
+                    /> */}
                     {layouts[layout].count == true &&
                       enableImageCount &&
                       path == "/ae" && (
