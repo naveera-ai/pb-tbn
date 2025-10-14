@@ -8,9 +8,11 @@ import {
   findParent,
   formatToDayLabel,
   handleRedirect,
+  imageSizes,
   truncateByCharacters,
+  getImageValues,
 } from "../../../helpers/utils";
-import DefaultImage from "~/resources/images/default-image.svg";
+import BasicImageV2 from "../../global/images/basic-image-v2/";
 
 const Categories = ({ customFields }) => {
   const {
@@ -36,14 +38,21 @@ const Categories = ({ customFields }) => {
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   const { requestUri } = useFusionContext();
-
+  const image = getImageValues(story?.content_elements?.[0]) || DefaultImage;
   return (
     <div className="beacon-article-blogs">
       <div className="container">
         <div className="section">
           <div className="tbn-section-content row">
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
-              <img
+              <BasicImageV2
+                displayCaption={false}
+                imageSizes={imageSizes}
+                imageObject={{ ...image }}
+                published={image?.additional_properties?.published}
+                publishDate={image?.created_date || image?.last_updated_date}
+              />
+              {/* <img
                 src={
                   story?.content_elements?.[0]?.promo_items?.basic?.url ||
                   DefaultImage
@@ -56,7 +65,7 @@ const Categories = ({ customFields }) => {
                 }
                 // alt={"image"}
                 className="tbn-featured-article-img redirect-link"
-              />
+              /> */}
               <h3
                 className="tbn-featured-article-header redirect-link"
                 onClick={() =>
