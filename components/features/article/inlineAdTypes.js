@@ -1,6 +1,5 @@
 
 import React from "react";
-import { COMMENT_START_DATE } from "fusion:environment";
 import InlineAd from "./inlineAd";
 import {
   additionalMediumRectangleAdType,
