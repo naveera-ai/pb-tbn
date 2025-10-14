@@ -1,8 +1,5 @@
-
 @use "../../../../resources/css/variables" as *;
 @use "../../../../resources/css/mixins" as mix;
-
-
 
 
 .vert {
@@ -19,6 +16,10 @@
 
   &__slug {
     @include mix.ad-label;
+    font-weight: 400;
+    line-height: 1;
+    margin: 0 auto 0.8rem;
+    text-transform: uppercase;
   }
 
   &__header-vert {
@@ -42,11 +43,13 @@
 
   &.inline-vert,
   &.inline-vert__additionalMedRect {
-    clear: both;
-    margin: 3.6rem -1.6rem;
+    background-color: #f7f7f7;
+    left: 50%;
+    margin: auto -50vw;
+    padding: 2.4rem 0 1.8rem;
+    position: relative;
+    right: 50%;
     width: 100vw;
-    background-color: $color-grey-25;
-    padding: 0.8rem 0 1.8rem;
 
     @media screen and (min-width: 650px) {
       margin-left: calc((100vw - 620px) / -2);
@@ -59,8 +62,11 @@
     }
 
     @include mix.breakpoint(md) {
+      left: 50%;
+      margin: auto -50vw;
       padding: 2.4rem 0 1.8rem;
       position: relative;
+      right: 50%;
 
       &::before {
         line-height: 1;
@@ -68,20 +74,6 @@
         top: 0.6rem;
         width: 100%;
       }
-    }
-  }
-
-  &.inline-vert {
-    @include mix.breakpoint(md) {
-      width: 768px;
-      margin: 3.6rem 0 3.6rem -7.4rem;
-    }
-  }
-
-  &.inline-vert__additionalMedRect {
-    @include mix.breakpoint(md) {
-      width: 62rem;
-      margin: 3.6rem auto;
     }
   }
 
@@ -102,12 +94,10 @@
   }
 }
 
-
 .vert-feed {
-  margin: 0 0 $gap-lg;
-  padding: 0 0 $gap-lg;
+  margin: 0 0 2.4rem;
+  padding: 0 0 2.4rem;
 }
-
 
 .admin-vert__ad {
   height: 250px;
@@ -142,7 +132,9 @@
   }
 }
 
+
 @media screen and (max-width: 1024px) {
+
   .admin-vert__ad.topleaderboard,
   .admin-vert__ad.additionalleaderboard {
     width: 100% !important;

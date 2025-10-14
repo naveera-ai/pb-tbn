@@ -44,7 +44,7 @@ class Advertisement extends React.Component {
   }
 
   render() {
-    const { wrapperClasses, showHeader } = this.props.customFields;
+    const { showHeader } = this.props.customFields;
     const { isAdmin } = this.props;
     const { adType, index } = this;
 
@@ -87,10 +87,6 @@ Advertisement.propTypes = {
     type: PropTypes.oneOf(getAdTypes()).tag({
       label: "type",
       ordered: false,
-    }),
-    wrapperClasses: PropTypes.string.tag({
-      group: "Customization",
-      label: "Additional Classes"
     }),
     showHeader: PropTypes.boolean.tag({
       group: "Customization",

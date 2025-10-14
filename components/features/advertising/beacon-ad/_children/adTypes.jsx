@@ -4,9 +4,8 @@ import { renderGptSlot } from "./renderGptSlot";
 export const additionalLeaderboardAdType = {
     name: "AdditionalLeaderboard",
     adbridgClass: "adb-additional-leaderboard",
-    slotName: "/4605/TPC/AdditionalLeaderboard",
+    slotName: "/test/AdditionalLeaderboard",
     adId: "div-gpt-ad-1749581109252-0",
-    index: "0",
     dimensions: [[728, 90], [320, 50], [300, 50]],
     responsiveDimensions: {
         mobile: [[300, 250], [320, 50]],
@@ -21,7 +20,7 @@ export const additionalLeaderboardAdType = {
 export const additionalMediumRectangleAdType = {
     name: "AdditionalMediumRectangle",
     adbridgClass: "adb-additional-medrect",
-    slotName: "/4605/TPC/AdditionalMediumRectangle",
+    slotName: "/test/AdditionalMediumRectangle",
     adId: "div-gpt-ad-1749581193985-0",
     index: "0",
     dimensions: [[300, 250]],
@@ -38,9 +37,8 @@ export const additionalMediumRectangleAdType = {
 export const additionalMediumRectangle2AdType = {
     name: "AdditionalMediumRectangle2",
     adbridgClass: "adb-additional-medrect",
-    slotName: "/4605/TPC/AdditionalMediumRectangle",
+    slotName: "/test/AdditionalMediumRectangle",
     adId: "div-gpt-ad-1749581193985-1",
-    index: "1",
     dimensions: [[300, 250]],
     responsiveDimensions: {
         mobile: [[300, 250]],
@@ -55,10 +53,9 @@ export const additionalMediumRectangle2AdType = {
 export const anchorAdType = {
     name: "Adhesion",
     adbridgClass: "adb-adhesion-anchor-bottom",
-    slotName: "/4605/TPC/Adhesion",
+    slotName: "/test/Adhesion",
     adId: "div-gpt-ad-1749581251992-0",
     display: "all",
-    index: "0",
     dimensions: [[728, 90]],
     responsiveDimensions: {
         mobile: [],
@@ -74,9 +71,8 @@ export const anchorAdType = {
 export const bottomLeaderboardAdType = {
     name: "BottomLeaderboard",
     adbridgClass: "adb-bottom-leaderboard",
-    slotName: "/4605/TPC/BottomLeaderboard",
+    slotName: "/test/BottomLeaderboard",
     adId: "div-gpt-ad-1749581322166-0",
-    index: "0",
     dimensions: [[728, 90], [320, 50], [300, 50]],
     responsiveDimensions: {
         mobile: [[320, 50], [300, 50]],
@@ -91,9 +87,8 @@ export const bottomLeaderboardAdType = {
 export const bottomMediumRectangleAdType = {
     name: "BottomMediumRectangle",
     adbridgClass: "adb-bottom-medrect",
-    slotName: "/4605/TPC/BottomMediumRectangle",
+    slotName: "/test/BottomMediumRectangle",
     adId: "div-gpt-ad-1749581374365-0",
-    index: "0",
     dimensions: [[300, 250]],
     responsiveDimensions: {
         mobile: [[300, 250]],
@@ -108,9 +103,8 @@ export const bottomMediumRectangleAdType = {
 export const continuousScroll1AdType = {
     name: "ContinuousScroll-1",
     adbridgClass: "adb-continuous-scroll",
-    slotName: "/4605/TPC/ContinuousScroll-1",
+    slotName: "/test/ContinuousScroll-1",
     adId: "div-gpt-ad-1749581471800-0",
-    index: "0",
     dimensions: [[300, 250], [728, 90], [970, 90], [970, 250]],
     responsiveDimensions: {
         mobile: [[300, 250]],
@@ -125,9 +119,8 @@ export const continuousScroll1AdType = {
 export const continuousScroll2AdType = {
     name: "ContinuousScroll-2",
     adbridgClass: "adb-continuous-scroll-wide",
-    slotName: "/4605/TPC/ContinuousScroll-2",
+    slotName: "/test/ContinuousScroll-2",
     adId: "div-gpt-ad-1749581540601-0",
-    index: "0",
     dimensions: [[970, 250], [970, 90], [728, 90], [300, 250]],
     responsiveDimensions: {
         mobile: [[300, 250]],
@@ -143,7 +136,7 @@ export const continuousScroll2AdType = {
 export const viafouraEngagementStarterAdType = {
     name: "ViafouraAdditionalMediumRectangle",
     adbridgClass: "adb-additional-medrect",
-    slotName: "/4605/TPC/AdditionalMediumRectangle",
+    slotName: "/test/AdditionalMediumRectangle",
     adId: "div-gpt-ad-1749581193985-3",
     dimensions: [[300, 250]],
     responsiveDimensions: {
@@ -159,9 +152,8 @@ export const viafouraEngagementStarterAdType = {
 export const photoGalleryMediumRectangle = {
     name: "PhotoGalleryMediumRectangle",
     adbridgClass: "adb-photo-medrect",
-    slotName: "/4605/TPC/PhotoGalleryMediumRectangle",
+    slotName: "/test/PhotoGalleryMediumRectangle",
     adId: "div-gpt-ad-1749582904421-0",
-    index: "0",
     dimensions: [[300, 250]],
     responsiveDimensions: {
         mobile: [[300, 250]],
@@ -176,9 +168,8 @@ export const photoGalleryMediumRectangle = {
 export const photoArticleGalleryMediumRectangle = {
     name: "PhotoArticleGalleryMediumRectangle",
     adbridgClass: "adb-photo-medrect",
-    slotName: "/4605/TPC/PhotoGalleryMediumRectangle",
+    slotName: "/test/PhotoGalleryMediumRectangle",
     adId: "div-gpt-ad-1749582904421-1",
-    index: "1",
     dimensions: [[300, 250]],
     responsiveDimensions: {
         mobile: [[300, 250]],
@@ -192,9 +183,8 @@ export const photoArticleGalleryMediumRectangle = {
 export const siteSponsorWeatherAdType = {
     name: "SiteSponsorWeather",
     adbridgClass: "adb-sponsor-weather",
-    slotName: "/4605/TPC/SiteSponsorWeather",
+    slotName: "/test/SiteSponsorWeather",
     adId: "div-gpt-ad-1749582991370-0",
-    index: "0",
     dimensions: [[175, 40]],
     responsiveDimensions: {
         mobile: [[175, 40]], // Mobile-friendly sizes
@@ -209,9 +199,8 @@ export const siteSponsorWeatherAdType = {
 export const siteSponsorSearchAdType = {
     name: "SiteSponsorSearch",
     adbridgClass: "adb-sponsor-search",
-    slotName: "/4605/TPC/SiteSponsorSearch",
+    slotName: "/test/SiteSponsorSearch",
     adId: "div-gpt-ad-1749582948771-0",
-    index: "0",
     dimensions: [[175, 40]],
     responsiveDimensions: {
         mobile: [[175, 40]], // Mobile-friendly sizes
@@ -226,9 +215,8 @@ export const siteSponsorSearchAdType = {
 export const topMediumRectangle = {
     name: "TopMediumRectangle",
     adbridgClass: "adb-top-medrect",
-    slotName: "/4605/TPC/TopMediumRectangle",
+    slotName: "/test/TopMediumRectangle",
     adId: "div-gpt-ad-1749583084062-0",
-    index: "0",
     dimensions: [[300, 600], [300, 250]],
     responsiveDimensions: {
         mobile: [[300, 600], [300, 250]], // Mobile-friendly sizes
@@ -243,9 +231,8 @@ export const topMediumRectangle = {
 export const pencilAdType = {
     name: "Pencil",
     adbridgClass: "adb-pencil",
-    slotName: "/4605/TPC/Pencil",
+    slotName: "/test/Pencil",
     adId: "div-gpt-ad-1749581422338-0",
-    index: "0",
     dimensions: [[970, 250], [970, 90], [728, 90], [320, 50], [300, 50]],
     targeting: { pos: "PencilAd" },
     wrapperClasses: ""
@@ -253,9 +240,8 @@ export const pencilAdType = {
 export const TopLeaderboardAdType = {
     name: "TopLeaderboard",
     adbridgClass: "adb-top-leaderboard",
-    slotName: "/4605/TPC/TopLeaderboard",
+    slotName: "/test/TopLeaderboard",
     adId: "div-gpt-ad-1749583038745-0",
-    index: "0",
     dimensions: [[300, 50], [320, 50], [728, 90]],
     responsiveDimensions: {
         mobile: [[300, 50], [320, 50]],
@@ -269,11 +255,9 @@ export const TopLeaderboardAdType = {
 export const continuousScroll3AdType = {
     name: "ContinuousScroll-3",
     adbridgClass: "adb-continuous-scroll-wide",
-    slotName: "/4605/TPC/ContinuousScroll-3",
+    slotName: "/test/ContinuousScroll-3",
     adId: "div-gpt-ad-1749581586272-0",
-    index: "0",
     dimensions: [[970, 250], [970, 90], [728, 90], [300, 250]],
-    dimensions: [[300, 50], [320, 50], [728, 90]],
     responsiveDimensions: {
         mobile: [[300, 250]],
         iPad: [[300, 250]],
@@ -283,75 +267,28 @@ export const continuousScroll3AdType = {
     targeting: { pos: "ContinuousScroll-3" },
     wrapperClasses: ""
 };
-export const mobileRightRail1AdType = {
-    name: "MobileRightRail-1",
+// Mobile Right Rail Ad Types
+const createMobileRightRailAdType = (num, adId) => ({
+    name: `MobileRightRail-${num}`,
     adbridgClass: "adb-mobile-right-rail",
-    slotName: "/4605/TPC/MobileRightRail-1",
-    adId: "div-gpt-ad-1749647785072-0",
+    slotName: `/4605/TPC/MobileRightRail-${num}`,
+    adId: `div-gpt-ad-${adId}-0`,
     index: "0",
-    dimensions: [[120, 20], [216, 36], [168, 28]],
-    responsiveDimensions: {
-        mobile: [[216, 36], [168, 28], [120, 20]], // Mobile-friendly sizes
-        iPad: [[216, 36], [168, 28], [120, 20]], // Tablet-friendly
-        laptop: [[216, 36], [168, 28], [120, 20]], // Laptop-friendly
-        largeDesktop: [[216, 36], [168, 28], [120, 20]] // Large desktop
-    },
-    targeting: { pos: "MobileRightRail1" },
+    dimensions: [[216, 36]],
+    targeting: { pos: `MobileRightRail-${num}` },
     wrapperClasses: "greyvert"
-};
-export const mobileRightRail2AdType = {
-    name: "MobileRightRail-2",
-    adbridgClass: "adb-mobile-right-rail",
-    slotName: "/4605/TPC/MobileRightRail-2",
-    adId: "div-gpt-ad-1749647900077-0",
-    index: "0",
-    dimensions: [[216, 36], [168, 28], [120, 20]],
-    responsiveDimensions: {
-        mobile: [[216, 36], [168, 28], [120, 20]], // Mobile-friendly sizes
-        iPad: [[216, 36], [168, 28], [120, 20]], // Tablet-friendly
-        laptop: [[216, 36], [168, 28], [120, 20]], // Laptop-friendly
-        largeDesktop: [[216, 36], [168, 28], [120, 20]] // Large desktop
-    },
-    targeting: { pos: "MobileRightRail2" },
-    wrapperClasses: "greyvert"
-};
-export const mobileRightRail3AdType = {
-    name: "MobileRightRail-3",
-    adbridgClass: "adb-mobile-right-rail",
-    slotName: "/4605/TPC/MobileRightRail-3",
-    adId: "div-gpt-ad-1749648000007-0",
-    index: "0",
-    dimensions: [[216, 36], [168, 28], [120, 20]],
-    responsiveDimensions: {
-        mobile: [[216, 36], [168, 28], [120, 20]], // Mobile-friendly sizes
-        iPad: [[216, 36], [168, 28], [120, 20]], // Tablet-friendly
-        laptop: [[216, 36], [168, 28], [120, 20]], // Laptop-friendly
-        largeDesktop: [[216, 36], [168, 28], [120, 20]] // Large desktop
-    },
-    targeting: { pos: "MobileRightRail3" },
-    wrapperClasses: "greyvert"
-};
-export const mobileRightRail4AdType = {
-    name: "MobileRightRail-4",
-    adbridgClass: "adb-mobile-right-rail",
-    slotName: "/4605/TPC/MobileRightRail-4",
-    adId: "div-gpt-ad-1749648048558-0",
-    index: "0",
-    dimensions: [[168, 28], [216, 36], [120, 20]],
-    responsiveDimensions: {
-        mobile: [[168, 28], [216, 36], [120, 20]], // Mobile-friendly sizes
-        iPad: [[168, 28], [216, 36], [120, 20]], // Tablet-friendly
-        laptop: [[168, 28], [216, 36], [120, 20]], // Laptop-friendly
-        largeDesktop: [[168, 28], [216, 36], [120, 20]] // Large desktop
-    },
-    targeting: { pos: "MobileRightRail4" },
-    wrapperClasses: "greyvert"
-};
+});
+
+export const mobileRightRail1AdType = createMobileRightRailAdType(1, "1749647785072");
+export const mobileRightRail2AdType = createMobileRightRailAdType(2, "1749647900077");
+export const mobileRightRail3AdType = createMobileRightRailAdType(3, "1749648000007");
+export const mobileRightRail4AdType = createMobileRightRailAdType(4, "1749648048558");
+
 // Unique Units Ad Type
 export const uniqueUnitsAdType = {
     name: "UniqueUnits",
     adbridgClass: "unique",
-    slotName: "/4605/TPC/UniqueUnits",
+    slotName: "/test/UniqueUnits",
     targeting: { pos: "UniqueUnits" },
     wrapperClasses: "vert__uniqueUnits"
 };
@@ -359,9 +296,8 @@ export const uniqueUnitsAdType = {
 export const topDynamicAdType = {
     name: "TopDynamic",
     adbridgClass: "adb-top-dynamic",
-    slotName: "/4605/TPC/Pencil",
+    slotName: "/test/Pencil",
     adId: "div-gpt-ad-1749581422338-0",
-    index: "0",
     dimensions: [[970, 250], [970, 90], [728, 90], [320, 50], [300, 50]],
     responsiveDimensions: {
         mobile: [[320, 50], [300, 50]], // Mobile-friendly sizes
@@ -383,6 +319,7 @@ export const adTypes = [
     bottomMediumRectangleAdType,
     continuousScroll1AdType,
     continuousScroll2AdType,
+    continuousScroll3AdType,
     photoArticleGalleryMediumRectangle,
     photoGalleryMediumRectangle,
     siteSponsorWeatherAdType,
@@ -390,8 +327,17 @@ export const adTypes = [
     topDynamicAdType,
     topMediumRectangle,
     uniqueUnitsAdType,
-    viafouraEngagementStarterAdType
+    viafouraEngagementStarterAdType,
+    pencilAdType,
+    TopLeaderboardAdType,
+    mobileRightRail1AdType,
+    mobileRightRail2AdType,
+    mobileRightRail3AdType,
+    mobileRightRail4AdType
 ];
+
+// Track used IDs per slotName
+const slotCounters = {};
 
 const AdComponent = ({ adType, index }) => {
     const adConfig = typeof adType === "string" ? getAdTypeByName(adType) : adType;
@@ -407,9 +353,30 @@ const AdComponent = ({ adType, index }) => {
         }
     }, [minViewport]);
 
-    const [slotId] = useState(() => `div-gpt-ad-${adConfig?.slotName}-${Date.now()}-${adConfig?.index}-${index}`);
+    // Generate slotId with lowest available index for slotName
+    const [slotId] = useState(() => {
+        if (!adConfig?.slotName) return null;
+
+        const baseName = `div-gpt-ad-${adConfig.slotName}`;
+        if (!slotCounters[adConfig.slotName]) {
+            slotCounters[adConfig.slotName] = new Set();
+        }
+        const used = slotCounters[adConfig.slotName];
+        let candidateIndex = 0;
+        let candidateId = `${baseName}-${candidateIndex}`;
+        while (
+            (typeof document !== "undefined" && document.getElementById(candidateId)) ||
+            used.has(candidateId)
+        ) {
+            candidateIndex++;
+            candidateId = `${baseName}-${candidateIndex}`;
+        }
+        used.add(candidateId);
+        return candidateId;
+    });
+
     useEffect(() => {
-        if (!shouldRender || !adConfig) return;
+        if (!shouldRender || !adConfig || !slotId) return;
         const interval = setInterval(() => {
             if (window?._AdReady) {
                 renderGptSlot(slotId, adConfig);
@@ -418,6 +385,14 @@ const AdComponent = ({ adType, index }) => {
         }, 200);
         return () => clearInterval(interval);
     }, [slotId, adConfig, shouldRender]);
+
+    useEffect(() => {
+        return () => {
+            if (adConfig?.slotName && slotId) {
+                slotCounters[adConfig.slotName]?.delete(slotId);
+            }
+        };
+    }, [adConfig?.slotName, slotId]);
 
     if (!adConfig || !shouldRender) {
         return null;
