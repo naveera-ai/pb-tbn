@@ -8,6 +8,7 @@ import {
   getFullPath,
   truncateByCharacters,
   imageSizes,
+  getImageValues,
 } from "../../../helpers/utils";
 import PropTypes from "prop-types";
 import "./style.scss";
