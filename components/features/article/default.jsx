@@ -98,11 +98,7 @@ const Article = (props) => {
     .split("/")
     .filter(Boolean);
 
-  const authors = globalContent?.credits?.by
-    .map((author) => {
-      return author.name;
-    })
-    .join(",");
+  const authors = globalContent?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
   const inlineImages =
     contentElements

@@ -94,7 +94,7 @@ const Story = ({ customFields }) => {
     const showCategory = layouts[layout].articleSummary;
     const showSubcategory = layouts[layout].subheading;
     const showDivider = layouts[layout].divider;
-    const authorName = item?.credits?.by?.[0]?.name;
+    const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
