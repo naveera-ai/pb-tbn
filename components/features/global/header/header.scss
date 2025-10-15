@@ -97,19 +97,16 @@ $nav-gap-sm: 12px;
           &:hover {
             opacity: 0.8;
             display: inline-block;
-            transition: background-color 0.2s ease, color 0.2s ease;
           }
         }
         &.active a {
-          font-weight: bold;
           color: $text-color-white;
           font-weight: 600;
           background-color: $nav-primary-color;
           border: 1px solid $nav-active-color;
           border-radius: 6px;
-          padding: 6px 12px;
+          padding: 6px 6px;
           box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-          transition: all 0.3s ease;
         }
         &.active a:hover {
           background-color: $nav-active-color;
