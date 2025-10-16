@@ -55,6 +55,7 @@ export default function PublicationHeader({ headerMenus, url }) {
             ))}
 
             {morePublications.length > 0 && (
+              <>
               <li
                 className="beacon-secondary-item more-item"
                 onMouseEnter={() => setIsMoreHovered(true)}
@@ -76,6 +77,16 @@ export default function PublicationHeader({ headerMenus, url }) {
                   </div>
                 </div>
               </li>
+
+                {morePublications.map((pub) => (
+                  <li
+                    key={`inline-${pub.url}`}
+                    className={`beacon-secondary-item more-inline-item ${url.startsWith(pub.url) ? "active" : ""}`}
+                  >
+                    <a href={generatePath(pub.url)} className="nav-text">{pub.name}</a>
+                  </li>
+                ))}
+              </>
             )}
 
             {publicationMenuStatic.map((item) => (
