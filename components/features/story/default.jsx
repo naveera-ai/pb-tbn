@@ -16,10 +16,10 @@ import {
   getImageValues,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
-import CountIcon from "~/resources/images/Camera.png";
 import SocialShare from "../social-share/default";
 import Loader from "../global/loader";
 import BasicImageV2 from "../../global/images/basic-image-v2/";
+import CameraIcon from "../../../resources/icons/CameraIcon";
 
 const Story = ({ customFields }) => {
   const { globalContent } = useFusionContext();
@@ -140,7 +140,7 @@ const Story = ({ customFields }) => {
           )}
           {layouts[layout].count === true && (
             <div className="count-list">
-              <img src={CountIcon} alt="count" className="count-icon" />
+              <CameraIcon />
               <p>{urls?.length}</p>
             </div>
           )}
@@ -178,7 +178,7 @@ const Story = ({ customFields }) => {
       <div key={item._id || index} className={layouts[layout].classes}>
         <div className="btn-most-popular-news-item row">
           {!showNumber && (
-            <div className="col-xs-12 col-sm-2 col-md-4 viewpoint-images">
+            <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
               {showImage && (
                 <BasicImageV2
                   displayCaption={false}
@@ -202,7 +202,7 @@ const Story = ({ customFields }) => {
             className={
               showNumber
                 ? "col-md-12 vertical-section-content latest-news-index"
-                : "col-xs-12 col-sm-10 col-md-8 vertical-section-content"
+                : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             {showNumber && <h2 className="latest-news-id">{index + 1}</h2>}
 
