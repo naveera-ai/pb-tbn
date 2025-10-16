@@ -85,8 +85,8 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
           <ul className="beacon-secondary-menu">
             {visibleCategories.map((cat, index) => {
               return (
-              <li key={cat.url} className={`nav-parent-menu`}>
-                <a className={`nav-text ${isCategoryActive(cat.url) ? "active ddd" : ""}`} href={generatePath(cat.url)}>
+              <li key={cat.url} className={`nav-parent-menu ${isCategoryActive(cat.url) ? "active" : ""}`}>
+                <a href={generatePath(cat.url)} className="nav-text">
                   {cat.name}
                 </a>
 
