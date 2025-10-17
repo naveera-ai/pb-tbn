@@ -9,8 +9,9 @@ import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
 import useSlideOutNav from "~/hooks/useSlideOutNav";
 import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
 import { useFusionContext } from "fusion:context";
-import PointOnMap from "~/resources/images/icons/pointOnMap.svg";
 import "./style.scss";
+import { truncateByCharacters } from "../../../../helpers/utils";
+import PointOnMapIcon from "../../../../resources/icons/PointOnMap";
 
 export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const {
@@ -196,9 +197,9 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
 
           {/* Publication Name */}
           <div className="beacon-publication-pills-card">
-            <img src={PointOnMap} alt="Pointing Map Icon" />
+            <PointOnMapIcon />
             <div className="beacon-publication-name" title={publicationName}>
-              <p>{publicationName}</p>
+              <p>{truncateByCharacters(publicationName, 23)}</p>
             </div>
           </div>
         </div>

@@ -1,11 +1,11 @@
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
-import CountIcon from "../../../resources/images/Camera.png";
 import "./default.scss";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 import { useFusionContext } from "fusion:context";
 import { handleRedirect } from "../../../helpers/utils";
+import CameraIcon from "../../../resources/icons/CameraIcon";
 
 const Multimedia = ({ customFields }) => {
   const { size, offset } = customFields;
@@ -46,7 +46,7 @@ const Multimedia = ({ customFields }) => {
                   className="multimedia-img redirect-link"
                 />
                 <div className="count-list">
-                  <img src={CountIcon} alt="count" className="count-icon" />
+                  <CameraIcon />
                   <p>{urls?.length}</p>
                 </div>
               </div>
