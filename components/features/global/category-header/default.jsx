@@ -109,7 +109,6 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
 
             {/* More Categories Dropdown - FIXED */}
             {moreCategories.length > 0 && (
-              <>
               <li
                 className={`nav-parent-menu more-item ${
                   moreCategories.some(
@@ -159,22 +158,6 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                   </ul>
                 </div>
               </li>
-
-              {moreCategories.map((cat) => (
-                <li
-                  key={`inline-${cat.url}`}
-                  className={`nav-parent-menu more-inline-item ${url.startsWith(cat.url) ||
-                      cat.subcategory?.some((sub) => url.startsWith(sub.url))
-                      ? "active"
-                      : ""
-                    }`}
-                >
-                  <a href={generatePath(cat.url)} className="nav-text">
-                    {cat.name}
-                  </a>
-                </li>
-              ))}
-              </>
             )}
 
             {/* Static Items */}
