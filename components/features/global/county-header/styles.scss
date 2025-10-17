@@ -418,7 +418,7 @@
     align-items: center;
     overflow-x: auto;
     white-space: nowrap;
-    gap: 16px;
+    gap: 18px;
     padding: 0 12px;
     -webkit-overflow-scrolling: touch;
   }
@@ -437,7 +437,7 @@
 
   .more-item .beacon-secondary-menu a,
   .more-item .sub-links-dropdown > li > a {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     color: $text-color-white;
     text-decoration: none;
@@ -456,7 +456,7 @@
   .more-item:hover {
     background: none !important;
   }
-  
+
    .more-item .sub-links-dropdown > li:hover {
     background-color: $secondary-nav-dark-bg;
   }
