@@ -83,24 +83,28 @@ const FeatureStory = ({ customFields }) => {
   const image =
     getImageValues(postDetails?.content_elements?.[0]) || DefaultImage;
 
+  const inlineImages =
+    postDetails?.content_elements?.[0]?.content_elements
+      ?.filter((el) => el.type === "image" && el.url)
+      ?.map((el) => ({
+        original: el.url,
+        thumbnail: el.url,
+      })) || [];
+
+  if (postDetails?.content_elements[0]?.promo_items?.basic?.url) {
+    inlineImages.unshift({
+      original: postDetails?.content_elements[0].promo_items.basic.url,
+      thumbnail: postDetails?.content_elements[0].promo_items.basic.url,
+    });
+  }
+
   return (
     <div className="banner-news">
       {postDetails?.content_elements?.length > 0 && (
         <>
           <div className="banner-image-container">
             {enableCarousel ? (
-              <Carousel
-                images={[
-                  {
-                    original:
-                      postDetails?.content_elements[0]?.promo_items?.basic
-                        ?.url || DefaultImage,
-                    thumbnail:
-                      postDetails?.content_elements[0]?.promo_items?.basic
-                        ?.url || DefaultImage,
-                  },
-                ]}
-              />
+              <Carousel images={inlineImages} />
             ) : (
               <BasicImageV2
                 displayCaption={false}

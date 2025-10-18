@@ -22,9 +22,9 @@ import {
 import { sections } from "~/config/section-data";
 import "./default.scss";
 import DefaultImage from "~/resources/images/default-image_5000x3333.svg";
-import CountIcon from "~/resources/images/Camera.png";
 import Loader from "../global/loader";
 import BasicImageV2 from "../../global/images/basic-image-v2/";
+import CameraIcon from "../../../resources/icons/CameraIcon";
 
 const CountyPublicationsBlog = ({ customFields }) => {
   const {
@@ -187,8 +187,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div
-                    className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images"
-                    style={{ minHeight: !loaded ? "180px" : "0px" }}>
+                    className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
                     <BasicImageV2
                       displayCaption={false}
                       imageSizes={imageSizes}
@@ -211,11 +210,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       enableImageCount &&
                       path == "/ae" && (
                         <div className="count-list">
-                          <img
-                            src={CountIcon}
-                            alt="count"
-                            className="count-icon"
-                          />
+                          <CameraIcon />
                           <p>{urls?.length}</p>
                         </div>
                       )}

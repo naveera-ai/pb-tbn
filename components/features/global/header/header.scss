@@ -57,6 +57,7 @@ $nav-gap-sm: 12px;
       height: 50px;
       width: auto;
       @include transition(transform);
+
       &:hover {
         opacity: 0.9;
       }
@@ -95,7 +96,21 @@ $nav-gap-sm: 12px;
 
           &:hover {
             opacity: 0.8;
+            display: inline-block;
           }
+        }
+        &.active a {
+          color: $text-color-white;
+          font-weight: 600;
+          background-color: $nav-primary-color;
+          border: 1px solid $nav-active-color;
+          border-radius: 6px;
+          padding: 6px 6px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        &.active a:hover {
+          background-color: $nav-active-color;
+          border-color: $nav-active-border;
         }
       }
     }
@@ -169,6 +184,7 @@ $nav-gap-sm: 12px;
 .beacon-large-rightside {
   display: block;
 }
+
 .beacon-medium-rightside {
   display: none;
 }
@@ -221,9 +237,11 @@ $nav-gap-sm: 12px;
       gap: $nav-gap-md;
       margin-left: 30px;
     }
+
     .btn-logo-section img {
       height: 45px;
     }
+
     .btn-main-logo-header {
       font-size: 20px;
     }
@@ -275,6 +293,7 @@ $nav-gap-sm: 12px;
   .beacon-header {
     .btn-logo-section {
       margin-right: 0;
+
       img {
         height: 35px;
       }

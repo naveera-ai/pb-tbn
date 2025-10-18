@@ -10,8 +10,7 @@
 .btn-feature-sub-news img {
   width: 100%;
   max-width: 100%;
-  height: auto;
-  margin-bottom: 10px;
+  height: 205px !important;
   object-fit: cover;
 }
 
@@ -31,13 +30,13 @@
     flex-direction: row;
     align-items: flex-start; /* align top */
     min-height: auto !important;
+    align-items: center;
   }
 
   .btn-feature-sub-news img {
     width: 250px !important;
     height: 150px !important;
     margin-bottom: 0;
-    margin-right: 15px;
     border-radius: 6px;
     object-fit: cover;
     flex-shrink: 0; /* don’t shrink image */
@@ -56,6 +55,9 @@
 
   .btn-feature-sub-news .beacon-article-summary {
     margin: 0;
+  }
+  .sub-news-content {
+    margin: 10px 0 15px 15px !important;
   }
 }
 @media (max-width: 460px) {

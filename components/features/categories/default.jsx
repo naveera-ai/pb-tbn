@@ -13,6 +13,7 @@ import {
   getImageValues,
 } from "../../../helpers/utils";
 import BasicImageV2 from "../../global/images/basic-image-v2/";
+import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Categories = ({ customFields }) => {
   const {

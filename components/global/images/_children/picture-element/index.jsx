@@ -137,7 +137,7 @@ const PictureElement = (props) => {
   return (
     <div
       className="lazy-container"
-      style={{ backgroundColor: placeholdercolor }}>
+      style={{ backgroundColor: placeholdercolor, borderRadius: "10px" }}>
       {image}
     </div>
   );

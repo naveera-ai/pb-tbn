@@ -2,7 +2,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
-import PartyCloudIcon from "~/resources/images/icons/PartlyCloudy.svg";
 import {
   getPublicationAndCategoryFromUrl,
   bindMxIdwithUrl,
