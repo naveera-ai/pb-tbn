@@ -1,114 +1,120 @@
-version: '3.9'
 
 x-environment: &_environment
   DB_NAME: ${DB_NAME:-BeaconMedia}
   MONGO_URL: mongodb://data:27017/${DB_NAME:-BeaconMedia}
   PB_MONGODB_URI: mongodb://data:27017/${DB_NAME:-BeaconMedia}
-
   NODE_ENV: development
   ENVIRONMENT: localhost
-  CONTEXT_PATH: ${CONTEXT_PATH:-pb}
-  DEBUG:
-
+  CONTEXT_PATH: \${CONTEXT_PATH:-pb}
+  DEBUG: '${DEBUG:-arc.fusion.render.error}'
+  ON_DEMAND:
   HTTP_ENGINE: http://engine:8080
   HTTP_RESOLVER: http://resolver:8080
+  LAMBDA_ENGINE:
+  LAMBDA_RESOLVER:
 
 networks:
   fusion:
     driver: bridge
+    external: false
+    internal: false
 
 services:
   data:
-    image: mongo:6.0
-    container_name: arcxp-mongo
-    restart: unless-stopped
+    image: mongo:latest
     environment:
-      MONGO_INITDB_DATABASE: ${DB_NAME:-BeaconMedia}
+      <<: *_environment
+      WATCH: 'true'
+    networks:
+      fusion:
+        aliases:
+          - db
+          - database
     ports:
-      - "27017:27017"
+      - 27017:27017
     volumes:
       - ./data/db:/data/db:rw
       - ./data/dumps:/data/dumps:rw
       - ./data/restore:/data/restore:rw
-    networks:
-      - fusion
-    healthcheck:
-      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
   content-cache:
-    image: memcached:1.6
+    # memcached service runs from an image, so there is no Dockerfile
+    image: memcached
+    # max size is 10MB
     command: memcached -I 10m
     networks:
       - fusion
 
   cache-proxy:
-    image: ghcr.io/arcxp/fusion-cache-proxy:${FUSION_RELEASE:-6.0.1}
+    image: washpost/fusion-cache-proxy:${CACHE_PROXY_RELEASE:-latest}
     depends_on:
       - content-cache
-    ports:
-      - "9030:8080"
-    environment:
-      CACHE_PROXY_CREDENTIALS: ${CACHE_PROXY_CREDENTIALS:-localhost:password}
-      CACHE_NODES: content-cache:11211
     networks:
       - fusion
+    ports:
+      - 9030:8080
+    environment:
+      CACHE_PROXY_CREDENTIALS: |
+        localhost:password
+      CACHE_NODES: |
+        content-cache:11211
 
   engine:
-    image: ghcr.io/arcxp/fusion-engine:${FUSION_RELEASE:-6.0.1}
-    # If you need to build from source, uncomment:
-    # build:
-    #   context: .
-    #   dockerfile: ./.fusion/docker/engine.Dockerfile
+    image: 'washpost/fusion-engine:${FUSION_RELEASE:-latest}'
+    restart: unless-stopped
+    container_name: fusion-engine
     depends_on:
-      data:
-        condition: service_healthy
-      cache-proxy:
-        condition: service_started
+      - cache-proxy
+      - data
     env_file:
       - .env
     environment:
       <<: *_environment
-      CACHE_PROXY_URL: http://${CACHE_PROXY_CREDENTIALS:-localhost:password}@cache-proxy:8080/cache
-      CACHE_PREFIX: local
+      CACHE_PROXY_URL: http://localhost:password@cache-proxy:8080/cache
+      CACHE_PREFIX: '0803'
+      NODE_OPTIONS: '--max-old-space-size=2048'
+      CONTENT_BASE:
+      MINIFY:
+      # because we import ALL variables from .env, ignore PORT
       PORT: 8080
+    networks:
+      - fusion
     ports:
-      - "9010:8080"
+      - 9010:8080
     volumes:
       - ./src:/workdir/engine/bundle/src:rw
       - ./.dist:/workdir/engine/bundle/dist:rw
-    networks:
-      - fusion
 
   resolver:
-    image: ghcr.io/arcxp/fusion-resolver:${FUSION_RELEASE:-6.0.1}
+    image: washpost/fusion-resolver:${RESOLVER_RELEASE:-latest}
     depends_on:
       - data
       - engine
     environment:
       <<: *_environment
-      RESOLVE_FROM_DB: 'true'
-      TRAILING_SLASH_RULE: NOOP
-    ports:
-      - "9020:8080"
+      RESOLVE_FROM_DB: 'true' # should only be 'true' for local dev environments
+      TRAILING_SLASH_RULE: # Options are FORCE, DROP, or NOOP
     networks:
       - fusion
+    ports:
+      - 9020:8080
 
   admin-cache:
-    image: memcached:1.6
+    # memcached service runs from an image, so there is no Dockerfile
+    image: memcached
+    # max size is 10MB
     command: memcached -I 10m
     networks:
       - fusion
 
   admin:
-    image: ghcr.io/arcxp/pagebuilder-nilev1:${PB_RELEASE:-latest}
+    image: washpost/pb-editor-api:${PB_RELEASE:-dev}
     depends_on:
       - admin-cache
       - data
     environment:
       <<: *_environment
+      NGINX_PORT: ''
       TOMCAT_PORT: 8888
       PB_AUTH_DISABLED: 'true'
       PB_ASSETS_IMPORT_PATH: /pb/assets
@@ -118,26 +124,29 @@ services:
       PB_RENDERING_DEBUG: 'true'
       PB_SYSTEM_LOG_CONFIG: logback-info.xml
       PB_REPORTING_FUSION: http://origin:8080/${CONTEXT_PATH:-pb}
-    volumes:
-      - ${CLASSIC_REPO:-./.fusion/classic}:/pb/assets
-    ports:
-      - "8888:8888"
     networks:
       - fusion
+    volumes:
+      # Docker will mount the folder defined in $PROJECT_REPO environment
+      # variable inside the container as /assets so PageBuilder is agnostic
+      # to the actual location of the assets and resources
+      - ${CLASSIC_REPO:-./.fusion/classic}:/pb/assets
+    ports:
+      - 8888:8888
 
   origin:
-    image: ghcr.io/arcxp/fusion-origin:${FUSION_RELEASE:-6.0.1}
+    image: washpost/fusion-origin:${ORIGIN_RELEASE:-latest}
     depends_on:
       - engine
       - resolver
     environment:
       <<: *_environment
       PB_ADMIN: http://admin:8888
+    networks:
+      - fusion
     ports:
-      - "${PORT:-80}:8080"
-      - "8081:8081"
+      - ${PORT:-80}:8080
+      - 8081:8081
     volumes:
       - ./src/resources:/etc/nginx/resources:ro
       - ./.dist:/etc/nginx/dist:ro
-    networks:
-      - fusion

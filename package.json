@@ -14,20 +14,20 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@arc-fusion/cli": "^3.0.0"
+    "@arc-fusion/cli": "^3.2.0"
   },
   "dependencies": {
     "@arc-core-components/feature_article-body": "^1.0.3-beta.0",
+    "axios": "^1.12.2",
     "classnames": "^2.5.1",
-    "intersection-observer": "^0.7.0",
+    "intersection-observer": "^0.12.2",
     "prop-types": "^15.8.1",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-gtm-module": "^2.0.8",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-gtm-module": "^2.0.11",
     "react-icons-kit": "^2.0.0",
     "react-image-gallery": "^1.4.0",
-    "react-modal": "^3.16.1",
-    "react-player": "^1.15.3",
-    "request-promise-native": "^1.0.9"
+    "react-modal": "^3.16.3",
+    "react-player": "^2.16.0"
   }
 }
