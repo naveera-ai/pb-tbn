@@ -71,7 +71,7 @@ export const footerPublicationSection = [
   // Hernando (commented-out in source, so excluded)
 ];
 
-export const footerStatic = {
-  publicNotices:
-    "https://marketplace.tampabay.com/marketplace/category/public-notices/",
-};
+// export const footerStatic = {
+//   publicNotices:
+//     "https://marketplace.tampabay.com/marketplace/category/public-notices/",
+// };

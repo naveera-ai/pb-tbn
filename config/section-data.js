@@ -4698,7 +4698,7 @@ export const countyMenuStatic = [
 
 export const publicationMenuStatic = [
   { id: "A&E", name: "A&E", url: "/ae" },
-  { id: "Classifieds", name: "Classifieds", url: "/classifieds" },
+  // { id: "Classifieds", name: "Classifieds", url: "/classifieds" },
 ];
 
 export const categoryMenuStatic = [{ id: "A&E", name: "A&E", url: "/ae" }];
