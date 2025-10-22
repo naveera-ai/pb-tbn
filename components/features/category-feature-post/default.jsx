@@ -61,6 +61,9 @@ const CategoryFeaturePost = ({ customFields }) => {
                     publishDate={
                       image?.created_date || image?.last_updated_date
                     }
+                    onClick={() =>
+                      handleRedirect(requestUri, obj?.canonical_url)
+                    }
                   />
                 ) : (
                   <img

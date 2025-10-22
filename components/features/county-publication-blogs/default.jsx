@@ -196,6 +196,9 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         publishDate={
                           image?.created_date || image?.last_updated_date
                         }
+                        onClick={() =>
+                          handleRedirect(requestUri, item?.canonical_url)
+                        }
                       />
                     ) : (
                       <img

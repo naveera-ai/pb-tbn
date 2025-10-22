@@ -130,6 +130,7 @@ const Story = ({ customFields }) => {
                 imageObject={{ ...image }}
                 published={image?.additional_properties?.published}
                 publishDate={image?.created_date || image?.last_updated_date}
+                onClick={() => handleRedirect(requestUri, newPath)}
               />
             ) : (
               <img
@@ -189,6 +190,9 @@ const Story = ({ customFields }) => {
                     published={image?.additional_properties?.published}
                     publishDate={
                       image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
                     }
                   />
                 ) : (
