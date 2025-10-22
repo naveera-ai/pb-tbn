@@ -4,7 +4,7 @@ import footerImg from "~/resources/images/footer-img.svg";
 import {
   footerPublicationSection,
   footerContactSection,
-  footerStatic,
+  // footerStatic,
 } from "~/config/footer-section-data";
 import BeaconLogo from "~/resources/icons/BeaconLogoBlack";
 import { generatePath } from "~/helpers/utils";
@@ -60,13 +60,13 @@ const Footer = () => {
                   </a>
                 </span>
               </div>
-              <div className="beacon-footerlink-list">
+              {/* <div className="beacon-footerlink-list">
                 <span>
                   <a href={footerStatic.publicNotices} className="ourStory">
                     Public Notices
                   </a>
                 </span>
-              </div>
+              </div> */}
               <div className="beacon-footerlink-list">
                 <span>
                   <a href={generatePath("/obituaries")} className="ourStory">
