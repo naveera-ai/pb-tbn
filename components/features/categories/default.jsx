@@ -39,34 +39,34 @@ const Categories = ({ customFields }) => {
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   const { requestUri } = useFusionContext();
-  const image = getImageValues(story?.content_elements?.[0]) || DefaultImage;
+  const image = getImageValues(story?.content_elements?.[0]) || "";
   return (
     <div className="beacon-article-blogs">
       <div className="container">
         <div className="section">
           <div className="tbn-section-content row">
             <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
-              <BasicImageV2
-                displayCaption={false}
-                imageSizes={imageSizes}
-                imageObject={{ ...image }}
-                published={image?.additional_properties?.published}
-                publishDate={image?.created_date || image?.last_updated_date}
-              />
-              {/* <img
-                src={
-                  story?.content_elements?.[0]?.promo_items?.basic?.url ||
-                  DefaultImage
-                }
-                onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    story?.content_elements?.[0]?.canonical_url
-                  )
-                }
-                // alt={"image"}
-                className="tbn-featured-article-img redirect-link"
-              /> */}
+              {image ? (
+                <BasicImageV2
+                  displayCaption={false}
+                  imageSizes={imageSizes}
+                  imageObject={{ ...image }}
+                  published={image?.additional_properties?.published}
+                  publishDate={image?.created_date || image?.last_updated_date}
+                />
+              ) : (
+                <img
+                  src={DefaultImage}
+                  onClick={() =>
+                    handleRedirect(
+                      requestUri,
+                      story?.content_elements?.[0]?.canonical_url
+                    )
+                  }
+                  // alt={"image"}
+                  className="tbn-featured-article-img redirect-link"
+                />
+              )}
               <h3
                 className="tbn-featured-article-header redirect-link"
                 onClick={() =>

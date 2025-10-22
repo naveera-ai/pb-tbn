@@ -80,8 +80,7 @@ const FeatureStory = ({ customFields }) => {
 
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
-  const image =
-    getImageValues(postDetails?.content_elements?.[0]) || DefaultImage;
+  const image = getImageValues(postDetails?.content_elements?.[0]) || "";
 
   const inlineImages =
     postDetails?.content_elements?.[0]?.content_elements
@@ -105,7 +104,7 @@ const FeatureStory = ({ customFields }) => {
           <div className="banner-image-container">
             {enableCarousel ? (
               <Carousel images={inlineImages} />
-            ) : (
+            ) : image ? (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -113,19 +112,17 @@ const FeatureStory = ({ customFields }) => {
                 published={image?.additional_properties?.published}
                 publishDate={image?.created_date || image?.last_updated_date}
               />
-              // <img
-              //   src={
-              //     postDetails?.content_elements[0]?.promo_items?.basic?.url ||
-              //     DefaultImage
-              //   }
-              //   className="banner-image redirect-link"
-              //   onClick={() =>
-              //     handleRedirect(
-              //       requestUri,
-              //       postDetails?.content_elements[0]?.canonical_url
-              //     )
-              //   }
-              // />
+            ) : (
+              <img
+                src={DefaultImage}
+                className="banner-image redirect-link"
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    postDetails?.content_elements[0]?.canonical_url
+                  )
+                }
+              />
             )}
             <h1
               className="beacon-feature-heading redirect-link"
@@ -176,28 +173,31 @@ const FeatureStory = ({ customFields }) => {
           <div className="row">
             {postDetails?.content_elements.slice(1).map((item, index) => {
               const date = formatToDayLabel(item?.publish_date, year);
-              const image = getImageValues(item) || DefaultImageTwo;
+              const image = getImageValues(item) || "";
               return (
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
-                  <BasicImageV2
-                    displayCaption={false}
-                    imageSizes={imageSizes}
-                    imageObject={{ ...image }}
-                    published={image?.additional_properties?.published}
-                    publishDate={
-                      image?.created_date || image?.last_updated_date
-                    }
-                  />
-                  {/* <img
-                    src={item?.promo_items?.basic?.url || DefaultImageTwo}
-                    alt={item.title}
-                    className="redirect-link"
-                    onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
-                    }
-                  /> */}
+                  {image ? (
+                    <BasicImageV2
+                      displayCaption={false}
+                      imageSizes={imageSizes}
+                      imageObject={{ ...image }}
+                      published={image?.additional_properties?.published}
+                      publishDate={
+                        image?.created_date || image?.last_updated_date
+                      }
+                    />
+                  ) : (
+                    <img
+                      src={DefaultImageTwo}
+                      alt={item.title}
+                      className="redirect-link"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }
+                    />
+                  )}
                   <div className="sub-news-content">
                     <h4
                       className="redirect-link"
