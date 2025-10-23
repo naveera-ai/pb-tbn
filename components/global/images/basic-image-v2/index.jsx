@@ -25,7 +25,8 @@ const BasicImageV2 = (props) => {
     imageSizes = [],
     publishDate = undefined,
     published = false,
-    style = {},
+    style = { cursor: "pointer" },
+    onClick = null,
   } = props;
 
   const fallbackSource =
@@ -54,6 +55,7 @@ const BasicImageV2 = (props) => {
       src: imageObject?.url || fallbackSource,
       style,
       width: imageObject?.width || "100%",
+      onClick: onClick,
     };
 
     return (
@@ -213,6 +215,9 @@ const BasicImageV2 = (props) => {
     aspectRatio = findAspectRatio(baseH, baseW);
   }
 
+  const lastSource =
+    (sources && sources.length && sources.slice(-1)[0]?.srcSet) || null;
+
   const imageConfig = {
     altText,
     caption,
@@ -220,9 +225,10 @@ const BasicImageV2 = (props) => {
     height: aspectRatio?.height || null,
     lazy: externalImage || !!published,
     sources: externalImage || published ? sources : null,
-    src: defaultImage?.url || sources.slice(-1)[0].srcSet || null,
+    src: defaultImage?.url || lastSource || fallbackSource,
     style,
     width: aspectRatio?.width || null,
+    onClick: onClick,
   };
 
   return (
