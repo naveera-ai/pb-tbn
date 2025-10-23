@@ -4592,6 +4592,7 @@ export const sections = [
       { name: "Sports", order: 9, url: "/sports" },
       { name: "Transportation", order: 10, url: "/transportation" },
       { name: "Viewpoints", order: 11, url: "/viewpoints" },
+      { name: "Food Matters", order: 11, url: "/foodmatters" },
     ],
   },
 ];
@@ -4744,4 +4745,5 @@ export const staticMenuHeader = [
   "gallery",
   "custserv",
   "newstips",
+  "foodmatters",
 ];
