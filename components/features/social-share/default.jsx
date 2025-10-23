@@ -67,32 +67,36 @@ const SocialShare = ({ customFields, item }) => {
     <div className="d-flex align-center gap margin-top tbn-social-media-icons">
       {networks.includes("facebook") && (
         <div
-          onClick={() => handleSocialShare(item, "facebook")}
-          className="more-item"
+          onClick={makeAccessibleClick(() => handleSocialShare(item, "facebook"))}
+          onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "facebook"))}
+          className="more-item" tabindex="0"
         >
           <ArticleFacebook />
         </div>
       )}
       {networks.includes("twitter") && (
         <div
-          onClick={() => handleSocialShare(item, "twitter")}
-          className="more-item"
+          onClick={makeAccessibleClick(() => handleSocialShare(item, "twitter"))}
+          onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "twitter"))}
+          className="more-item" tabindex="0"
         >
           <ArticleTwitter />
         </div>
       )}
       {networks.includes("linkedin") && (
         <div
-          onClick={() => handleSocialShare(item, "linkedin")}
-          className="more-item"
+          onClick={makeAccessibleClick(() => handleSocialShare(item, "linkedin"))}
+          onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "linkedin"))}
+          className="more-item" tabindex="0"
         >
           <ArticleLinkedIn />
         </div>
       )}
       {isMobile && networks.includes("instagram") && (
         <div
-          onClick={() => handleSocialShare(item, "instagram")}
-          className="more-item"
+          onClick={makeAccessibleClick(() => handleSocialShare(item, "instagram"))}
+          onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "instagram"))}
+          className="more-item" tabindex="0"
         >
           <ArticleInstagram />
         </div>
@@ -100,5 +104,14 @@ const SocialShare = ({ customFields, item }) => {
     </div>
   );
 };
+
+const makeAccessibleClick = (handler) => {
+  return (e) => {
+    if (e.type === "click" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handler(e);
+    }
+  };
+}
 
 export default SocialShare;
