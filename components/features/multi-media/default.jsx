@@ -22,7 +22,7 @@ const Multimedia = ({ customFields }) => {
   return (
     <div className="beacon-adaptive-multimedia">
       <div className="container">
-        <div className="row news-section">
+        <div className="row news-section d-flex flex-wrap">
           {story?.content_elements.map((item, index) => {
             const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
             const urls = item?.content_elements
@@ -38,17 +38,19 @@ const Multimedia = ({ customFields }) => {
             return (
               <div
                 key={index + 1}
-                className="multi-media-items col-md-2 col-xs-12 col-sm-4">
+                className="multi-media-items col-md-2 col-xs-12 col-sm-4 col-custom-sm">
                 <img
                   src={imageUrl}
                   alt="multimedia"
                   onClick={() => handleRedirect(requestUri, newPath)}
                   className="multimedia-img redirect-link"
                 />
-                <div className="count-list">
-                  <CameraIcon />
-                  <p>{urls?.length}</p>
-                </div>
+                {urls?.length > 0 && (
+                  <div className="count-list">
+                    <CameraIcon />
+                    <p>{urls?.length}</p>
+                  </div>
+                )}
               </div>
             );
           })}

@@ -140,12 +140,13 @@ const Story = ({ customFields }) => {
                 alt={headline}
               />
             ))}
-          {layouts[layout].count === true && (
-            <div className="count-list">
-              <CameraIcon />
-              <p>{urls?.length}</p>
-            </div>
-          )}
+          {layouts[layout].count === true &&
+            urls.length > 0 && (
+              <div className="count-list">
+                <CameraIcon />
+                <p>{urls?.length}</p>
+              </div>
+            )}
           <h4
             className="redirect-link"
             onClick={() => handleRedirect(requestUri, newPath)}>
@@ -255,7 +256,7 @@ const Story = ({ customFields }) => {
       <div className="d-flex flex-wrap row news-section">
         {items.map(renderItem)}
       </div>
-      {hasMore && enableLoadMore && !loading && (
+      {hasMore && enableLoadMore && !loading && items.length > 0 && (
         <div className="col-md-12 load-more">
           <button onClick={handleLoadMore}>Load More</button>
         </div>
