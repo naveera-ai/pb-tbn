@@ -4743,4 +4743,5 @@ export const staticMenuHeader = [
   "obituaries",
   "gallery",
   "custserv",
+  "newstips",
 ];
