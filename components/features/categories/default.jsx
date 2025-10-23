@@ -45,7 +45,7 @@ const Categories = ({ customFields }) => {
       <div className="container">
         <div className="section">
           <div className="tbn-section-content row">
-            <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
+            <div className="col-xs-12 col-sm-6 col-md-6 col-custom-sm tbn-featured-article">
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -107,7 +107,7 @@ const Categories = ({ customFields }) => {
               </span>
             </div>
             {/* Side List */}
-            <div className="col-xs-12 col-md-6 tbn-featured-article">
+            <div className="col-xs-12 col-md-6 col-custom-sm tbn-featured-article">
               <ul className="tbn-side-articles">
                 {story?.content_elements?.slice(1).map((item, index) => (
                   <li className="beacon-small-layout" key={index}>

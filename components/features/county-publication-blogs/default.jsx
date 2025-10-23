@@ -187,7 +187,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div
-                    className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
+                    className="col-xs-12 col-sm-4 col-md-5 blog-viewpoint-images">
                     <BasicImageV2
                       displayCaption={false}
                       imageSizes={imageSizes}
@@ -208,14 +208,15 @@ const CountyPublicationsBlog = ({ customFields }) => {
                     /> */}
                     {layouts[layout].count == true &&
                       enableImageCount &&
-                      path == "/ae" && (
+                      path == "/ae" &&
+                      urls?.length > 0 && (
                         <div className="count-list">
                           <CameraIcon />
                           <p>{urls?.length}</p>
                         </div>
                       )}
                   </div>
-                  <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
+                  <div className="col-xs-12 col-sm-8 col-md-7 vertical-section-content">
                     <h4
                       className="vertical-news-header redirect-link"
                       onClick={() =>
@@ -248,7 +249,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
               </div>
             );
           })}
-        {hasMore && enableLoadMore && !loading && (
+        {hasMore && enableLoadMore && !loading && items.length > 0 && (
           <div className="col-md-12 load-more">
             <button onClick={handleLoadMore}>Load More</button>
           </div>
