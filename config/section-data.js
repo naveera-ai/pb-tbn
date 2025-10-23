@@ -4742,4 +4742,5 @@ export const staticMenuHeader = [
   "local-events",
   "obituaries",
   "gallery",
+  "custserv",
 ];
