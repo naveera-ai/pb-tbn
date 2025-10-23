@@ -17,6 +17,7 @@ const PictureElement = (props) => {
     style,
     title,
     width,
+    ...restProps
   } = props;
 
   const imgRef = useRef(null);
@@ -117,6 +118,7 @@ const PictureElement = (props) => {
       <img
         ref={imgRef}
         {...imgProps}
+        {...restProps}
         itemProp="image"
         width={width}
         height="auto"
@@ -127,7 +129,7 @@ const PictureElement = (props) => {
     </picture>
   ) : (
     <>
-      <img ref={imgRef} width={width} {...imgProps} />
+      <img ref={imgRef} width={width} {...imgProps} {...restProps} />
       <meta itemProp="url" content={src} />
       <meta itemProp="width" content={width} />
       <meta itemProp="height" content={height} />

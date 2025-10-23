@@ -182,30 +182,35 @@ const CountyPublicationsBlog = ({ customFields }) => {
             const urls = item.content_elements
               .map((el) => el.url)
               .filter(Boolean);
-            const image = getImageValues(item) || DefaultImage;
+            const image = getImageValues(item) || "";
             return (
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
-                  <div
-                    className="col-xs-12 col-sm-4 col-md-5 blog-viewpoint-images">
-                    <BasicImageV2
-                      displayCaption={false}
-                      imageSizes={imageSizes}
-                      imageObject={{ ...image }}
-                      published={image?.additional_properties?.published}
-                      publishDate={
-                        image?.created_date || image?.last_updated_date
-                      }
-                    />
-                    {/* <img
-                      className="redirect-link"
-                      src={item?.promo_items?.basic?.url || DefaultImage}
-                      alt="image"
-                      onLoad={() => setTimeout(() => setLoaded(true), 2000)}
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }
-                    /> */}
+                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
+                    {image ? (
+                      <BasicImageV2
+                        displayCaption={false}
+                        imageSizes={imageSizes}
+                        imageObject={{ ...image }}
+                        published={image?.additional_properties?.published}
+                        publishDate={
+                          image?.created_date || image?.last_updated_date
+                        }
+                        onClick={() =>
+                          handleRedirect(requestUri, item?.canonical_url)
+                        }
+                      />
+                    ) : (
+                      <img
+                        className="redirect-link"
+                        src={DefaultImage}
+                        alt="image"
+                        onLoad={() => setTimeout(() => setLoaded(true), 2000)}
+                        onClick={() =>
+                          handleRedirect(requestUri, item?.canonical_url)
+                        }
+                      />
+                    )}
                     {layouts[layout].count == true &&
                       enableImageCount &&
                       path == "/ae" &&
