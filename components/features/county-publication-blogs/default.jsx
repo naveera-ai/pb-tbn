@@ -182,40 +182,46 @@ const CountyPublicationsBlog = ({ customFields }) => {
             const urls = item.content_elements
               .map((el) => el.url)
               .filter(Boolean);
-            const image = getImageValues(item) || DefaultImage;
+            const image = getImageValues(item) || "";
             return (
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
-                  <div
-                    className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                    <BasicImageV2
-                      displayCaption={false}
-                      imageSizes={imageSizes}
-                      imageObject={{ ...image }}
-                      published={image?.additional_properties?.published}
-                      publishDate={
-                        image?.created_date || image?.last_updated_date
-                      }
-                    />
-                    {/* <img
-                      className="redirect-link"
-                      src={item?.promo_items?.basic?.url || DefaultImage}
-                      alt="image"
-                      onLoad={() => setTimeout(() => setLoaded(true), 2000)}
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }
-                    /> */}
+                  <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
+                    {image ? (
+                      <BasicImageV2
+                        displayCaption={false}
+                        imageSizes={imageSizes}
+                        imageObject={{ ...image }}
+                        published={image?.additional_properties?.published}
+                        publishDate={
+                          image?.created_date || image?.last_updated_date
+                        }
+                        onClick={() =>
+                          handleRedirect(requestUri, item?.canonical_url)
+                        }
+                      />
+                    ) : (
+                      <img
+                        className="redirect-link"
+                        src={DefaultImage}
+                        alt="image"
+                        onLoad={() => setTimeout(() => setLoaded(true), 2000)}
+                        onClick={() =>
+                          handleRedirect(requestUri, item?.canonical_url)
+                        }
+                      />
+                    )}
                     {layouts[layout].count == true &&
                       enableImageCount &&
-                      path == "/ae" && (
+                      path == "/ae" &&
+                      urls?.length > 0 && (
                         <div className="count-list">
                           <CameraIcon />
                           <p>{urls?.length}</p>
                         </div>
                       )}
                   </div>
-                  <div className="col-xs-12 col-sm-10 col-md-7 vertical-section-content">
+                  <div className="col-xs-12 col-sm-8 col-md-7 vertical-section-content">
                     <h4
                       className="vertical-news-header redirect-link"
                       onClick={() =>
@@ -248,7 +254,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
               </div>
             );
           })}
-        {hasMore && enableLoadMore && !loading && (
+        {hasMore && enableLoadMore && !loading && items.length > 0 && (
           <div className="col-md-12 load-more">
             <button onClick={handleLoadMore}>Load More</button>
           </div>

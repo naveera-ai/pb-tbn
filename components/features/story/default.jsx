@@ -98,7 +98,6 @@ const Story = ({ customFields }) => {
 
     const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
 
-    const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
       item.description?.basic || item?.subheadlines?.basic,
@@ -118,32 +117,36 @@ const Story = ({ customFields }) => {
         ? path.replace(/^\/photos/, "")
         : path || "";
 
-    const image = getImageValues(item) || DefaultImage;
+    const image = getImageValues(item) || "";
 
     if (!isVertical) {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
-          {showImage && (
-            <BasicImageV2
-              displayCaption={false}
-              imageSizes={imageSizes}
-              imageObject={{ ...image }}
-              published={image?.additional_properties?.published}
-              publishDate={image?.created_date || image?.last_updated_date}
-            />
-            // <img
-            //   src={imageUrl}
-            //   onClick={() => handleRedirect(requestUri, newPath)}
-            //   className="redirect-link"
-            //   alt={headline}
-            // />
-          )}
-          {layouts[layout].count === true && (
-            <div className="count-list">
-              <CameraIcon />
-              <p>{urls?.length}</p>
-            </div>
-          )}
+          {showImage &&
+            (image ? (
+              <BasicImageV2
+                displayCaption={false}
+                imageSizes={imageSizes}
+                imageObject={{ ...image }}
+                published={image?.additional_properties?.published}
+                publishDate={image?.created_date || image?.last_updated_date}
+                onClick={() => handleRedirect(requestUri, newPath)}
+              />
+            ) : (
+              <img
+                src={DefaultImage}
+                onClick={() => handleRedirect(requestUri, newPath)}
+                className="redirect-link"
+                alt={headline}
+              />
+            ))}
+          {layouts[layout].count === true &&
+            urls.length > 0 && (
+              <div className="count-list">
+                <CameraIcon />
+                <p>{urls?.length}</p>
+              </div>
+            )}
           <h4
             className="redirect-link"
             onClick={() => handleRedirect(requestUri, newPath)}>
@@ -179,23 +182,30 @@ const Story = ({ customFields }) => {
         <div className="btn-most-popular-news-item row">
           {!showNumber && (
             <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
-              {showImage && (
-                <BasicImageV2
-                  displayCaption={false}
-                  imageSizes={imageSizes}
-                  imageObject={{ ...image }}
-                  published={image?.additional_properties?.published}
-                  publishDate={image?.created_date || image?.last_updated_date}
-                />
-                // <img
-                //   src={imageUrl}
-                //   alt={headline}
-                //   className="redirect-link"
-                //   onClick={() =>
-                //     handleRedirect(requestUri, item?.canonical_url)
-                //   }
-                // />
-              )}
+              {showImage &&
+                (image ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ) : (
+                  <img
+                    src={DefaultImage}
+                    alt={""}
+                    className="redirect-link"
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ))}
             </div>
           )}
           <div
@@ -246,7 +256,7 @@ const Story = ({ customFields }) => {
       <div className="d-flex flex-wrap row news-section">
         {items.map(renderItem)}
       </div>
-      {hasMore && enableLoadMore && !loading && (
+      {hasMore && enableLoadMore && !loading && items.length > 0 && (
         <div className="col-md-12 load-more">
           <button onClick={handleLoadMore}>Load More</button>
         </div>

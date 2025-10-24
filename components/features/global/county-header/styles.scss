@@ -385,3 +385,84 @@
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   transition: all 0.3s ease;
 }
+
+//Inline more item styles
+@media (max-width: $mobile-breakpoint),
+       (max-width: $small-mobile-breakpoint),
+       (max-width: $small-laptop-breakpoint) {
+
+  /* Hide dropdowns and arrows on smaller screens */
+  .more-item .more-link,
+  .more-item .dropdown-arrow,
+  .nav-parent-menu .dropdown-arrow,
+  .nav-parent-menu .beacon-dropdown-wrapper,
+  .nav-parent-menu .sub-links-dropdown {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Flatten dropdown children inline */
+  .more-item .beacon-dropdown-wrapper,
+  .more-item .sub-links-dropdown {
+    display: contents !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Inline scroll menu */
+  .more-item .beacon-secondary-menu {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 18px;
+    padding: 0 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .more-item .beacon-secondary-menu > li,
+  .more-item .sub-links-dropdown > li {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+
+    &:hover {
+      background-color: $secondary-nav-dark-bg;
+      border-radius: 6px;
+    }
+  }
+
+  .more-item .beacon-secondary-menu a,
+  .more-item .sub-links-dropdown > li > a {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-color-white;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &:focus {
+      opacity: $hover-opacity;
+      background-color: $secondary-nav-dark-bg;
+      border-radius: 6px;
+    }
+  }
+
+  .more-item:hover {
+    background: none !important;
+  }
+
+   .more-item .sub-links-dropdown > li:hover {
+    background-color: $secondary-nav-dark-bg;
+  }
+
+  .more-item .sub-links-dropdown > li a:hover {
+    background-color: $secondary-nav-dark-bg;
+    border-radius: 6px;
+  }
+}

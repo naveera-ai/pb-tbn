@@ -47,23 +47,33 @@ const CategoryFeaturePost = ({ customFields }) => {
         <div className="tbn-publication-main-news">
           {firstTwo?.map((obj, index) => {
             const date = formatToDayLabel(obj?.publish_date, year);
-            const image = getImageValues(obj) || DefaultImage;
+            const image = getImageValues(obj) || "";
             return (
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
-                <BasicImageV2
-                  displayCaption={false}
-                  imageSizes={imageSizes}
-                  imageObject={{ ...image }}
-                  published={image?.additional_properties?.published}
-                  publishDate={image?.created_date || image?.last_updated_date}
-                />
-                {/* <img
-                  onClick={() => handleRedirect(requestUri, obj?.canonical_url)}
-                  src={obj?.promo_items?.basic?.url || DefaultImage}
-                  className="banner-image redirect-link"
-                /> */}
+                {image ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, obj?.canonical_url)
+                    }
+                  />
+                ) : (
+                  <img
+                    onClick={() =>
+                      handleRedirect(requestUri, obj?.canonical_url)
+                    }
+                    src={DefaultImage}
+                    className="banner-image redirect-link"
+                  />
+                )}
                 <h4
                   className="publication-news-header line-height m-2 redirect-link"
                   onClick={() =>
