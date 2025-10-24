@@ -43,7 +43,9 @@ export default function PublicationHeader({ headerMenus, url }) {
           </button>
           <ul className="beacon-secondary-menu">
             {visiblePublications.map((pub) => (
-              <li key={pub.url} className={`beacon-secondary-item ${
+              <li
+                key={pub.url}
+                className={`beacon-secondary-item ${
                   url.startsWith(pub.url) ? "active" : ""
                 }`}>
                 <div className="nav-parent-menu">
@@ -68,7 +70,9 @@ export default function PublicationHeader({ headerMenus, url }) {
                     <BeaconDropdownArrow className="dropdown-arrow" />
                     <ul className="sub-links-dropdown">
                       {morePublications.map((pub) => (
-                        <li key={pub.url} className={url.startsWith(pub.url) ? "active" : ""}>
+                        <li
+                          key={pub.url}
+                          className={url.startsWith(pub.url) ? "active" : ""}>
                           <a href={generatePath(pub.url)}>{pub.name}</a>
                         </li>
                       ))}
@@ -79,7 +83,9 @@ export default function PublicationHeader({ headerMenus, url }) {
             )}
 
             {publicationMenuStatic.map((item) => (
-              <li key={item.id}  className={`beacon-secondary-item ${
+              <li
+                key={item.id}
+                className={`beacon-secondary-item ${
                   url.startsWith(item.url) ? "active" : ""
                 }`}>
                 <div className="nav-parent-menu">
