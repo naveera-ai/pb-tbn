@@ -17,35 +17,27 @@
     gap: 1rem;
     padding-right: 2rem;
 
-  .newsletter-text {
-    flex: 1 1 250px;
-    padding: 1rem;
-    box-sizing: border-box;
-
-    h2 {
-      font-size: 4rem;
-      margin-bottom: 0.5rem;
-      font-weight: 700;
+    .newsletter-text {
+      flex: 1 1 250px;
+      padding: 1rem;
       text-align: center;
-    }
 
-    p {
-      text-align: center;
-      font-size: 1.75rem;
-      line-height: 3rem;
-      margin: 0.5rem 0;
-      max-width: 60rem;
-      margin-left: auto;
-      margin-right: auto;
-      word-break: break-word;
-      overflow-wrap: break-word;
+      h2 {
+        font-size: 4rem;
+        margin: 0 0 0.5rem;
+        font-weight: 700;
+      }
 
-        &.firstText {
-         color: $color-grey-600;
-        }
+      p {
+        font-size: 1.75rem;
+        line-height: 3rem;
+        margin: 0.5rem auto;
+        max-width: 60rem;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        &.firstText { color: $color-grey-600; }
       }
     }
-    
 
     .newsletter-form {
       display: flex;
@@ -55,56 +47,50 @@
       max-width: 500px;
       width: 100%;
 
+      input, button {
+        padding: 1.75rem;
+        font-size: 1.3rem;
+        transition: 0.3s ease;
+      }
+
       input {
         flex: 1;
-        padding: 1.75rem 1.5rem;
+        padding-inline: 1.5rem;
         border: 1px solid $color-grey-200;
-        border-right: none;
+        border-right: 0;
         border-radius: 6px 0 0 6px;
-        font-size: 1.3rem;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        background: $text-color-white;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-
-            &.error {
-            border-color: $error-primary-color;
-            background-color: $text-color-white;
-        }  
+        &.error { border-color: $error-primary-color; }
       }
 
       button {
-        padding: 1.75rem 5.5rem;
+        padding-inline: 5.5rem;
         background-color: $nav-primary-color;
         color: $text-color-white;
         border: none;
         border-radius: 0 6px 6px 0;
-        font-size: 1.5rem;
         font-weight: 600;
         cursor: pointer;
-        transition: background-color 0.3s ease;
-
-        &:hover:not(:disabled) {
-        background-color: $nav-active-color;
-      }
-
+        &:hover:not(:disabled) { background-color: $nav-active-color; }
         &:disabled {
-            background-color: $color-grey-300;
-            cursor: not-allowed;
+          background-color: $color-grey-300;
+          cursor: not-allowed;
         }
       }
     }
-    
-      .error-text {
-        color: $error-primary-color;
-        font-size: 1rem;
-        margin-top: 0.75rem;
+
+    .error-text {
+      color: $error-primary-color;
+      text-align: center;
+      font-size: 1rem;
+      margin-top: 0.75rem;
     }
   }
 
   .newsletter-image {
     flex: 0 0 400px;
     padding: 1rem;
-    box-sizing: border-box;
-
     img {
       width: 100%;
       height: auto;
@@ -114,36 +100,25 @@
   }
 }
 
-// Responsive styles
 @media (max-width: 768px) {
   .newsletter-container {
     flex-direction: column;
-    text-align: center;
     padding: 1rem;
-
+    text-align: center;
     .newsletter-image {
       order: -1;
-      flex: 1;
       margin-bottom: 1.5rem;
+      flex: unset;
     }
-
     .newsletter-content {
       padding-right: 0;
       align-items: center;
-
-      .newsletter-text {
-        h2 {
-          font-size: 4rem;
-        }
-
-        .newsletter-form {
-          flex-direction: column;
-
-          input,
-          button {
-            width: 100%;
-            border-radius: 6px;
-          }
+      .newsletter-form {
+        flex-direction: column;
+        input, button {
+          width: 100%;
+          border-radius: 6px;
+          border-right: 1px solid $color-grey-200;
         }
       }
     }
