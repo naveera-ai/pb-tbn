@@ -1,34 +1,41 @@
 import React, { useEffect, useState, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
+import { emailRegex } from "../../../helpers/utils";
 import { DOMAIN_NAME } from "fusion:environment";
 import "./style.scss";
 
 const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" } = {} }) => {
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
-  const [isValid, setIsValid] = useState(false);
+ const [form, setForm] = useState({
+    email: "",
+    error: "",
+    isValid: false,
+  });
+
+  const { email, error, isValid } = form;
 
   const photoSrc = photoImageID
     ? `${DOMAIN_NAME}${photoImageID}?width=400&fit=crop`
     : null;
 
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i;
-
-  const handleEmailChange = useCallback(e => {
-    setEmail(e.target.value.trim());
+ 
+  const handleEmailChange = useCallback((e) => {
+    const inputEmail = e.target.value.trim();
+    setForm((prev) => ({ ...prev, email: inputEmail }));
   }, []);
 
   useEffect(() => {
     if (!email) {
-      setError("");
-      setIsValid(false);
+      setForm((prev) => ({ ...prev, error: "", isValid: false }));
       return;
     }
 
     const valid = emailRegex.test(email);
-    setIsValid(valid);
-    setError(valid ? "" : "Please enter a valid email address.");
+    setForm((prev) => ({
+      ...prev,
+      isValid: valid,
+      error: valid ? "" : "Please enter a valid email address.",
+    }));
   }, [email]);
 
   return (
