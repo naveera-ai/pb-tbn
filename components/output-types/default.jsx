@@ -43,7 +43,7 @@ export default ({
         type="module"
         src={bindMxIdwithUrl(deployment(`${contextPath}/resources/js/clavis/clavis.js`))}
       />
-
+      {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZX61TSW3GT"></script>
         <script>
           {`
