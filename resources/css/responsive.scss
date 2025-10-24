@@ -142,28 +142,38 @@
       height: auto !important;
     }
   }
+  
+  .col-custom-sm {
+    width: 50%;
+  }
+
+  .tbn-section-content:has(.col-custom-sm) {
+    display: flex;
+  }
 }
 
 @media (max-width: 520px) {
   .news-description-vertical {
-    .btn-most-popular-news-item {
-      // flex-direction: column;
-      align-items: start;
-      padding: 0;
-      p {
-        font-size: 13px;
+      .btn-most-popular-news-item {
+        // flex-direction: column;
+        align-items: start;
+        padding: 0;
+        p {
+          font-size: 13px;
+        }
+      }
+      .viewpoint-images, .blog-viewpoint-images {
+        img {
+          width: 100% !important;
+          // height: auto !important;
+        }
+      }
+      &.vertical-section {
+        .vertical-section-content:not(.latest-news-index) {
+          margin-top: 10px;
+        }
       }
     }
-    .viewpoint-images, .blog-viewpoint-images {
-      img {
-        width: 100% !important;
-        // height: auto !important;
-      }
-    }
-    .vertical-section-content:not(.latest-news-index) {
-      margin-top: 10px;
-    }
-  }
   .beacon-most-popular-news {
     p {
       line-height: 20px;

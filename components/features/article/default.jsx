@@ -135,7 +135,7 @@ const Article = (props) => {
                 globalContent?.subheadlines?.basic}
             </p>
             <p className="tbn-specific-article-description common-description line-height mb-0 ">
-              By {authors}
+              {authors && `By ${authors}`}
             </p>
             <div className="beacon-article-summary margin-top">
               {findParent(globalContent) && (
