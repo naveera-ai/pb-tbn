@@ -4708,33 +4708,33 @@ export const socialLinksBasedOnPublication = [
   {
     name: "st-petersburg",
     facebook: "https://www.facebook.com/TBNweekly/",
-    twitter: "http://twitter.com/TBNwebmaster/",
+    twitter: "https://twitter.com/TBNwebmaster/",
   },
   {
     name: "seminole-beaches",
     facebook: "https://www.facebook.com/TBNweekly/",
-    twitter: "http://twitter.com/TBNwebmaster/",
+    twitter: "https://twitter.com/TBNwebmaster/",
   },
   {
     name: "belleair-largo-bee",
     facebook: "https://www.facebook.com/TBNweekly/",
-    twitter: "http://twitter.com/TBNwebmaster/",
+    twitter: "https://twitter.com/TBNwebmaster/",
   },
   {
     name: "clearwater-dunedin",
     facebook: "https://www.facebook.com/TBNweekly/",
-    twitter: "http://twitter.com/TBNwebmaster/",
+    twitter: "https://twitter.com/TBNwebmaster/",
   },
   {
     name: "palm-harbor-safety-harbor-oldsmar",
     facebook: "https://www.facebook.com/TBNweekly/",
-    twitter: "http://twitter.com/TBNwebmaster/",
+    twitter: "https://twitter.com/TBNwebmaster/",
   },
   {
     name: "tarpon-springs-east-lake",
-    facebook: "http://facebook.com/SuncoastNews/",
-    twitter: "http://twitter.com/SuncoastNews/",
-    youtube: "http://www.youtube.com/user/SCNPasco",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
   },
   {
     name: "land-o-lakes",
@@ -4748,15 +4748,15 @@ export const socialLinksBasedOnPublication = [
   },
   {
     name: "new-port-richey",
-    facebook: "http://facebook.com/SuncoastNews/",
-    twitter: "http://twitter.com/SuncoastNews/",
-    youtube: "http://www.youtube.com/user/SCNPasco",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
   },
   {
     name: "port-richey",
-    facebook: "http://facebook.com/SuncoastNews/",
-    twitter: "http://twitter.com/SuncoastNews/",
-    youtube: "http://www.youtube.com/user/SCNPasco",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
   },
   {
     name: "carrollwood-westchase-citrus-park",
@@ -4775,15 +4775,15 @@ export const socialLinksBasedOnPublication = [
   },
   {
     name: "springhill",
-    facebook: "http://facebook.com/SuncoastNews/",
-    twitter: "http://twitter.com/SuncoastNews/",
-    youtube: "http://www.youtube.com/user/SCNPasco",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
   },
   {
     name: "brooksville",
-    facebook: "http://facebook.com/SuncoastNews/",
-    twitter: "http://twitter.com/SuncoastNews/",
-    youtube: "http://www.youtube.com/user/SCNPasco",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
   },
 ];
 
