@@ -83,13 +83,14 @@
     .error-text {
       color: $error-primary-color;
       text-align: center;
-      font-size: 1rem;
+      font-size: 1.5rem;
       margin-top: 0.75rem;
     }
       .success-text {
       color: $nav-primary-color;
-      text-align: center;
-      font-size: 1rem;
+      text-align: left;
+      margin-left: 14%;
+      font-size: 1.5rem;
       margin-top: 0.75rem;
     }
   }
@@ -119,6 +120,12 @@
     .newsletter-content {
       padding-right: 0;
       align-items: center;
+      .success-text {
+        text-align: left;
+        margin-left: 0%;
+        font-size: 1.25rem;
+        margin-top: 1rem;
+      }
       .newsletter-form {
         flex-direction: column;
         input, button {

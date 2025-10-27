@@ -65,9 +65,8 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
     const data = await response.json();
 
     if (data.success) {
-      setSuccessMessage(
-        "Thank you for signing up! You’ll start receiving updates once our newsletters launch."
-      );
+      setSuccessMessage("Thank you! You’re all signed up!");
+      setForm({ email: "", error: "", isValid: false });
     } else {
       setForm((prev) => ({
         ...prev,
@@ -101,7 +100,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
           <input
             type="email"
             name="email"
-            placeholder="Enter email"
+            placeholder="Enter email address"
             value={email}
             onChange={handleEmailChange}
             className={error && "error"}
