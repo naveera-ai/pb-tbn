@@ -217,11 +217,23 @@ export function bindMxIdwithUrl(url) {
   }
   return url;
 }
-export function getSocialLinks(publication) {
-  let foundedObj =
-    socialLinksBasedOnPublication.find((item) => item.name === publication) ||
-    null;
-  return foundedObj;
+// export function getSocialLinks(publication) {
+//   let foundedObj =
+//     socialLinksBasedOnPublication.find((item) => item.name === publication) ||
+//     null;
+//   return foundedObj;
+// }
+
+export function getSocialLinks(publication = "") {
+  if (!publication) return null;
+
+  const formattedPub = publication.toLowerCase().trim();
+
+  const found = socialLinksBasedOnPublication.find(
+    (item) => item.name.toLowerCase().trim() === formattedPub
+  );
+
+  return found || null;
 }
 
 export function findNodeBySiteUrl(node, target) {

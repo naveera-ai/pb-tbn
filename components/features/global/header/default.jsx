@@ -44,15 +44,21 @@ const Header = () => {
       ? getPublicationAndCategoryFromUrl(requestUri, customFields.isArticle)
       : null;
 
-    const rawSocialLinks = getSocialLinks(pathName?.publication);
-    if (rawSocialLinks) {
-      setSocialLinks(rawSocialLinks);
-    }
-    if (pathName !== null) {
-      setPublicationName(pathName.publication ?? "");
-      setShowSocialIcons(true);
-    }
-  }, []);
+    // const rawSocialLinks = getSocialLinks(pathName?.publication);
+    // if (rawSocialLinks) {
+    //   setSocialLinks(rawSocialLinks);
+    // }
+    // if (pathName !== null) {
+    //   setPublicationName(pathName.publication ?? "");
+    //   setShowSocialIcons(true);
+    // }
+
+  if (pathName?.publication) {
+    const links = getSocialLinks(pathName.publication);
+    setSocialLinks(links);
+    setShowSocialIcons(!!links);
+  }
+}, []);
 
   return (
     <header className="beacon-header">
@@ -105,8 +111,9 @@ const Header = () => {
             {showSocialIcons && (
               <>
                 <div className="social-icons">
+                   {socialLinks?.facebook && (
                   <a
-                    href={socialLinks?.facebook}
+                    href={socialLinks.facebook}
                     target="_blank"
                     rel="noopener noreferrer">
                     <img
@@ -119,8 +126,10 @@ const Header = () => {
                       )}
                     />
                   </a>
+                  )}
+                  {socialLinks?.youtube && (
                   <a
-                    href={socialLinks?.youtube}
+                    href={socialLinks.youtube}
                     target="_blank"
                     rel="noopener noreferrer">
                     <img
@@ -133,8 +142,10 @@ const Header = () => {
                       )}
                     />
                   </a>
+                  )}
+                  {socialLinks?.instagram && (
                   <a
-                    href={socialLinks?.instagram}
+                    href={socialLinks.instagram}
                     target="_blank"
                     rel="noopener noreferrer">
                     <img
@@ -147,8 +158,10 @@ const Header = () => {
                       )}
                     />
                   </a>
+                  )}
+                  {socialLinks?.twitter && (
                   <a
-                    href={socialLinks?.twitter}
+                    href={socialLinks.twitter}
                     target="_blank"
                     rel="noopener noreferrer">
                     <img
@@ -161,8 +174,10 @@ const Header = () => {
                       )}
                     />
                   </a>
+                  )}
+                  {socialLinks?.linkedin && (
                   <a
-                    href={socialLinks?.linkedin}
+                    href={socialLinks.linkedin}
                     target="_blank"
                     rel="noopener noreferrer">
                     <img
@@ -175,6 +190,7 @@ const Header = () => {
                       )}
                     />
                   </a>
+                  )}
                 </div>
 
                 <Weather isArticle={customFields?.isArticle} />
@@ -187,8 +203,9 @@ const Header = () => {
         {showSocialIcons && (
           <>
             <div className="social-icons">
+              {socialLinks?.facebook && (
               <a
-                href={socialLinks?.facebook}
+                href={socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer">
                 <img
@@ -201,8 +218,10 @@ const Header = () => {
                   )}
                 />
               </a>
+              )}
+              {socialLinks?.youtube && (
               <a
-                href={socialLinks?.youtube}
+                href={socialLinks.youtube}
                 target="_blank"
                 rel="noopener noreferrer">
                 <img
@@ -215,8 +234,10 @@ const Header = () => {
                   )}
                 />
               </a>
+              )}
+              {socialLinks?.instagram && (
               <a
-                href={socialLinks?.instagram}
+                href={socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer">
                 <img
@@ -229,6 +250,8 @@ const Header = () => {
                   )}
                 />
               </a>
+              )}  
+              {socialLinks?.twitter && (
               <a
                 href={socialLinks?.twitter}
                 target="_blank"
@@ -243,6 +266,8 @@ const Header = () => {
                   )}
                 />
               </a>
+              )}
+              {socialLinks?.linkedin && (
               <a
                 href={socialLinks?.linkedin}
                 target="_blank"
@@ -257,6 +282,7 @@ const Header = () => {
                   )}
                 />
               </a>
+              )}
             </div>
 
             <Weather isArticle={customFields?.isArticle} />
