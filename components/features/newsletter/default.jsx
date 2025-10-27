@@ -13,6 +13,8 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   });
 
   const { email, error, isValid } = form;
+  const [loading, setLoading] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   const photoSrc = photoImageID
     ? `${DOMAIN_NAME}${photoImageID}?width=400&fit=crop`
@@ -22,6 +24,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   const handleEmailChange = useCallback((e) => {
     const inputEmail = e.target.value.trim();
     setForm((prev) => ({ ...prev, email: inputEmail }));
+    setSuccessMessage("");
   }, []);
 
   useEffect(() => {
@@ -37,6 +40,49 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
       error: valid ? "" : "Please enter a valid email address.",
     }));
   }, [email]);
+
+
+  const handleAPI = async () => {
+  if (!isValid || loading) return;
+
+  setLoading(true);
+  setSuccessMessage("");
+  setForm((prev) => ({ ...prev, error: "" }));
+
+  try {
+    const response = await fetch(
+      "https://sandbox-services.tampabay.com/apis/v1/tbnNewletterSubscription",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "dbb8add7-7488-4dcc-a259-0946f2062817",
+        },
+        body: JSON.stringify({ email }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (data.success) {
+      setSuccessMessage(
+        "Thank you for signing up! You’ll start receiving updates once our newsletters launch."
+      );
+    } else {
+      setForm((prev) => ({
+        ...prev,
+        error: data.error || "Something went wrong. Please try again.",
+      }));
+    }
+  } catch (err) {
+    setForm((prev) => ({
+      ...prev,
+      error: "Unable to connect. Please try again later.",
+    }));
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="newsletter-container">
@@ -64,12 +110,13 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
             aria-invalid={!isValid}
           />
 
-          <button type="submit" disabled={!isValid}>
-            Sign up
+          <button type="submit" disabled={!isValid || loading} onClick={handleAPI}>
+            {loading ? "Submitting..." : "Sign Up"}
           </button>
         </form>
 
         {error && <p className="error-text">{error}</p>}
+        {successMessage && <p className="success-text">{successMessage}</p>}
       </div>
 
       {photoSrc && (
