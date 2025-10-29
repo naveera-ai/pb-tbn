@@ -1,8 +1,8 @@
 import React, { Suspense } from "react";
 import "./footer.scss";
 import footerImg from "~/resources/images/footer-img.svg";
+import { sections } from "~/config/section-data";
 import {
-  footerPublicationSection,
   footerContactSection,
   // footerStatic,
 } from "~/config/footer-section-data";
@@ -14,12 +14,25 @@ const DataObject = React.lazy(() =>
 
 const Footer = () => {
   // Flatten all publications across counties
-  const publications = footerPublicationSection;
+ const publications = sections
+    .filter(section => section.type === "county")
+    .flatMap((county) => {
+      if (county.publication) {
+        return county.publication.map((pub) => ({
+          name: pub.name,
+          url: pub.url,
+          order: pub.order ?? 999
+        }));
+      }
+      return [];
+    });
+
+  publications.sort((a, b) => a.order - b.order);
 
   // Split into two columns (roughly half/half)
   const mid = Math.ceil(publications.length / 2);
-  const col1 = publications.slice(0, 6);
-  const col2 = publications.slice(6);
+  const col1 = publications.slice(0, mid);
+  const col2 = publications.slice(mid);
   return (
     <>
       <div className="beacon-footer footer">
@@ -98,10 +111,9 @@ const Footer = () => {
               <div className="footerlinkcolumn2">
                 <b className="aboutUs">PUBLICATIONS</b>
                 {col1.map((pub) => (
-                  <div className="beacon-footerlink-list">
+                  <div className="beacon-footerlink-list" key={pub.url}>
                     <span>
                       <a
-                        key={pub.url}
                         href={generatePath(pub.url)}
                         className="ourStory">
                         {pub.name}
@@ -112,10 +124,9 @@ const Footer = () => {
               </div>
               <div className="footerlinkcolumn3">
                 {col2.map((pub) => (
-                  <div className="beacon-footerlink-list">
+                  <div className="beacon-footerlink-list" key={pub.url}>
                     <span>
                       <a
-                        key={pub.url}
                         href={generatePath(pub.url)}
                         className="ourStory">
                         {pub.name}

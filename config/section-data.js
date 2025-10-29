@@ -4707,19 +4707,83 @@ export const categoryMenuStatic = [{ id: "A&E", name: "A&E", url: "/ae" }];
 export const socialLinksBasedOnPublication = [
   {
     name: "st-petersburg",
-    facebook: "https://www.facebook.com/StPetersburgBeacon",
-    instagram: "https://www.instagram.com/stpetersburgbeacon/",
-    youtube: "https://www.youtube.com/channel/UCV7f8l8ft",
-    twitter: "https://twitter.com/BeaconStPete",
-    linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
+    facebook: "https://www.facebook.com/TBNweekly/",
+    twitter: "https://twitter.com/TBNwebmaster/",
   },
   {
-    name: "Seminole & Beach Beacon",
-    facebook: "https://www.facebook.com/StPetersburgBeacon",
-    instagram: "https://www.instagram.com/stpetersburgbeacon/",
-    youtube: "https://www.youtube.com/channel/UCV7f8l8ft",
-    twitter: "https://twitter.com/BeaconStPete",
-    linkedin: "https://www.linkedin.com/company/st-petersburg-beacon",
+    name: "seminole-beaches",
+    facebook: "https://www.facebook.com/TBNweekly/",
+    twitter: "https://twitter.com/TBNwebmaster/",
+  },
+  {
+    name: "belleair-largo-bee",
+    facebook: "https://www.facebook.com/TBNweekly/",
+    twitter: "https://twitter.com/TBNwebmaster/",
+  },
+  {
+    name: "clearwater-dunedin",
+    facebook: "https://www.facebook.com/TBNweekly/",
+    twitter: "https://twitter.com/TBNwebmaster/",
+  },
+  {
+    name: "palm-harbor-safety-harbor-oldsmar",
+    facebook: "https://www.facebook.com/TBNweekly/",
+    twitter: "https://twitter.com/TBNwebmaster/",
+  },
+  {
+    name: "tarpon-springs-east-lake",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
+  },
+  {
+    name: "land-o-lakes",
+    facebook: "https://www.facebook.com/Tampabeacon",
+    twitter: "https://twitter.com/BeaconTampa",
+  },
+  {
+    name: "wesley-chapel",
+    facebook: "https://www.facebook.com/Tampabeacon",
+    twitter: "https://twitter.com/BeaconTampa",
+  },
+  {
+    name: "new-port-richey",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
+  },
+  {
+    name: "port-richey",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
+  },
+  {
+    name: "carrollwood-westchase-citrus-park",
+    facebook: "https://www.facebook.com/Tampabeacon",
+    twitter: "https://twitter.com/BeaconTampa",
+  },
+  {
+    name: "new-tampa-temple-terrace",
+    facebook: "https://www.facebook.com/Tampabeacon",
+    twitter: "https://twitter.com/BeaconTampa",
+  },
+  {
+    name: "centro-tampa",
+    facebook: "https://www.facebook.com/Tampabeacon",
+    twitter: "https://twitter.com/BeaconTampa",
+  },
+  {
+    name: "springhill",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
+  },
+  {
+    name: "brooksville",
+    facebook: "https://facebook.com/SuncoastNews/",
+    twitter: "https://twitter.com/SuncoastNews/",
+    youtube: "https://www.youtube.com/user/SCNPasco",
   },
 ];
 
