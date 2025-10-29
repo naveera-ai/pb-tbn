@@ -2,17 +2,16 @@
 import React from "react";
 import InlineAd from "./inlineAd";
 import {
-  additionalMediumRectangleAdType,
+  rectangleOneAdType,
   continuousScroll1AdType,
 } from "../advertising/beacon-ad/_children/adTypes";
-import { notLodashGet } from "../../../helpers/utils";
 
-export const additionalMediumRectangleInline = {
+export const rectangleOneAdInline = {
   type: "inline_element",
   element: (
     <InlineAd
       customFields={{
-        type: additionalMediumRectangleAdType.name,
+        type: rectangleOneAdType.name,
         wrapperClasses: "inline-vert__additionalMedRect",
       }}
     />
@@ -25,12 +24,6 @@ export const newsletterInline = (globalContent) => {
   return {
     type: "inline_element",
     element: thisSection ? (
-      // <NewslettersInline
-      //   additionalClasses={"my-32"}
-      //   thisSection={thisSection}
-      //   containerSize={"article"}
-      //   pageType={"article"}
-      // />
       <></>
     ) : null,
   };

@@ -14,6 +14,7 @@ const attachGptEventListeners = (requestedTimestamp) => {
     googletag.pubads().addEventListener("slotRenderEnded", (event) => {
         const id = event.slot.getSlotElementId();
         const duration = Date.now() - (requestedTimestamp[id] || 0);
+        console.log(`Ad ${id} rendered in ${duration}ms`);
     });
 };
 
@@ -21,6 +22,7 @@ const enableGptServicesOnce = (requestedTimestamp) => {
     if (!window._gptServicesEnabled) {
         googletag.pubads().disableInitialLoad();
         attachGptEventListeners(requestedTimestamp);
+        googletag.pubads().enableSingleRequest();
         googletag.enableServices();
         window._gptServicesEnabled = true;
     }
@@ -31,22 +33,7 @@ export const renderGptSlot = (slotId, config) => {
         return;
     }
 
-    const isViafoura = slotId.includes("vf-promo-conversation-starter-1");
     const requestedTimestamp = {};
-
-    // Global GPT setup and targeting - must be before any slot is defined
-    window.googletag = window.googletag || { cmd: [] };
-
-    if (!window.__gptPageLevelTargetingSet__) {
-        window.__gptPageLevelTargetingSet__ = true;
-
-        googletag.cmd.push(() => {
-            const pageTypeMeta = document.querySelector("meta[name='pageType']");
-            const pageType = pageTypeMeta?.getAttribute("content") || "front";
-            googletag.pubads().setTargeting("DOMAIN", "TPC");
-            googletag.pubads().setTargeting("PAGE-TYPE", pageType);
-        });
-    }
 
     googletag.cmd.push(() => {
         const sizeMapping = googletag.sizeMapping()
@@ -75,7 +62,7 @@ export const renderGptSlot = (slotId, config) => {
             }
 
             googletag.display(slotId);
-            if (slot && !isViafoura) {
+            if (slot) {
                 setTimeout(() => {
                     googletag.pubads().refresh([slot]);
                 }, 2000);

@@ -1,5 +1,5 @@
 import {
-  additionalMediumRectangleInline,
+  rectangleOneAdType,
   newsletterInline,
   continuousScroll1Inline
 } from "./inlineAdTypes";
@@ -105,7 +105,7 @@ const inlineAdLogic = (
   }, []);
 
   if (adCount === 0 && contentElements.length >= 2) {
-    contentElementsWithAds.splice(2, 0, additionalMediumRectangleInline);
+    contentElementsWithAds.splice(2, 0, rectangleOneAdType);
     insertLog.push({ event: "fallbackAdInsertedAtIndex2" });
   }
 
