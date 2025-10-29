@@ -4,10 +4,10 @@ import {
 } from "fusion:environment";
 
 const params = {
-  email: "text"
+  email: "text",
 };
 
-async function fetch({ email }) {
+async function fetchContentSource({ email }) {
   try {
     const response = await fetch(NEWSLETTER_SUBSCRIPTION_URL, {
       method: "POST",
@@ -18,13 +18,19 @@ async function fetch({ email }) {
       body: JSON.stringify({ email }),
     });
 
-    return response.json();
+    const data = await response.json();
+
+    if (!response.ok) {
+      return { success: false, error: data.message || "Something went wrong" };
+    }
+
+    return { success: true, data };
   } catch (err) {
-    return { error: true, message: "Request failed" };
+    return { success: false, error: "Request failed" };
   }
 }
 
 export default {
-  fetch,
-  params
+  fetch: fetchContentSource,
+  params,
 };

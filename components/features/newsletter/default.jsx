@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
-import { emailRegex } from "../../../helpers/utils";
-import { DOMAIN_NAME, NEWSLETTER_SUBSCRIPTION_URL, API_AUTHORIZATION } from "fusion:environment";
 import { useContent } from "fusion:content";
+import { emailRegex } from "../../../helpers/utils";
+import { DOMAIN_NAME } from "fusion:environment";
 import "./style.scss";
 
 const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" } = {} }) => {
@@ -42,47 +42,40 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
     }));
   }, [email]);
 
+  const handleAPI = useCallback(async () => {
+    if (!isValid || loading) return;
 
-const handleAPI = async () => {
-  if (!isValid || loading) return;
+    setLoading(true);
+    setSuccessMessage("");
+    setForm((prev) => ({ ...prev, error: "" }));
 
-  setLoading(true);
-  setSuccessMessage("");
-  setForm((prev) => ({ ...prev, error: "" }));
+    try {
+      const response = await useContent({
+        source: "newsletter-subscription-api",
+        query: { email },
+      });
 
-  try {
-    const response = await fetch(
-      NEWSLETTER_SUBSCRIPTION_URL,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: API_AUTHORIZATION,
-        },
-        body: JSON.stringify({ email }),
+      console.log("API response:", response); // <- debug
+
+      if (response && response.success) {
+        setSuccessMessage("Thank you! You’re all signed up!");
+        setForm({ email: "", error: "", isValid: false });
+      } else {
+        setForm((prev) => ({
+          ...prev,
+          error: response?.error || "Something went wrong. Please try again.",
+        }));
       }
-    );
-
-    const data = await response.json();
-
-    if (data.success) {
-      setSuccessMessage("Thank you! You’re all signed up!");
-      setForm({ email: "", error: "", isValid: false });
-    } else {
+    } catch (err) {
+      console.error("Newsletter API error:", err);
       setForm((prev) => ({
         ...prev,
-        error: data.error || "Something went wrong. Please try again.",
+        error: "Unable to connect. Please try again later.",
       }));
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    setForm((prev) => ({
-      ...prev,
-      error: "Unable to connect. Please try again later.",
-    }));
-  } finally {
-    setLoading(false);
-  }
-};
+  }, [email, isValid, loading]);
 
   return (
     <div className="newsletter-container">
@@ -109,7 +102,7 @@ const handleAPI = async () => {
             aria-invalid={!isValid}
           />
 
-          <button disabled={!isValid || loading} onClick={handleAPI}>
+          <button disabled={!isValid || loading} type="button" onClick={handleAPI}>
             {loading ? "Submitting..." : "Sign Up"}
           </button>
         </form>
