@@ -2,11 +2,8 @@ import React, { useEffect, useState, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { emailRegex } from "../../../helpers/utils";
-import { DOMAIN_NAME } from "fusion:environment";
-import {
-  NEWSLETTER_SUBSCRIPTION_URL,
-  API_AUTHORIZATION,
-} from "fusion:environment";
+import { DOMAIN_NAME, NEWSLETTER_SUBSCRIPTION_URL, API_AUTHORIZATION } from "fusion:environment";
+import { useContent } from "fusion:content";
 import "./style.scss";
 
 const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" } = {} }) => {
@@ -46,7 +43,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   }, [email]);
 
 
-  const handleAPI = async () => {
+const handleAPI = async () => {
   if (!isValid || loading) return;
 
   setLoading(true);
@@ -54,14 +51,17 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   setForm((prev) => ({ ...prev, error: "" }));
 
   try {
-    const response = await fetch(NEWSLETTER_SUBSCRIPTION_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: API_AUTHORIZATION,
-      },
-      body: JSON.stringify({ email }),
-    })
+    const response = await fetch(
+      NEWSLETTER_SUBSCRIPTION_URL,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: API_AUTHORIZATION,
+        },
+        body: JSON.stringify({ email }),
+      }
+    );
 
     const data = await response.json();
 
@@ -106,11 +106,10 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
             onChange={handleEmailChange}
             className={error && "error"}
             required
-            pattern={emailRegex.source}
             aria-invalid={!isValid}
           />
 
-          <button type="submit" disabled={!isValid || loading} onClick={handleAPI}>
+          <button disabled={!isValid || loading} onClick={handleAPI}>
             {loading ? "Submitting..." : "Sign Up"}
           </button>
         </form>
