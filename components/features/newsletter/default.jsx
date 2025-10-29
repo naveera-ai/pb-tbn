@@ -3,6 +3,10 @@ import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { emailRegex } from "../../../helpers/utils";
 import { DOMAIN_NAME } from "fusion:environment";
+import {
+  NEWSLETTER_SUBSCRIPTION_URL,
+  API_AUTHORIZATION,
+} from "fusion:environment";
 import "./style.scss";
 
 const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" } = {} }) => {
@@ -50,17 +54,14 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   setForm((prev) => ({ ...prev, error: "" }));
 
   try {
-    const response = await fetch(
-      "https://sandbox-services.tampabay.com/apis/v1/tbnNewletterSubscription",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "dbb8add7-7488-4dcc-a259-0946f2062817",
-        },
-        body: JSON.stringify({ email }),
-      }
-    );
+    const response = await fetch(NEWSLETTER_SUBSCRIPTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: API_AUTHORIZATION,
+      },
+      body: JSON.stringify({ email }),
+    })
 
     const data = await response.json();
 
