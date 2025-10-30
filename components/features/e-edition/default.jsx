@@ -47,9 +47,11 @@ const Edition = ({ customFields }) => {
   return (
     <div className="beacon-most-popular-news">
       <div className="container">
-        <h2 className="beacon-feature-title">
-          <b>{pageTitle}</b>
-        </h2>
+        {editions?.length != 0 && (
+          <h2 className="beacon-feature-title">
+            <b>{pageTitle}</b>
+          </h2>
+        )}
         <div className="divider-icon"></div>
         <div className="row">
           {editions?.map((edition, index) => (
@@ -64,7 +66,7 @@ const Edition = ({ customFields }) => {
                 key={edition?.id}
                 style={{
                   cursor: "pointer",
-                  textAlign: "center",
+                  textAlign: "center"
                 }}
                 onClick={() => handleImageClick(edition)}>
                 <img

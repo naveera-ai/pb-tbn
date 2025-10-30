@@ -4,4 +4,8 @@
   align-items: center;
   flex-wrap: nowrap;
   justify-content: center;
+  
+  div:first-child {
+    width: 65%;
+  }
 }
