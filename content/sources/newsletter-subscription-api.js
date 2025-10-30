@@ -1,5 +1,5 @@
 import {
-  NEWSLETTER_SUBSCRIPTION_URL,
+  API_BASE_URL,
   API_AUTHORIZATION,
 } from "fusion:environment";
 
@@ -12,7 +12,7 @@ async function fetchContentSource(query, { sendRequest }) {
 
   try {
     const response = await sendRequest({
-      url: NEWSLETTER_SUBSCRIPTION_URL,
+      url: API_BASE_URL + '/v1/tbnNewletterSubscription',
       method: 'POST',
       headers: {
         "Content-Type": "application/json",
