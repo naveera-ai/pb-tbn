@@ -1,0 +1,36 @@
+.e-dition-vertical-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: center;
+
+  div:first-child {
+    width: 65%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .e-edition-container {
+    .e-dition-vertical-layout {
+      img {
+        height: 100% !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .e-edition-container {
+    .e-dition-vertical-layout {
+      div:first-child {
+        width: 90%;
+      }
+    }
+
+    img {
+      height: 100% !important;
+      max-height: 300px;
+    }
+  }
+}
