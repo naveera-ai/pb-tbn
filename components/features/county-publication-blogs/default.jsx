@@ -227,7 +227,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }>
-                      {item?.headlines?.basic}
+                      {truncateByCharacters(item?.headlines?.basic, 70)}
                     </h4>
                     {enableSubheading && (
                       <p>

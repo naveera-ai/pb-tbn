@@ -61,11 +61,20 @@
   }
 }
 @media (max-width: 460px) {
-    .btn-feature-sub-news img {
-        width: 150px !important;
-        height: 120px !important;
-    }
-    .btn-feature-sub-news h4 {
+    .btn-feature-sub-news {
+        figure {
+          width: 40%;
+        }
+        .sub-news-content {
+          width: 60%;
+        }
+        img {
+          width: 100% !important;
+          height: 120px !important;
+        }
+      }
+    
+      .btn-feature-sub-news h4 {
         margin: 0 0 5px 0 !important;
-    }
+      }
 }

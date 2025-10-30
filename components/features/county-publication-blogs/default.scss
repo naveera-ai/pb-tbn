@@ -59,3 +59,14 @@
     }
   }
 }
+
+@media only screen and (max-width: 460px) { 
+  .beacon-county-publication-blogs {
+    .blog-viewpoint-images {
+      width: 55%;
+      img {
+        height: 75px !important;
+      }
+    }
+  } 
+}
