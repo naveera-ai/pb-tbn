@@ -42,6 +42,8 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
     }));
   }, [email]);
 
+  const context = useFusionContext();
+
   const handleAPI = useCallback(async () => {
     if (!isValid || loading) return;
 
@@ -50,15 +52,13 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
     setForm((prev) => ({ ...prev, error: "" }));
 
     try {
-      const response = await useContent({
-        source: "newsletter-subscription-api",
-        query: { email },
-      });
+      // Using the context's content source methods
+      const response = await context?.contentSource?.fetch("newsletter-subscription-api", { email: email });
+      
+      console.log("API response:", response);
 
-      console.log("API response:", response); // <- debug
-
-      if (response && response.success) {
-        setSuccessMessage("Thank you! You’re all signed up!");
+      if (response?.success) {
+        setSuccessMessage("Thank you! You're all signed up!");
         setForm({ email: "", error: "", isValid: false });
       } else {
         setForm((prev) => ({
@@ -75,7 +75,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
     } finally {
       setLoading(false);
     }
-  }, [email, isValid, loading]);
+  }, [email, isValid, loading, context]);
 
   return (
     <div className="newsletter-container">
