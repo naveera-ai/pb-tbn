@@ -116,7 +116,6 @@ const MenuContent = ({
   const hiddenDesktopLinks = [
     "/about",
     "/contact",
-    "/e-edition",
     "/beacon-delivery",
   ];
 
