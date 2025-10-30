@@ -1,5 +1,5 @@
 import { ENVIRONMENT, ARC_MX_ID } from "fusion:environment";
-import { socialLinksBasedOnPublication } from "~/config/section-data";
+import { socialLinksBasedOnPublication, sections } from "~/config/section-data";
 
 export const formatToDayLabel = (date, year) => {
   if (!date) return null;
@@ -302,4 +302,24 @@ export const getImageValues = (item) => {
     item?.promo_items?.override ||
     ""
   );
+};
+
+export const getPublicationDetails = (url) => {
+  if (!url) return null;
+
+  for (const section of sections) {
+    if (section && section.url === url) {
+      return Array.isArray(section.publication)
+        ? section.publication.map((pub) => pub.name)
+        : null;
+    }
+
+    for (const pub of section.publication) {
+      if (pub && pub.url === url) {
+        return [pub.name];
+      }
+    }
+  }
+
+  return null; // not found
 };
