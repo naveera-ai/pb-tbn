@@ -87,8 +87,6 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
 
         <form
           className="newsletter-form"
-          method="POST"
-          action="/newsletter-signup"
           noValidate
         >
           <input
