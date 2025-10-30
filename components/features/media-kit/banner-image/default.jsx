@@ -2,17 +2,12 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { sections } from "~/config/section-data";
+import { DOMAIN_NAME } from "fusion:environment";
 import "./style.scss";
 
 const BannerImage = ({ customFields = {} }) => {
   const { images = {} } = customFields;
   const { requestUri, request_path } = useFusionContext();
-
-  const bannerImageBaseURL =
-    process.env.NODE_ENV === "production"
-      ? "https://tbt.arcpublishing.com"
-      : "https://sandbox.tbt.arcpublishing.com";
-
   const currentPath = (requestUri || request_path || "/").split("?")[0];
   const lastSegment =
     currentPath.replace(/^\/+/, "").split("/").filter(Boolean).pop() || "";
@@ -32,7 +27,7 @@ const BannerImage = ({ customFields = {} }) => {
     <div className="container">
       <div className="banner-container col-md-12">
         <img
-          src={`${bannerImageBaseURL}${imageId}`}
+          src={`${DOMAIN_NAME}${imageId}`}
           alt={lastSegment}
           className="banner-image__primary"
         />
@@ -46,7 +41,7 @@ BannerImage.label = "Banner Image";
 BannerImage.propTypes = {
   customFields: PropTypes.shape({
     images: PropTypes.kvp.tag({
-      description:  
+      description:
         "Enter County or publication (e.g pinellas or st-petersburg), Resizer Path in second field",
       label: "Banner Images",
       newItemText: "Add Banner",
