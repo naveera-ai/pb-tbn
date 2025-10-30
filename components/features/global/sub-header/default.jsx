@@ -95,6 +95,7 @@ const SubHeader = ({ customFields }) => {
               headerMenus={subCategoryMenus}
               url={`/${countyName}/${publicationName}/${categoryName}`}
               categoryName={categoryName}
+              isArticle={customFields.isArticle}
             />
           </div>
         </div>
