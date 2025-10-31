@@ -29,6 +29,12 @@
   }
 }
 
+@media (min-width: 1700px) { 
+  .container {
+    max-width: 1500px;
+  }
+}
+
 @media only screen and (max-width: 1200px) {
 //   .beacon-feature-heading {
 //     font-size: 35px;

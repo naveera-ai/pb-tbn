@@ -252,6 +252,13 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     .chevron {
       font-size: 20px;
     }
+    .dropdown {
+      li {
+        .dropdown-link:hover {
+          background-color: transparent;
+        }
+      }
+    }
   }
 }
 
