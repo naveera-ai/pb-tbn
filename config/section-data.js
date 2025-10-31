@@ -4601,57 +4601,14 @@ export const hamburgerAdditionalData = [
   {
     name: "Special Sections",
     order: 6,
+    url: "/e-edition?type=special",
     type: "additional",
-    publication: [
-      { name: "Just for Women", order: 1, url: "/justForWomen" },
-      { name: "Advice Living", order: 2, url: "/adviceLiving" },
-      { name: "Home Improvement", order: 3, url: "/homeImprovement" },
-      { name: "Business Spotlight", order: 4, url: "/businessSpotlight" },
-    ],
   },
   {
     name: "E-Editions",
     order: 7,
+    url: "/e-edition?type=edition",
     type: "additional",
-    publication: [
-      { name: "St. Petersburg Beacon", order: 1, url: "/st.petersburgBeacon" },
-      {
-        name: "Seminole & Beach Beacon",
-        order: 2,
-        url: "/seminole&beachBeacon",
-      },
-      { name: "Belleair & Largo Bee", order: 3, url: "/belleair&largoBee" },
-      {
-        name: "Dunedin & Clearwater Beacon",
-        order: 4,
-        url: "/dunedin&clearwaterBeacon",
-      },
-      {
-        name: "North Pinellas - Tarpon Springs Beacon",
-        order: 5,
-        url: "/northPinellas-tarponSpringsBeacon",
-      },
-      {
-        name: "Palm Harbor, Safety Harbor & Oldsmar Beacon",
-        order: 6,
-        url: "/palmHarbor,safetyHarbor&oldsmarBeacon",
-      },
-      { name: "Suncoast News", order: 7, url: "/suncoastNews" },
-      { name: "Land O’Lakes Beacon", order: 8, url: "/landO’lakesBeacon" },
-      { name: "Wesley Chapel Beacon", order: 9, url: "/wesleyChapelBeacon" },
-      { name: "Hernando Today", order: 10, url: "/hernandoToday" },
-      {
-        name: "Carrollwood,Westchase & Citrus Park News",
-        order: 11,
-        url: "/carrollwood,westchase&citrusParkNews",
-      },
-      {
-        name: "New Tampa & Temple Terrace Beacon",
-        order: 12,
-        url: "/newTampa&templeTerraceBeacon",
-      },
-      { name: "CENTRO Tampa", order: 13, url: "/centroTampa" },
-    ],
   },
   {
     name: "Advertise",
@@ -4678,12 +4635,12 @@ export const hamburgerAdditionalData = [
     type: "additional",
     order: 10,
   },
-  {
-    name: "e-Edition",
-    url: "/e-edition",
-    type: "additional",
-    order: 11,
-  },
+  // {
+  //   name: "e-Edition",
+  //   url: "/e-edition",
+  //   type: "additional",
+  //   order: 11,
+  // },
   {
     name: "Delivery",
     url: "/beacon-delivery",

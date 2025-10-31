@@ -118,9 +118,9 @@
   .beacon-feature-title {
     font-size: 20px;
   }
-    .news-description-vertical {
+    .news-description-vertical.vertical-news {
       .btn-most-popular-news-item {
-        padding: 0 15px;  
+        padding: 0 15px;
         // .vertical-news-header {
         //   @include mix.overflow-lines();
         // }
@@ -144,7 +144,7 @@
   }
   
   .col-custom-sm {
-    width: 50%;
+    width: 100%;
   }
 
   .tbn-section-content:has(.col-custom-sm) {
@@ -171,6 +171,14 @@
       &.vertical-section {
         .vertical-section-content:not(.latest-news-index) {
           margin-top: 10px;
+        }
+      }
+      &:not(.vertical-news) {
+        padding: 0px !important;
+      }
+      &.vertical-news{ 
+        .btn-most-popular-news-item {
+          padding: 0;
         }
       }
     }

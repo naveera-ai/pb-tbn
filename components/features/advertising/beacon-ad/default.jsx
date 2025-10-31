@@ -12,22 +12,22 @@ class Advertisement extends React.Component {
     super(props);
     this.index = this.props.adTypeCount ? `-${this.props.adTypeCount}` : "";
     this.state = {
-      slot: null
+      slot: null,
     };
     this.ad = React.createRef();
     this.adType = this.props.customFields.type
-      ? adTypes.filter(ad => {
-        if (ad.name === this.props.customFields.type) return ad;
-        return null;
-      })[0]
+      ? adTypes.filter((ad) => {
+          if (ad.name === this.props.customFields.type) return ad;
+          return null;
+        })[0]
       : null;
   }
 
   componentDidMount() {
     if (this.ad.current) {
       this.observer = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
+        (entries) => {
+          entries.forEach((entry) => {
             const { isIntersecting } = entry;
             if (isIntersecting) {
               this.observer = this.observer.disconnect();
@@ -36,7 +36,7 @@ class Advertisement extends React.Component {
         },
         {
           root: null,
-          rootMargin: "0px 0px 500px 0px"
+          rootMargin: "0px 0px 500px 0px",
         }
       );
       this.observer.observe(this.ad.current);
@@ -44,7 +44,7 @@ class Advertisement extends React.Component {
   }
 
   render() {
-    const { wrapperClasses, showHeader } = this.props.customFields;
+    const { showHeader } = this.props.customFields;
     const { isAdmin } = this.props;
     const { adType, index } = this;
 
@@ -69,12 +69,8 @@ class Advertisement extends React.Component {
       <>
         <div className="vert html-advertisement">
           {showHeader && <span className="vert__slug">Advertisement</span>}
-          <AdComponent
-            adType={this.adType}
-            index={this.index}
-          />
+          <AdComponent adType={this.adType} index={this.index} />
         </div>
-
       </>
     );
     return Ad;
@@ -88,22 +84,18 @@ Advertisement.propTypes = {
       label: "type",
       ordered: false,
     }),
-    wrapperClasses: PropTypes.string.tag({
-      group: "Customization",
-      label: "Additional Classes"
-    }),
     showHeader: PropTypes.boolean.tag({
       group: "Customization",
       label: "Show Header",
-      defaultValue: true
+      defaultValue: true,
     }),
     viewportOnly: PropTypes.boolean.tag({
       group: "Customization",
       label: "Only Show When Visible",
-      defaultValue: false
-    })
+      defaultValue: false,
+    }),
   }),
-  adTypeCount: PropTypes.number
+  adTypeCount: PropTypes.number,
 };
 
 Advertisement.label = "Advertisement";

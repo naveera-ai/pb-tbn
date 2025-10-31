@@ -27,6 +27,7 @@
   .beacon-menu-container {
     flex-wrap: nowrap;
     gap: $gap-lg;
+    align-items: center;
   }
 
   @media (max-width: $mobile-breakpoint) {
