@@ -7,7 +7,7 @@ import { DOMAIN_NAME } from "fusion:environment";
 import "./style.scss";
 
 const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" } = {} }) => {
- const [form, setForm] = useState({
+  const [form, setForm] = useState({
     email: "",
     error: "",
     isValid: false,
@@ -16,66 +16,61 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   const { email, error, isValid } = form;
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [requestTrigger, setRequestTrigger] = useState(null);
 
   const photoSrc = photoImageID
     ? `${DOMAIN_NAME}${photoImageID}?width=400&fit=crop`
     : null;
 
- 
   const handleEmailChange = useCallback((e) => {
     const inputEmail = e.target.value.trim();
-    setForm((prev) => ({ ...prev, email: inputEmail }));
+    setForm((prev) => ({ 
+      ...prev, 
+      email: inputEmail,
+      error: "",
+      isValid: emailRegex.test(inputEmail)
+    }));
     setSuccessMessage("");
   }, []);
 
-  useEffect(() => {
-    if (!email) {
-      setForm((prev) => ({ ...prev, error: "", isValid: false }));
-      return;
-    }
-
-    const valid = emailRegex.test(email);
-    setForm((prev) => ({
-      ...prev,
-      isValid: valid,
-      error: valid ? "" : "Please enter a valid email address.",
-    }));
-  }, [email]);
-
   const context = useFusionContext();
 
-  const handleAPI = useCallback(async () => {
-    if (!isValid || loading) return;
+  const { content: response, error: fetchError } = useContent({
+    source: "newsletter-subscription-api",
+    query: requestTrigger ? { email: requestTrigger } : null,
+  });
 
-    setLoading(true);
-    setSuccessMessage("");
-    setForm((prev) => ({ ...prev, error: "" }));
+    useEffect(() => {
+    if (!requestTrigger) return;
 
-    try {
-      // Using the context's content source methods
-      const response = await context?.contentSource?.fetch("newsletter-subscription-api", { email: email });
-      
-      console.log("API response:", response);
+    if (response || fetchError) {
+      setLoading(false);
+
+      if (fetchError) {
+        setForm(prev => ({ ...prev, error: "Unable to connect. Please try again later." }));
+        setRequestTrigger(null);
+        return;
+      }
 
       if (response?.success) {
-        setSuccessMessage("Thank you! You're all signed up!");
+        setSuccessMessage(response?.message || "Thank you! You're all signed up!");
         setForm({ email: "", error: "", isValid: false });
+        setRequestTrigger(null);
       } else {
-        setForm((prev) => ({
-          ...prev,
-          error: response?.error || "Something went wrong. Please try again.",
-        }));
+        setForm(prev => ({ ...prev, error: response?.error || "Something went wrong. Please try again." }));
       }
-    } catch (err) {
-      console.error("Newsletter API error:", err);
-      setForm((prev) => ({
-        ...prev,
-        error: "Unable to connect. Please try again later.",
-      }));
-    } finally {
-      setLoading(false);
+      
+      setRequestTrigger(null); // Clear the request trigger
     }
-  }, [email, isValid, loading, context]);
+  }, [response, fetchError, requestTrigger, loading]);
+
+  const handleAPI = useCallback(() => {
+    if (!isValid || loading) return;
+    setLoading(true);
+    setSuccessMessage("");
+    setForm(prev => ({ ...prev, error: "" }));
+    setRequestTrigger(email);
+  }, [email, isValid, loading]);
 
   return (
     <div className="newsletter-container">
@@ -85,10 +80,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
 
-        <form
-          className="newsletter-form"
-          noValidate
-        >
+        <div className="newsletter-form">
           <input
             type="email"
             name="email"
@@ -97,13 +89,12 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
             onChange={handleEmailChange}
             className={error && "error"}
             required
-            aria-invalid={!isValid}
           />
 
           <button disabled={!isValid || loading} type="button" onClick={handleAPI}>
             {loading ? "Submitting..." : "Sign Up"}
           </button>
-        </form>
+        </div>
 
         {error && <p className="error-text">{error}</p>}
         {successMessage && <p className="success-text">{successMessage}</p>}
@@ -111,7 +102,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
 
       {photoSrc && (
         <div className="newsletter-image">
-          <img src={photoSrc} alt="Newsletter photograph" loading="lazy" />
+          <img src={photoSrc} alt="Newsletter" loading="lazy" />
         </div>
       )}
     </div>
@@ -125,11 +116,10 @@ NewsletterSignup.propTypes = {
       defaultValue: "",
     }),
     photoImageID: PropTypes.string.tag({
-      label: "Resizer Image ID",
-      description: "Provide the resizer image ID",
+      label: "Resizer Image ID", 
       defaultValue: "",
     }),
   }),
-}
+};
 
 export default NewsletterSignup;
