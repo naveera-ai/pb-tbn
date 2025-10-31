@@ -3,7 +3,7 @@ import { renderGptSlot } from "./renderGptSlot";
 
 export const leaderboardOneAdType = {
   name: "LeaderboardOne",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/132916964/tbnweekly.com/leaderboard-one",
   adId: "div-gpt-ad-1264981-0",
   dimensions: [
     [320, 50],
@@ -48,12 +48,12 @@ export const leaderboardTwoAdType = {
       [320, 50],
     ],
     laptop: [
-      [320, 50],
       [728, 90],
+      [320, 50],
     ],
     largeDesktop: [
-      [320, 50],
       [728, 90],
+      [320, 50],
     ],
   },
   targeting: { pos: "leaderboard-two" },
@@ -74,12 +74,12 @@ export const leaderboardFourAdType = {
       [320, 50],
     ],
     laptop: [
-      [320, 50],
       [728, 90],
+      [320, 50],
     ],
     largeDesktop: [
-      [320, 50],
       [728, 90],
+      [320, 50],
     ],
   },
   targeting: { pos: "leaderboard-four" },
@@ -323,9 +323,9 @@ const AdComponent = ({ adType, index }) => {
 
   const [slotId] = useState(
     () =>
-      `div-gpt-ad-${adConfig?.slotName}-${Date.now()}-${
-        adConfig?.index
-      }-${index}`
+      `div-gpt-ad-${adConfig?.name?.toLowerCase()}-${Date.now()}-${
+        adConfig?.targeting?.pos || index
+      }`
   );
   useEffect(() => {
     if (!shouldRender || !adConfig) return;

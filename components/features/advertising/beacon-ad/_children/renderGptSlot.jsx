@@ -61,11 +61,19 @@ export const renderGptSlot = (slotId, config) => {
       .build();
 
     const buildSlot = () => {
-      let slot;
       requestedTimestamp[slotId] = Date.now();
       enableGptServicesOnce(requestedTimestamp);
 
-      slot = googletag
+      // Clear any existing slots for this element
+      googletag.destroySlots([
+        googletag
+          .pubads()
+          .getSlots()
+          .find((s) => s.getSlotElementId() === slotId),
+      ]);
+
+      // Create new slot
+      const slot = googletag
         .defineSlot(config.slotName, config.dimensions, slotId)
         .defineSizeMapping(sizeMapping)
         .addService(googletag.pubads());
