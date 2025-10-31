@@ -59,6 +59,8 @@ const fetch = (query) => {
         })
         .filter(Boolean);
 
+      console.log("fetched data", editions);
+
       return { editions };
     })
     .catch((error) => {
