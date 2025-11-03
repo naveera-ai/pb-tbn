@@ -82,15 +82,7 @@ const Edition = ({ customFields }) => {
                     <img
                       src={`${S3_BUCKET_URL}/${edition?.cover}`}
                       alt={`Edition ${edition?.id}`}
-                      style={{
-                        width: "100%",
-                        height: "220px",
-                        objectFit: "cover",
-                        border: "1px solid #ccc",
-                        borderRadius: "8px",
-                        transition: "opacity 0.3s ease",
-                        objectPosition: "top",
-                      }}
+                      className={"e-dition-image"}
                     />
                     <label style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
                       {enableName && edition?.editionName}
