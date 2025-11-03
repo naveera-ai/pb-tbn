@@ -14,4 +14,5 @@ export default {
   S3_BUCKET_URL: "https://tbn-beacon-media.s3.us-east-2.amazonaws.com",
   API_BASE_URL: "https://sandbox-services.tampabay.com/apis",
   API_AUTHORIZATION: "dbb8add7-7488-4dcc-a259-0946f2062817",
+  WEATHER_DEFAULT_COUNTY: "hillsborough",
 };
