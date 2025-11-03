@@ -30,7 +30,7 @@ HTML.propTypes = {
   customFields: PropTypes.shape({
     rawHTML: PropTypes.string.tag({
       label: "Raw HTML",
-      formPlugin: "ckeditor", 
+      formPlugin: "ckeditor",
     }),
   }),
 };
