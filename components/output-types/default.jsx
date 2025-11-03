@@ -45,14 +45,14 @@ export default ({
       />
       {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZX61TSW3GT"></script>
-        <script>
+      <script>
           {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-ZX61TSW3GT');
         `}
-        </script>
+      </script>
     </head>
     <body>
       <div id="fusion-app" className="output-type--default">{children}</div>
