@@ -10,8 +10,8 @@ import useSlideOutNav from "~/hooks/useSlideOutNav";
 import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
 import { useFusionContext } from "fusion:context";
 import "./style.scss";
-import { truncateByCharacters } from "../../../../helpers/utils";
-import PointOnMapIcon from "../../../../resources/icons/PointOnMap";
+import { truncateByCharacters } from "~/helpers/utils";
+import PointOnMapIcon from "~/resources/icons/PointOnMap";
 
 export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const {
@@ -31,13 +31,13 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const isMobile = window.innerWidth <= 768;
 
   const togglePublication = () => {
-    if(isMobile) {
+    if (isMobile) {
       setToggle(!isToggle);
       setTimeout(() => {
-        if(!isToggle) setToggle(false);
+        if (!isToggle) setToggle(false);
       }, 2000);
     }
-  }
+  };
 
   const handleMoreToggle = () => {
     const newState = !isMoreOpen;
@@ -208,17 +208,23 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
           </button>
 
           {/* Publication Name */}
-          <div className="beacon-publication-pills-card" onClick={togglePublication}>
+          <div
+            className="beacon-publication-pills-card"
+            onClick={togglePublication}>
             <PointOnMapIcon />
-            <div style={{ 
-              overflow: "hidden",
-              maxWidth: !isToggle && isMobile ? "0" : "150px",
-              padding: !isToggle && isMobile ? "0" : "",
-              opacity: !isToggle && isMobile ? "0" : "1",
-              transition: "max-width 0.6s ease, opacity 0.4s ease, padding 0.3s ease",
-              whiteSpace: "nowrap",
-              display: "inline-block",
-              }} className="beacon-publication-name" title={publicationName}>
+            <div
+              style={{
+                overflow: "hidden",
+                maxWidth: !isToggle && isMobile ? "0" : "150px",
+                padding: !isToggle && isMobile ? "0" : "",
+                opacity: !isToggle && isMobile ? "0" : "1",
+                transition:
+                  "max-width 0.6s ease, opacity 0.4s ease, padding 0.3s ease",
+                whiteSpace: "nowrap",
+                display: "inline-block",
+              }}
+              className="beacon-publication-name"
+              title={publicationName}>
               <p>{truncateByCharacters(publicationName, 23)}</p>
             </div>
           </div>

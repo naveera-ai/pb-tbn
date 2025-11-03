@@ -4601,13 +4601,13 @@ export const hamburgerAdditionalData = [
   {
     name: "Special Sections",
     order: 6,
-    url: "/e-edition?type=special",
+    url: "/special-sections",
     type: "additional",
   },
   {
     name: "E-Editions",
     order: 7,
-    url: "/e-edition?type=edition",
+    url: "/e-edition",
     type: "additional",
   },
   {
@@ -4751,6 +4751,7 @@ export const staticMenuHeader = [
   "beacon-delivery",
   "arts-entertainment",
   "ae",
+  "newsletter",
   "beaconbites",
   "business",
   "community",

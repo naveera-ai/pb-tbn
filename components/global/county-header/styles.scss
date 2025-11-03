@@ -1,7 +1,6 @@
 @use "sass:color";
-@use "../../../../resources/css/variables" as *;
-@use "../../../../resources/css/mixins" as mix;
-
+@use "../../../resources/css/variables" as *;
+@use "../../../resources/css/mixins" as mix;
 
 // Secondary Navigation
 .beacon-secondary-navigation {
@@ -11,7 +10,6 @@
   z-index: 1;
   margin-top: 3px;
   overflow: visible;
-  
 
   .beacon-secondary-menu {
     flex-wrap: nowrap;
@@ -121,10 +119,10 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
 
-    &::-webkit-scrollbar{
-       height: 4px;
+    &::-webkit-scrollbar {
+      height: 4px;
     }
-     
+
     &::-webkit-scrollbar-thumb {
       border-radius: 2px;
     }
@@ -251,7 +249,6 @@
   position: relative;
 }
 
-
 .sub-tertiary-bg {
   background: $tertiary-nav-bg;
   border-top: 1px solid #ddd;
@@ -285,16 +282,16 @@
         border-bottom: 2px solid transparent;
 
         &.active {
-            font-weight: bold;
-            font-weight: 600;
-            color: $common-text-color;
-            background-color: $tertiary-nav-bg;
-            border: 1px solid $divider-color;
-            padding: 6px 12px;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-          }
+          font-weight: bold;
+          font-weight: 600;
+          color: $common-text-color;
+          background-color: $tertiary-nav-bg;
+          border: 1px solid $divider-color;
+          padding: 6px 12px;
+          border-radius: 6px;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+          transition: all 0.3s ease;
+        }
 
         &:hover {
           border-radius: 8px;
@@ -320,12 +317,12 @@
             top: 50%;
             transform: translateY(-50%);
           }
-          
+
           &.active {
             border-bottom: 1px transparent #000 !important;
           }
         }
-          
+
         &.active {
           border-bottom: 1px transparent #000;
         }
@@ -363,8 +360,8 @@
 }
 
 .more-item {
-    cursor: pointer;
-  }
+  cursor: pointer;
+}
 
 .beacon-secondary-menu li {
   transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
@@ -372,26 +369,25 @@
 }
 
 /* Hover states */
-.beacon-secondary-menu > li:hover{
+.beacon-secondary-menu > li:hover {
   background-color: $secondary-nav-dark-bg;
 }
 
-.beacon-secondary-menu > li.active{
+.beacon-secondary-menu > li.active {
   font-weight: bold;
   font-weight: 600;
-  background-color:$secondary-nav-bg;
+  background-color: $secondary-nav-bg;
   border-color: 1px solid $secondary-nav-dark-bg;
-  color:$text-color-white;
+  color: $text-color-white;
   border-radius: 6px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
 }
 
 //Inline more item styles
 @media (max-width: $mobile-breakpoint),
-       (max-width: $small-mobile-breakpoint),
-       (max-width: $small-laptop-breakpoint) {
-
+  (max-width: $small-mobile-breakpoint),
+  (max-width: $small-laptop-breakpoint) {
   /* Hide dropdowns and arrows on smaller screens */
   .more-item .more-link,
   .more-item .dropdown-arrow,
@@ -458,7 +454,7 @@
     background: none !important;
   }
 
-   .more-item .sub-links-dropdown > li:hover {
+  .more-item .sub-links-dropdown > li:hover {
     background-color: $secondary-nav-dark-bg;
   }
 
