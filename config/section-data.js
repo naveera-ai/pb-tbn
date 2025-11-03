@@ -4751,6 +4751,7 @@ export const staticMenuHeader = [
   "beacon-delivery",
   "arts-entertainment",
   "ae",
+  "newsletter",
   "beaconbites",
   "business",
   "community",
