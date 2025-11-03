@@ -40,6 +40,9 @@ export const leaderboardTwoAdType = {
   dimensions: [
     [320, 50],
     [728, 90],
+    [970, 90],
+    [970, 250],
+    [1170, 90],
   ],
   responsiveDimensions: {
     mobile: [[320, 50]],
@@ -48,12 +51,15 @@ export const leaderboardTwoAdType = {
       [320, 50],
     ],
     laptop: [
-      [320, 50],
+      [970, 90],
       [728, 90],
+      [970, 250],
     ],
     largeDesktop: [
-      [320, 50],
+      [1170, 90],
+      [970, 90],
       [728, 90],
+      [970, 250],
     ],
   },
   targeting: { pos: "leaderboard-two" },
@@ -66,6 +72,9 @@ export const leaderboardFourAdType = {
   dimensions: [
     [320, 50],
     [728, 90],
+    [970, 90],
+    [970, 250],
+    [1170, 90],
   ],
   responsiveDimensions: {
     mobile: [[320, 50]],
@@ -74,12 +83,15 @@ export const leaderboardFourAdType = {
       [320, 50],
     ],
     laptop: [
-      [320, 50],
+      [970, 90],
       [728, 90],
+      [970, 250],
     ],
     largeDesktop: [
-      [320, 50],
+      [1170, 90],
+      [970, 90],
       [728, 90],
+      [970, 250],
     ],
   },
   targeting: { pos: "leaderboard-four" },

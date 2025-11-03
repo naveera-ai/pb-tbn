@@ -89,6 +89,12 @@ body {
   }
 .banner-news {
   margin-top: $common-margin-md;
+  img {
+    margin: $gap 0 18px 0;
+  }
+  figure img {
+    margin: 0px;
+  }
   div {
     margin: $gap 0 15px 0;
   }
