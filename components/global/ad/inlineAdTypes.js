@@ -3,7 +3,7 @@ import InlineAd from "./inlineAd";
 import {
   rectangleOneAdType,
   continuousScroll1AdType,
-} from "../advertising/beacon-ad/_children/adTypes";
+} from "../../features/advertising/beacon-ad/_children/adTypes";
 
 export const rectangleOneAdInline = {
   type: "inline_element",

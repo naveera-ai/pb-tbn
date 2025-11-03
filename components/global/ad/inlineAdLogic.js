@@ -1,9 +1,6 @@
-import {
-  rectangleOneAdType,
-  newsletterInline,
-  continuousScroll1Inline,
-} from "./inlineAdTypes";
+import { newsletterInline, continuousScroll1Inline } from "./inlineAdTypes";
 import helper from "./inlineAdLogicHelper";
+import { rectangleOneAdType } from "../../features/advertising/beacon-ad/_children/adTypes";
 
 const insertLog = [];
 

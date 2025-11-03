@@ -7,8 +7,8 @@ import { Icon } from "react-icons-kit";
 import { ic_close as iconClose } from "react-icons-kit/md/ic_close";
 import { androidArrowDropright as iconCaretRight } from "react-icons-kit/ionicons/androidArrowDropright";
 import { images as iconGallery } from "react-icons-kit/ionicons/images";
-import BasicImageV2 from "../../global/images/basic-image-v2/";
-import galleryElements from "../../global/gallery-elements/";
+import BasicImageV2 from "../images/basic-image-v2";
+import galleryElements from "../gallery-elements";
 import { notLodashGet } from "../../../helpers/utils";
 import "./gallery.scss";
 
@@ -100,8 +100,7 @@ const InlineGallery = (props) => {
         closeTimeoutMS={200}
         className="react-modal radar__modal overflow__y--auto"
         overlayClassName={"react-modal__overlay"}
-        ariaHideApp={false}
-      >
+        ariaHideApp={false}>
         <div className="gallery-modal__header">
           <div className="gallery-modal__count-and-view">
             <span className="gallery-modal__count">
@@ -116,8 +115,7 @@ const InlineGallery = (props) => {
           </div>
           <div
             className="gallery-modal__close"
-            onClick={() => setOpenModal((toggle) => !toggle)}
-          >
+            onClick={() => setOpenModal((toggle) => !toggle)}>
             <Icon icon={iconClose} />
           </div>
         </div>
