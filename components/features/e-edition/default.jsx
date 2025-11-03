@@ -55,42 +55,44 @@ const Edition = ({ customFields }) => {
               display: isHorizontal ? "flex" : "",
               flexWrap: isHorizontal ? "wrap" : "",
             }}>
-            {editions?.map((edition, index) => (
-              <div
-                className={
-                  isHorizontal
-                    ? "col-xs-12 col-sm-4 col-md-4"
-                    : "e-dition-vertical-layout"
-                }
-                key={index + 1}>
+            {editions?.map((edition, index) => {
+              const [day, month, year] = edition?.editionDate.split("-");
+
+              const dateObj = new Date(`${year}-${month}-${day}`);
+              const formattedDate = dateObj.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              });
+              return (
                 <div
-                  key={edition?.id}
-                  style={{
-                    cursor: "pointer",
-                    textAlign: "center",
-                  }}
-                  onClick={() => handleImageClick(edition)}>
-                  <img
-                    src={`${S3_BUCKET_URL}/${edition?.cover}`}
-                    alt={`Edition ${edition?.id}`}
+                  className={
+                    isHorizontal
+                      ? "col-xs-12 col-sm-4 col-md-4"
+                      : "e-dition-vertical-layout"
+                  }
+                  key={index + 1}>
+                  <div
+                    key={edition?.id}
                     style={{
-                      width: "100%",
-                      height: "220px",
-                      objectFit: "cover",
-                      border: "1px solid #ccc",
-                      borderRadius: "8px",
-                      transition: "opacity 0.3s ease",
-                      objectPosition: "top",
+                      cursor: "pointer",
+                      textAlign: "center",
                     }}
-                  />
-                  <h3 style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
-                    {enableName && edition?.editionName}
-                    {enableDate && ` (${edition?.editionDate})`}
-                  </h3>
-                  {!isHorizontal && <div className="divider-icon"></div>}
+                    onClick={() => handleImageClick(edition)}>
+                    <img
+                      src={`${S3_BUCKET_URL}/${edition?.cover}`}
+                      alt={`Edition ${edition?.id}`}
+                      className={"e-dition-image"}
+                    />
+                    <label style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
+                      {enableName && edition?.editionName}
+                    </label>
+                    <p>{enableDate && isHorizontal && formattedDate}</p>
+                    {!isHorizontal && <div className="divider-icon"></div>}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
