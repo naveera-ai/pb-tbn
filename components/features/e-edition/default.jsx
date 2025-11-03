@@ -22,17 +22,14 @@ const Edition = ({ customFields }) => {
     : requestUri?.split("?")[0] || "/";
   if (path.split("/")[2])
     path = "/" + path.split("/").filter(Boolean).slice(0, 2).join("/");
-  let publicationsName = getPublicationDetails(path);
+
+  let publicationsName = getPublicationDetails(path.replace(/\/$/, ""));
 
   const { editions = [] } =
     useContent({
       source: "week-edition-content-source",
       query: { publicationsName, editionType },
     }) || {};
-
-  if (editionType == "special-editions") {
-    console.log("special-editions", editions);
-  }
 
   const handleImageClick = (edition) => {
     if (edition.pdf) {
@@ -45,57 +42,59 @@ const Edition = ({ customFields }) => {
   };
 
   return (
-    <div className="beacon-most-popular-news">
-      <div className="container">
-        {editions?.length != 0 && (
+    editions?.length != 0 && (
+      <div className="beacon-most-popular-news">
+        <div className="container">
           <h2 className="beacon-feature-title">
             <b>{pageTitle}</b>
           </h2>
-        )}
-        <div className="divider-icon"></div>
-        <div className="row e-edition-container" style={{ 
-          display: isHorizontal ? 'flex' : '',
-          flexWrap: isHorizontal ? 'wrap' : ''
-          }}>
-          {editions?.map((edition, index) => (
-            <div
-              className={
-                isHorizontal
-                  ? "col-xs-12 col-sm-4 col-md-4"
-                  : "e-dition-vertical-layout"
-              }
-              key={index + 1}>
+          <div className="divider-icon"></div>
+          <div
+            className="row e-edition-container"
+            style={{
+              display: isHorizontal ? "flex" : "",
+              flexWrap: isHorizontal ? "wrap" : "",
+            }}>
+            {editions?.map((edition, index) => (
               <div
-                key={edition?.id}
-                style={{
-                  cursor: "pointer",
-                  textAlign: "center"
-                }}
-                onClick={() => handleImageClick(edition)}>
-                <img
-                  src={`${S3_BUCKET_URL}/${edition?.cover}`}
-                  alt={`Edition ${edition?.id}`}
+                className={
+                  isHorizontal
+                    ? "col-xs-12 col-sm-4 col-md-4"
+                    : "e-dition-vertical-layout"
+                }
+                key={index + 1}>
+                <div
+                  key={edition?.id}
                   style={{
-                    width: "100%",
-                    height: "220px",
-                    objectFit: "cover",
-                    border: "1px solid #ccc",
-                    borderRadius: "8px",
-                    transition: "opacity 0.3s ease",
-                    objectPosition: "top",
+                    cursor: "pointer",
+                    textAlign: "center",
                   }}
-                />
-                <h3 style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
-                  {enableName && edition?.editionName}
-                  {enableDate && ` (${edition?.editionDate})`}
-                </h3>
-                {!isHorizontal && <div className="divider-icon"></div>}
+                  onClick={() => handleImageClick(edition)}>
+                  <img
+                    src={`${S3_BUCKET_URL}/${edition?.cover}`}
+                    alt={`Edition ${edition?.id}`}
+                    style={{
+                      width: "100%",
+                      height: "220px",
+                      objectFit: "cover",
+                      border: "1px solid #ccc",
+                      borderRadius: "8px",
+                      transition: "opacity 0.3s ease",
+                      objectPosition: "top",
+                    }}
+                  />
+                  <h3 style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
+                    {enableName && edition?.editionName}
+                    {enableDate && ` (${edition?.editionDate})`}
+                  </h3>
+                  {!isHorizontal && <div className="divider-icon"></div>}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    )
   );
 };
 

@@ -57,7 +57,8 @@ const CountyPublicationsBlog = ({ customFields }) => {
   }
 
   const query = {
-    section: (matchedIds.length > 0 && matchedIds) || sectionId || path,
+    section:
+      (matchedIds.length > 0 && matchedIds.slice(0, 125)) || sectionId || path,
     size,
     offset: currentOffset,
   };
