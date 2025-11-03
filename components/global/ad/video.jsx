@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import ReactPlayer from "react-player";
 import Static from "fusion:static";
 import { useContent } from "fusion:content";
-import JSONLDschemaVideo from "../../global/video";
+import JSONLDschemaVideo from "../video";
 
 export const getVideoDetails = (url) => {
   const video = { type: "unknown", url };

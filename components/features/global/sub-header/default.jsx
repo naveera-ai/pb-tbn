@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 
-import CountyHeader from "../county-header/default";
-import PublicationHeader from "../publication-header/default";
-import CategoryHeader from "../category-header/default";
-import SubCategoryHeader from "../subcategory-header/default";
-import { sections, staticMenuHeader } from "../../../../config/section-data";
+import CountyHeader from "../../../global/county-header/default";
+import PublicationHeader from "../../../global/publication-header/default";
+import CategoryHeader from "../../../global/category-header/default";
+import SubCategoryHeader from "../../../global/subcategory-header/default";
+import { sections, staticMenuHeader } from "~/config/section-data";
 import "./header.scss";
 
 const SubHeader = ({ customFields }) => {

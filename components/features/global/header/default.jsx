@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
-import Weather from "~/components/features/global/weather/default.jsx";
+import Weather from "~/components/global/weather/default.jsx";
 import { useContent } from "fusion:content"; // <-- import this
 import {
   getPublicationAndCategoryFromUrl,
@@ -13,16 +13,7 @@ import "./header.scss";
 import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import Menu from "~/resources/images/listMenu.svg";
-
-const generatePath = (path, query = "") => {
-  const basePath =
-    ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
-      ? "/pf"
-      : "";
-  return `${basePath}${path}/?_website=beacon-media&mxId=${
-    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-  }`;
-};
+import { generatePath } from "../../../../helpers/utils";
 
 const Header = () => {
   const { customFields, deployment, contextPath } = useFusionContext();
@@ -45,11 +36,11 @@ const Header = () => {
       : null;
 
     if (pathName?.publication) {
-        const links = getSocialLinks(pathName.publication);
-        setSocialLinks(links);
-        setShowSocialIcons(!!links);
-      }
-    }, []);
+      const links = getSocialLinks(pathName.publication);
+      setSocialLinks(links);
+      setShowSocialIcons(!!links);
+    }
+  }, []);
 
   return (
     <header className="beacon-header">
@@ -103,84 +94,84 @@ const Header = () => {
               <>
                 <div className="social-icons">
                   {socialLinks?.facebook && (
-                  <a
-                    href={socialLinks.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <img
-                      className="social-icon fb"
-                      alt="facebookIcon"
-                      src={bindMxIdwithUrl(
-                        deployment(
-                          `${contextPath}/resources/images/socialIcons/facebook.svg`
-                        )
-                      )}
-                    />
-                  </a>
+                    <a
+                      href={socialLinks.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      <img
+                        className="social-icon fb"
+                        alt="facebookIcon"
+                        src={bindMxIdwithUrl(
+                          deployment(
+                            `${contextPath}/resources/images/socialIcons/facebook.svg`
+                          )
+                        )}
+                      />
+                    </a>
                   )}
                   {socialLinks?.youtube && (
-                  <a
-                    href={socialLinks.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <img
-                      className="social-icon yt"
-                      alt="youtubeIcon"
-                      src={bindMxIdwithUrl(
-                        deployment(
-                          `${contextPath}/resources/images/socialIcons/youtube.svg`
-                        )
-                      )}
-                    />
-                  </a>
+                    <a
+                      href={socialLinks.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      <img
+                        className="social-icon yt"
+                        alt="youtubeIcon"
+                        src={bindMxIdwithUrl(
+                          deployment(
+                            `${contextPath}/resources/images/socialIcons/youtube.svg`
+                          )
+                        )}
+                      />
+                    </a>
                   )}
                   {socialLinks?.instagram && (
-                  <a
-                    href={socialLinks.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <img
-                      className="social-icon in"
-                      alt="instagramIcon"
-                      src={bindMxIdwithUrl(
-                        deployment(
-                          `${contextPath}/resources/images/socialIcons/instagram.svg`
-                        )
-                      )}
-                    />
-                  </a>
+                    <a
+                      href={socialLinks.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      <img
+                        className="social-icon in"
+                        alt="instagramIcon"
+                        src={bindMxIdwithUrl(
+                          deployment(
+                            `${contextPath}/resources/images/socialIcons/instagram.svg`
+                          )
+                        )}
+                      />
+                    </a>
                   )}
                   {socialLinks?.twitter && (
-                  <a
-                    href={socialLinks.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <img
-                      className="social-icon x"
-                      alt="xIcon"
-                      src={bindMxIdwithUrl(
-                        deployment(
-                          `${contextPath}/resources/images/socialIcons/twitter.svg`
-                        )
-                      )}
-                    />
-                  </a>
+                    <a
+                      href={socialLinks.twitter}
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      <img
+                        className="social-icon x"
+                        alt="xIcon"
+                        src={bindMxIdwithUrl(
+                          deployment(
+                            `${contextPath}/resources/images/socialIcons/twitter.svg`
+                          )
+                        )}
+                      />
+                    </a>
                   )}
                   {socialLinks?.linkedin && (
-                  <a
-                    href={socialLinks.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <img
-                      className="social-icon other"
-                      alt="otherIcon"
-                      src={bindMxIdwithUrl(
-                        deployment(
-                          `${contextPath}/resources/images/socialIcons/linkedin.svg`
-                        )
-                      )}
-                    />
-                  </a>
+                    <a
+                      href={socialLinks.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      <img
+                        className="social-icon other"
+                        alt="otherIcon"
+                        src={bindMxIdwithUrl(
+                          deployment(
+                            `${contextPath}/resources/images/socialIcons/linkedin.svg`
+                          )
+                        )}
+                      />
+                    </a>
                   )}
                 </div>
 
@@ -195,84 +186,84 @@ const Header = () => {
           <>
             <div className="social-icons">
               {socialLinks?.facebook && (
-              <a
-                href={socialLinks.facebook}
-                target="_blank"
-                rel="noopener noreferrer">
-                <img
-                  className="social-icon fb"
-                  alt="facebookIcon"
-                  src={bindMxIdwithUrl(
-                    deployment(
-                      `${contextPath}/resources/images/socialIcons/facebook.svg`
-                    )
-                  )}
-                />
-              </a>
+                <a
+                  href={socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <img
+                    className="social-icon fb"
+                    alt="facebookIcon"
+                    src={bindMxIdwithUrl(
+                      deployment(
+                        `${contextPath}/resources/images/socialIcons/facebook.svg`
+                      )
+                    )}
+                  />
+                </a>
               )}
               {socialLinks?.youtube && (
-              <a
-                href={socialLinks.youtube}
-                target="_blank"
-                rel="noopener noreferrer">
-                <img
-                  className="social-icon yt"
-                  alt="youtubeIcon"
-                  src={bindMxIdwithUrl(
-                    deployment(
-                      `${contextPath}/resources/images/socialIcons/youtube.svg`
-                    )
-                  )}
-                />
-              </a>
+                <a
+                  href={socialLinks.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <img
+                    className="social-icon yt"
+                    alt="youtubeIcon"
+                    src={bindMxIdwithUrl(
+                      deployment(
+                        `${contextPath}/resources/images/socialIcons/youtube.svg`
+                      )
+                    )}
+                  />
+                </a>
               )}
               {socialLinks?.instagram && (
-              <a
-                href={socialLinks.instagram}
-                target="_blank"
-                rel="noopener noreferrer">
-                <img
-                  className="social-icon in"
-                  alt="instagramIcon"
-                  src={bindMxIdwithUrl(
-                    deployment(
-                      `${contextPath}/resources/images/socialIcons/instagram.svg`
-                    )
-                  )}
-                />
-              </a>
+                <a
+                  href={socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <img
+                    className="social-icon in"
+                    alt="instagramIcon"
+                    src={bindMxIdwithUrl(
+                      deployment(
+                        `${contextPath}/resources/images/socialIcons/instagram.svg`
+                      )
+                    )}
+                  />
+                </a>
               )}
               {socialLinks?.twitter && (
-              <a
-                href={socialLinks.twitter}
-                target="_blank"
-                rel="noopener noreferrer">
-                <img
-                  className="social-icon x"
-                  alt="xIcon"
-                  src={bindMxIdwithUrl(
-                    deployment(
-                      `${contextPath}/resources/images/socialIcons/twitter.svg`
-                    )
-                  )}
-                />
-              </a>
+                <a
+                  href={socialLinks.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <img
+                    className="social-icon x"
+                    alt="xIcon"
+                    src={bindMxIdwithUrl(
+                      deployment(
+                        `${contextPath}/resources/images/socialIcons/twitter.svg`
+                      )
+                    )}
+                  />
+                </a>
               )}
               {socialLinks?.linkedin && (
-              <a
-                href={socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer">
-                <img
-                  className="social-icon other"
-                  alt="otherIcon"
-                  src={bindMxIdwithUrl(
-                    deployment(
-                      `${contextPath}/resources/images/socialIcons/linkedin.svg`
-                    )
-                  )}
-                />
-              </a>
+                <a
+                  href={socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <img
+                    className="social-icon other"
+                    alt="otherIcon"
+                    src={bindMxIdwithUrl(
+                      deployment(
+                        `${contextPath}/resources/images/socialIcons/linkedin.svg`
+                      )
+                    )}
+                  />
+                </a>
               )}
             </div>
 

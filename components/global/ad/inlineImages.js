@@ -1,7 +1,7 @@
 /* eslint-disable import/extensions */
 import React from "react";
 import PropTypes from "prop-types";
-import BasicImageV2 from "../../global/images/basic-image-v2/index";
+import BasicImageV2 from "../images/basic-image-v2/index";
 import classNames from "classnames";
 
 // Naive lazy image implementation that applies the height and width of an
@@ -25,12 +25,12 @@ export default function InlineImages(props) {
     imageSizes.push(
       { height: 0, width: 480 },
       { height: 0, width: 640 },
-      { isDefault: true, height: 0, width: 900 },
+      { isDefault: true, height: 0, width: 900 }
     );
   } else {
     imageSizes.push(
       { height: 0, width: 480 },
-      { isDefault: true, height: 0, width: 620 },
+      { isDefault: true, height: 0, width: 620 }
     );
   }
 

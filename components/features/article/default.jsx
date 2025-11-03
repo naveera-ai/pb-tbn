@@ -11,14 +11,14 @@ import {
   findParent,
   formatToDayLabel,
 } from "../../../helpers/utils";
-import inlineAdLogic from "./inlineAdLogic";
-import { getAlignmentClassName, linkTopicPages } from "./helpers";
-import InlineImages from "./inlineImages";
-import InlineGallery from "./gallery";
-import RawHTML from "./rawHTML";
-import Video from "./video";
-import Table from "./table";
-import LinkList from "./linkList";
+import inlineAdLogic from "../../global/ad/inlineAdLogic";
+import { getAlignmentClassName, linkTopicPages } from "../../global/ad/helpers";
+import InlineImages from "../../global/ad/inlineImages";
+import InlineGallery from "../../global/ad/gallery";
+import RawHTML from "../../global/ad/rawHTML";
+import Video from "../../global/ad/video";
+import Table from "../../global/ad/table";
+import LinkList from "../../global/ad/linkList";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 
