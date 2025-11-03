@@ -24,10 +24,15 @@ const Edition = ({ customFields }) => {
     path = "/" + path.split("/").filter(Boolean).slice(0, 2).join("/");
   let publicationsName = getPublicationDetails(path);
 
+  const urlParams = new URLSearchParams(requestUri?.split("?")[1]);
+  const typeParam = urlParams.get("type");
+  const effectiveEditionType =
+    typeParam === "special" ? "special-editions" : editionType;
+
   const { editions = [] } =
     useContent({
       source: "week-edition-content-source",
-      query: { publicationsName, editionType },
+      query: { publicationsName, editionType: effectiveEditionType },
     }) || {};
 
   if (editionType == "special-editions") {
