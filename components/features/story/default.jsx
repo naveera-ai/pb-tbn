@@ -123,7 +123,7 @@ const Story = ({ customFields }) => {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage &&
-            (image ? (
+            (image?.additional_properties ? (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -140,13 +140,12 @@ const Story = ({ customFields }) => {
                 alt={headline}
               />
             ))}
-          {layouts[layout].count === true &&
-            urls.length > 0 && (
-              <div className="count-list">
-                <CameraIcon />
-                <p>{urls?.length}</p>
-              </div>
-            )}
+          {layouts[layout].count === true && urls.length > 0 && (
+            <div className="count-list">
+              <CameraIcon />
+              <p>{urls?.length}</p>
+            </div>
+          )}
           <h4
             className="redirect-link"
             onClick={() => handleRedirect(requestUri, newPath)}>
@@ -183,7 +182,7 @@ const Story = ({ customFields }) => {
           {!showNumber && (
             <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
               {showImage &&
-                (image ? (
+                (image?.additional_properties ? (
                   <BasicImageV2
                     displayCaption={false}
                     imageSizes={imageSizes}

@@ -52,7 +52,7 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
-                {image ? (
+                {image?.additional_properties ? (
                   <BasicImageV2
                     displayCaption={false}
                     imageSizes={imageSizes}

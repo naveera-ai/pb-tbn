@@ -188,7 +188,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
               <div className="btn-most-popular-news-item row">
                 <div key={index} className={layouts[layout].classes}>
                   <div className="col-xs-12 col-sm-2 col-md-5 blog-viewpoint-images">
-                    {image ? (
+                    {image?.additional_properties ? (
                       <BasicImageV2
                         displayCaption={false}
                         imageSizes={imageSizes}
