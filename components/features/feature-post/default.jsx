@@ -106,7 +106,7 @@ const FeatureStory = ({ customFields }) => {
           <div className="banner-image-container">
             {enableCarousel ? (
               <Carousel images={inlineImages} />
-            ) : image ? (
+            ) : image?.additional_properties ? (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -186,7 +186,7 @@ const FeatureStory = ({ customFields }) => {
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
-                  {image ? (
+                  {image?.additional_properties ? (
                     <BasicImageV2
                       displayCaption={false}
                       imageSizes={imageSizes}
