@@ -152,7 +152,7 @@
 .nav-parent-menu {
   display: flex;
   align-items: center;
-  gap: $gap-sm;
+  padding-right: 8px;
 
   .nav-text {
     font-size: 15px;

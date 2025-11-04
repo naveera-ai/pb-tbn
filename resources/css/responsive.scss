@@ -29,12 +29,6 @@
   }
 }
 
-@media (min-width: 1700px) { 
-  .container {
-    max-width: 1500px;
-  }
-}
-
 @media only screen and (max-width: 1200px) {
 //   .beacon-feature-heading {
 //     font-size: 35px;
@@ -196,10 +190,10 @@
     h1 {
       font-size: 40px;
     }
-    img {
-      height: 60px;
-      width: 60px;
-    }
+    // img {
+    //   height: 60px;
+    //   width: 60px;
+    // }
   }
 
   .banner-sub-news {
