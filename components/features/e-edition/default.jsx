@@ -17,11 +17,29 @@ const Edition = ({ customFields }) => {
   const { requestUri } = useFusionContext();
   const isHorizontal = viewType === "horizontal";
 
-  let path = customFields.isArticle
-    ? previousUrl?.split("?")[0] || "/"
+  let path = isArticle
+    ? requestUri?.split("?")[0] || "/"
     : requestUri?.split("?")[0] || "/";
   if (path.split("/")[2])
     path = "/" + path.split("/").filter(Boolean).slice(0, 2).join("/");
+
+  if (
+    typeof window !== "undefined" &&
+    typeof document !== "undefined" &&
+    path
+  ) {
+    const id = path.replace(/^\/|\/$/g, "");
+    if (id && id !== "e-edition") {
+      const target =
+        document.getElementById(id) ||
+        document.querySelector(
+          `[id="${id == "e-edition" ? "week-edition" : "special-editions"}"]`
+        );
+      if (target && typeof target.scrollIntoView === "function") {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }
 
   let publicationsName = getPublicationDetails(path.replace(/\/$/, ""));
 
@@ -43,7 +61,7 @@ const Edition = ({ customFields }) => {
 
   return (
     editions?.length != 0 && (
-      <div className="beacon-most-popular-news">
+      <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
           <h2 className="beacon-feature-title">
             <b>{pageTitle}</b>
