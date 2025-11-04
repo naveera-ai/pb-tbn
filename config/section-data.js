@@ -4587,7 +4587,7 @@ export const sections = [
       { name: "Community", order: 4, url: "/community" },
       { name: "Crime & Cops", order: 5, url: "/crime-cops" },
       { name: "Health", order: 6, url: "/health" },
-      { name: "Local Government", order: 7, url: "/local-government" },
+      { name: "Local Government", order: 7, url: "/localgovernment" },
       { name: "Schools", order: 8, url: "/schools" },
       { name: "Sports", order: 9, url: "/sports" },
       { name: "Transportation", order: 10, url: "/transportation" },
@@ -4757,7 +4757,7 @@ export const staticMenuHeader = [
   "community",
   "crime-cops",
   "health",
-  "local-government",
+  "localgovernment",
   "schools",
   "sports",
   "transportation",
@@ -4768,4 +4768,5 @@ export const staticMenuHeader = [
   "custserv",
   "newstips",
   "foodmatters",
+  "special-sections",
 ];
