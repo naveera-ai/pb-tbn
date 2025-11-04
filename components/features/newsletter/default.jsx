@@ -37,7 +37,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
 
   const { content: response, error: fetchError } = useContent({
     source: "newsletter-subscription-api",
-    query: requestTrigger ? { email: requestTrigger } : null,
+    query: isValid && loading ? { email, _key: requestTrigger } : null,
   });
 
     useEffect(() => {
