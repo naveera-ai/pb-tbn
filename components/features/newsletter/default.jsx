@@ -19,7 +19,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   const [requestTrigger, setRequestTrigger] = useState(null);
 
   const photoSrc = photoImageID
-    ? `${DOMAIN_NAME}${photoImageID}?width=400&fit=crop`
+    ? `${DOMAIN_NAME}${photoImageID}`
     : null;
 
   const handleEmailChange = useCallback((e) => {
