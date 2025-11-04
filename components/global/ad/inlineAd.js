@@ -2,12 +2,12 @@ import React, { Component } from "react";
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 
-import Advertisement from "../advertising/beacon-ad/default";
+import Advertisement from "../../features/advertising/beacon-ad/default";
 
 import {
   adTypes,
   adTypeOptions,
-} from "../advertising/beacon-ad/_children/adTypes";
+} from "../../features/advertising/beacon-ad/_children/adTypes";
 
 class InlineAd extends Component {
   render() {

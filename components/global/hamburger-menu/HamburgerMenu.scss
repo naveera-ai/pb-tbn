@@ -3,8 +3,8 @@
 // =========================
 
 @use "sass:color";
-@import "../../../../resources/css/variables";
-@import "../../../../resources/css/mixins";
+@import "../../../resources/css/variables";
+@import "../../../resources/css/mixins";
 
 $menu-width: 350px;
 $menu-width-sm: 285px;
@@ -251,6 +251,13 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     }
     .chevron {
       font-size: 20px;
+    }
+    .dropdown {
+      li {
+        .dropdown-link:hover {
+          background-color: transparent;
+        }
+      }
     }
   }
 }

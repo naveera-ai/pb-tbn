@@ -60,17 +60,23 @@
     margin: 10px 0 15px 15px !important;
   }
 }
-@media (max-width: 460px) {
+@media (max-width: 560px) {
     .btn-feature-sub-news {
         figure {
           width: 40%;
-        }
-        .sub-news-content {
-          width: 60%;
+    
+          img {
+            width: 100% !important;
+            height: 120px !important;
+          }
         }
         img {
-          width: 100% !important;
+          width: 38% !important;
           height: 120px !important;
+        }
+    
+        .sub-news-content {
+          width: 60%;
         }
       }
     

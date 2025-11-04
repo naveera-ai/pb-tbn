@@ -64,13 +64,15 @@ const FeatureStory = ({ customFields }) => {
     if (["/business", "/sports"].includes(section)) {
       const searchKey = section?.replace("/", "");
       matchedIds = getBusinessIds(globalContent, searchKey);
-      console.log("matchedIds", matchedIds);
     }
 
     postDetails = useContent({
       source: contentSource,
       query: {
-        section: (matchedIds.length > 0 && matchedIds) || sectionId || section,
+        section:
+          (matchedIds.length > 0 && matchedIds.slice(0, 125)) ||
+          sectionId ||
+          section,
         collectionId: collectionId,
         size: size,
         offset: offset,
