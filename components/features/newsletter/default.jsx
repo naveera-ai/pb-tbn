@@ -19,7 +19,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
   const [requestTrigger, setRequestTrigger] = useState(null);
 
   const photoSrc = photoImageID
-    ? `${DOMAIN_NAME}${photoImageID}?width=400&fit=crop`
+    ? `${DOMAIN_NAME}${photoImageID}`
     : null;
 
   const handleEmailChange = useCallback((e) => {
@@ -37,7 +37,7 @@ const NewsletterSignup = ({ customFields: { htmlContent = "", photoImageID = "" 
 
   const { content: response, error: fetchError } = useContent({
     source: "newsletter-subscription-api",
-    query: requestTrigger ? { email: requestTrigger } : null,
+    query: isValid && loading ? { email, _key: requestTrigger } : null,
   });
 
     useEffect(() => {
