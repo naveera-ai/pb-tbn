@@ -19,15 +19,15 @@ export const leaderboardOneAdType = {
       [320, 50],
     ],
     laptop: [
+      [970, 250],
       [970, 90],
       [728, 90],
-      [970, 250],
     ],
     largeDesktop: [
       [1170, 90],
+      [970, 250],
       [970, 90],
       [728, 90],
-      [970, 250],
     ],
   },
   targeting: { pos: "leaderboard-one" },
@@ -51,15 +51,15 @@ export const leaderboardTwoAdType = {
       [320, 50],
     ],
     laptop: [
+      [970, 250],
       [970, 90],
       [728, 90],
-      [970, 250],
     ],
     largeDesktop: [
       [1170, 90],
+      [970, 250],
       [970, 90],
       [728, 90],
-      [970, 250],
     ],
   },
   targeting: { pos: "leaderboard-two" },
@@ -83,15 +83,15 @@ export const leaderboardFourAdType = {
       [320, 50],
     ],
     laptop: [
+      [970, 250],
       [970, 90],
       [728, 90],
-      [970, 250],
     ],
     largeDesktop: [
       [1170, 90],
+      [970, 250],
       [970, 90],
       [728, 90],
-      [970, 250],
     ],
   },
   targeting: { pos: "leaderboard-four" },
@@ -108,20 +108,20 @@ export const rectangleOneAdType = {
   ],
   responsiveDimensions: {
     mobile: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     iPad: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     laptop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
     largeDesktop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
   },
   targeting: { pos: "rectangle-one" },
@@ -138,20 +138,20 @@ export const rectangleTwoAdType = {
   ],
   responsiveDimensions: {
     mobile: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     iPad: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     laptop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
     largeDesktop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
   },
   targeting: { pos: "rectangle-two" },
@@ -168,20 +168,20 @@ export const rectangleThreeAdType = {
   ],
   responsiveDimensions: {
     mobile: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     iPad: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     laptop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
     largeDesktop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
   },
   targeting: { pos: "rectangle-three" },
@@ -198,20 +198,20 @@ export const rectangleFourAdType = {
   ],
   responsiveDimensions: {
     mobile: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     iPad: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     laptop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
     largeDesktop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
   },
   targeting: { pos: "rectangle-four" },
@@ -228,20 +228,20 @@ export const rectangleFiveAdType = {
   ],
   responsiveDimensions: {
     mobile: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     iPad: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     laptop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
     largeDesktop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
   },
   targeting: { pos: "rectangle-five" },
@@ -258,20 +258,20 @@ export const continuousScroll1AdType = {
   ],
   responsiveDimensions: {
     mobile: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     iPad: [
-      [300, 250],
       [320, 50],
+      [300, 250],
     ],
     laptop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
     largeDesktop: [
-      [300, 250],
       [300, 600],
+      [300, 250],
     ],
   },
   targeting: { pos: "rectangle-one" },
@@ -293,12 +293,12 @@ export const continuousScroll2AdType = {
       [320, 50],
     ],
     laptop: [
-      [320, 50],
       [728, 90],
+      [320, 50],
     ],
     largeDesktop: [
-      [320, 50],
       [728, 90],
+      [320, 50],
     ],
   },
   targeting: { pos: "leaderboard-two" },
@@ -318,8 +318,11 @@ export const adTypes = [
   continuousScroll2AdType,
 ];
 
+// Track used IDs per slotName
+const slotCounters = {};
+
 const AdComponent = ({ adType, index }) => {
-  const adConfig =
+  const adConfig = 
     typeof adType === "string" ? getAdTypeByName(adType) : adType;
 
   // Guard: Don't render slot if minViewport is defined and current width is too small
@@ -333,14 +336,30 @@ const AdComponent = ({ adType, index }) => {
     }
   }, [minViewport]);
 
-  const [slotId] = useState(
-    () =>
-      `div-gpt-ad-${adConfig?.slotName}-${Date.now()}-${
-        adConfig?.index
-      }-${index}`
-  );
+  // Generate slotId with lowest available index for slotName
+  const [slotId] = useState(() => {
+    if (!adConfig?.slotName) return null;
+
+    const baseName = `div-gpt-ad-${adConfig.slotName}`;
+    if (!slotCounters[adConfig.slotName]) {
+      slotCounters[adConfig.slotName] = new Set();
+    }
+    const used = slotCounters[adConfig.slotName];
+    let candidateIndex = 0;
+    let candidateId = `${baseName}-${candidateIndex}`;
+    while (
+      (typeof document !== "undefined" && document.getElementById(candidateId)) ||
+      used.has(candidateId)
+    ) {
+      candidateIndex++;
+      candidateId = `${baseName}-${candidateIndex}`;
+    }
+    used.add(candidateId);
+    return candidateId;
+  });
+
   useEffect(() => {
-    if (!shouldRender || !adConfig) return;
+    if (!shouldRender || !adConfig || !slotId) return;
     const interval = setInterval(() => {
       if (window?._AdReady) {
         renderGptSlot(slotId, adConfig);
@@ -349,6 +368,14 @@ const AdComponent = ({ adType, index }) => {
     }, 200);
     return () => clearInterval(interval);
   }, [slotId, adConfig, shouldRender]);
+
+  useEffect(() => {
+    return () => {
+      if (adConfig?.slotName && slotId) {
+        slotCounters[adConfig.slotName]?.delete(slotId);
+      }
+    };
+  }, [adConfig?.slotName, slotId]);
 
   if (!adConfig || !shouldRender) {
     return null;
