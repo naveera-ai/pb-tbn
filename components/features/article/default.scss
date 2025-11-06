@@ -1,15 +1,15 @@
 @use "../../../resources/css/mixins" as mix;
 @use "../../../resources/css/placeholders" as *;
-@import "../../../resources/css/variables";
+@use "../../../resources/css/variables" as vars;
 
 .beacon-publication-specific-article {
-  margin-top: $common-margin-md;
+  margin-top: vars.$common-margin-md;
   .article-news-blog {
     padding-right: 0px !important;
     .tbn-specific-article-header {
       font-size: 28px;
       line-height: 40px;
-      margin-bottom: $common-margin-xs;
+      margin-bottom: vars.$common-margin-xs;
     }
     .tbn-specific-article-image {
       object-fit: cover;
@@ -17,7 +17,7 @@
       border-radius: 10px;
     }
     .tbn-specific-article-description {
-      font-size: $font-size-h5;
+      font-size: vars.$font-size-h5;
     }
     .tbn-social-media-icons {
       margin: 16px 0;
@@ -40,8 +40,8 @@
     font-size: 14px;
   }
 
-  color: $color-grey-800;
-  font-family: $primary-font;
+  color: vars.$color-grey-800;
+  font-family: vars.$primary-font;
   font-size: 1.4rem;
   line-height: 1.6;
   margin: auto;
@@ -88,11 +88,11 @@
   p a {
     @extend %text-link;
 
-    color: $color-primary;
+    color: vars.$color-primary;
 
     @include mix.hover {
       &:hover {
-        color: $color-grey-600;
+        color: vars.$color-grey-600;
       }
     }
   }
@@ -141,7 +141,7 @@
   }
 
   &-blockquote {
-    background-color: $color-grey-50;
+    background-color: vars.$color-grey-50;
     border-radius: 1.5rem;
     padding: 2rem 3rem;
 
@@ -225,11 +225,11 @@
 
   &-interstitial,
   &-linklist {
-    font-family: $primary-font;
+    font-family: vars.$primary-font;
     font-size: 1.4rem;
     line-height: 1.4;
     text-align: left;
-    border: 0.1rem solid $color-grey-200;
+    border: 0.1rem solid vars.$color-grey-200;
     border-style: solid none;
     padding-top: 1rem;
     margin: 1.6rem 0;
@@ -278,7 +278,7 @@
     }
 
     a {
-      color: $color-primary;
+      color: vars.$color-primary;
       border-bottom: 1px dotted;
     }
   }
@@ -395,7 +395,7 @@ table {
   width: 100%;
   word-wrap: break-word;
   background-color: #fcfcfc;
-  font-family: $primary-font;
+  font-family: vars.$primary-font;
   font-size: 1.4rem;
   line-height: 1.4;
 
@@ -419,7 +419,7 @@ table {
   }
 
   caption {
-    font-family: $primary-font;
+    font-family: vars.$primary-font;
     color: inherit;
     font-size: 1.5rem;
     margin: 1rem 0;
@@ -481,12 +481,12 @@ div
   .beacon-publication-specific-article {
     .article-news-blog {
       .tbn-specific-article-header {
-        font-size: $county-header-md-font-size;
+        font-size: vars.$county-header-md-font-size;
         line-height: 30px;
       }
 
       .tbn-specific-article-description {
-        font-size: $font-size-h4;
+        font-size: vars.$font-size-h4;
       }
     }
   }
@@ -496,7 +496,7 @@ div
   .beacon-publication-specific-article {
     .article-news-blog {
       .tbn-specific-article-header {
-        font-size: $font-size-xs-article-header;
+        font-size: vars.$font-size-xs-article-header;
       }
     }
   }
