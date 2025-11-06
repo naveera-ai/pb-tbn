@@ -291,13 +291,14 @@ export const imageSizes = [
   { height: 240, width: 425 },
   { isDefault: true, height: 316, width: 562 },
   { height: 414, width: 736 },
+  { height: "100%", width: 736 },
 ];
 
 export const getImageValues = (item) => {
   return (
+    item?.promo_items?.basic ||
     item?.promo_items?.gallery?.promo_items?.basic ||
     item?.promo_items?.gallery?.promo_items?.social ||
-    item?.promo_items?.basic ||
     item?.promo_items?.social ||
     item?.promo_items?.override ||
     ""
@@ -323,4 +324,22 @@ export const getPublicationDetails = (url) => {
   }
 
   return null; // not found
+};
+
+export const getFieldsDetails = (publication = "") => {
+  const fields = [
+    "credits",
+    "content_elements",
+    "headlines",
+    "description",
+    "subheadlines",
+    "display_date",
+    "publish_date",
+    "canonical_url",
+    "_id",
+    "websites",
+    "taxonomy",
+    "promo_items",
+  ].join(",");
+  return fields;
 };

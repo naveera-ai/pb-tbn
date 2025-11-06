@@ -2,6 +2,7 @@
 import { CONTENT_BASE } from "fusion:environment";
 import { addResizedUrls } from "~/helpers/resizer/image-helpers";
 import imageSizes from "~/helpers/resizer/resizer-sizes";
+import { getFieldsDetails } from "../../helpers/utils";
 
 const resolve = ({ section, size = 10, offset = 0 }) => {
   const sections = Array.isArray(section) ? section : [section];
@@ -34,16 +35,17 @@ const resolve = ({ section, size = 10, offset = 0 }) => {
     })
   );
 
-  // ✅ No object interpolation in URL
-  return `${CONTENT_BASE}/content/v4/search/published/?website=beacon-media&body=${body}&size=${size}&from=${offset}&sort=publish_date:desc`;
+  const fields = getFieldsDetails();
+
+  return `${CONTENT_BASE}/content/v4/search/published/?website=beacon-media&body=${body}&size=${size}&from=${offset}&sort=publish_date:desc&_sourceInclude=${fields}`;
 };
 
 const transform = (data) => {
-  const { content_elements: contentElements } = data;
+  const { content_elements: contentElements = [] } = data;
   return {
     ...data,
-    content_elements: contentElements.map((contentElement) => {
-      return addResizedUrls(contentElement, {
+    content_elements: contentElements.map((contentElement) =>
+      addResizedUrls(contentElement, {
         presets: {
           promoItems: {
             ...imageSizes.horizontalSmall,
@@ -51,8 +53,8 @@ const transform = (data) => {
             ...imageSizes.horizontalLarge,
           },
         },
-      });
-    }),
+      })
+    ),
   };
 };
 
