@@ -2,7 +2,8 @@ import { CONTENT_BASE } from "fusion:environment";
 import {
   sectionsIdNestedCondition,
   tagsTextSearchCondition,
-  collectionsCondition
+  collectionsCondition,
+  getFieldsDetails,
 } from "../../helpers/utils";
 
 const resolve = (query) => {
@@ -44,8 +45,10 @@ const resolve = (query) => {
     body.query.bool.must.push(collectionsCondition(collectionId));
   }
 
+  const fields = getFieldsDetails();
+
   const encodedBody = encodeURI(JSON.stringify(body));
-  const requestUri = `${CONTENT_BASE}/content/v4/search/published?body=${encodedBody}&website=beacon-media&size=${size}&from=${offset}&sort=display_date:desc&published=true`;
+  const requestUri = `${CONTENT_BASE}/content/v4/search/published?body=${encodedBody}&website=beacon-media&size=${size}&from=${offset}&sort=display_date:desc&published=true&_sourceInclude=${fields}`;
   return `${requestUri}`;
 };
 

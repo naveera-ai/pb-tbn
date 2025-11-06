@@ -4,8 +4,13 @@ import PropTypes from "prop-types";
 import "./default.scss";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 import { useFusionContext } from "fusion:context";
-import { handleRedirect } from "../../../helpers/utils";
+import {
+  getImageValues,
+  handleRedirect,
+  imageSizes,
+} from "../../../helpers/utils";
 import CameraIcon from "../../../resources/icons/CameraIcon";
+import BasicImageV2 from "../../global/images/basic-image-v2";
 
 const Multimedia = ({ customFields }) => {
   const { size, offset } = customFields;
@@ -24,7 +29,7 @@ const Multimedia = ({ customFields }) => {
       <div className="container">
         <div className="row news-section d-flex flex-wrap">
           {story?.content_elements.map((item, index) => {
-            const imageUrl = item?.promo_items?.basic?.url || DefaultImage;
+            const image = getImageValues(item) || "";
             const urls = item?.content_elements
               .map((el) => el.url)
               .filter(Boolean);
@@ -39,12 +44,28 @@ const Multimedia = ({ customFields }) => {
               <div
                 key={index + 1}
                 className="multi-media-items col-md-2 col-xs-12 col-sm-4 col-custom-sm">
-                <img
-                  src={imageUrl}
-                  alt="multimedia"
-                  onClick={() => handleRedirect(requestUri, newPath)}
-                  className="multimedia-img redirect-link"
-                />
+                {image?.additional_properties ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ) : (
+                  <img
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                    src={DefaultImage}
+                    className="banner-image redirect-link"
+                  />
+                )}
                 {urls?.length > 0 && (
                   <div className="count-list">
                     <CameraIcon />
