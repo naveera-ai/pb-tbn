@@ -1,29 +1,29 @@
-@import "../../../resources/css/mixins";
-@import "../../../resources/css/placeholders";
+@use "../../../resources/css/mixins" as mix;
+@use "../../../resources/css/placeholders" as *;
 
-@include inline-gallery();
+@include mix.inline-gallery();
 
 .gallery-modal {
   &__header {
-    @include align-items(flex-start);
-    @include display-flex();
-    @include justify-content(space-between);
+    @include mix.align-items(flex-start);
+    @include mix.display-flex();
+    @include mix.justify-content(space-between);
 
     font-family: "Open Sans", sans-serif;
     font-size: 1.4rem;
     padding: 1.6rem 1.6rem 0;
 
     @media (min-width: 41.4px) {
-      @include align-items(center);
+      @include mix.align-items(center);
     }
   }
 
   &__count-and-view {
-    @include display-flex();
-    @include flex-direction(column);
+    @include mix.display-flex();
+    @include mix.flex-direction(column);
 
     @media (min-width: 41.4px) {
-      @include flex-direction(row);
+      @include mix.flex-direction(row);
     }
   }
 
@@ -47,12 +47,12 @@
     color: #999;
 
     a {
-      @include transition(color 0.25s ease);
+      @include mix.transition(color 0.25s ease);
 
       color: #999;
       text-decoration: none;
 
-      @include hover {
+      @include mix.hover {
         &:hover {
           color: #333;
         }
@@ -61,8 +61,8 @@
   }
 
   &__close {
-    @include full-flex-center();
-    @include transition(
+    @include mix.full-flex-center();
+    @include mix.transition(
       background 0.25s ease,
       box-shadow 0.25s ease,
       color 0.25s ease
@@ -76,7 +76,7 @@
     height: 3.6rem;
     width: 3.6rem;
 
-    @include hover {
+    @include mix.hover {
       &:hover {
         background-color: #fff;
         box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);

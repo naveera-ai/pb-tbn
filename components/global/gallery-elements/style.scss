@@ -1,17 +1,18 @@
+@use "sass:color";
 @use "../../../resources/css/variables" as *;
-@import "../../../resources/css/placeholders";
-@import "../../../resources/css/mixins";
+@use "../../../resources/css/placeholders";
+@use "../../../resources/css/mixins" as mix;
 
 .gallery {
   &__image-wrapper {
-    @include display-flex();
+    @include mix.display-flex();
 
     margin: 32px 0;
     text-align: center;
     text-wrap: balance;
     width: 100%;
 
-    @include breakpoint(md) {
+    @include mix.breakpoint(md) {
       margin: 64px 0;
     }
 
@@ -61,8 +62,8 @@
   }
 
   &__continues {
-    @include display-flex();
-    @include justify-content(center);
+    @include mix.display-flex();
+    @include mix.justify-content(center);
   }
 
   &__below {
@@ -74,14 +75,14 @@
     padding: 3.2rem;
 
     a {
-      @include transition(color 0.25s ease);
+      @include mix.transition(color 0.25s ease);
 
       border-bottom: 0.1rem dashed $color-primary;
       color: $color-primary;
 
-      @include hover {
+      @include mix.hover {
         &:hover {
-          color: darken($color-primary, 20);
+          color: color.adjust($color-primary, $lightness: -20%);
         }
       }
     }

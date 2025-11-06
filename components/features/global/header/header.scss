@@ -2,8 +2,8 @@
 // Variables
 // =========================
 
-@import "../../../../resources/css/variables";
-@import "../../../../resources/css/mixins";
+@use "../../../../resources/css/variables" as vars;
+@use "../../../../resources/css/mixins" as mix;
 
 $brand-color: #1b62b7;
 $text-gray: #d3d3d3;
@@ -38,13 +38,13 @@ $nav-gap-sm: 12px;
   display: flex;
   flex-direction: column;
   width: 100%;
-  font-family: $primary-font;
+  font-family: vars.$primary-font;
 
   // Main Header Bar
   .btn-main-header {
     @include flex-center;
     background-color: $brand-color;
-    color: $text-color-white;
+    color: vars.$text-color-white;
   }
 
   // Logo Section
@@ -66,7 +66,7 @@ $nav-gap-sm: 12px;
 
   .btn-main-logo-header {
     margin: 0;
-    color: $text-color-white;
+    color: vars.$text-color-white;
     font-weight: 700;
   }
 
@@ -87,7 +87,7 @@ $nav-gap-sm: 12px;
         a {
           font-size: 17px;
           font-weight: 600;
-          color: $text-color-white;
+          color: vars.$text-color-white;
           text-transform: capitalize;
           letter-spacing: 0.5px;
           text-decoration: none;
@@ -100,17 +100,17 @@ $nav-gap-sm: 12px;
           }
         }
         &.active a {
-          color: $text-color-white;
+          color: vars.$text-color-white;
           font-weight: 600;
-          background-color: $nav-primary-color;
-          border: 1px solid $nav-active-color;
+          background-color: vars.$nav-primary-color;
+          border: 1px solid vars.$nav-active-color;
           border-radius: 6px;
           padding: 6px 6px;
           box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
         &.active a:hover {
-          background-color: $nav-active-color;
-          border-color: $nav-active-border;
+          background-color: vars.$nav-active-color;
+          border-color: vars.$nav-active-border;
         }
       }
     }
@@ -157,8 +157,8 @@ $nav-gap-sm: 12px;
 
     .weather-card {
       @include flex-center;
-      gap: $gap-sm;
-      background: $text-color-white;
+      gap: vars.$gap-sm;
+      background: vars.$text-color-white;
       color: black;
       border-radius: 50px;
       font-size: 15px;
@@ -203,7 +203,7 @@ $nav-gap-sm: 12px;
   svg {
     width: 28px;
     height: 28px;
-    fill: $text-color-white;
+    fill: vars.$text-color-white;
     @include transition(opacity);
   }
 }
@@ -231,7 +231,7 @@ $nav-gap-sm: 12px;
   }
 }
 
-@include breakpoint-down("mlg") {
+@include mix.breakpoint-down("mlg") {
   .beacon-header {
     .btn-primary-navigation .nav-menu {
       gap: $nav-gap-md;
@@ -254,7 +254,7 @@ $nav-gap-sm: 12px;
   @include mediaQueryFont(13px);
 }
 
-@include breakpoint-down("md") {
+@include mix.breakpoint-down("md") {
   .btn-header-container {
     @include flex-center;
     justify-content: space-between;

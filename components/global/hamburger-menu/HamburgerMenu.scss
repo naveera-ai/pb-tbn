@@ -3,8 +3,8 @@
 // =========================
 
 @use "sass:color";
-@import "../../../resources/css/variables";
-@import "../../../resources/css/mixins";
+@use "../../../resources/css/variables" as *;
+@use "../../../resources/css/mixins" as mix;
 
 $menu-width: 350px;
 $menu-width-sm: 285px;
@@ -230,7 +230,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 // =========================
 // Responsive Styles
 // =========================
-@include breakpoint-down("md") {
+@include mix.breakpoint-down("md") {
   .global-slide-out-nav {
     max-width: $menu-width-sm;
     left: -$menu-width-sm;

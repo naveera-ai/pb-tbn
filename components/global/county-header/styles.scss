@@ -152,7 +152,6 @@
 .nav-parent-menu {
   display: flex;
   align-items: center;
-  padding-right: 8px;
 
   .nav-text {
     font-size: 15px;
@@ -241,6 +240,9 @@
       visibility: visible;
       pointer-events: auto;
     }
+  }
+  &:has(.beacon-dropdown-wrapper) { 
+    padding-right: 8px;
   }
 }
 

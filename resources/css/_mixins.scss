@@ -1,6 +1,6 @@
 @use "sass:list";
 @use "sass:map";
-@import "./variables";
+@use "./variables" as vars;
 
 // Ad size mixin for ad containers
 @mixin ad-size($width, $height) {
@@ -13,10 +13,10 @@
   box-sizing: border-box;
 }
 @mixin ad-label {
-  font-family: $primary-font;
+  font-family: vars.$primary-font;
   font-size: 1.1rem;
   letter-spacing: 0.3rem;
-  color: $color-grey-300;
+  color: vars.$color-grey-300;
   text-align: center;
   display: block;
 }
@@ -28,13 +28,13 @@
 }
 
 @mixin divider {
-  border-top: 1.5px solid $divider-color;
+  border-top: 1.5px solid vars.$divider-color;
 }
 
-@mixin font-title($size, $weight: $font-weight-bold) {
+@mixin font-title($size, $weight: vars.$font-weight-bold) {
   font-size: $size;
   font-weight: $weight;
-  font-family: $primary-font;
+  font-family: vars.$primary-font;
 }
 
 @mixin flex-direction($direction) {
@@ -122,48 +122,48 @@
 
 /* * * * * BREAKPOINTS * * * * */
 @mixin breakpoint($breakpoint) {
-  @if map.has-key($breakpoints, $breakpoint) {
-    @media (min-width: map.get($breakpoints, $breakpoint)) {
+  @if map.has-key(vars.$breakpoints, $breakpoint) {
+    @media (min-width: map.get(vars.$breakpoints, $breakpoint)) {
       @content;
     }
   } @else {
     @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
-    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    + "Available breakpoints are: #{map-keys(vars.$breakpoints)}.";
   }
 }
 
 @mixin breakpoint-down($breakpoint) {
-  @if map.has-key($breakpoints, $breakpoint) {
-    @media (max-width: calc(#{map.get($breakpoints, $breakpoint)})) {
+  @if map.has-key(vars.$breakpoints, $breakpoint) {
+    @media (max-width: calc(#{map.get(vars.$breakpoints, $breakpoint)})) {
       @content;
     }
   } @else {
     @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
-    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    + "Available breakpoints are: #{map-keys(vars.$breakpoints)}.";
   }
 }
 
 @mixin breakpoint-up($breakpoint) {
-  @if map.has-key($breakpoints, $breakpoint) {
-    @media (min-width: map.get($breakpoints, $breakpoint)) {
+  @if map.has-key(vars.$breakpoints, $breakpoint) {
+    @media (min-width: map.get(vars.$breakpoints, $breakpoint)) {
       @content;
     }
   } @else {
     @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
-    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    + "Available breakpoints are: #{map-keys(vars.$breakpoints)}.";
   }
 }
 
 //articel
 
 @mixin breakpoint($breakpoint) {
-  @if map-has-key($breakpoints, $breakpoint) {
-    @media (min-width: map-get($breakpoints, $breakpoint)) {
+  @if map-has-key(vars.$breakpoints, $breakpoint) {
+    @media (min-width: map.get(vars.$breakpoints, $breakpoint)) {
       @content;
     }
   } @else {
     @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
-    + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    + "Available breakpoints are: #{map-keys(vars.$breakpoints)}.";
   }
 }
 
@@ -206,7 +206,7 @@
     }
 
     &__content {
-      color: $text-color-white;
+      color: vars.$text-color-white;
       bottom: 0;
       left: 0;
       position: absolute;
@@ -226,8 +226,8 @@
       @include display-flex();
       @include justify-content(center);
 
-      border-top: 0.1rem solid $color-grey-600;
-      font-family: $primary-font;
+      border-top: 0.1rem solid vars.$color-grey-600;
+      font-family: vars.$primary-font;
       font-size: 1.6rem;
       font-weight: 400;
       padding-top: 0.8rem;
@@ -259,7 +259,7 @@
       margin: 0 0 0.4rem;
 
       a {
-        font-family: $primary-font;
+        font-family: vars.$primary-font;
         font-size: 1.8rem;
         font-weight: 700;
         line-height: 1;
@@ -268,7 +268,7 @@
 
     &__description {
       color: #666;
-      font-family: $primary-font;
+      font-family: vars.$primary-font;
       font-size: 1.4rem;
       font-weight: 400;
       line-height: 1.25;
