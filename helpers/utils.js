@@ -1,5 +1,10 @@
 import { ENVIRONMENT, ARC_MX_ID } from "fusion:environment";
 import { socialLinksBasedOnPublication, sections } from "~/config/section-data";
+import friendlyURL from "../components/global/images/basic-image-v2/_helpers";
+import {
+  RESIZER_URL,
+  RESIZER_TOKEN_VERSION,
+} from "fusion:environment";
 
 export const formatToDayLabel = (date, year) => {
   if (!date) return null;
@@ -343,3 +348,116 @@ export const getFieldsDetails = (publication = "") => {
   ].join(",");
   return fields;
 };
+
+
+export const getV2ImageUrl = (imageData) => {
+
+  const {
+    classnames = undefined,
+    displayCaption = false,
+    externalImage = false,
+    fallbackSrc,
+    imageObject = {},
+    imageSizes = [],
+    publishDate = undefined,
+    published = false,
+    style = { cursor: "pointer" },
+    onClick = null,
+  } = imageData;
+
+  const altText =
+    imageObject?.alt_text ||
+    imageObject?.caption ||
+    imageObject?.subtitle ||
+    "Tampa Bay Times";
+
+  const focal_point = imageObject?.additional_properties?.focal_point || false;
+  const focalPoint =
+    focal_point && focal_point.min[0] && focal_point.min[1]
+      ? {
+        x: focal_point.min[0],
+        y: focal_point.min[1],
+      }
+      : {};
+  const hasFocalPoint = Object.keys(focalPoint).length !== 0;
+
+  const imageID = externalImage ? imageObject?.url : imageObject?._id;
+  const seoFilename = friendlyURL(altText) ? `${friendlyURL(altText)}-` : "";
+  // Isolate the file extension.
+  const fileExtension = getFileExtension(notLodashGet(imageObject, "url"));
+
+  // Build base URL to resized image.
+  const baseURL = externalImage
+    ? `${RESIZER_URL}/${encodeURIComponent(imageObject.url)}`
+    : `${RESIZER_URL}/${seoFilename}${imageID}.${fileExtension}`;
+  const orientation =
+    imageObject?.height >= imageObject?.width ? "portrait" : "landscape";
+  const defaultImage = {};
+  let auth;
+  const rtv = parseInt(RESIZER_TOKEN_VERSION, 10);
+  auth = imageObject?.auth?.[rtv] || undefined;
+  const sources = imageSizes.map((s, i, a) => {
+    // Build query parameters
+    const qpA = [];
+    qpA.push(`auth=${auth}`);
+    if (s.height) {
+      qpA.push(`height=${s.height}`);
+    }
+    if (s.width) {
+      qpA.push(`width=${s.width}`);
+    }
+
+    // * * * START: DETERMINE CROP TYPE * * *
+    // If there is a height, a width, and the imageObject contains a focal_point but is not portrait, then make the image "focal crop".
+    // https://docs.arcxp.com/alc/en/resizer-v2-how-to-transform-images?sys_kb_id=f908b538c3a8c2101fe095ff0501319e&id=kb_article_view&spa=1#mcetoc_1gpvjf9vbaa
+    if (s.height && s.width && hasFocalPoint && orientation === "landscape") {
+      qpA.push(`focal=${focalPoint?.x},${focalPoint?.y}`);
+    }
+    // If there is a height, a width, no focal point and orientation is landscape, make the image "smart crop".
+    // https://docs.arcxp.com/alc/en/resizer-v2-how-to-transform-images?sys_kb_id=6b61971547923150eee38788436d43da&id=kb_article_view&spa=1#mcetoc_1gpvjf9vbab
+    if (s.height && s.width && !hasFocalPoint && orientation === "landscape") {
+      qpA.push(`smart=true`);
+    }
+    // If there is a height, a width, and orientation is portrait (regardless of focal point), make the image "fitFill".
+    // https://docs.arcxp.com/alc/en/resizer-v2-how-to-transform-images?sys_kb_id=f908b538c3a8c2101fe095ff0501319e&id=kb_article_view&spa=1#mcetoc_1gpvjf9vba8
+    if (s.height && s.width && orientation === "portrait") {
+      qpA.push(`fitfill=true`);
+    }
+
+    // If none of the above apply, the image will resize in its original aspect ratio without cropping.
+    // * * * END: DETERMINE CROP TYPE * * *
+
+    // Define default image.
+    if (s.isDefault) {
+      defaultImage.url = `${baseURL}?${qpA.join("&")}`;
+      defaultImage.height = s.height;
+      defaultImage.width = s.width;
+    }
+
+    let media;
+    if (s?.media) {
+      // eslint-disable-next-line prefer-destructuring
+      media = s.media;
+    } else if (i === 0) {
+      // If you're on the first iteration of the map function...
+      media = `(max-width: ${s.width}px)`;
+    } else if (i === a.length - 1) {
+      // If you're on the last iteration of the map function...
+      media = `(max-width: ${a[i - 1].width + 1}px)`;
+    } else {
+      // Everything in between...
+      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${s.width
+        }px)`;
+    }
+    return {
+      type: `image/${fileExtension.toLowerCase()}`,
+      media,
+      srcSet: `${baseURL}?${qpA.join("&")}`,
+    };
+  });
+
+  const lastSource =
+    (sources && sources.length && sources.slice(-1)[0]?.srcSet) || null;
+  return defaultImage?.url || lastSource || fallbackSrc;
+
+}

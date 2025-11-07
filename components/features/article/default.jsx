@@ -10,6 +10,8 @@ import {
   findCategory,
   findParent,
   formatToDayLabel,
+  getImageValues,
+  getV2ImageUrl,
 } from "../../../helpers/utils";
 import inlineAdLogic from "../../global/ad/inlineAdLogic";
 import { getAlignmentClassName, linkTopicPages } from "../../global/ad/helpers";
@@ -21,6 +23,7 @@ import Table from "../../global/ad/table";
 import LinkList from "../../global/ad/linkList";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
+import BasicImageV2 from "../../global/images/basic-image-v2";
 
 const Article = (props) => {
   const { requestUri } = useFusionContext();
@@ -97,34 +100,52 @@ const Article = (props) => {
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean);
+  const imageSizes = [
+    { height: 0, width: 480 },
+    { isDefault: true, height: 0, width: 620 }
+  ];
 
   const authors = globalContent?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
-
-  const inlineImages =
-    contentElements
-      ?.filter((el) => el.type === "image" && el.url)
+  const urlList = contentElements
+    ?.filter(el => el.type === 'image')
+    ?.map(el => {
+      return getV2ImageUrl({
+        imageObject: el,
+        imageSizes: imageSizes,
+      })
+    }
+    ) || [];
+  const inlineImages = urlList
       ?.map((el) => ({
-        original: el.url,
-        thumbnail: el.url,
+        original: el,
+        thumbnail: el,
       })) || [];
 
   if (globalContent?.promo_items?.basic?.url) {
     inlineImages.unshift({
-      original: globalContent.promo_items.basic.url,
-      thumbnail: globalContent.promo_items.basic.url,
+      original: urlList[0],
+      thumbnail: urlList[0],
     });
   }
-
+  const image = getImageValues(globalContent) || "";
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {globalContent?.promo_items?.basic?.url &&
+            {globalContent?.promo_items &&
               segments?.[0] != "viewpoints" && (
-                <img
-                  src={globalContent?.promo_items?.basic?.url}
-                  className="w-100 tbn-specific-article-image"
+                <BasicImageV2
+                  displayCaption={false}
+                  imageSizes={imageSizes}
+                  imageObject={{ ...image }}
+                  published={image?.additional_properties?.published}
+                  publishDate={
+                    image?.created_date || image?.last_updated_date
+                  }
+                  onClick={() =>
+                    handleRedirect(requestUri, item?.canonical_url)
+                  }
                 />
               )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
