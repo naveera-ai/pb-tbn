@@ -14,6 +14,7 @@ import {
   getBusinessIds,
   imageSizes,
   getImageValues,
+  getV2ImageUrl,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
@@ -83,19 +84,29 @@ const FeatureStory = ({ customFields }) => {
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   const image = getImageValues(postDetails?.content_elements?.[0]) || "";
-
-  const inlineImages =
-    postDetails?.content_elements?.[0]?.content_elements
-      ?.filter((el) => el.type === "image" && el.url)
+  const imgSizes = [
+    { height: 0, width: 480 },
+    { isDefault: true, height: 0, width: 620 }
+  ];
+  const urlList = postDetails?.content_elements?.[0]?.content_elements
+    ?.filter(el => el.type === 'image')
+    ?.map(el => {
+      return getV2ImageUrl({
+        imageObject: el,
+        imageSizes: imgSizes,
+      })
+    }
+    ) || [];
+  const inlineImages = urlList
       ?.map((el) => ({
-        original: el.url,
-        thumbnail: el.url,
+        original: el,
+        thumbnail: el,
       })) || [];
 
   if (postDetails?.content_elements[0]?.promo_items?.basic?.url) {
     inlineImages.unshift({
-      original: postDetails?.content_elements[0].promo_items.basic.url,
-      thumbnail: postDetails?.content_elements[0].promo_items.basic.url,
+      original: urlList[0],
+      thumbnail: urlList[0],
     });
   }
 
