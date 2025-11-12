@@ -60,10 +60,11 @@ const Categories = ({ customFields }) => {
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
   const data = (isDynamic && pageDetails) || [details];
-  console.log("data", data);
   return data.map((story, index) => {
-    const name = story.name;
-    story = isDynamic && story.story;
+    const name = isDynamic && story?.name;
+    if (isDynamic) {
+      story = story.story;
+    }
     const image = getImageValues(story?.content_elements?.[0]) || "";
     return (
       <div className="beacon-article-blogs">
@@ -120,7 +121,7 @@ const Categories = ({ customFields }) => {
                 )}
                 <span className="beacon-article-summary no-wrap ">
                   {enablePublicationName &&
-                    findParent(story?.content_elements[0]) && (
+                    findParent(story?.content_elements?.[0]) && (
                       <p
                         className="publication-name-small"
                         style={{ marginTop: "10px" }}>
