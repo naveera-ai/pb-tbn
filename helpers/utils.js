@@ -1,10 +1,7 @@
 import { ENVIRONMENT, ARC_MX_ID } from "fusion:environment";
 import { socialLinksBasedOnPublication, sections } from "~/config/section-data";
 import friendlyURL from "../components/global/images/basic-image-v2/_helpers";
-import {
-  RESIZER_URL,
-  RESIZER_TOKEN_VERSION,
-} from "fusion:environment";
+import { RESIZER_URL, RESIZER_TOKEN_VERSION } from "fusion:environment";
 
 export const formatToDayLabel = (date, year) => {
   if (!date) return null;
@@ -67,7 +64,7 @@ export const findParent = (data) => {
     ?.split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
-  formatted = formatted == "Ae" ? "A&E" : formatted;
+  //formatted = formatted == "Ae" ? "A&E" : formatted;
 
   return formatted;
 };
@@ -349,9 +346,7 @@ export const getFieldsDetails = (publication = "") => {
   return fields;
 };
 
-
 export const getV2ImageUrl = (imageData) => {
-
   const {
     classnames = undefined,
     displayCaption = false,
@@ -375,9 +370,9 @@ export const getV2ImageUrl = (imageData) => {
   const focalPoint =
     focal_point && focal_point.min[0] && focal_point.min[1]
       ? {
-        x: focal_point.min[0],
-        y: focal_point.min[1],
-      }
+          x: focal_point.min[0],
+          y: focal_point.min[1],
+        }
       : {};
   const hasFocalPoint = Object.keys(focalPoint).length !== 0;
 
@@ -446,8 +441,9 @@ export const getV2ImageUrl = (imageData) => {
       media = `(max-width: ${a[i - 1].width + 1}px)`;
     } else {
       // Everything in between...
-      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${s.width
-        }px)`;
+      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${
+        s.width
+      }px)`;
     }
     return {
       type: `image/${fileExtension.toLowerCase()}`,
@@ -459,5 +455,4 @@ export const getV2ImageUrl = (imageData) => {
   const lastSource =
     (sources && sources.length && sources.slice(-1)[0]?.srcSet) || null;
   return defaultImage?.url || lastSource || fallbackSrc;
-
-}
+};

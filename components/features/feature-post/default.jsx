@@ -83,25 +83,27 @@ const FeatureStory = ({ customFields }) => {
 
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
+  console.log("enableCategoryName", enableCategoryName);
+
   const image = getImageValues(postDetails?.content_elements?.[0]) || "";
   const imgSizes = [
     { height: 0, width: 480 },
-    { isDefault: true, height: 0, width: 620 }
+    { isDefault: true, height: 0, width: 620 },
   ];
-  const urlList = postDetails?.content_elements?.[0]?.content_elements
-    ?.filter(el => el.type === 'image')
-    ?.map(el => {
-      return getV2ImageUrl({
-        imageObject: el,
-        imageSizes: imgSizes,
-      })
-    }
-    ) || [];
-  const inlineImages = urlList
-      ?.map((el) => ({
-        original: el,
-        thumbnail: el,
-      })) || [];
+  const urlList =
+    postDetails?.content_elements?.[0]?.content_elements
+      ?.filter((el) => el.type === "image")
+      ?.map((el) => {
+        return getV2ImageUrl({
+          imageObject: el,
+          imageSizes: imgSizes,
+        });
+      }) || [];
+  const inlineImages =
+    urlList?.map((el) => ({
+      original: el,
+      thumbnail: el,
+    })) || [];
 
   if (postDetails?.content_elements[0]?.promo_items?.basic?.url) {
     inlineImages.unshift({
@@ -143,6 +145,14 @@ const FeatureStory = ({ customFields }) => {
                 }
               />
             )}
+            <div className="beacon-article-summary">
+              {enablePublicationName &&
+                findParent(postDetails?.content_elements[0]) && (
+                  <p className="publication-name">
+                    {findParent(postDetails?.content_elements[0])}
+                  </p>
+                )}
+            </div>
             <h1
               className="beacon-feature-heading redirect-link"
               onClick={() =>
@@ -162,24 +172,6 @@ const FeatureStory = ({ customFields }) => {
                   postDetails?.content_elements[0].subheadlines?.basic}
               </p>
             )}
-            <div className="beacon-article-summary">
-              {enablePublicationName &&
-                findParent(postDetails?.content_elements) && (
-                  <p>{findParent(postDetails?.content_elements?.[0])}</p>
-                )}
-              {enableCategoryName &&
-                findCategory(postDetails?.content_elements?.[0]) && (
-                  <p>{findCategory(postDetails?.content_elements?.[0])}</p>
-                )}
-              {enableDate && (
-                <p>
-                  {formatToDayLabel(
-                    postDetails?.content_elements?.[0]?.publish_date,
-                    year
-                  )}
-                </p>
-              )}
-            </div>
             {enableSocialMedia && (
               <SocialShare
                 item={postDetails?.content_elements[0]}
@@ -221,20 +213,24 @@ const FeatureStory = ({ customFields }) => {
                     />
                   )}
                   <div className="sub-news-content">
+                    <div className="beacon-article-summary">
+                      {enablePublicationName && findParent(item) && (
+                        <p className="publication-name-small">
+                          {findParent(item)}
+                        </p>
+                      )}
+                    </div>
                     <h4
-                      className="redirect-link"
+                      className="beacon-feature-sub-heading redirect-link"
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }>
                       {truncateByCharacters(item?.headlines?.basic, 40)}
                     </h4>
                     <div className="beacon-article-summary">
-                      {enablePublicationName && findParent(item) && (
-                        <p>{findParent(item)}</p>
-                      )}
-                      {enableCategoryName && findCategory(item) && (
+                      {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
-                      )}
+                      )} */}
                       {enableDate && <p>{date}</p>}
                     </div>
                   </div>

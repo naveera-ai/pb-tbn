@@ -43,11 +43,15 @@ const Edition = ({ customFields }) => {
 
   let publicationsName = getPublicationDetails(path.replace(/\/$/, ""));
 
-  const { editions = [] } =
+  let { editions = [] } =
     useContent({
       source: "week-edition-content-source",
       query: { publicationsName, editionType },
     }) || {};
+
+  viewType == "vertical"
+    ? (editions = editions.slice(0, 1))
+    : (editions = editions);
 
   const handleImageClick = (edition) => {
     if (edition.pdf) {
@@ -63,10 +67,10 @@ const Edition = ({ customFields }) => {
     editions?.length != 0 && (
       <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
+          <div className="beacon-divider-icon"></div>
           <h2 className="beacon-feature-title">
             <b>{pageTitle}</b>
           </h2>
-          <div className="divider-icon"></div>
           <div
             className="row e-edition-container"
             style={{
@@ -103,10 +107,10 @@ const Edition = ({ customFields }) => {
                       className={"e-dition-image"}
                     />
                     <label style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
-                      {enableName && edition?.editionName}
+                      {enableName && isHorizontal && edition?.editionName}
                     </label>
                     <p>{enableDate && isHorizontal && formattedDate}</p>
-                    {!isHorizontal && <div className="divider-icon"></div>}
+                    {/* {!isHorizontal && <div className="divider-icon"></div>} */}
                   </div>
                 </div>
               );

@@ -146,8 +146,13 @@ const Story = ({ customFields }) => {
               <p>{urls?.length}</p>
             </div>
           )}
+          <div className="beacon-article-summary">
+            {enablePublicationName && findParent(item) && (
+              <p className="publication-name-small">{findParent(item)}</p>
+            )}
+          </div>
           <h4
-            className="redirect-link"
+            className="story-title-card redirect-link"
             onClick={() => handleRedirect(requestUri, newPath)}>
             {headline}
           </h4>

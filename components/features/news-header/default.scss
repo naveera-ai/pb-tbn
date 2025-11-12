@@ -1,4 +1,4 @@
-@use '../../../resources/css/variables' as *;
+@use "../../../resources/css/variables" as *;
 
 .news-details-header {
   display: flex;
@@ -8,22 +8,22 @@
 }
 
 .beacon-divider-icon {
-  border-bottom: 1px solid #adadad;
+  border-bottom: 3px solid #f7a923;
 }
 
 .see-all-link {
-    cursor: pointer;
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: end;
-      gap: 10px;
-      font-size: 14px;
-      color: $primary-color !important;
-      font-weight: 400;
-      img {
-        height: 20px;
-        width: 20px;
-      }
+  cursor: pointer;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 10px;
+    font-size: 14px;
+    color: $primary-color !important;
+    font-weight: 400;
+    img {
+      height: 20px;
+      width: 20px;
     }
   }
+}

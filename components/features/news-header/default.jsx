@@ -17,23 +17,20 @@ const NewsHeader = ({ customFields }) => {
   return (
     <div className="container">
       <div className="row news-details-header">
+        <div className="col-xs-12 col-md-12">
+          <div className="beacon-divider-icon"></div>
+        </div>
         <div
           className={`${
             newsUrl ? "col-xs-6" : "col-xs-12"
           } col-md-10 news-details-header-title`}>
           <h2 className="beacon-feature-title">
-            {newsHeader || section?.name}
+            {newsUrl ? (
+              <a href={generatePath(newsUrl)}>{newsHeader || section?.name}</a>
+            ) : (
+              newsHeader || section?.name
+            )}
           </h2>
-        </div>
-        {newsUrl && (
-          <div className="col-xs-6 col-md-2 see-all-link">
-            <a href={generatePath(newsUrl)}>
-              See all <img src={ArrowRight} alt="Arrow Right" />
-            </a>
-          </div>
-        )}
-        <div className="col-xs-12 col-md-12">
-          <div className="beacon-divider-icon"></div>
         </div>
       </div>
     </div>
