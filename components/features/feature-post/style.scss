@@ -19,6 +19,12 @@
   font-family: $font-heading !important;
 }
 
+.feature-subtitle {
+  font-size: 16px;
+  font-weight: 400 !important;
+  font-weight: $font-body !important;
+}
+
 .beacon-article-summary {
   display: flex;
   flex-wrap: wrap;

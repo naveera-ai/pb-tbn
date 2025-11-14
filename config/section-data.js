@@ -4770,4 +4770,5 @@ export const staticMenuHeader = [
   "foodmatters",
   "special-sections",
   "privacy-policy",
+  "home",
 ];

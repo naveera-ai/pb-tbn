@@ -166,6 +166,13 @@ const FeatureStory = ({ customFields }) => {
                 70
               )}
             </h1>
+            <p className="feature-subtitle">
+              {truncateByCharacters(
+                postDetails?.content_elements[0]?.description?.basic ||
+                  postDetails?.content_elements[0]?.subheadlines?.basic,
+                200
+              )}
+            </p>
             {enableSubheading && (
               <p>
                 {postDetails?.content_elements[0]?.description?.basic ||

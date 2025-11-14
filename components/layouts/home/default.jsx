@@ -5,6 +5,7 @@ import "../basic/default.scss";
 const HomeLayout = (props) => {
   const [
     headerContent,
+    topSection,
     mainContent,
     rightSidebar,
     middleSection,
@@ -23,6 +24,10 @@ const HomeLayout = (props) => {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
 
       <div className="container">
+        <div className="row">
+          <div className="col-md-12">{topSection}</div>
+        </div>
+
         {/* First Row */}
         <div className="row">
           <div className="col-md-8 col-custom-md">{mainContent}</div>
@@ -69,6 +74,7 @@ HomeLayout.propTypes = {
 
 HomeLayout.sections = [
   "Header",
+  "Top Section",
   "Main Content",
   "Right Sidebar",
   "Middle Section",
