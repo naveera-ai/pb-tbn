@@ -67,7 +67,7 @@ const Edition = ({ customFields }) => {
     editions?.length != 0 && (
       <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
-          <div className="beacon-divider-icon"></div>
+          <div className="beacon-divider-new"></div>
           <h2 className="beacon-feature-title">
             <b>{pageTitle}</b>
           </h2>

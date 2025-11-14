@@ -266,18 +266,21 @@
   cursor: pointer;
   padding: 4px 0;
 
-  .latest-news-id {
-    color: #f2a900; // same yellow as in screenshot
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1;
-
-    .latest-news-text {
-      color: black;
-      font-size: 16px;
-      margin-left: 10px;
-      font-family: $font-light;
-      font-weight: 400;
+  .latest-news-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px; // spacing between number and text
+  }
+  .latest-news-headline {
+    font-weight: 400;
+    font-family: $font-light;
+    .latest-news-id {
+      float: left;
+      width: 0.7em;
+      font-size: 40px;
+      line-height: 100%;
+      font-family: $font-heading;
+      font-weight: 900;
     }
   }
 }

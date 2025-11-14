@@ -76,7 +76,7 @@ const Categories = ({ customFields }) => {
                   <div className="col-xs-12">
                     <div>
                       <div
-                        className="beacon-divider-icon w-100"
+                        className="beacon-divider-new w-100"
                         style={{ marginBottom: "20px" }}></div>
                     </div>
                   </div>

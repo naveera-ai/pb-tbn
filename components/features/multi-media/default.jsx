@@ -28,7 +28,7 @@ const Multimedia = ({ customFields }) => {
   return (
     <div className="beacon-adaptive-multimedia">
       <div className="container">
-        <div className="row news-section d-flex flex-wrap">
+        <div className="news-section d-flex flex-wrap">
           <Carousel
             images={
               story?.content_elements.map((item) => {
@@ -39,9 +39,16 @@ const Multimedia = ({ customFields }) => {
                 };
               }) || []
             }
+            cucanonical_url={
+              story?.content_elements.map((item) => {
+                const image = getImageValues(item);
+                return item?.canonical_url;
+              }) || []
+            }
+            requestUri={requestUri}
           />
         </div>
-        <div className="row multi-media-section d-flex flex-wrap">
+        <div className="multi-media-section d-flex flex-wrap">
           {/* {story?.content_elements.map((item, index) => {
             const image = getImageValues(item) || "";
             const urls = item?.content_elements

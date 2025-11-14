@@ -96,7 +96,11 @@ const Story = ({ customFields }) => {
     const showDivider = layouts[layout].divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
-    const urls = item?.content_elements?.map((el) => el.url).filter(Boolean);
+    let urls = item?.content_elements?.map((el) => el.url).filter(Boolean);
+
+    if (contentSource == "clavis") {
+      urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
+    }
 
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
@@ -195,9 +199,9 @@ const Story = ({ customFields }) => {
                 showNumber ? " headline-unboned" : ""
               }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
-              <span className="latest-news-id">
-                {index + 1}
-                <span className="latest-news-text">{headline}</span>
+              <span className="latest-news-headline">
+                <span className="latest-news-id">{index + 1}</span>
+                {headline}
               </span>
             </h4>
 
@@ -238,7 +242,7 @@ const Story = ({ customFields }) => {
                   />
                 ) : (
                   <img
-                    src={DefaultImage}
+                    src={urls || DefaultImage}
                     alt={""}
                     className="redirect-link"
                     style={{ objectFit: "contain" }}
