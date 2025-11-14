@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   max-width: 1000px;
-  margin: 40px auto;
+  //margin: 40px auto;
   overflow: hidden;
   border-radius: 12px;
 
@@ -41,8 +41,8 @@
       transition: background 0.2s ease;
 
       svg {
-      display: block;
-    }
+        display: block;
+      }
 
       &:hover {
         background: rgba(0, 0, 0, 0.1);

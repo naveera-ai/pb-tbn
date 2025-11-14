@@ -108,6 +108,18 @@
   }
 }
 
+.right-side-newsletter {
+  .newsletter-text {
+    h2 {
+      font-size: 3rem;
+    }
+    p {
+      font-size: 1.5rem;
+      line-height: 2.5rem;
+    }
+  }
+}
+
 @media (max-width: 768px) {
   .newsletter-container {
     flex-direction: column;

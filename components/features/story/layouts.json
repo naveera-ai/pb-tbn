@@ -118,7 +118,7 @@
     "image": true
   },
   "newsletter-small-layout": {
-    "classes": "col-md-12",
+    "classes": "col-md-12 right-side-newsletter",
     "image": false
   }
 }

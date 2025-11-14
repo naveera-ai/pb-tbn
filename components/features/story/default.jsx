@@ -96,7 +96,7 @@ const Story = ({ customFields }) => {
     const showDivider = layouts[layout].divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
-    const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
+    const urls = item?.content_elements?.map((el) => el.url).filter(Boolean);
 
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
@@ -123,7 +123,7 @@ const Story = ({ customFields }) => {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage &&
-            (image?.additional_properties ? (
+            (image?.additional_properties && contentSource != "clavis" ? (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -184,48 +184,21 @@ const Story = ({ customFields }) => {
     return (
       <div key={item._id || index} className={layouts[layout].classes}>
         <div className="btn-most-popular-news-item row">
-          {!showNumber && (
-            <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
-              {showImage &&
-                (image?.additional_properties ? (
-                  <BasicImageV2
-                    displayCaption={false}
-                    imageSizes={imageSizes}
-                    imageObject={{ ...image }}
-                    published={image?.additional_properties?.published}
-                    publishDate={
-                      image?.created_date || image?.last_updated_date
-                    }
-                    onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
-                    }
-                  />
-                ) : (
-                  <img
-                    src={DefaultImage}
-                    alt={""}
-                    className="redirect-link"
-                    onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
-                    }
-                  />
-                ))}
-            </div>
-          )}
           <div
             className={
-              showNumber
-                ? "col-md-12 vertical-section-content latest-news-index"
+              showNumber || contentSource === "clavis"
+                ? "col-md-7 vertical-section-content latest-news-index"
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
-            {showNumber && <h2 className="latest-news-id">{index + 1}</h2>}
-
             <h4
               className={`redirect-link vertical-news-header${
                 showNumber ? " headline-unboned" : ""
               }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
-              {headline}
+              <span className="latest-news-id">
+                {index + 1}
+                <span className="latest-news-text">{headline}</span>
+              </span>
             </h4>
 
             {!showNumber && (showSubcategory || enableSubheading) && (
@@ -247,8 +220,39 @@ const Story = ({ customFields }) => {
               </div>
             )}
           </div>
+          {!showNumber && (
+            <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
+              {showImage &&
+                (image?.additional_properties && contentSource != "clavis" ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ) : (
+                  <img
+                    src={DefaultImage}
+                    alt={""}
+                    className="redirect-link"
+                    style={{ objectFit: "contain" }}
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ))}
+            </div>
+          )}
           <div className="col-xs-12 col-md-12 full-width-divider">
-            {showDivider && <div className="divider-icon"></div>}
+            {showDivider && items.length != Number(index) + Number(1) && (
+              <div className="divider-icon"></div>
+            )}
           </div>
         </div>
       </div>

@@ -49,7 +49,7 @@ const Edition = ({ customFields }) => {
       query: { publicationsName, editionType },
     }) || {};
 
-  viewType == "vertical"
+  viewType == "vertical" && editionType == "week-edition"
     ? (editions = editions.slice(0, 1))
     : (editions = editions);
 
