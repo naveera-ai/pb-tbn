@@ -96,7 +96,9 @@ const Story = ({ customFields }) => {
     const showDivider = layouts[layout].divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
-    const urls = item?.content_elements.map((el) => el.url).filter(Boolean);
+    const urls = item?.content_elements
+      .map((el) => el.type == "image" && el.url)
+      .filter(Boolean);
 
     const headline = truncateByCharacters(item?.headlines?.basic, 70);
     const subtitle = truncateByCharacters(
