@@ -8,8 +8,18 @@
 }
 
 .beacon-divider-new {
+  position: relative;
   border-bottom: 3px solid #f7a923;
   margin-bottom: 5px;
+}
+
+.beacon-divider-new::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  border-bottom: 1.7px solid #f7a923;
 }
 
 .see-all-link {

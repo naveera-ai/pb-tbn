@@ -25,7 +25,9 @@ const HomeLayout = (props) => {
 
       <div className="container">
         <div className="row">
-          <div className="col-md-12">{topSection}</div>
+          <div className="col-md-12" style={{ marginTop: "10px" }}>
+            {topSection}
+          </div>
         </div>
 
         {/* First Row */}

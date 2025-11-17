@@ -127,7 +127,7 @@ const Story = ({ customFields }) => {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
           {showImage &&
-            (image?.additional_properties && contentSource != "clavis" ? (
+            (image?.additional_properties ? (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -152,7 +152,11 @@ const Story = ({ customFields }) => {
           )}
           <div className="beacon-article-summary">
             {enablePublicationName && findParent(item) && (
-              <p className="publication-name-small">{findParent(item)}</p>
+              <p
+                className="publication-name-small"
+                style={{ marginTop: "10px" }}>
+                {findParent(item)}
+              </p>
             )}
           </div>
           <h4
@@ -165,9 +169,6 @@ const Story = ({ customFields }) => {
             <p>{subtitle}</p>
           )}
           <div className="beacon-article-summary">
-            {enablePublicationName && findParent(item) && (
-              <p>{findParent(item)}</p>
-            )}
             {enableCategoryName && findCategory(item) && (
               <p>{findCategory(item)}</p>
             )}

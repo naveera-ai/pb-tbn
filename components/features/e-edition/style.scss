@@ -21,6 +21,49 @@
   padding-bottom: 10px;
 }
 
+.beacon-feature-title {
+  b {
+    font-family: "Owners Black", sans-serif !important;
+    font-weight: 900 !important;
+  }
+}
+
+.special-edition-vertical {
+  margin-bottom: 2rem;
+
+  .special-edition-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+
+    img.special-edition-thumb {
+      width: 120px;
+      height: 120px;
+      background: #d9d9d9; // your grey placeholder
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .special-edition-content {
+      flex: 1;
+
+      .special-edition-title {
+        font-size: 19px;
+        font-weight: 900;
+        margin: 5px 0;
+        font-family: "Owners Black", sans-serif !important;
+      }
+
+      .special-edition-desc {
+        font-size: 17px;
+        color: #555;
+        margin-top: 0.3rem;
+        font-family: "Owners Regular", sans-serif !important;
+      }
+    }
+  }
+}
+
 @media (max-width: 1024px) {
   .e-edition-container {
     .e-dition-vertical-layout {

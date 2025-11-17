@@ -35,10 +35,20 @@ const SubHeader = ({ customFields }) => {
   let checkHeaderType = segments?.length || 0;
   let headerMenus = sections;
 
-  const countyName = segments[0] || "";
+  let countyName = segments[0] || "";
   const publicationName = segments[1] || "";
   const categoryName = segments[2] || "";
   const subcategoryName = segments[3] || "";
+  if (
+    [
+      "pinellas-county",
+      "pasco-county",
+      "hillsborough-county",
+      "hernando-county",
+    ].includes(countyName)
+  ) {
+    countyName = countyName.replace("-county", "");
+  }
 
   let subCategoryMenus = [];
 

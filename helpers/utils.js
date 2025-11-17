@@ -58,15 +58,19 @@ export const formatToDayLabel = (date, year) => {
 
 export const findParent = (data) => {
   let details = data?.taxonomy?.primary_section?.parent?.default;
-  const segment = details?.split("/").pop();
+  console.log("details==>", details);
+
+  const parts = details?.split("/").filter(Boolean);
+  console.log("parts==>", parts);
+
+  const segment = parts?.[1];
 
   let formatted = segment
     ?.split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
-  //formatted = formatted == "Ae" ? "A&E" : formatted;
 
-  return formatted;
+  return formatted?.toUpperCase();
 };
 
 export const notLodashGet = (obj, path, defValue) => {

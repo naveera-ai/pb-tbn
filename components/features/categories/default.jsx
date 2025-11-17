@@ -42,6 +42,16 @@ const Categories = ({ customFields }) => {
   });
 
   let path = getFullPath(requestUri).replace(/\/$/, "");
+  if (
+    [
+      "/pinellas-county",
+      "/pasco-county",
+      "/hillsborough-county",
+      "/hernando-county",
+    ].includes(path)
+  ) {
+    path = path.replace("-county", "");
+  }
   const sectionData = findByUrl(sections, path);
 
   let pageDetails = [];
@@ -80,16 +90,19 @@ const Categories = ({ customFields }) => {
                         style={{ marginBottom: "20px" }}></div>
                     </div>
                   </div>
-                  {/* <div className="col-lg-12">
+                  <div className="col-lg-12">
                     <h2
                       className="beacon-feature-title"
                       style={{ marginBottom: "10px" }}>
                       {name}
                     </h2>
-                  </div> */}
+                  </div>
                 </>
               )}
-              <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
+              <div
+                className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${
+                  isDynamic ? "beacon-article-blogs" : ""
+                }`}>
                 {image?.additional_properties ? (
                   <BasicImageV2
                     displayCaption={false}
@@ -125,9 +138,7 @@ const Categories = ({ customFields }) => {
                       <p
                         className="publication-name-small"
                         style={{ marginTop: "10px" }}>
-                        {isDynamic
-                          ? name
-                          : findParent(story?.content_elements[0])}
+                        {findParent(story?.content_elements[0])}
                       </p>
                     )}
                 </span>

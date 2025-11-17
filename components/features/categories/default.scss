@@ -27,7 +27,7 @@
       }
       .tbn-featured-article-header {
         // @include mix.overflow-lines();
-        font-size: $font-size-h4;
+        font-size: $font-size-xs-article-header;
         line-height: 25px;
         font-weight: $font-weight-extra-bold;
         margin: 5px 0;
@@ -43,7 +43,7 @@
         font-size: $font-size-h6;
         line-height: 23px;
         margin: $gap 0;
-        font-family: $font-light !important;
+        font-family: $font-body !important;
         margin: 0;
       }
     }

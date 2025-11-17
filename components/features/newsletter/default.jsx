@@ -105,7 +105,7 @@ const NewsletterSignup = ({
   const successId = successMessage ? "newsletter-success-message" : undefined;
 
   return (
-    <div className="newsletter-container">
+    <div className="container newsletter-container">
       <div className={layouts[layout].classes}>
         <div
           className="newsletter-text"
