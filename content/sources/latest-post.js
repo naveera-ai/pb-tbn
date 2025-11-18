@@ -48,7 +48,7 @@ const resolve = (query) => {
   const fields = getFieldsDetails();
 
   const encodedBody = encodeURI(JSON.stringify(body));
-  const requestUri = `${CONTENT_BASE}/content/v4/search/published?body=${encodedBody}&website=beacon-media&size=${size}&from=${offset}&sort=display_date:desc&published=true&_sourceInclude=${fields}`;
+  const requestUri = `${CONTENT_BASE}/content/v4/search/published?body=${encodedBody}&website=beacon-media&size=${size}&from=${offset}&sort=publish_date:desc&published=true&_sourceInclude=${fields}`;
   return `${requestUri}`;
 };
 

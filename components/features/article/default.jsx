@@ -102,24 +102,27 @@ const Article = (props) => {
     .filter(Boolean);
   const imageSizes = [
     { height: 0, width: 480 },
-    { isDefault: true, height: 0, width: 620 }
+    { isDefault: true, height: 0, width: 620 },
   ];
 
-  const authors = globalContent?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
-  const urlList = contentElements
-    ?.filter(el => el.type === 'image')
-    ?.map(el => {
-      return getV2ImageUrl({
-        imageObject: el,
-        imageSizes: imageSizes,
-      })
-    }
-    ) || [];
-  const inlineImages = urlList
-      ?.map((el) => ({
-        original: el,
-        thumbnail: el,
-      })) || [];
+  const authors = globalContent?.credits?.by
+    ?.map((author) => author?.name?.replace(/^By\s+/i, ""))
+    .join(", ");
+
+  const urlList =
+    contentElements
+      ?.filter((el) => el.type === "image")
+      ?.map((el) => {
+        return getV2ImageUrl({
+          imageObject: el,
+          imageSizes: imageSizes,
+        });
+      }) || [];
+  const inlineImages =
+    urlList?.map((el) => ({
+      original: el,
+      thumbnail: el,
+    })) || [];
 
   if (globalContent?.promo_items?.basic?.url) {
     inlineImages.unshift({
@@ -133,21 +136,16 @@ const Article = (props) => {
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {globalContent?.promo_items &&
-              segments?.[0] != "viewpoints" && (
-                <BasicImageV2
-                  displayCaption={false}
-                  imageSizes={imageSizes}
-                  imageObject={{ ...image }}
-                  published={image?.additional_properties?.published}
-                  publishDate={
-                    image?.created_date || image?.last_updated_date
-                  }
-                  onClick={() =>
-                    handleRedirect(requestUri, item?.canonical_url)
-                  }
-                />
-              )}
+            {globalContent?.promo_items && segments?.[0] != "viewpoints" && (
+              <BasicImageV2
+                displayCaption={false}
+                imageSizes={imageSizes}
+                imageObject={{ ...image }}
+                published={image?.additional_properties?.published}
+                publishDate={image?.created_date || image?.last_updated_date}
+                onClick={() => handleRedirect(requestUri, item?.canonical_url)}
+              />
+            )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
               <b>{globalContent?.headlines?.basic}</b>
             </h2>
