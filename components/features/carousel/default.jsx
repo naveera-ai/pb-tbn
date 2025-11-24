@@ -6,7 +6,6 @@ import "./style.scss";
 import { handleRedirect } from "../../../helpers/utils";
 
 const Carousel = ({ images, cucanonical_url, requestUri }) => {
-  console.log("cucanonical_url:", cucanonical_url);
   const galleryRef = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 

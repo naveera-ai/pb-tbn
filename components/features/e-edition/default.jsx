@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { S3_BUCKET_URL } from "fusion:environment";
 import { getPublicationDetails } from "../../../helpers/utils";
+import DefaultImage from "~/resources/images/E-edition.png";
 import "./style.scss";
 
 const Edition = ({ customFields }) => {
@@ -68,9 +69,11 @@ const Edition = ({ customFields }) => {
       <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
           <div className="beacon-divider-new"></div>
-          <h2 className="beacon-feature-title">
-            <b>{pageTitle}</b>
-          </h2>
+          {editionType != "week-edition" && (
+            <h2 className="beacon-feature-title">
+              <b>{pageTitle}</b>
+            </h2>
+          )}
           <div
             className="row e-edition-container"
             style={{
@@ -99,23 +102,39 @@ const Edition = ({ customFields }) => {
                         onClick={() => handleImageClick(edition)}
                         style={{ cursor: "pointer" }}>
                         <img
-                          src={`${S3_BUCKET_URL}/${edition?.cover}`}
+                          src={
+                            editionType == "week-edition"
+                              ? DefaultImage
+                              : `${S3_BUCKET_URL}/${edition?.cover}`
+                          }
                           alt={edition?.editionName}
-                          className="special-edition-thumb"
+                          className={
+                            editionType == "week-edition"
+                              ? "special-edition-thumb week-edtion-thumb"
+                              : "special-edition-thumb"
+                          }
                         />
+                        {editionType != "week-edition" && (
+                          <div className="special-edition-content">
+                            <h3 className="special-edition-title">
+                              {edition?.editionName}
+                            </h3>
 
-                        <div className="special-edition-content">
-                          <h3 className="special-edition-title">
+                            <p className="special-edition-desc">
+                              {editionType == "week-edition"
+                                ? "To view our latest e-Edition click the image on the left."
+                                : "Check out our latest special section."}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                      {editionType == "week-edition" && (
+                        <div>
+                          <h3 className="special-edition-title-week-edition">
                             {edition?.editionName}
                           </h3>
-
-                          <p className="special-edition-desc">
-                            {editionType == "week-edition"
-                              ? "To view our latest e-Edition click the image on the left."
-                              : "Check out our latest special section."}
-                          </p>
                         </div>
-                      </div>
+                      )}
                     </div>
                   ) : (
                     <div

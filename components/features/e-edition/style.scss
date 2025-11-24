@@ -29,7 +29,7 @@
 }
 
 .special-edition-vertical {
-  margin-bottom: 2rem;
+  //margin-bottom: 2rem;
 
   .special-edition-row {
     display: flex;
@@ -42,6 +42,11 @@
       background: #d9d9d9; // your grey placeholder
       object-fit: cover;
       border-radius: 4px;
+    }
+
+    img.special-edition-thumb.week-edtion-thumb {
+      width: 100%;
+      height: auto !important;
     }
 
     .special-edition-content {
@@ -62,6 +67,14 @@
       }
     }
   }
+}
+
+.special-edition-title-week-edition {
+  font-size: 19px;
+  font-weight: 900;
+  margin: 10px 0 5px;
+  text-align: center;
+  font-family: "Owners Black", sans-serif !important;
 }
 
 @media (max-width: 1024px) {

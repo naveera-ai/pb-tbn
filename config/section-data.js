@@ -3657,309 +3657,6 @@ export const sections = [
           },
         ],
       },
-      {
-        order: 3,
-        name: "CENTRO Tampa",
-        url: "/hillsborough/centro-tampa",
-        category: [
-          {
-            order: 1,
-            name: "Home",
-            url: "/hillsborough/centro-tampa",
-            html: "home",
-          },
-          {
-            order: 2,
-            name: "News",
-            url: "/hillsborough/centro-tampa/news",
-            html: "news",
-          },
-          {
-            order: 3,
-            name: "Sports",
-            url: "/hillsborough/centro-tampa/sports",
-            html: "sports",
-            subcategory: [
-              {
-                order: 1,
-                name: "Football",
-                url: "/hillsborough/centro-tampa/sports/football",
-              },
-              {
-                order: 2,
-                name: "Baseball",
-                url: "/hillsborough/centro-tampa/sports/baseball",
-              },
-              {
-                order: 3,
-                name: "Basketball",
-                url: "/hillsborough/centro-tampa/sports/basketball",
-              },
-              {
-                order: 4,
-                name: "Soccer",
-                url: "/hillsborough/centro-tampa/sports/soccer",
-              },
-              {
-                order: 5,
-                name: "Hockey",
-                url: "/hillsborough/centro-tampa/sports/hockey",
-              },
-              {
-                order: 6,
-                name: "Tennis",
-                url: "/hillsborough/centro-tampa/sports/tennis",
-              },
-              {
-                order: 7,
-                name: "High School",
-                url: "/hillsborough/centro-tampa/sports/high-school",
-              },
-              {
-                order: 8,
-                name: "College",
-                url: "/hillsborough/centro-tampa/sports/college",
-              },
-              {
-                order: 9,
-                name: "Leagues",
-                url: "/hillsborough/centro-tampa/sports/leagues",
-              },
-            ],
-          },
-          {
-            order: 4,
-            name: "Business",
-            url: "/hillsborough/centro-tampa/business",
-            html: "business",
-            subcategory: [
-              {
-                order: 1,
-                name: "Economy",
-                url: "/hillsborough/centro-tampa/business/economy",
-              },
-              {
-                order: 2,
-                name: "Real Estate",
-                url: "/hillsborough/centro-tampa/business/real-estate",
-              },
-              {
-                order: 3,
-                name: "Startups",
-                url: "/hillsborough/centro-tampa/business/startups",
-              },
-              {
-                order: 4,
-                name: "Small Business",
-                url: "/hillsborough/centro-tampa/business/small-business",
-              },
-              {
-                order: 5,
-                name: "Finance",
-                url: "/hillsborough/centro-tampa/business/finance",
-              },
-              {
-                order: 6,
-                name: "Banking",
-                url: "/hillsborough/centro-tampa/business/banking",
-              },
-              {
-                order: 7,
-                name: "Jobs",
-                url: "/hillsborough/centro-tampa/business/jobs",
-              },
-              {
-                order: 8,
-                name: "Employment",
-                url: "/hillsborough/centro-tampa/business/employment",
-              },
-              {
-                order: 9,
-                name: "Market Trends",
-                url: "/hillsborough/centro-tampa/business/market-trends",
-              },
-            ],
-          },
-          {
-            order: 5,
-            name: "Food",
-            url: "/hillsborough/centro-tampa/food",
-            html: "food",
-            subcategory: [
-              {
-                order: 1,
-                name: "Restaurants",
-                url: "/hillsborough/centro-tampa/food/restaurants",
-              },
-              {
-                order: 2,
-                name: "Reviews",
-                url: "/hillsborough/centro-tampa/food/reviews",
-              },
-              {
-                order: 3,
-                name: "Recipes",
-                url: "/hillsborough/centro-tampa/food/recipes",
-              },
-              {
-                order: 4,
-                name: "Dining Guides",
-                url: "/hillsborough/centro-tampa/food/dining-guides",
-              },
-              {
-                order: 5,
-                name: "Food Events",
-                url: "/hillsborough/centro-tampa/food/food-events",
-              },
-              {
-                order: 6,
-                name: "Local Chefs",
-                url: "/hillsborough/centro-tampa/food/local-chefs",
-              },
-              {
-                order: 7,
-                name: "Beverages",
-                url: "/hillsborough/centro-tampa/food/beverages",
-              },
-            ],
-          },
-          {
-            order: 6,
-            name: "Schools",
-            url: "/hillsborough/centro-tampa/schools",
-            html: "schools",
-            subcategory: [
-              {
-                order: 1,
-                name: "Elementary",
-                url: "/hillsborough/centro-tampa/schools/elementary",
-              },
-              {
-                order: 2,
-                name: "Middle School",
-                url: "/hillsborough/centro-tampa/schools/middle-school",
-              },
-              {
-                order: 3,
-                name: "High School",
-                url: "/hillsborough/centro-tampa/schools/high-school",
-              },
-              {
-                order: 4,
-                name: "College",
-                url: "/hillsborough/centro-tampa/schools/college",
-              },
-              {
-                order: 5,
-                name: "University",
-                url: "/hillsborough/centro-tampa/schools/university",
-              },
-              {
-                order: 6,
-                name: "Achievements",
-                url: "/hillsborough/centro-tampa/schools/achievements",
-              },
-              {
-                order: 7,
-                name: "School Events",
-                url: "/hillsborough/centro-tampa/schools/school-events",
-              },
-              {
-                order: 8,
-                name: "Education",
-                url: "/hillsborough/centro-tampa/schools/education",
-              },
-            ],
-          },
-          {
-            order: 7,
-            name: "Pet",
-            url: "/hillsborough/centro-tampa/pet",
-            html: "pet",
-            subcategory: [
-              {
-                order: 1,
-                name: "Adoption",
-                url: "/hillsborough/centro-tampa/pet/adoption",
-              },
-              {
-                order: 2,
-                name: "Care Tips",
-                url: "/hillsborough/centro-tampa/pet/care-tips",
-              },
-              {
-                order: 3,
-                name: "Lost & Found",
-                url: "/hillsborough/centro-tampa/pet/lost-found",
-              },
-              {
-                order: 4,
-                name: "Pet Events",
-                url: "/hillsborough/centro-tampa/pet/pet-events",
-              },
-              {
-                order: 5,
-                name: "Veterinary Advice",
-                url: "/hillsborough/centro-tampa/pet/veterinary-advice",
-              },
-              {
-                order: 6,
-                name: "Pet Stories",
-                url: "/hillsborough/centro-tampa/pet/pet-stories",
-              },
-            ],
-          },
-          {
-            order: 8,
-            name: "Outdoors",
-            url: "/hillsborough/centro-tampa/outdoors",
-            html: "outdoors",
-            subcategory: [
-              {
-                order: 1,
-                name: "Fishing",
-                url: "/hillsborough/centro-tampa/outdoors/fishing",
-              },
-              {
-                order: 2,
-                name: "Boating",
-                url: "/hillsborough/new-tampa-temple-terrace/outdoors/boating",
-              },
-              {
-                order: 3,
-                name: "Hiking",
-                url: "/hillsborough/centro-tampa/outdoors/hiking",
-              },
-              {
-                order: 4,
-                name: "Wildlife",
-                url: "/hillsborough/centro-tampa/outdoors/wildlife",
-              },
-              {
-                order: 5,
-                name: "Parks & Recreation",
-                url: "/hillsborough/centro-tampa/outdoors/parks-recreation",
-              },
-              {
-                order: 6,
-                name: "Camping",
-                url: "/hillsborough/centro-tampa/outdoors/camping",
-              },
-              {
-                order: 7,
-                name: "Gardening",
-                url: "/hillsborough/centro-tampa/outdoors/gardening",
-              },
-            ],
-          },
-          {
-            order: 9,
-            name: "Multimedia",
-            url: "/hillsborough/centro-tampa/multimedia",
-            html: "multimedia",
-          },
-        ],
-      },
     ],
   },
   {
@@ -4651,15 +4348,32 @@ export const hamburgerAdditionalData = [
 
 export const countyMenuStatic = [
   { id: "A&E", name: "A&E", url: "/ae" },
+  {
+    id: "centro-tampa",
+    name: "CENTRO Tampa",
+    url: "https://www.centrotampabay.com/",
+  },
   { id: "Newsletter", name: "Newsletter", url: "/newsletter" },
 ];
 
 export const publicationMenuStatic = [
   { id: "A&E", name: "A&E", url: "/ae" },
+  {
+    id: "centro-tampa",
+    name: "CENTRO Tampa",
+    url: "https://www.centrotampabay.com/",
+  },
   // { id: "Classifieds", name: "Classifieds", url: "/classifieds" },
 ];
 
-export const categoryMenuStatic = [{ id: "A&E", name: "A&E", url: "/ae" }];
+export const categoryMenuStatic = [
+  { id: "A&E", name: "A&E", url: "/ae" },
+  {
+    id: "centro-tampa",
+    name: "CENTRO Tampa",
+    url: "https://www.centrotampabay.com/",
+  },
+];
 
 export const socialLinksBasedOnPublication = [
   {

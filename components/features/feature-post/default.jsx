@@ -69,7 +69,6 @@ const FeatureStory = ({ customFields }) => {
       ) {
         section = section.replace("-county", "");
       }
-      console.log("section after county removal:", section);
       collectionId = collectionIds[section];
     }
 
@@ -93,8 +92,6 @@ const FeatureStory = ({ customFields }) => {
   }
 
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
-
-  console.log("enableCategoryName", enableCategoryName);
 
   const image = getImageValues(postDetails?.content_elements?.[0]) || "";
   const imgSizes = [

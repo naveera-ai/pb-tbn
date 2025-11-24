@@ -195,7 +195,14 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                   url.startsWith(item.url) ? "active" : ""
                 }`}>
                 <div className="nav-parent-menu">
-                  <a href={generatePath(item.url)} className="nav-text">
+                  <a
+                    href={
+                      item.id == "centro-tampa"
+                        ? item.url
+                        : generatePath(item.url)
+                    }
+                    target={item.id === "centro-tampa" ? "_blank" : "_self"}
+                    className="nav-text">
                     {item.name}
                   </a>
                 </div>

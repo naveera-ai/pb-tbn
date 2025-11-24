@@ -57,20 +57,62 @@ export const formatToDayLabel = (date, year) => {
 };
 
 export const findParent = (data) => {
-  let details = data?.taxonomy?.primary_section?.parent?.default;
-  console.log("details==>", details);
+  const details = data?.taxonomy?.primary_section?.parent?.default;
+  if (!details) return "";
 
-  const parts = details?.split("/").filter(Boolean);
-  console.log("parts==>", parts);
+  const parts = details.split("/").filter(Boolean);
+  const segment = parts[1];
+  if (!segment) return "";
 
-  const segment = parts?.[1];
+  // Your exact allowed groups
+  const allowedSegments = [
+    "Carrollwood, Westchase & Citrus Park",
+    "Seminole & Beaches",
+    "New Tampa & Temple Terrace",
+    "Belleair & Largo Bee",
+    "Clearwater & Dunedin",
+    "Tarpon Springs & East Lake",
+    "Palm Harbor, Safety Harbor & Oldsmar",
+  ];
 
-  let formatted = segment
-    ?.split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  // Normalize the incoming segment for matching
+  const normalized = segment
+    .replace(/[-,&]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
 
-  return formatted?.toUpperCase();
+  // Find a matching allowed group (also normalized)
+  const isAllowed = allowedSegments.some((item) => {
+    const normItem = item
+      .replace(/[-,&]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+    return normItem === normalized;
+  });
+
+  // If matched → convert , & - to |
+  let cleaned = segment;
+  let formatted;
+  if (isAllowed) {
+    cleaned = segment.replace(/,/g, "|").replace(/&/g, "|").replace(/-/g, "|");
+
+    formatted =
+      segment == "new-tampa-temple-terrace"
+        ? "New Tampa | Temple Terrace".toUpperCase()
+        : cleaned
+            .split("|")
+            .map((word) => word.trim().replace(/\b\w/g, (c) => c.toUpperCase()))
+            .join(" | ");
+  } else {
+    formatted = segment
+      ?.split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  }
+
+  return formatted;
 };
 
 export const notLodashGet = (obj, path, defValue) => {

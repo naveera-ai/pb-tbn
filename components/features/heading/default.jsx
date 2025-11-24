@@ -8,7 +8,7 @@ import { generatePath, findByUrl, getFullPath } from "../../../helpers/utils";
 import { sections } from "../../../config/section-data";
 
 const Heading = ({ customFields }) => {
-  const { heading, newsUrl } = customFields;
+  const { heading, newsUrl, subHeading } = customFields;
   const { requestUri } = useFusionContext();
 
   let path = getFullPath(requestUri).replace(/\/$/, "");
@@ -30,6 +30,9 @@ const Heading = ({ customFields }) => {
             ) : (
               heading || section?.name
             )}
+            {subHeading && (
+              <span className="news-details-header-subtitle">{subHeading}</span>
+            )}
           </h2>
         </div>
       </div>
@@ -41,6 +44,10 @@ Heading.propTypes = {
   customFields: PropTypes.shape({
     heading: PropTypes.string.tag({
       label: "Heading Text",
+      defaultValue: "",
+    }),
+    subHeading: PropTypes.string.tag({
+      label: "Sub Heading Text",
       defaultValue: "",
     }),
     newsUrl: PropTypes.string.tag({

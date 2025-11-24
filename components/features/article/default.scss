@@ -477,6 +477,45 @@ div
   overflow: hidden;
 }
 
+.author-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.author-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-section {
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 2px;
+  width: fit-content;
+}
+
+.author-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.author-role {
+  font-size: 14px;
+  color: #8a8a8a;
+  margin-top: -2px;
+}
+
 @media only screen and (max-width: 1200px) {
   .beacon-publication-specific-article {
     .article-news-blog {

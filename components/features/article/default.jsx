@@ -24,6 +24,7 @@ import LinkList from "../../global/ad/linkList";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
+import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
   const { requestUri } = useFusionContext();
@@ -62,6 +63,13 @@ const Article = (props) => {
     right: "article__body-float article__body-float-right",
     center: "article__body-align article__body-align-center",
   };
+
+  const authordetails = globalContent?.credits?.by?.[0];
+
+  const authorImage =
+    authordetails?.image?.url ||
+    authordetails?.image_url ||
+    authordetails?.profile?.headshot?.url;
 
   const articleBodyElements = disableAds
     ? contentElements
@@ -102,24 +110,24 @@ const Article = (props) => {
     .filter(Boolean);
   const imageSizes = [
     { height: 0, width: 480 },
-    { isDefault: true, height: 0, width: 620 }
+    { isDefault: true, height: 0, width: 620 },
   ];
 
   const authors = globalContent?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
-  const urlList = contentElements
-    ?.filter(el => el.type === 'image')
-    ?.map(el => {
-      return getV2ImageUrl({
-        imageObject: el,
-        imageSizes: imageSizes,
-      })
-    }
-    ) || [];
-  const inlineImages = urlList
-      ?.map((el) => ({
-        original: el,
-        thumbnail: el,
-      })) || [];
+  const urlList =
+    contentElements
+      ?.filter((el) => el.type === "image")
+      ?.map((el) => {
+        return getV2ImageUrl({
+          imageObject: el,
+          imageSizes: imageSizes,
+        });
+      }) || [];
+  const inlineImages =
+    urlList?.map((el) => ({
+      original: el,
+      thumbnail: el,
+    })) || [];
 
   if (globalContent?.promo_items?.basic?.url) {
     inlineImages.unshift({
@@ -133,21 +141,16 @@ const Article = (props) => {
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {globalContent?.promo_items &&
-              segments?.[0] != "viewpoints" && (
-                <BasicImageV2
-                  displayCaption={false}
-                  imageSizes={imageSizes}
-                  imageObject={{ ...image }}
-                  published={image?.additional_properties?.published}
-                  publishDate={
-                    image?.created_date || image?.last_updated_date
-                  }
-                  onClick={() =>
-                    handleRedirect(requestUri, item?.canonical_url)
-                  }
-                />
-              )}
+            {globalContent?.promo_items && segments?.[0] != "viewpoints" && (
+              <BasicImageV2
+                displayCaption={false}
+                imageSizes={imageSizes}
+                imageObject={{ ...image }}
+                published={image?.additional_properties?.published}
+                publishDate={image?.created_date || image?.last_updated_date}
+                onClick={() => handleRedirect(requestUri, item?.canonical_url)}
+              />
+            )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
               <b>{globalContent?.headlines?.basic}</b>
             </h2>
@@ -339,6 +342,19 @@ const Article = (props) => {
                 />
               </article>
             )}
+
+            <div class="author-box">
+              <img
+                src={authorImage || DefaultImage}
+                alt="Author"
+                class="author-photo"
+              />
+
+              <div class="author-info">
+                <div class="author-section">Author</div>
+                <div class="author-name">{authors}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
