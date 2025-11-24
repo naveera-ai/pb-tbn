@@ -57,18 +57,21 @@ export const formatToDayLabel = (date, year) => {
 };
 
 export const findParent = (data) => {
-  let details = data?.taxonomy?.primary_section?.parent?.default;
+  const details = data?.taxonomy?.primary_section?.parent?.default;
 
-  const parts = details?.split("/").filter(Boolean);
+  if (typeof details !== "string") return null;
 
-  const segment = parts?.[1];
+  const parts = details.split("/").filter(Boolean);
 
-  let formatted = segment
-    ?.split("-")
+  const segment = parts[1];
+  if (!segment) return null;
+
+  const formatted = segment
+    .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-  return formatted;
+  return formatted || null;
 };
 
 export const notLodashGet = (obj, path, defValue) => {
