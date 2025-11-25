@@ -14,6 +14,7 @@ const HomeLayout = (props) => {
     secondarySection,
     tertiaryMainContent,
     tertiarySidebar,
+    tertiarySection,
     footerContent,
   ] = props.children;
 
@@ -25,7 +26,9 @@ const HomeLayout = (props) => {
 
       <div className="container">
         <div className="row">
-          <div className="col-md-12">{topSection}</div>
+          <div className="col-md-12" style={{ marginTop: "10px" }}>
+            {topSection}
+          </div>
         </div>
 
         {/* First Row */}
@@ -37,7 +40,9 @@ const HomeLayout = (props) => {
         </div>
 
         {/* Middle Section */}
-        <div className="row">
+        <div
+          className="row"
+          style={{ background: "#FEF1D9", marginBottom: "20px" }}>
           <div className="col-md-12">{middleSection}</div>
         </div>
 
@@ -50,16 +55,25 @@ const HomeLayout = (props) => {
         </div>
 
         {/* Second Section */}
-        <div className="row">
+        <div
+          className="row"
+          style={{ background: "#FEF1D9", margin: "20px 0" }}>
           <div className="col-md-12">{secondarySection}</div>
         </div>
 
-        {/* Third Row */}
+        {/* Tertiary Row */}
         <div className="row">
           <div className="col-md-8 col-custom-md">{tertiaryMainContent}</div>
           <div className="col-md-4 col-custom-md right-side-section">
             {tertiarySidebar}
           </div>
+        </div>
+
+        {/* Tertiary Section */}
+        <div
+          className="row"
+          style={{ background: "#FEF1D9", marginBottom: "20px" }}>
+          <div className="col-md-12">{tertiarySection}</div>
         </div>
       </div>
 
@@ -83,6 +97,7 @@ HomeLayout.sections = [
   "Secondary Section",
   "Tertiary Main Content",
   "Tertiary Sidebar",
+  "Tertiary Section",
   "Footer",
 ];
 
