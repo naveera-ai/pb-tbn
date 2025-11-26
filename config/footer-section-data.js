@@ -31,7 +31,7 @@ export const footerPublicationSection = [
   {
     order: 3,
     name: "Belleair & Largo Bee",
-    url: "/pinellas/belleair-largo-bee",
+    url: "/pinellas/belleair-largo",
   },
   {
     order: 4,
