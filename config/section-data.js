@@ -3620,7 +3620,7 @@ export const sections = [
               {
                 order: 2,
                 name: "Boating",
-                url: "/hillsborough/centro-tampa/outdoors/boating",
+                url: "/hillsborough/new-tampa-temple-terrace/outdoors/boating",
               },
               {
                 order: 3,
