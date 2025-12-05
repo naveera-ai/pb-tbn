@@ -58,61 +58,55 @@ export const formatToDayLabel = (date, year) => {
 
 export const findParent = (data) => {
   const details = data?.taxonomy?.primary_section?.parent?.default;
-  if (!details) return "";
+  if (!details || typeof details !== "string") return "";
+  const detailsArray = details.split("/").filter(Boolean);
+  if (detailsArray.length < 2) return "";
+  const segment = `/${detailsArray[0]}/${detailsArray[1]}`;
+  if (!segment || segment === "//") return "";
 
-  const parts = details.split("/").filter(Boolean);
-  const segment = parts[1];
-  if (!segment) return "";
+  const publications = sections
+    .flatMap((section) =>
+      Array.isArray(section.publication)
+        ? section.publication.map((pub) => ({ [pub.url]: pub.name }))
+        : []
+    )
+    .reduce((acc, curr) => ({ ...acc, ...curr }), {});
 
-  // Your exact allowed groups
+  const publicationName = publications[segment];
   const allowedSegments = [
-    "Carrollwood, Westchase & Citrus Park",
+    "St. Petersburg",
     "Seminole & Beaches",
-    "New Tampa & Temple Terrace",
-    "Belleair & Largo Bee",
+    "Belleair & Largo",
     "Clearwater & Dunedin",
     "Tarpon Springs & East Lake",
     "Palm Harbor, Safety Harbor & Oldsmar",
+    "Land O’ Lakes",
+    "Wesley Chapel",
+    "New Port Richey",
+    "Port Richey",
+    "Carrollwood, Westchase & Citrus Park",
+    "New Tampa & Temple Terrace",
+    "Spring Hill",
+    "Brooksville",
   ];
 
-  // Normalize the incoming segment for matching
-  const normalized = segment
-    .replace(/[-,&]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-
-  // Find a matching allowed group (also normalized)
-  const isAllowed = allowedSegments.some((item) => {
-    const normItem = item
-      .replace(/[-,&]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .toLowerCase();
-    return normItem === normalized;
-  });
-
-  // If matched → convert , & - to |
-  let cleaned = segment;
-  let formatted;
-  if (isAllowed) {
-    cleaned = segment.replace(/,/g, "|").replace(/&/g, "|").replace(/-/g, "|");
-
-    formatted =
-      segment == "new-tampa-temple-terrace"
-        ? "New Tampa | Temple Terrace".toUpperCase()
-        : cleaned
-            .split("|")
-            .map((word) => word.trim().replace(/\b\w/g, (c) => c.toUpperCase()))
-            .join(" | ");
-  } else {
-    formatted = segment
-      ?.split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
+  if (publicationName && allowedSegments.includes(publicationName)) {
+    return publicationName
+      .replace(/,/g, "|")
+      .replace(/&/g, "|")
+      .split("|")
+      .map((part) => part.trim().replace(/\b\w/g, (c) => c.toUpperCase()))
+      .join(" | ")
+      .replace("St Petersburg", "St. Petersburg")
+      .replace("Land O Lakes", "Land O’ Lakes")
+      .replace(
+        "Palm Harbor | Safety Harbor | Oldsmar",
+        "Palm | Harbor | Safety Harbor | Oldsmar"
+      )
+      .replace("Tarpon Springs | East Lake", "Tarpon | Springs | East Lake");
   }
 
-  return formatted;
+  return publicationName;
 };
 
 export const notLodashGet = (obj, path, defValue) => {

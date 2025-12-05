@@ -102,7 +102,7 @@ const Story = ({ customFields }) => {
       urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
     }
 
-    const headline = truncateByCharacters(item?.headlines?.basic, 70);
+    const headline = item?.headlines?.basic;
     const subtitle = truncateByCharacters(
       item.description?.basic || item?.subheadlines?.basic,
       enablePassedDate ? 30 : 50

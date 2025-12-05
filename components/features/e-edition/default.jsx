@@ -14,6 +14,7 @@ const Edition = ({ customFields }) => {
     enableName = true,
     editionType = "week-edition",
     pageTitle = "Last Week’s e-Edition",
+    enableHeading = false,
   } = customFields;
   const { requestUri } = useFusionContext();
   const isHorizontal = viewType === "horizontal";
@@ -69,7 +70,7 @@ const Edition = ({ customFields }) => {
       <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
           <div className="beacon-divider-new"></div>
-          {editionType != "week-edition" && (
+          {enableHeading && (
             <h2 className="beacon-feature-title">
               <b>{pageTitle}</b>
             </h2>
@@ -128,13 +129,6 @@ const Edition = ({ customFields }) => {
                           </div>
                         )}
                       </div>
-                      {editionType == "week-edition" && (
-                        <div>
-                          <h3 className="special-edition-title-week-edition">
-                            {edition?.editionName}
-                          </h3>
-                        </div>
-                      )}
                     </div>
                   ) : (
                     <div
@@ -151,9 +145,17 @@ const Edition = ({ customFields }) => {
                         }}
                         onClick={() => handleImageClick(edition)}>
                         <img
-                          src={`${S3_BUCKET_URL}/${edition?.cover}`}
+                          src={
+                            editionType == "week-edition"
+                              ? DefaultImage
+                              : `${S3_BUCKET_URL}/${edition?.cover}`
+                          }
                           alt={`Edition ${edition?.id}`}
-                          className="e-dition-image"
+                          className={
+                            editionType == "week-edition"
+                              ? "e-dition-image-week"
+                              : "e-dition-image"
+                          }
                         />
 
                         <label
@@ -196,6 +198,10 @@ Edition.propTypes = {
     }),
     isArticle: PropTypes.bool.tag({
       label: "Article",
+      defaultValue: false,
+    }),
+    enableHeading: PropTypes.bool.tag({
+      label: "Enable Header",
       defaultValue: false,
     }),
   }),

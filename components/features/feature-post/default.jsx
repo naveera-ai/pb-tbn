@@ -169,10 +169,7 @@ const FeatureStory = ({ customFields }) => {
                   postDetails?.content_elements[0]?.canonical_url
                 )
               }>
-              {truncateByCharacters(
-                postDetails?.content_elements[0]?.headlines?.basic,
-                70
-              )}
+              {postDetails?.content_elements[0]?.headlines?.basic}
             </h1>
             <p className="feature-subtitle">
               {truncateByCharacters(
@@ -240,7 +237,7 @@ const FeatureStory = ({ customFields }) => {
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }>
-                      {truncateByCharacters(item?.headlines?.basic, 40)}
+                      {item?.headlines?.basic}
                     </h4>
                     <div className="beacon-article-summary">
                       {/* {enableCategoryName && findCategory(item) && (

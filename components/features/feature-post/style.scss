@@ -22,7 +22,8 @@
 .feature-subtitle {
   font-size: 16px;
   font-weight: 400 !important;
-  font-weight: $font-body !important;
+  font-family: $font-body !important;
+  letter-spacing: 1px;
 }
 
 .beacon-article-summary {

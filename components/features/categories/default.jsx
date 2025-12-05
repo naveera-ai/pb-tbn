@@ -150,10 +150,7 @@ const Categories = ({ customFields }) => {
                       story?.content_elements?.[0]?.canonical_url
                     )
                   }>
-                  {truncateByCharacters(
-                    story?.content_elements?.[0]?.headlines?.basic,
-                    70
-                  )}
+                  {story?.content_elements?.[0]?.headlines?.basic}
                 </h3>
                 <p className="tbn-featured-article-description">
                   {truncateByCharacters(
@@ -194,7 +191,7 @@ const Categories = ({ customFields }) => {
                         onClick={() =>
                           handleRedirect(requestUri, item?.canonical_url)
                         }>
-                        {truncateByCharacters(item?.headlines?.basic, 70)}
+                        {item?.headlines?.basic}
                       </h4>
                       <span className="beacon-article-summary no-wrap">
                         {/* {enableCategoryName && findCategory(item) && (

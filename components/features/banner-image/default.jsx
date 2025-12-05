@@ -12,9 +12,6 @@ const BannerImage = ({ customFields = {} }) => {
   const lastSegment =
     currentPath.replace(/^\/+/, "").split("/").filter(Boolean).pop() || "";
 
-  console.log("currentPath", currentPath);
-  console.log("lastSegment", lastSegment);
-
   // Check visibility and match image in one pass
   const isVisible = sections.some(({ url, publication }) =>
     [url, ...(publication?.map((p) => p.url) || [])].some((path) =>
