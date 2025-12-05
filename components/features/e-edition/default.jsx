@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { S3_BUCKET_URL } from "fusion:environment";
 import { getPublicationDetails } from "../../../helpers/utils";
+import DefaultImage from "~/resources/images/E-edition.png";
 import "./style.scss";
 
 const Edition = ({ customFields }) => {
@@ -43,11 +44,15 @@ const Edition = ({ customFields }) => {
 
   let publicationsName = getPublicationDetails(path.replace(/\/$/, ""));
 
-  const { editions = [] } =
+  let { editions = [] } =
     useContent({
       source: "week-edition-content-source",
       query: { publicationsName, editionType },
     }) || {};
+
+  viewType == "vertical" && editionType == "week-edition"
+    ? (editions = editions.slice(0, 1))
+    : (editions = editions);
 
   const handleImageClick = (edition) => {
     if (edition.pdf) {
@@ -63,10 +68,12 @@ const Edition = ({ customFields }) => {
     editions?.length != 0 && (
       <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
-          <h2 className="beacon-feature-title">
-            <b>{pageTitle}</b>
-          </h2>
-          <div className="divider-icon"></div>
+          <div className="beacon-divider-new"></div>
+          {enableHeading && (
+            <h2 className="beacon-feature-title">
+              <b>{pageTitle}</b>
+            </h2>
+          )}
           <div
             className="row e-edition-container"
             style={{
@@ -75,40 +82,91 @@ const Edition = ({ customFields }) => {
             }}>
             {editions?.map((edition, index) => {
               const [day, month, year] = edition?.editionDate.split("-");
-
               const dateObj = new Date(`${year}-${month}-${day}`);
               const formattedDate = dateObj.toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
               });
+
+              const isSpecialVertical = viewType === "vertical";
+
               return (
-                <div
-                  className={
-                    isHorizontal
-                      ? "col-xs-12 col-sm-4 col-md-4"
-                      : "e-dition-vertical-layout"
-                  }
-                  key={index + 1}>
-                  <div
-                    key={edition?.id}
-                    style={{
-                      cursor: "pointer",
-                      textAlign: "center",
-                    }}
-                    onClick={() => handleImageClick(edition)}>
-                    <img
-                      src={`${S3_BUCKET_URL}/${edition?.cover}`}
-                      alt={`Edition ${edition?.id}`}
-                      className={"e-dition-image"}
-                    />
-                    <label style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
-                      {enableName && edition?.editionName}
-                    </label>
-                    <p>{enableDate && isHorizontal && formattedDate}</p>
-                    {!isHorizontal && <div className="divider-icon"></div>}
-                  </div>
-                </div>
+                <React.Fragment key={index}>
+                  {isSpecialVertical ? (
+                    <div
+                      className="container special-edition-vertical"
+                      style={{ marginTop: "10px" }}>
+                      <div
+                        className="special-edition-row"
+                        onClick={() => handleImageClick(edition)}
+                        style={{ cursor: "pointer" }}>
+                        <img
+                          src={
+                            editionType == "week-edition"
+                              ? DefaultImage
+                              : `${S3_BUCKET_URL}/${edition?.cover}`
+                          }
+                          alt={edition?.editionName}
+                          className={
+                            editionType == "week-edition"
+                              ? "special-edition-thumb week-edtion-thumb"
+                              : "special-edition-thumb"
+                          }
+                        />
+                        {editionType != "week-edition" && (
+                          <div className="special-edition-content">
+                            <h3 className="special-edition-title">
+                              {edition?.editionName}
+                            </h3>
+
+                            <p className="special-edition-desc">
+                              {editionType == "week-edition"
+                                ? "To view our latest e-Edition click the image on the left."
+                                : "Check out our latest special section."}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      className={
+                        isHorizontal
+                          ? "col-xs-12 col-sm-4 col-md-4"
+                          : "e-dition-vertical-layout"
+                      }>
+                      <div
+                        key={edition?.id}
+                        style={{
+                          cursor: "pointer",
+                          textAlign: "center",
+                        }}
+                        onClick={() => handleImageClick(edition)}>
+                        <img
+                          src={
+                            editionType == "week-edition"
+                              ? DefaultImage
+                              : `${S3_BUCKET_URL}/${edition?.cover}`
+                          }
+                          alt={`Edition ${edition?.id}`}
+                          className={
+                            editionType == "week-edition"
+                              ? "e-dition-image-week"
+                              : "e-dition-image"
+                          }
+                        />
+
+                        <label
+                          style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
+                          {enableName && isHorizontal && edition?.editionName}
+                        </label>
+
+                        <p>{enableDate && isHorizontal && formattedDate}</p>
+                      </div>
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </div>
@@ -127,7 +185,7 @@ Edition.propTypes = {
     }),
     pageTitle: PropTypes.string.tag({
       label: "Title",
-      defaultValue: "Last Week’s e-Edition",
+      defaultValue: "Last Weekâ€™s e-Edition",
     }),
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
@@ -139,6 +197,10 @@ Edition.propTypes = {
     }),
     isArticle: PropTypes.bool.tag({
       label: "Article",
+      defaultValue: false,
+    }),
+    enableHeading: PropTypes.bool.tag({
+      label: "Enable Header",
       defaultValue: false,
     }),
   }),
