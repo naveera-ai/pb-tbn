@@ -73,16 +73,14 @@ const HomeLayout = (props) => {
 
         {/* Tertiary Section */}
         <div className="row">
-          <div className="col-md-6 col-custom-md">{tertiarySection}</div>
-          <div className="col-md-6 col-custom-md right-side-section">
+          <div className="col-md-4 col-custom-md">{tertiarySection}</div>
+          <div className="col-md-4 col-custom-md right-side-section">
             {fourthSidebar}
           </div>
         </div>
 
         {/* Fourth Row */}
-        <div
-          className="row"
-          style={{ background: "#FEF1D9", marginBottom: "20px" }}>
+        <div className="row" style={{ marginBottom: "20px" }}>
           <div className="col-md-12">{fourthMainContent}</div>
         </div>
       </div>

@@ -4350,7 +4350,7 @@ export const countyMenuStatic = [
   { id: "Newsletter", name: "Newsletter", url: "/newsletter" },
   {
     id: "centro-tampa",
-    name: "CENTRO Tampa",
+    name: "CENTRO",
     url: "https://www.centrotampabay.com/",
   },
 ];

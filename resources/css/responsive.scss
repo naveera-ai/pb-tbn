@@ -9,6 +9,11 @@
       line-height: $common-line-height-lg;
     }
 
+    .beacon-feature-vertical-heading {
+      font-size: 20px;
+      line-height: 25px;
+    }
+
     .around-web-wrapper {
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     }
@@ -77,6 +82,10 @@
       line-height: 35px;
     }
 
+    .beacon-feature-vertical-heading {
+      font-size: 15px;
+    }
+
     .banner-sub-news {
       width: 100%;
     }
@@ -119,6 +128,11 @@
     .beacon-feature-heading {
       font-size: 26px;
       line-height: $common-line-height-lg;
+    }
+
+    .beacon-feature-vertical-heading {
+      font-size: 15px;
+      line-height: 22px;
     }
 
     .section-content {
@@ -233,6 +247,11 @@
     .beacon-feature-heading {
       font-size: 18px;
       line-height: 27px;
+    }
+
+    .beacon-feature-vertical-heading {
+      font-size: 13px;
+      line-height: 20px;
     }
 
     .article-item .meta {

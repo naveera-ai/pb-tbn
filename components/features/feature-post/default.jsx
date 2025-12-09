@@ -21,6 +21,7 @@ import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
+import layouts from "../story/layouts.json";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -37,6 +38,7 @@ const FeatureStory = ({ customFields }) => {
     enableSubheading,
     enableSocialMedia,
     enableCarousel,
+    layout,
   } = customFields;
 
   let postDetails;
@@ -162,7 +164,11 @@ const FeatureStory = ({ customFields }) => {
                 )}
             </div>
             <h1
-              className="beacon-feature-heading redirect-link"
+              className={
+                layout === "one-col-with-image-vertical-list"
+                  ? "beacon-feature-vertical-heading"
+                  : "beacon-feature-heading redirect-link"
+              }
               onClick={() =>
                 handleRedirect(
                   requestUri,
@@ -197,6 +203,20 @@ const FeatureStory = ({ customFields }) => {
             {postDetails?.content_elements.slice(1).map((item, index) => {
               const date = formatToDayLabel(item?.publish_date, year);
               const image = getImageValues(item) || "";
+
+              if (layout === "one-col-with-image-vertical-list") {
+                return (
+                  <div className="col-xs-12" key={index}>
+                    <h4
+                      className="beacon-feature-list-view-sub-heading redirect-link"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {item?.headlines?.basic}
+                    </h4>
+                  </div>
+                );
+              }
               return (
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
@@ -260,6 +280,9 @@ FeatureStory.propTypes = {
   customFields: PropTypes.shape({
     contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
       label: "Content Source",
+    }),
+    layout: PropTypes.oneOf(Object.keys(layouts)).tag({
+      label: "Layout",
     }),
     sectionId: PropTypes.string.tag({
       label: "Section ID",

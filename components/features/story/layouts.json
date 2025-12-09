@@ -120,5 +120,15 @@
   "newsletter-small-layout": {
     "classes": "col-md-12 right-side-newsletter",
     "image": false
+  },
+  "one-col-with-image-vertical-list": {
+    "classes": "col-xs-12 col-md-12",
+    "articleImage": false,
+    "vertical": true,
+    "divider": true,
+    "articleCount": false,
+    "articleSummary": false,
+    "date": false,
+    "subheading": false
   }
 }
