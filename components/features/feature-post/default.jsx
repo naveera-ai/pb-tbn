@@ -21,6 +21,7 @@ import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
+import layouts from "../story/layouts.json";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -37,6 +38,7 @@ const FeatureStory = ({ customFields }) => {
     enableSubheading,
     enableSocialMedia,
     enableCarousel,
+    layout,
   } = customFields;
 
   let postDetails;
@@ -86,22 +88,22 @@ const FeatureStory = ({ customFields }) => {
   const image = getImageValues(postDetails?.content_elements?.[0]) || "";
   const imgSizes = [
     { height: 0, width: 480 },
-    { isDefault: true, height: 0, width: 620 }
+    { isDefault: true, height: 0, width: 620 },
   ];
-  const urlList = postDetails?.content_elements?.[0]?.content_elements
-    ?.filter(el => el.type === 'image')
-    ?.map(el => {
-      return getV2ImageUrl({
-        imageObject: el,
-        imageSizes: imgSizes,
-      })
-    }
-    ) || [];
-  const inlineImages = urlList
-      ?.map((el) => ({
-        original: el,
-        thumbnail: el,
-      })) || [];
+  const urlList =
+    postDetails?.content_elements?.[0]?.content_elements
+      ?.filter((el) => el.type === "image")
+      ?.map((el) => {
+        return getV2ImageUrl({
+          imageObject: el,
+          imageSizes: imgSizes,
+        });
+      }) || [];
+  const inlineImages =
+    urlList?.map((el) => ({
+      original: el,
+      thumbnail: el,
+    })) || [];
 
   if (postDetails?.content_elements[0]?.promo_items?.basic?.url) {
     inlineImages.unshift({
@@ -143,43 +145,41 @@ const FeatureStory = ({ customFields }) => {
                 }
               />
             )}
+            <div className="beacon-article-summary">
+              {enablePublicationName &&
+                findParent(postDetails?.content_elements[0]) && (
+                  <p className="publication-name">
+                    {findParent(postDetails?.content_elements[0])}
+                  </p>
+                )}
+            </div>
             <h1
-              className="beacon-feature-heading redirect-link"
+              className={
+                layout === "one-col-with-image-vertical-list"
+                  ? "beacon-feature-vertical-heading"
+                  : "beacon-feature-heading redirect-link"
+              }
               onClick={() =>
                 handleRedirect(
                   requestUri,
                   postDetails?.content_elements[0]?.canonical_url
                 )
               }>
-              {truncateByCharacters(
-                postDetails?.content_elements[0]?.headlines?.basic,
-                70
-              )}
+              {postDetails?.content_elements[0]?.headlines?.basic}
             </h1>
+            <p className="feature-subtitle">
+              {truncateByCharacters(
+                postDetails?.content_elements[0]?.description?.basic ||
+                  postDetails?.content_elements[0]?.subheadlines?.basic,
+                200
+              )}
+            </p>
             {enableSubheading && (
               <p>
                 {postDetails?.content_elements[0]?.description?.basic ||
                   postDetails?.content_elements[0].subheadlines?.basic}
               </p>
             )}
-            <div className="beacon-article-summary">
-              {enablePublicationName &&
-                findParent(postDetails?.content_elements) && (
-                  <p>{findParent(postDetails?.content_elements?.[0])}</p>
-                )}
-              {enableCategoryName &&
-                findCategory(postDetails?.content_elements?.[0]) && (
-                  <p>{findCategory(postDetails?.content_elements?.[0])}</p>
-                )}
-              {enableDate && (
-                <p>
-                  {formatToDayLabel(
-                    postDetails?.content_elements?.[0]?.publish_date,
-                    year
-                  )}
-                </p>
-              )}
-            </div>
             {enableSocialMedia && (
               <SocialShare
                 item={postDetails?.content_elements[0]}
@@ -193,6 +193,20 @@ const FeatureStory = ({ customFields }) => {
             {postDetails?.content_elements.slice(1).map((item, index) => {
               const date = formatToDayLabel(item?.publish_date, year);
               const image = getImageValues(item) || "";
+
+              if (layout === "one-col-with-image-vertical-list") {
+                return (
+                  <div className="col-xs-12" key={index}>
+                    <h4
+                      className="beacon-feature-list-view-sub-heading redirect-link"
+                      onClick={() =>
+                        handleRedirect(requestUri, item?.canonical_url)
+                      }>
+                      {item?.headlines?.basic}
+                    </h4>
+                  </div>
+                );
+              }
               return (
                 <div
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
@@ -221,20 +235,24 @@ const FeatureStory = ({ customFields }) => {
                     />
                   )}
                   <div className="sub-news-content">
+                    <div className="beacon-article-summary">
+                      {enablePublicationName && findParent(item) && (
+                        <p className="publication-name-small">
+                          {findParent(item)}
+                        </p>
+                      )}
+                    </div>
                     <h4
-                      className="redirect-link"
+                      className="beacon-feature-sub-heading redirect-link"
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }>
-                      {truncateByCharacters(item?.headlines?.basic, 40)}
+                      {item?.headlines?.basic}
                     </h4>
                     <div className="beacon-article-summary">
-                      {enablePublicationName && findParent(item) && (
-                        <p>{findParent(item)}</p>
-                      )}
-                      {enableCategoryName && findCategory(item) && (
+                      {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
-                      )}
+                      )} */}
                       {enableDate && <p>{date}</p>}
                     </div>
                   </div>
@@ -252,6 +270,9 @@ FeatureStory.propTypes = {
   customFields: PropTypes.shape({
     contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
       label: "Content Source",
+    }),
+    layout: PropTypes.oneOf(Object.keys(layouts)).tag({
+      label: "Layout",
     }),
     sectionId: PropTypes.string.tag({
       label: "Section ID",
