@@ -21,7 +21,7 @@ import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
-import layouts from "../story/layouts.json";
+import layouts from "../../../components/features/story/layouts.json";
 
 const FeatureStory = ({ customFields }) => {
   const {
