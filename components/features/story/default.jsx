@@ -88,12 +88,12 @@ const Story = ({ customFields }) => {
   };
 
   const renderItem = (item, index) => {
-    const isVertical = layouts[layout].vertical;
-    const showImage = layouts[layout].articleImage;
-    const showNumber = layouts[layout].articleCount;
-    const showCategory = layouts[layout].articleSummary;
-    const showSubcategory = layouts[layout].subheading;
-    const showDivider = layouts[layout].divider;
+    const isVertical = layouts[layout]?.vertical;
+    const showImage = layouts[layout]?.articleImage;
+    const showNumber = layouts[layout]?.articleCount;
+    const showCategory = layouts[layout]?.articleSummary;
+    const showSubcategory = layouts[layout]?.subheading;
+    const showDivider = layouts[layout]?.divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
     const urls = item?.content_elements
