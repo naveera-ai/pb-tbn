@@ -53,6 +53,15 @@
     "articleSummary": true,
     "date": true
   },
+  "four-col-with-image": {
+    "classes": "col-xs-12  col-sm-6 col-md-3 beacon-small-layout",
+    "articleImage": true,
+    "vertical": false,
+    "divider": false,
+    "articleCount": false,
+    "articleSummary": true,
+    "date": true
+  },
   "one-col-with-image-vertical": {
     "classes": "col-xs-12 col-md-12 news-description-vertical",
     "articleImage": true,
@@ -103,5 +112,23 @@
     "articleSummary": true,
     "date": true,
     "count": true
+  },
+  "newsletter-full-layout": {
+    "classes": "col-md-8",
+    "image": true
+  },
+  "newsletter-small-layout": {
+    "classes": "col-md-12 right-side-newsletter",
+    "image": false
+  },
+  "one-col-with-image-vertical-list": {
+    "classes": "col-xs-12 col-md-12",
+    "articleImage": false,
+    "vertical": true,
+    "divider": true,
+    "articleCount": false,
+    "articleSummary": false,
+    "date": false,
+    "subheading": false
   }
 }
