@@ -44,7 +44,7 @@ const HomeLayout = (props) => {
         {/* Middle Section */}
         <div
           className="row"
-          style={{ background: "#FEF1D9", marginBottom: "20px" }}>
+          style={{ background: "#FEF1D9", margin: "20px 0" }}>
           <div className="col-md-12">{middleSection}</div>
         </div>
 
