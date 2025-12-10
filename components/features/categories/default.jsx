@@ -11,9 +11,13 @@ import {
   imageSizes,
   truncateByCharacters,
   getImageValues,
+  getFullPath,
+  findByUrl,
 } from "../../../helpers/utils";
 import BasicImageV2 from "../../global/images/basic-image-v2/";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
+import { sections } from "~/config/section-data";
+import { useState } from "react";
 
 const Categories = ({ customFields }) => {
   const {
@@ -25,9 +29,11 @@ const Categories = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
+    isDynamic = false,
+    isBullets = false,
   } = customFields;
-
-  const story = useContent({
+  const { requestUri } = useFusionContext();
+  const details = useContent({
     source: contentSource,
     query: {
       section: sectionId,
@@ -36,114 +42,190 @@ const Categories = ({ customFields }) => {
     },
   });
 
+  let path = getFullPath(requestUri).replace(/\/$/, "");
+  if (
+    [
+      "/pinellas-county",
+      "/pasco-county",
+      "/hillsborough-county",
+      "/hernando-county",
+    ].includes(path)
+  ) {
+    path = path.replace("-county", "");
+  }
+  const sectionData = findByUrl(sections, path);
+
+  let pageDetails = [];
+  if (isDynamic) {
+    pageDetails =
+      sectionData?.publication?.map((pub) => ({
+        name: pub.name,
+        seeAllLink: pub.url,
+        story: useContent({
+          source: contentSource,
+          query: { section: pub.url, size, offset },
+        }),
+      })) || [];
+  }
+
   const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
 
-  const { requestUri } = useFusionContext();
-  const image = getImageValues(story?.content_elements?.[0]) || "";
-  return (
-    <div className="beacon-article-blogs">
-      <div className="container">
-        <div className="section">
-          <div className="tbn-section-content row">
-            <div className="col-xs-12 col-sm-6 col-md-6 tbn-featured-article">
-              {image?.additional_properties ? (
-                <BasicImageV2
-                  displayCaption={false}
-                  imageSizes={imageSizes}
-                  imageObject={{ ...image }}
-                  published={image?.additional_properties?.published}
-                  publishDate={image?.created_date || image?.last_updated_date}
-                  onClick={() =>
-                    handleRedirect(
-                      requestUri,
-                      story?.content_elements?.[0]?.canonical_url
-                    )
-                  }
-                />
-              ) : (
-                <img
-                  src={DefaultImage}
-                  onClick={() =>
-                    handleRedirect(
-                      requestUri,
-                      story?.content_elements?.[0]?.canonical_url
-                    )
-                  }
-                  // alt={"image"}
-                  className="tbn-featured-article-img redirect-link"
-                />
+  const data = (isDynamic && pageDetails) || [details];
+  return data.map((story, index) => {
+    const name = isDynamic && story?.name;
+    if (isDynamic) {
+      story = story.story;
+    }
+    if (
+      sectionId == "/pinellas" &&
+      story?.content_elements?.[0]?.headlines?.basic ==
+        "Check out these artists at Lawn Party by the Bay"
+    ) {
+      debugger;
+      formatToDayLabel(story?.content_elements?.[0]?.publish_date, year);
+    }
+    const image = getImageValues(story?.content_elements?.[0]) || "";
+    return (
+      <div className="beacon-article-blogs">
+        <div className="container">
+          <div className="section">
+            <div className="tbn-section-content row">
+              {isDynamic && (
+                <>
+                  <div className="col-xs-12">
+                    <div>
+                      <div
+                        className="beacon-divider-new w-100"
+                        style={{ marginBottom: "20px" }}></div>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <h2
+                      className="beacon-feature-title"
+                      style={{ marginBottom: "10px" }}>
+                      {name}
+                    </h2>
+                  </div>
+                </>
               )}
-              <h3
-                className="tbn-featured-article-header redirect-link"
-                onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    story?.content_elements?.[0]?.canonical_url
-                  )
-                }>
-                {truncateByCharacters(
-                  story?.content_elements?.[0]?.headlines?.basic,
-                  70
+              <div
+                className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${
+                  isDynamic ? "beacon-article-blogs" : ""
+                }`}>
+                {image?.additional_properties ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(
+                        requestUri,
+                        story?.content_elements?.[0]?.canonical_url
+                      )
+                    }
+                  />
+                ) : (
+                  <img
+                    src={DefaultImage}
+                    onClick={() =>
+                      handleRedirect(
+                        requestUri,
+                        story?.content_elements?.[0]?.canonical_url
+                      )
+                    }
+                    // alt={"image"}
+                    className="tbn-featured-article-img redirect-link"
+                  />
                 )}
-              </h3>
-              <p className="tbn-featured-article-description">
-                {truncateByCharacters(
-                  story?.content_elements?.[0]?.description?.basic ||
-                    story?.content_elements?.[0]?.subheadlines?.basic,
-                  70
-                )}
-              </p>
-              <span className="beacon-article-summary no-wrap ">
-                {enablePublicationName &&
-                  findParent(story?.content_elements[0]) && (
-                    <p>{findParent(story?.content_elements[0])}</p>
-                  )}
-                {enableCategoryName &&
-                  findCategory(story?.content_elements[0]) && (
-                    <p>{findCategory(story?.content_elements[0])}</p>
-                  )}
-                {enableDate && (
-                  <p>
-                    {formatToDayLabel(
-                      story?.content_elements?.[0]?.publish_date,
-                      year
+                <span className="beacon-article-summary no-wrap ">
+                  {enablePublicationName &&
+                    findParent(story?.content_elements?.[0]) && (
+                      <p
+                        className="publication-name-small"
+                        style={{ marginTop: "10px" }}>
+                        {findParent(story?.content_elements[0])}
+                      </p>
                     )}
-                  </p>
-                )}
-              </span>
-            </div>
-            {/* Side List */}
-            <div className="col-xs-12 col-md-6 col-custom-sm tbn-featured-article">
-              <ul className="tbn-side-articles">
-                {story?.content_elements?.slice(1).map((item, index) => (
-                  <li className="beacon-small-layout" key={index}>
-                    <h4
-                      className="redirect-link"
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }>
-                      {truncateByCharacters(item?.headlines?.basic, 70)}
-                    </h4>
-                    <span className="beacon-article-summary no-wrap">
-                      {enablePublicationName && findParent(item) && (
-                        <p>{findParent(item)}</p>
+                </span>
+                <h3
+                  className="tbn-featured-article-header redirect-link"
+                  onClick={() =>
+                    handleRedirect(
+                      requestUri,
+                      story?.content_elements?.[0]?.canonical_url
+                    )
+                  }>
+                  {story?.content_elements?.[0]?.headlines?.basic}
+                </h3>
+                <p className="tbn-featured-article-description">
+                  {truncateByCharacters(
+                    story?.content_elements?.[0]?.description?.basic ||
+                      story?.content_elements?.[0]?.subheadlines?.basic,
+                    70
+                  )}
+                </p>
+                <span className="beacon-article-summary no-wrap ">
+                  {enableCategoryName &&
+                    findCategory(story?.content_elements[0]) && (
+                      <p>{findCategory(story?.content_elements[0])}</p>
+                    )}
+                  {/* {enableDate && (
+                    <p>
+                      {formatToDayLabel(
+                        story?.content_elements?.[0]?.publish_date,
+                        year
                       )}
-                      {enableCategoryName && findCategory(item) && (
+                    </p>
+                  )} */}
+                </span>
+              </div>
+              {/* Side List */}
+              <div className="col-xs-12 col-md-6 col-custom-sm tbn-featured-article">
+                <ul className="tbn-side-articles">
+                  {story?.content_elements?.slice(1).map((item, index) => (
+                    <li
+                      className={
+                        isBullets
+                          ? "beacon-small-layout bullets-style"
+                          : "beacon-small-layout"
+                      }
+                      key={index}>
+                      <span className="beacon-article-summary no-wrap">
+                        {enablePublicationName && findParent(item) && (
+                          <p className="publication-name-small">
+                            {findParent(item)}
+                          </p>
+                        )}
+                      </span>
+                      <h4
+                        className="redirect-link catgegory-side-article-title"
+                        onClick={() =>
+                          handleRedirect(requestUri, item?.canonical_url)
+                        }>
+                        {item?.headlines?.basic}
+                      </h4>
+                      <span className="beacon-article-summary no-wrap">
+                        {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
-                      )}
-                      {enableDate && (
-                        <p>{formatToDayLabel(item?.publish_date, year)}</p>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                      )} */}
+                        {/* {enableDate && (
+                          <p>{formatToDayLabel(item?.publish_date, year)}</p>
+                        )} */}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  });
 };
 
 Categories.propTypes = {
@@ -153,7 +235,7 @@ Categories.propTypes = {
     }),
     sectionId: PropTypes.string.tag({
       label: "Section ID",
-    }).isRequired,
+    }),
     size: PropTypes.string.tag({
       label: "Size",
     }).isRequired,
@@ -179,6 +261,14 @@ Categories.propTypes = {
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
       defaultValue: true,
+    }),
+    isDynamic: PropTypes.bool.tag({
+      label: "Dynamic Section",
+      defaultValue: false,
+    }),
+    isBullets: PropTypes.bool.tag({
+      label: "Bullets Style",
+      defaultValue: false,
     }),
   }),
 };
