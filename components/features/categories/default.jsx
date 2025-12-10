@@ -53,10 +53,21 @@ const Categories = ({ customFields }) => {
   ) {
     path = path.replace("-county", "");
   }
-  const sectionData = findByUrl(sections, path);
+  let sectionData = findByUrl(sections, path);
 
   let pageDetails = [];
   if (isDynamic) {
+    if (["/pinellas", "/pasco", "/hillsborough", "/hernando"].includes(path)) {
+      console.log("sectionData?.publication===>", sectionData?.publication);
+      sectionData?.publication.unshift({
+        name: path.replace("/", ""),
+        url: path,
+      });
+      sectionData.publication = sectionData.publication.filter(
+        (item, index, self) =>
+          index === self.findIndex((obj) => obj.url === item.url)
+      );
+    }
     pageDetails =
       sectionData?.publication?.map((pub) => ({
         name: pub.name,
@@ -75,14 +86,6 @@ const Categories = ({ customFields }) => {
     const name = isDynamic && story?.name;
     if (isDynamic) {
       story = story.story;
-    }
-    if (
-      sectionId == "/pinellas" &&
-      story?.content_elements?.[0]?.headlines?.basic ==
-        "Check out these artists at Lawn Party by the Bay"
-    ) {
-      debugger;
-      formatToDayLabel(story?.content_elements?.[0]?.publish_date, year);
     }
     const image = getImageValues(story?.content_elements?.[0]) || "";
     return (
@@ -103,7 +106,7 @@ const Categories = ({ customFields }) => {
                     <h2
                       className="beacon-feature-title"
                       style={{ marginBottom: "10px" }}>
-                      {name}
+                      {name.replace(/^./, (c) => c.toUpperCase())}
                     </h2>
                   </div>
                 </>
@@ -173,14 +176,14 @@ const Categories = ({ customFields }) => {
                     findCategory(story?.content_elements[0]) && (
                       <p>{findCategory(story?.content_elements[0])}</p>
                     )}
-                  {/* {enableDate && (
+                  {enableDate && (
                     <p>
                       {formatToDayLabel(
                         story?.content_elements?.[0]?.publish_date,
                         year
                       )}
                     </p>
-                  )} */}
+                  )}
                 </span>
               </div>
               {/* Side List */}
@@ -212,9 +215,9 @@ const Categories = ({ customFields }) => {
                         {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
                       )} */}
-                        {/* {enableDate && (
+                        {enableDate && (
                           <p>{formatToDayLabel(item?.publish_date, year)}</p>
-                        )} */}
+                        )}
                       </span>
                     </li>
                   ))}
