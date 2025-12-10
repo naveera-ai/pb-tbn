@@ -98,12 +98,7 @@ export const findParent = (data) => {
       .map((part) => part.trim().replace(/\b\w/g, (c) => c.toUpperCase()))
       .join(" | ")
       .replace("St Petersburg", "St. Petersburg")
-      .replace("Land O Lakes", "Land O’ Lakes")
-      .replace(
-        "Palm Harbor | Safety Harbor | Oldsmar",
-        "Palm | Harbor | Safety Harbor | Oldsmar"
-      )
-      .replace("Tarpon Springs | East Lake", "Tarpon | Springs | East Lake");
+      .replace("Land O Lakes", "Land O’ Lakes");
   }
 
   return publicationName;

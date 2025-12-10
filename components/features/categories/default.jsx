@@ -30,6 +30,7 @@ const Categories = ({ customFields }) => {
     enableDate,
     dateType,
     isDynamic = false,
+    isBullets = false,
   } = customFields;
   const { requestUri } = useFusionContext();
   const details = useContent({
@@ -74,6 +75,14 @@ const Categories = ({ customFields }) => {
     const name = isDynamic && story?.name;
     if (isDynamic) {
       story = story.story;
+    }
+    if (
+      sectionId == "/pinellas" &&
+      story?.content_elements?.[0]?.headlines?.basic ==
+        "Check out these artists at Lawn Party by the Bay"
+    ) {
+      debugger;
+      formatToDayLabel(story?.content_elements?.[0]?.publish_date, year);
     }
     const image = getImageValues(story?.content_elements?.[0]) || "";
     return (
@@ -164,21 +173,27 @@ const Categories = ({ customFields }) => {
                     findCategory(story?.content_elements[0]) && (
                       <p>{findCategory(story?.content_elements[0])}</p>
                     )}
-                  {enableDate && (
+                  {/* {enableDate && (
                     <p>
                       {formatToDayLabel(
                         story?.content_elements?.[0]?.publish_date,
                         year
                       )}
                     </p>
-                  )}
+                  )} */}
                 </span>
               </div>
               {/* Side List */}
               <div className="col-xs-12 col-md-6 col-custom-sm tbn-featured-article">
                 <ul className="tbn-side-articles">
                   {story?.content_elements?.slice(1).map((item, index) => (
-                    <li className="beacon-small-layout" key={index}>
+                    <li
+                      className={
+                        isBullets
+                          ? "beacon-small-layout bullets-style"
+                          : "beacon-small-layout"
+                      }
+                      key={index}>
                       <span className="beacon-article-summary no-wrap">
                         {enablePublicationName && findParent(item) && (
                           <p className="publication-name-small">
@@ -197,9 +212,9 @@ const Categories = ({ customFields }) => {
                         {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
                       )} */}
-                        {enableDate && (
+                        {/* {enableDate && (
                           <p>{formatToDayLabel(item?.publish_date, year)}</p>
-                        )}
+                        )} */}
                       </span>
                     </li>
                   ))}
@@ -249,6 +264,10 @@ Categories.propTypes = {
     }),
     isDynamic: PropTypes.bool.tag({
       label: "Dynamic Section",
+      defaultValue: false,
+    }),
+    isBullets: PropTypes.bool.tag({
+      label: "Bullets Style",
       defaultValue: false,
     }),
   }),

@@ -74,6 +74,11 @@
     line-height: 20px;
     margin: 0;
   }
+
+  &.bullets-style {
+    list-style-type: disc;
+    font-size: 19px;
+  }
 }
 
 .beacon-medium-layout {

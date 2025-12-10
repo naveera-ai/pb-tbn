@@ -40,11 +40,12 @@
         gap: $gap;
       }
       .tbn-featured-article-description {
-        font-size: $font-size-h6;
+        font-size: $font-size-h5;
         line-height: 23px;
         margin: $gap 0;
         font-family: $font-body !important;
         margin: 0;
+        letter-spacing: 0.5px;
       }
     }
   }

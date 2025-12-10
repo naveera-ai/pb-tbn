@@ -4359,7 +4359,7 @@ export const publicationMenuStatic = [
   { id: "A&E", name: "A&E", url: "/arts-entertainment" },
   {
     id: "centro-tampa",
-    name: "CENTRO Tampa",
+    name: "CENTRO",
     url: "https://www.centrotampabay.com/",
   },
   // { id: "Classifieds", name: "Classifieds", url: "/classifieds" },
@@ -4369,7 +4369,7 @@ export const categoryMenuStatic = [
   { id: "A&E", name: "A&E", url: "/ae" },
   {
     id: "centro-tampa",
-    name: "CENTRO Tampa",
+    name: "CENTRO",
     url: "https://www.centrotampabay.com/",
   },
 ];

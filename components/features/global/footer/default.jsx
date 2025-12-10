@@ -14,14 +14,14 @@ const DataObject = React.lazy(() =>
 
 const Footer = () => {
   // Flatten all publications across counties
- const publications = sections
-    .filter(section => section.type === "county")
+  const publications = sections
+    .filter((section) => section.type === "county")
     .flatMap((county) => {
       if (county.publication) {
         return county.publication.map((pub) => ({
           name: pub.name,
           url: pub.url,
-          order: pub.order ?? 999
+          order: pub.order ?? 999,
         }));
       }
       return [];
@@ -113,9 +113,7 @@ const Footer = () => {
                 {col1.map((pub) => (
                   <div className="beacon-footerlink-list" key={pub.url}>
                     <span>
-                      <a
-                        href={generatePath(pub.url)}
-                        className="ourStory">
+                      <a href={generatePath(pub.url)} className="ourStory">
                         {pub.name}
                       </a>
                     </span>
@@ -126,9 +124,7 @@ const Footer = () => {
                 {col2.map((pub) => (
                   <div className="beacon-footerlink-list" key={pub.url}>
                     <span>
-                      <a
-                        href={generatePath(pub.url)}
-                        className="ourStory">
+                      <a href={generatePath(pub.url)} className="ourStory">
                         {pub.name}
                       </a>
                     </span>
@@ -137,7 +133,7 @@ const Footer = () => {
               </div>
             </>
             <div className="footerlinkcolumn4">
-              <img src={footerImg} />
+              <img src={footerImg} style={{ background: "#FFFFFF" }} />
             </div>
           </div>
           <div className="all-rights-reserved-parent">

@@ -6,6 +6,7 @@
 
 .btn-news-footer {
   .heading {
+    padding: 0 70px;
     .frameChild {
       width: 46px;
       position: relative;
@@ -67,28 +68,29 @@
   }
   .footerlinkcolumnParent {
     align-self: stretch;
-    background-color: $footer-bg;
+    background-color: #1b62b7;
     @include mix.display-flex;
     @include mix.flex-direction(row);
     @include mix.align-items(flex-start);
     justify-content: flex-start;
-    padding: $footer-gap-y 15px 0;
+    padding: 25px 80px;
     position: relative;
     gap: $footer-gap-x;
     font-size: $font-size-h5;
     color: $primary-color;
     a {
-      color: $primary-color;
+      color: #f0f2f5;
       text-decoration: none;
     }
   }
   .all-rights-reserved-parent {
-    background-color: $footer-bg;
+    padding: 25px 80px;
+    background-color: #f8b038;
     @include mix.display-flex;
     justify-content: space-between;
     font-size: $font-size-h4;
     width: 100%;
-    padding: 40px 0;
+    // padding: 40px 0;
   }
 }
 
@@ -102,6 +104,9 @@
     @include mix.align-items(center);
     justify-content: flex-start;
     margin-top: 40px;
+    margin: 0;
+    max-width: 100%;
+    padding: 0;
   }
 }
 
@@ -113,7 +118,7 @@
     align-self: stretch;
     position: relative;
     font-size: $font-size-h4;
-    color: $common-text-color;
+    color: #ffffff;
   }
   .ourStory {
     align-self: stretch;
@@ -242,9 +247,22 @@
   font-family: $primary-font;
 }
 
-@media screen and (max-width: 1440px) {
+@media screen and (min-width: 1440px) {
   :root {
     --footer-padding-left-right: 160px;
+  }
+
+  .btn-news-footer {
+    .heading {
+      padding: 0 150px;
+    }
+    .footerlinkcolumnParent {
+      padding: 25px 155px;
+    }
+
+    .all-rights-reserved-parent {
+      padding: 25px 155px;
+    }
   }
 }
 
