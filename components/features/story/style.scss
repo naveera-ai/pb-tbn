@@ -7,13 +7,13 @@
   .beacon-large-layout:not(:first-child),
   .beacon-medium-layout:not(:first-child),
   .beacon-small-layout:not(:first-child) {
-    margin: 7px 0 !important;
+    margin: 7px 0;
   }
 
   .beacon-large-layout:first-child,
   .beacon-medium-layout:first-child,
   .beacon-small-layout:first-child {
-    margin: 0 0 7px 0 !important;
+    margin: 0 0 7px 0;
     h4 {
       margin-top: 0px !important;
     }
@@ -363,6 +363,9 @@
       font-size: $font-size-h5;
       margin-top: 5px;
       min-height: 25px;
+    }
+    &.bullets-style {
+      margin-left: 10px !important;
     }
   }
 
