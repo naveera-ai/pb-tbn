@@ -4484,4 +4484,5 @@ export const staticMenuHeader = [
   "special-sections",
   "privacy-policy",
   "home",
+  "submit-your-news",
 ];
