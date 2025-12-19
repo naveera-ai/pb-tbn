@@ -74,27 +74,11 @@
     line-height: 20px;
     margin: 0;
   }
- &.bullets-style {
-        
-            display: flex;
-            align-items: flex-start; // Aligns bullet with first line
-            gap: 0.6em; // Space between bullet and text
-            display: flex;
-            align-items: flex-start;
-            gap: 0.6em;
-        
-            &::before {
-              content: "•";
-              color: currentColor;
-              font-weight: bold;
-              font-size: 20px;
-              flex-shrink: 0;
-            }
-        
-            &:not(:first-child)::before {
-              margin-top: 0.10em;  // percentage
-            }
-          }
+
+  &.bullets-style {
+    list-style-type: disc;
+    font-size: 19px;
+  }
 }
 
 .beacon-medium-layout {
@@ -379,6 +363,9 @@
       font-size: $font-size-h5;
       margin-top: 5px;
       min-height: 25px;
+    }
+    &.bullets-style {
+      margin-left: 10px !important;
     }
   }
 
