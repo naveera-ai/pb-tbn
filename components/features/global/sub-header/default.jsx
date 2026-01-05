@@ -6,7 +6,7 @@ import CountyHeader from "../../../global/county-header/default";
 import PublicationHeader from "../../../global/publication-header/default";
 import CategoryHeader from "../../../global/category-header/default";
 import SubCategoryHeader from "../../../global/subcategory-header/default";
-import { sections, staticMenuHeader } from "~/config/section-data";
+import { sections, staticMenuHeader } from "../../../../config/section-data";
 import "./header.scss";
 
 const SubHeader = ({ customFields }) => {
@@ -62,6 +62,17 @@ const SubHeader = ({ customFields }) => {
     const currentPublication = currentCounty.publication?.find(
       (p) => p.url === `/${countyName}/${publicationName}`
     );
+
+    // Filter out duplicate categories based on their URL
+    if (currentPublication?.category) {
+      const uniqueCategories = Array.from(
+        new Map(
+          currentPublication.category.map((item) => [item.url, item])
+        ).values()
+      );
+      currentPublication.category = uniqueCategories;
+    }
+
     headerMenus = currentPublication?.category || [];
   } else if (checkHeaderType >= 3 && isNaN(categoryName)) {
     const currentCounty =
@@ -79,6 +90,8 @@ const SubHeader = ({ customFields }) => {
   }
 
   headerMenus = headerMenus.filter((menu) => menu.name !== "Topics");
+
+  console.log("headerMenus:", headerMenus);
 
   return (
     <div className="beacon-sub-header">

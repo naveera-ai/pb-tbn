@@ -54,22 +54,26 @@ const Categories = ({ customFields }) => {
     path = path.replace("-county", "");
   }
   let sectionData = findByUrl(sections, path);
+  const parts = path.split("/").filter(Boolean);
+  let subPath =
+    parts.length == 1 ? sectionData?.publication : sectionData?.category;
 
   let pageDetails = [];
   if (isDynamic) {
-    if (["/pinellas", "/pasco", "/hillsborough", "/hernando"].includes(path)) {
-      console.log("sectionData?.publication===>", sectionData?.publication);
-      sectionData?.publication.unshift({
+    if (parts.length > 1 && sectionData) {
+      subPath?.unshift({
         name: path.replace("/", ""),
         url: path,
       });
-      sectionData.publication = sectionData.publication.filter(
-        (item, index, self) =>
-          index === self.findIndex((obj) => obj.url === item.url)
-      );
+      subPath = subPath
+        ?.filter(
+          (item, index, self) =>
+            index === self.findIndex((obj) => obj.url === item.url)
+        )
+        ?.filter((item) => (item.order > 1 ? true : false));
     }
     pageDetails =
-      sectionData?.publication?.map((pub) => ({
+      subPath?.map((pub) => ({
         name: pub.name,
         seeAllLink: pub.url,
         story: useContent({
