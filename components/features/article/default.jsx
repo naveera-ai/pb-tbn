@@ -113,7 +113,10 @@ const Article = (props) => {
     { isDefault: true, height: 0, width: 620 },
   ];
 
-  const authors = globalContent?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
+  const authors = globalContent?.credits?.by
+    ?.map((author) => author?.name?.replace(/^By\s+/i, ""))
+    .join(", ");
+
   const urlList =
     contentElements
       ?.filter((el) => el.type === "image")

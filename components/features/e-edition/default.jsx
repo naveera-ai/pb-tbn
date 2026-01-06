@@ -12,6 +12,7 @@ const Edition = ({ customFields }) => {
     isArticle,
     enableDate = true,
     enableName = true,
+    enableHeading = false,
     editionType = "week-edition",
     pageTitle = "Last Week’s e-Edition",
     enableHeading = false,
@@ -186,7 +187,7 @@ Edition.propTypes = {
     }),
     pageTitle: PropTypes.string.tag({
       label: "Title",
-      defaultValue: "Last Week’s e-Edition",
+      defaultValue: "Last Weekâ€™s e-Edition",
     }),
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",

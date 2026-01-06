@@ -88,15 +88,17 @@ const Story = ({ customFields }) => {
   };
 
   const renderItem = (item, index) => {
-    const isVertical = layouts[layout].vertical;
-    const showImage = layouts[layout].articleImage;
-    const showNumber = layouts[layout].articleCount;
-    const showCategory = layouts[layout].articleSummary;
-    const showSubcategory = layouts[layout].subheading;
-    const showDivider = layouts[layout].divider;
+    const isVertical = layouts[layout]?.vertical;
+    const showImage = layouts[layout]?.articleImage;
+    const showNumber = layouts[layout]?.articleCount;
+    const showCategory = layouts[layout]?.articleSummary;
+    const showSubcategory = layouts[layout]?.subheading;
+    const showDivider = layouts[layout]?.divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
 
-    let urls = item?.content_elements?.map((el) => el.url).filter(Boolean);
+    const urls = item?.content_elements
+      .map((el) => el.type == "image" && el.url)
+      .filter(Boolean);
 
     if (contentSource == "clavis") {
       urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
