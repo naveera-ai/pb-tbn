@@ -43,16 +43,6 @@ const Categories = ({ customFields }) => {
   });
 
   let path = getFullPath(requestUri).replace(/\/$/, "");
-  if (
-    [
-      "/pinellas-county",
-      "/pasco-county",
-      "/hillsborough-county",
-      "/hernando-county",
-    ].includes(path)
-  ) {
-    path = path.replace("-county", "");
-  }
   let sectionData = findByUrl(sections, path);
   const parts = path.split("/").filter(Boolean);
   let subPath =

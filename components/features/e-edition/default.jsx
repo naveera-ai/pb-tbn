@@ -12,7 +12,6 @@ const Edition = ({ customFields }) => {
     isArticle,
     enableDate = true,
     enableName = true,
-    enableHeading = false,
     editionType = "week-edition",
     pageTitle = "Last Week’s e-Edition",
     enableHeading = false,

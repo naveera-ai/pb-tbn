@@ -39,16 +39,6 @@ const SubHeader = ({ customFields }) => {
   const publicationName = segments[1] || "";
   const categoryName = segments[2] || "";
   const subcategoryName = segments[3] || "";
-  if (
-    [
-      "pinellas-county",
-      "pasco-county",
-      "hillsborough-county",
-      "hernando-county",
-    ].includes(countyName)
-  ) {
-    countyName = countyName.replace("-county", "");
-  }
 
   let subCategoryMenus = [];
 
@@ -90,8 +80,6 @@ const SubHeader = ({ customFields }) => {
   }
 
   headerMenus = headerMenus.filter((menu) => menu.name !== "Topics");
-
-  console.log("headerMenus:", headerMenus);
 
   return (
     <div className="beacon-sub-header">

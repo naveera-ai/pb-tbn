@@ -60,16 +60,6 @@ const FeatureStory = ({ customFields }) => {
       section = getFullPath(requestUri);
     } else {
       section = getPathName(requestUri);
-      if (
-        [
-          "pinellas-county",
-          "pasco-county",
-          "hillsborough-county",
-          "hernando-county",
-        ].includes(section)
-      ) {
-        section = section.replace("-county", "");
-      }
       collectionId = collectionIds[section];
     }
 
