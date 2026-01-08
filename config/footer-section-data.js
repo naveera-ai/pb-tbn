@@ -66,7 +66,6 @@ export const footerPublicationSection = [
     name: "New Tampa & Temple Terrace Beacon",
     url: "/hillsborough/new-tampa-temple-terrace",
   },
-  { order: 3, name: "CENTRO Tampa", url: "/hillsborough/centro-tampa" },
 
   // Hernando (commented-out in source, so excluded)
 ];

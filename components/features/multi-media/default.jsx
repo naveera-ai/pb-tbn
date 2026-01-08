@@ -11,6 +11,7 @@ import {
 } from "../../../helpers/utils";
 import CameraIcon from "../../../resources/icons/CameraIcon";
 import BasicImageV2 from "../../global/images/basic-image-v2";
+import Carousel from "../carousel/default";
 
 const Multimedia = ({ customFields }) => {
   const { size, offset } = customFields;
@@ -27,8 +28,28 @@ const Multimedia = ({ customFields }) => {
   return (
     <div className="beacon-adaptive-multimedia">
       <div className="container">
-        <div className="row news-section d-flex flex-wrap">
-          {story?.content_elements.map((item, index) => {
+        <div className="news-section d-flex flex-wrap">
+          <Carousel
+            images={
+              story?.content_elements.map((item) => {
+                const image = getImageValues(item);
+                return {
+                  original: image?.url || DefaultImage,
+                  thumbnail: image?.url || DefaultImage,
+                };
+              }) || []
+            }
+            cucanonical_url={
+              story?.content_elements.map((item) => {
+                const image = getImageValues(item);
+                return item?.canonical_url;
+              }) || []
+            }
+            requestUri={requestUri}
+          />
+        </div>
+        <div className="multi-media-section d-flex flex-wrap">
+          {/* {story?.content_elements.map((item, index) => {
             const image = getImageValues(item) || "";
             const urls = item?.content_elements
               .map((el) => el.url)
@@ -74,7 +95,7 @@ const Multimedia = ({ customFields }) => {
                 )}
               </div>
             );
-          })}
+          })} */}
         </div>
       </div>
     </div>

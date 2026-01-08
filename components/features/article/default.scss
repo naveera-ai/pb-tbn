@@ -10,6 +10,8 @@
       font-size: 28px;
       line-height: 40px;
       margin-bottom: vars.$common-margin-xs;
+      font-family: vars.$font-heading !important;
+      font-weight: 900 !important;
     }
     .tbn-specific-article-image {
       object-fit: cover;
@@ -18,6 +20,9 @@
     }
     .tbn-specific-article-description {
       font-size: vars.$font-size-h5;
+      font-family: vars.$font-body !important;
+      font-weight: 400 !important;
+      letter-spacing: 1px;
     }
     .tbn-social-media-icons {
       margin: 16px 0;
@@ -28,8 +33,11 @@
   }
 
   p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 24px;
+    font-family: vars.$font-body !important;
+    font-weight: 400 !important;
+    letter-spacing: 1px;
   }
 }
 
@@ -37,7 +45,7 @@
 
 .article__body {
   @include mix.breakpoint(lg) {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   color: vars.$color-grey-800;
@@ -475,6 +483,45 @@ div
   > figure.article__body-float {
   height: 8.4rem;
   overflow: hidden;
+}
+
+.author-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.author-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-section {
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 2px;
+  width: fit-content;
+}
+
+.author-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.author-role {
+  font-size: 14px;
+  color: #8a8a8a;
+  margin-top: -2px;
 }
 
 @media only screen and (max-width: 1200px) {

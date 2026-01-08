@@ -12,9 +12,9 @@ const Edition = ({ customFields }) => {
     isArticle,
     enableDate = true,
     enableName = true,
-    enableHeading = false,
     editionType = "week-edition",
     pageTitle = "Last Week’s e-Edition",
+    enableHeading = false,
   } = customFields;
   const { requestUri } = useFusionContext();
   const isHorizontal = viewType === "horizontal";

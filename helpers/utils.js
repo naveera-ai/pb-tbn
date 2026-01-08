@@ -58,20 +58,50 @@ export const formatToDayLabel = (date, year) => {
 
 export const findParent = (data) => {
   const details = data?.taxonomy?.primary_section?.parent?.default;
+  if (!details || typeof details !== "string") return "";
+  const detailsArray = details.split("/").filter(Boolean);
+  if (detailsArray.length < 2) return "";
+  const segment = `/${detailsArray[0]}/${detailsArray[1]}`;
+  if (!segment || segment === "//") return "";
 
-  if (typeof details !== "string") return null;
+  const publications = sections
+    .flatMap((section) =>
+      Array.isArray(section.publication)
+        ? section.publication.map((pub) => ({ [pub.url]: pub.name }))
+        : []
+    )
+    .reduce((acc, curr) => ({ ...acc, ...curr }), {});
 
-  const parts = details.split("/").filter(Boolean);
+  const publicationName = publications[segment];
+  const allowedSegments = [
+    "St. Petersburg",
+    "Seminole & Beaches",
+    "Belleair & Largo",
+    "Clearwater & Dunedin",
+    "Tarpon Springs & East Lake",
+    "Palm Harbor, Safety Harbor & Oldsmar",
+    "Land O’ Lakes",
+    "Wesley Chapel",
+    "New Port Richey",
+    "Port Richey",
+    "Carrollwood, Westchase & Citrus Park",
+    "New Tampa & Temple Terrace",
+    "Spring Hill",
+    "Brooksville",
+  ];
 
-  const segment = parts[1];
-  if (!segment) return null;
+  if (publicationName && allowedSegments.includes(publicationName)) {
+    return publicationName
+      .replace(/,/g, "|")
+      .replace(/&/g, "|")
+      .split("|")
+      .map((part) => part.trim().replace(/\b\w/g, (c) => c.toUpperCase()))
+      .join(" | ")
+      .replace("St Petersburg", "St. Petersburg")
+      .replace("Land O Lakes", "Land O’ Lakes");
+  }
 
-  const formatted = segment
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-
-  return formatted || null;
+  return publicationName;
 };
 
 export const notLodashGet = (obj, path, defValue) => {

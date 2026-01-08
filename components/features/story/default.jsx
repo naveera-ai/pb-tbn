@@ -100,7 +100,11 @@ const Story = ({ customFields }) => {
       .map((el) => el.type == "image" && el.url)
       .filter(Boolean);
 
-    const headline = truncateByCharacters(item?.headlines?.basic, 70);
+    if (contentSource == "clavis") {
+      urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
+    }
+
+    const headline = item?.headlines?.basic;
     const subtitle = truncateByCharacters(
       item.description?.basic || item?.subheadlines?.basic,
       enablePassedDate ? 30 : 50
@@ -148,8 +152,17 @@ const Story = ({ customFields }) => {
               <p>{urls?.length}</p>
             </div>
           )}
+          <div className="beacon-article-summary">
+            {enablePublicationName && findParent(item) && (
+              <p
+                className="publication-name-small"
+                style={{ marginTop: "10px" }}>
+                {findParent(item)}
+              </p>
+            )}
+          </div>
           <h4
-            className="redirect-link"
+            className="story-title-card redirect-link"
             onClick={() => handleRedirect(requestUri, newPath)}>
             {headline}
           </h4>
@@ -158,9 +171,6 @@ const Story = ({ customFields }) => {
             <p>{subtitle}</p>
           )}
           <div className="beacon-article-summary">
-            {enablePublicationName && findParent(item) && (
-              <p>{findParent(item)}</p>
-            )}
             {enableCategoryName && findCategory(item) && (
               <p>{findCategory(item)}</p>
             )}
@@ -181,48 +191,21 @@ const Story = ({ customFields }) => {
     return (
       <div key={item._id || index} className={layouts[layout].classes}>
         <div className="btn-most-popular-news-item row">
-          {!showNumber && (
-            <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
-              {showImage &&
-                (image?.additional_properties ? (
-                  <BasicImageV2
-                    displayCaption={false}
-                    imageSizes={imageSizes}
-                    imageObject={{ ...image }}
-                    published={image?.additional_properties?.published}
-                    publishDate={
-                      image?.created_date || image?.last_updated_date
-                    }
-                    onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
-                    }
-                  />
-                ) : (
-                  <img
-                    src={DefaultImage}
-                    alt={""}
-                    className="redirect-link"
-                    onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
-                    }
-                  />
-                ))}
-            </div>
-          )}
           <div
             className={
-              showNumber
-                ? "col-md-12 vertical-section-content latest-news-index"
+              showNumber || contentSource === "clavis"
+                ? "col-md-7 vertical-section-content latest-news-index"
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
-            {showNumber && <h2 className="latest-news-id">{index + 1}</h2>}
-
             <h4
               className={`redirect-link vertical-news-header${
                 showNumber ? " headline-unboned" : ""
               }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
-              {headline}
+              <span className="latest-news-headline">
+                <span className="latest-news-id">{index + 1}</span>
+                {headline}
+              </span>
             </h4>
 
             {!showNumber && (showSubcategory || enableSubheading) && (
@@ -244,8 +227,39 @@ const Story = ({ customFields }) => {
               </div>
             )}
           </div>
+          {!showNumber && (
+            <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
+              {showImage &&
+                (image?.additional_properties && contentSource != "clavis" ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ) : (
+                  <img
+                    src={urls || DefaultImage}
+                    alt={""}
+                    className="redirect-link"
+                    style={{ objectFit: "contain" }}
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ))}
+            </div>
+          )}
           <div className="col-xs-12 col-md-12 full-width-divider">
-            {showDivider && <div className="divider-icon"></div>}
+            {showDivider && items.length != Number(index) + Number(1) && (
+              <div className="divider-icon"></div>
+            )}
           </div>
         </div>
       </div>

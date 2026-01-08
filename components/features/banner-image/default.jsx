@@ -19,6 +19,8 @@ const BannerImage = ({ customFields = {} }) => {
     )
   );
 
+  console.log("isVisible", isVisible);
+
   const imageId = images[lastSegment];
 
   if (!isVisible || !imageId) return null;

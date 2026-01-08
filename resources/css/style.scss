@@ -2,6 +2,25 @@
 @use "./mixins" as mix;
 @use "./responsive" as res;
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+@font-face {
+  font-family: "Owners Black";
+  src: url("/pf/resources/_static/fonts/owners-black.otf") format("opentype");
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Owners Regular";
+  src: url("/pf/resources/_static/fonts/owners-regular.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Owners Light";
+  src: url("/pf/resources/_static/fonts/owners-light.otf") format("opentype");
+  font-weight: 300;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -83,11 +102,22 @@ body {
   font-size: $font-size-h6;
 }
 .beacon-feature-heading {
-    margin-top: $gap;
-    padding: 0;
-    @include mix.font-title($font-size-h1);
-    line-height: $common-line-height-lg;
+  margin-top: 5px;
+  padding: 0;
+  font-family: $font-heading !important;
+  font-weight: 900 !important;
+  @include mix.font-title($font-size-h1);
+  line-height: 40px;
+  h1 {
+    margin: 0;
   }
+}
+
+.beacon-feature-vertical-heading {
+  font-family: $font-heading !important;
+  font-weight: 900 !important;
+  font-size: 20px;
+}
 .banner-news {
   margin-top: $common-margin-md;
   img {
@@ -101,7 +131,6 @@ body {
   }
   .banner-image-container {
     padding: 0 15px;
-    margin-bottom: 30px;
     .banner-image {
       width: 100%;
       border-radius: $border-radius;
@@ -180,7 +209,7 @@ body {
     margin: $gap 0px;
 
     img {
-      width: 90%;
+      //width: 90%;
       border-radius: $border-radius;
       height: 7rem;
       max-height: 180px;
@@ -201,11 +230,11 @@ body {
 }
 
 .vertical-section {
-    img { 
-      height: 9rem !important;
-      width: 100% !important;
-    }
+  img {
+    height: 9rem !important;
+    width: 100% !important;
   }
+}
 
 .with-divider {
   @include mix.divider;
@@ -226,8 +255,15 @@ body {
 .beacon-feature-title {
   margin: 10px 0;
   font-size: 27px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 25px;
+  font-family: $font-heading !important;
+
+  a {
+    color: $common-text-color;
+    text-decoration: none;
+    font-family: $font-heading !important;
+  }
 }
 
 .load-more {
@@ -251,7 +287,7 @@ body {
 .common-header {
   padding: 0px !important;
 }
-.lazy-loaded { 
+.lazy-loaded {
   border-radius: 10px;
 }
 

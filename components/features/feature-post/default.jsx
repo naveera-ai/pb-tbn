@@ -21,7 +21,7 @@ import DefaultImageTwo from "~/resources/images/default-image_900x640.svg";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
-import layouts from "../../../components/features/story/layouts.json";
+import layouts from "../story/layouts.json";
 
 const FeatureStory = ({ customFields }) => {
   const {
@@ -35,7 +35,6 @@ const FeatureStory = ({ customFields }) => {
     enablePublicationName,
     enableDate,
     dateType,
-    enableSubheading,
     enableSocialMedia,
     enableCarousel,
     layout,
@@ -168,18 +167,8 @@ const FeatureStory = ({ customFields }) => {
               {postDetails?.content_elements[0]?.headlines?.basic}
             </h1>
             <p className="feature-subtitle">
-              {truncateByCharacters(
-                postDetails?.content_elements[0]?.description?.basic ||
-                  postDetails?.content_elements[0]?.subheadlines?.basic,
-                200
-              )}
+              {postDetails?.content_elements[0]?.subheadlines?.basic}
             </p>
-            {enableSubheading && (
-              <p>
-                {postDetails?.content_elements[0]?.description?.basic ||
-                  postDetails?.content_elements[0].subheadlines?.basic}
-              </p>
-            )}
             {enableSocialMedia && (
               <SocialShare
                 item={postDetails?.content_elements[0]}
@@ -299,10 +288,6 @@ FeatureStory.propTypes = {
       label: "Date Type",
       description: "Type 1(Month Date), Type 2(Month Date, Year)",
       defaultValue: "Date Format 1 (MM/DD/YYYY)",
-    }),
-    enableSubheading: PropTypes.bool.tag({
-      label: "Enable Sub Heading",
-      defaultValue: false,
     }),
     enablePublicationName: PropTypes.bool.tag({
       label: "Enable Publication Name",

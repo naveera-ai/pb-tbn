@@ -47,7 +47,9 @@ export default function CountyHeader({ headerMenus, url }) {
 
           <ul className="beacon-secondary-menu">
             {headerMenus.map((c) => (
-              <li key={c.id || c.url} className={`beacon-secondary-item ${
+              <li
+                key={c.id || c.url}
+                className={`beacon-secondary-item ${
                   url.startsWith(c.url) ? "active" : ""
                 }`}>
                 <div className="nav-parent-menu">
@@ -59,7 +61,9 @@ export default function CountyHeader({ headerMenus, url }) {
                       <BeaconDropdownArrow className="dropdown-arrow" />
                       <ul className="sub-links-dropdown">
                         {c.publication.map((pub) => (
-                          <li key={pub.id || pub.url} className={url.startsWith(pub.url) ? "active" : ""}>
+                          <li
+                            key={pub.id || pub.url}
+                            className={url.startsWith(pub.url) ? "active" : ""}>
                             <a href={generatePath(pub.url)}>{pub.name}</a>
                           </li>
                         ))}
@@ -70,11 +74,20 @@ export default function CountyHeader({ headerMenus, url }) {
               </li>
             ))}
             {countyMenuStatic.map((item) => (
-              <li key={item.id} className={`beacon-secondary-item ${
+              <li
+                key={item.id}
+                className={`beacon-secondary-item ${
                   url.startsWith(item.url) ? "active" : ""
                 }`}>
                 <div className="nav-parent-menu">
-                  <a href={generatePath(item.url)} className="nav-text">
+                  <a
+                    href={
+                      item.id == "centro-tampa"
+                        ? item.url
+                        : generatePath(item.url)
+                    }
+                    target={item.id === "centro-tampa" ? "_blank" : "_self"}
+                    className="nav-text">
                     {item.name}
                   </a>
                 </div>

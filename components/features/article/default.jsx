@@ -24,6 +24,7 @@ import LinkList from "../../global/ad/linkList";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
+import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
   const { requestUri } = useFusionContext();
@@ -62,6 +63,13 @@ const Article = (props) => {
     right: "article__body-float article__body-float-right",
     center: "article__body-align article__body-align-center",
   };
+
+  const authordetails = globalContent?.credits?.by?.[0];
+
+  const authorImage =
+    authordetails?.image?.url ||
+    authordetails?.image_url ||
+    authordetails?.profile?.headshot?.url;
 
   const articleBodyElements = disableAds
     ? contentElements
@@ -147,7 +155,7 @@ const Article = (props) => {
               />
             )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
-              <b>{globalContent?.headlines?.basic}</b>
+              {globalContent?.headlines?.basic}
             </h2>
             <p className="tbn-specific-article-description margin-bottom line-height  ">
               {globalContent?.description?.basic ||
@@ -337,6 +345,19 @@ const Article = (props) => {
                 />
               </article>
             )}
+
+            <div class="author-box">
+              <img
+                src={authorImage || DefaultImage}
+                alt="Author"
+                class="author-photo"
+              />
+
+              <div class="author-info">
+                <div class="author-section">Author</div>
+                <div class="author-name">{authors}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

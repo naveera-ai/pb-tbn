@@ -7,13 +7,13 @@
   .beacon-large-layout:not(:first-child),
   .beacon-medium-layout:not(:first-child),
   .beacon-small-layout:not(:first-child) {
-    margin: 7px 0 !important;
+    margin: 7px 0;
   }
 
   .beacon-large-layout:first-child,
   .beacon-medium-layout:first-child,
   .beacon-small-layout:first-child {
-    margin: 0 0 7px 0 !important;
+    margin: 0 0 7px 0;
     h4 {
       margin-top: 0px !important;
     }
@@ -30,7 +30,7 @@
     // @include mix.overflow-lines();
     font-weight: $font-weight-bold;
     font-size: $font-size-h4;
-    margin: 7px 0;
+    margin: 0;
     min-height: $common-min-height;
     line-height: $common-line-height-md;
   }
@@ -74,6 +74,28 @@
     line-height: 20px;
     margin: 0;
   }
+
+&.bullets-style {
+        
+            display: flex;
+            align-items: flex-start; // Aligns bullet with first line
+            gap: 0.6em; // Space between bullet and text
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6em;
+        
+            &::before {
+              content: "•";
+              color: currentColor;
+              font-weight: bold;
+              font-size: 20px;
+              flex-shrink: 0;
+            }
+        
+            &:not(:first-child)::before {
+              margin-top: 0.10em;  // percentage
+            }
+          }
 }
 
 .beacon-medium-layout {
@@ -131,6 +153,7 @@
     padding-left: 0 !important;
     // Common styles moved to resources/css/style.scss
     padding-left: 0 !important;
+    color: #f7a923;
   }
 
   h2 {
@@ -151,6 +174,11 @@
 .redirect-link:hover {
   text-decoration: none;
   cursor: pointer;
+}
+
+.story-title-card {
+  font-weight: 900 !important;
+  font-family: $font-heading !important;
 }
 
 // Image wrapper with CountIcon
@@ -248,6 +276,36 @@
 
 .obituaries-subtitle {
   margin-bottom: 5px;
+}
+
+.vertical-news-header {
+  display: flex;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+  line-height: 1.3;
+  cursor: pointer;
+  padding: 4px 0;
+
+  .latest-news-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px; // spacing between number and text
+  }
+  .latest-news-headline {
+    font-weight: 400;
+    font-family: $font-light;
+    letter-spacing: 1px;
+    .latest-news-id {
+      float: left;
+      width: 0.7em;
+      font-size: 40px;
+      line-height: 100%;
+      font-family: $font-heading;
+      font-weight: 900;
+    }
+  }
 }
 
 @media only screen and (max-width: 1440px) {

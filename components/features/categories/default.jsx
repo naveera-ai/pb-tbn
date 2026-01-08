@@ -43,22 +43,27 @@ const Categories = ({ customFields }) => {
   });
 
   let path = getFullPath(requestUri).replace(/\/$/, "");
-  if (
-    [
-      "/pinellas-county",
-      "/pasco-county",
-      "/hillsborough-county",
-      "/hernando-county",
-    ].includes(path)
-  ) {
-    path = path.replace("-county", "");
-  }
-  const sectionData = findByUrl(sections, path);
+  let sectionData = findByUrl(sections, path);
+  const parts = path.split("/").filter(Boolean);
+  let subPath =
+    parts.length == 1 ? sectionData?.publication : sectionData?.category;
 
   let pageDetails = [];
   if (isDynamic) {
+    if (parts.length > 1 && sectionData) {
+      subPath?.unshift({
+        name: path.replace("/", ""),
+        url: path,
+      });
+      subPath = subPath
+        ?.filter(
+          (item, index, self) =>
+            index === self.findIndex((obj) => obj.url === item.url)
+        )
+        ?.filter((item) => (item.order > 1 ? true : false));
+    }
     pageDetails =
-      sectionData?.publication?.map((pub) => ({
+      subPath?.map((pub) => ({
         name: pub.name,
         seeAllLink: pub.url,
         story: useContent({
@@ -75,14 +80,6 @@ const Categories = ({ customFields }) => {
     const name = isDynamic && story?.name;
     if (isDynamic) {
       story = story.story;
-    }
-    if (
-      sectionId == "/pinellas" &&
-      story?.content_elements?.[0]?.headlines?.basic ==
-        "Check out these artists at Lawn Party by the Bay"
-    ) {
-      debugger;
-      formatToDayLabel(story?.content_elements?.[0]?.publish_date, year);
     }
     const image = getImageValues(story?.content_elements?.[0]) || "";
     return (
@@ -103,7 +100,7 @@ const Categories = ({ customFields }) => {
                     <h2
                       className="beacon-feature-title"
                       style={{ marginBottom: "10px" }}>
-                      {name}
+                      {name.replace(/^./, (c) => c.toUpperCase())}
                     </h2>
                   </div>
                 </>
@@ -173,14 +170,14 @@ const Categories = ({ customFields }) => {
                     findCategory(story?.content_elements[0]) && (
                       <p>{findCategory(story?.content_elements[0])}</p>
                     )}
-                  {/* {enableDate && (
+                  {enableDate && (
                     <p>
                       {formatToDayLabel(
                         story?.content_elements?.[0]?.publish_date,
                         year
                       )}
                     </p>
-                  )} */}
+                  )}
                 </span>
               </div>
               {/* Side List */}
@@ -212,9 +209,9 @@ const Categories = ({ customFields }) => {
                         {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
                       )} */}
-                        {/* {enableDate && (
+                        {enableDate && (
                           <p>{formatToDayLabel(item?.publish_date, year)}</p>
-                        )} */}
+                        )}
                       </span>
                     </li>
                   ))}

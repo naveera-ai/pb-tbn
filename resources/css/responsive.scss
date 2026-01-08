@@ -1,14 +1,17 @@
 @use "./variables" as *;
 @use "./mixins" as mix;
 
-
 @mixin responsive-styles {
-
   /* responsive styles */
   @media only screen and (max-width: 1440px) {
     .beacon-feature-heading {
       font-size: 33px;
       line-height: $common-line-height-lg;
+    }
+
+    .beacon-feature-vertical-heading {
+      font-size: 20px;
+      line-height: 25px;
     }
 
     .around-web-wrapper {
@@ -17,6 +20,7 @@
 
     .beacon-feature-title {
       font-size: 25px;
+      font-family: $font-heading !important;
     }
   }
 
@@ -33,7 +37,6 @@
   }
 
   @media only screen and (max-width: 1200px) {
-
     //   .beacon-feature-heading {
     //     font-size: 35px;
     //     line-height: $common-line-height-lg;
@@ -56,9 +59,7 @@
     }
   }
 
-
   @media only screen and (max-width: 1024px) {
-
     .sub-news,
     .opinions-cards {
       flex-direction: column;
@@ -79,6 +80,10 @@
     .beacon-feature-heading {
       font-size: 25px;
       line-height: 35px;
+    }
+
+    .beacon-feature-vertical-heading {
+      font-size: 15px;
     }
 
     .banner-sub-news {
@@ -125,6 +130,11 @@
       line-height: $common-line-height-lg;
     }
 
+    .beacon-feature-vertical-heading {
+      font-size: 15px;
+      line-height: 22px;
+    }
+
     .section-content {
       gap: 1rem;
     }
@@ -153,7 +163,6 @@
   }
 
   @media only screen and (max-width: 767px) and (min-width: 521px) {
-
     .viewpoint-images,
     .blog-viewpoint-images {
       img {
@@ -238,6 +247,11 @@
     .beacon-feature-heading {
       font-size: 18px;
       line-height: 27px;
+    }
+
+    .beacon-feature-vertical-heading {
+      font-size: 13px;
+      line-height: 20px;
     }
 
     .article-item .meta {

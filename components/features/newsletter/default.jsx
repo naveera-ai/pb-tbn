@@ -4,10 +4,15 @@ import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import { emailRegex } from "../../../helpers/utils";
 import { DOMAIN_NAME } from "fusion:environment";
+import layouts from "../story/layouts.json";
 import "./style.scss";
 
 const NewsletterSignup = ({
-  customFields: { htmlContent = "", photoImageID = "" } = {},
+  customFields: {
+    htmlContent = "",
+    photoImageID = "",
+    layout = "newsletter-full-layout",
+  } = {},
 }) => {
   const [form, setForm] = useState({
     email: "",
@@ -100,56 +105,60 @@ const NewsletterSignup = ({
   const successId = successMessage ? "newsletter-success-message" : undefined;
 
   return (
-    <div className="newsletter-container">
-      <div className="newsletter-content">
+    <div className="container newsletter-container">
+      <div className={layouts[layout].classes}>
         <div
           className="newsletter-text"
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
+        <div className="row">
+          <form className="newsletter-form" onSubmit={handleSubmit} noValidate>
+            <input
+              type="email"
+              name="email"
+              id="newsletter-email"
+              placeholder="Enter email address"
+              value={email}
+              onChange={handleEmailChange}
+              className={error ? "error" : ""}
+              autoComplete="email"
+              aria-invalid={error ? "true" : "false"}
+              aria-describedby={errorId || successId || undefined}
+              required
+            />
 
-        <form className="newsletter-form" onSubmit={handleSubmit} noValidate>
-          <input
-            type="email"
-            name="email"
-            id="newsletter-email"
-            placeholder="Enter email address"
-            value={email}
-            onChange={handleEmailChange}
-            className={error ? "error" : ""}
-            autoComplete="email"
-            aria-invalid={error ? "true" : "false"}
-            aria-describedby={errorId || successId || undefined}
-            required
-          />
+            <button disabled={!isValid || loading} type="submit">
+              {loading ? "Submitting..." : "Sign Up"}
+            </button>
+          </form>
 
-          <button disabled={!isValid || loading} type="submit">
-            {loading ? "Submitting..." : "Sign Up"}
-          </button>
-        </form>
-
-        {error && (
-          <p
-            id={errorId}
-            className="error-text"
-            role="alert"
-            aria-live="assertive">
-            {error}
-          </p>
-        )}
-        {successMessage && (
-          <p
-            id={successId}
-            className="success-text"
-            role="status"
-            aria-live="polite">
-            {successMessage}
-          </p>
-        )}
+          {error && (
+            <p
+              id={errorId}
+              className="error-text"
+              role="alert"
+              aria-live="assertive">
+              {error}
+            </p>
+          )}
+          {successMessage && (
+            <p
+              id={successId}
+              className="success-text"
+              role="status"
+              aria-live="polite">
+              {successMessage}
+            </p>
+          )}
+        </div>
       </div>
-
-      {photoSrc && (
-        <div className="newsletter-image">
-          <img src={photoSrc} alt="Newsletter" loading="lazy" />
+      {layouts[layout].image && (
+        <div className="col-xs-12 col-sm-12 col-md-4">
+          {photoSrc && (
+            <div className="newsletter-image">
+              <img src={photoSrc} alt="Newsletter" loading="lazy" />
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -158,6 +167,9 @@ const NewsletterSignup = ({
 
 NewsletterSignup.propTypes = {
   customFields: PropTypes.shape({
+    layout: PropTypes.oneOf(Object.keys(layouts)).tag({
+      label: "Layout",
+    }),
     htmlContent: PropTypes.text.tag({
       label: "Newsletter HTML Content",
       defaultValue: "",

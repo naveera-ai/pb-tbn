@@ -14,14 +14,60 @@
   object-fit: cover;
 }
 
+.beacon-feature-sub-heading {
+  font-weight: 900 !important;
+  font-family: $font-heading !important;
+}
+
+.beacon-feature-list-view-sub-heading::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+.beacon-feature-list-view-sub-heading {
+  font-family: $font-body !important;
+  font-weight: 400 !important;
+  font-size: 17px;
+  position: relative;
+  padding-left: 12px;
+}
+
+.feature-subtitle {
+  font-size: 16px;
+  font-weight: 400 !important;
+  font-family: $font-body !important;
+  letter-spacing: 1px;
+}
+
 .beacon-article-summary {
   display: flex;
   flex-wrap: wrap;
   gap: $gap-sm;
+  margin: 0 !important;
+  .publication-name,
+  .publication-name-small {
+    margin: 0;
+    font-weight: 900 !important;
+    font-size: 20px;
+    color: $secondary-color;
+    font-family: $font-heading !important;
+  }
+
+  .publication-name-small {
+    font-size: 15px;
+  }
 }
 
 .beacon-article-summary p {
   margin: 0;
+  font-weight: 400 !important;
+  font-family: $font-light !important;
 }
 
 /* Mobile responsive */
@@ -51,6 +97,8 @@
 
   .btn-feature-sub-news h4 {
     margin: 0 0 5px 0;
+    font-weight: 900 !important;
+    font-family: $font-heading !important;
   }
 
   .btn-feature-sub-news .beacon-article-summary {
@@ -61,26 +109,26 @@
   }
 }
 @media (max-width: 560px) {
-    .btn-feature-sub-news {
-        figure {
-          width: 40%;
-    
-          img {
-            width: 100% !important;
-            height: 120px !important;
-          }
-        }
-        img {
-          width: 38% !important;
-          height: 120px !important;
-        }
-    
-        .sub-news-content {
-          width: 60%;
-        }
+  .btn-feature-sub-news {
+    figure {
+      width: 40%;
+
+      img {
+        width: 100% !important;
+        height: 120px !important;
       }
-    
-      .btn-feature-sub-news h4 {
-        margin: 0 0 5px 0 !important;
-      }
+    }
+    img {
+      width: 38% !important;
+      height: 120px !important;
+    }
+
+    .sub-news-content {
+      width: 60%;
+    }
+  }
+
+  .btn-feature-sub-news h4 {
+    margin: 0 0 5px 0 !important;
+  }
 }
