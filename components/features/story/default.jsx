@@ -93,15 +93,20 @@ const Story = ({ customFields }) => {
     const showNumber = layouts[layout]?.articleCount;
     const showCategory = layouts[layout]?.articleSummary;
     const showSubcategory = layouts[layout]?.subheading;
+    const obituaries = layouts[layout]?.obituaries;
     const showDivider = layouts[layout]?.divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
-
-    const urls = item?.content_elements
-      .map((el) => el.type == "image" && el.url)
-      .filter(Boolean);
+    if (contentSource == "clavis") {
+      console.log("Story Feed: Content source not configured.", item);
+    }
+    let urls;
 
     if (contentSource == "clavis") {
       urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
+    } else {
+      urls = item?.content_elements
+        ?.map((el) => el.type == "image" && el.url)
+        .filter(Boolean);
     }
 
     const headline = item?.headlines?.basic;
@@ -188,6 +193,77 @@ const Story = ({ customFields }) => {
       );
     }
 
+    if (obituaries) {
+      return (
+        <div key={item._id || index} className={layouts[layout].classes}>
+          <div className="btn-most-popular-news-item row">
+            <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
+              {showImage &&
+                (image?.additional_properties && contentSource != "clavis" ? (
+                  <BasicImageV2
+                    displayCaption={false}
+                    imageSizes={imageSizes}
+                    imageObject={{ ...image }}
+                    published={image?.additional_properties?.published}
+                    publishDate={
+                      image?.created_date || image?.last_updated_date
+                    }
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ) : (
+                  <img
+                    src={urls || DefaultImage}
+                    alt={""}
+                    className="redirect-link"
+                    style={{ objectFit: "contain" }}
+                    onClick={() =>
+                      handleRedirect(requestUri, item?.canonical_url)
+                    }
+                  />
+                ))}
+            </div>
+            <div className="col-xs-7 col-sm-10 col-md-8 vertical-section-content">
+              <h4
+                className="redirect-link vertical-news-header"
+                onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
+                <span className="latest-news-headline obituaries-headline">
+                  {headline}
+                </span>
+              </h4>
+
+              {!showNumber && (showSubcategory || enableSubheading) && (
+                <p className={enablePassedDate ? "obituaries-subtitle" : ""}>
+                  {subtitle}
+                </p>
+              )}
+              {enablePassedDate && (
+                <span className="obituaries-category">
+                  {findCategory(item)}
+                </span>
+              )}
+              {enableAuthorName && authorName && (
+                <p className="story-author">By {authorName}</p>
+              )}
+              {showCategory && (
+                <div className="beacon-article-summary vertical-news-details">
+                  {enablePublicationName && <p>{findParent(item)}</p>}
+                  {enableCategoryName && <p>{findCategory(item)}</p>}
+                  {enableDate && <p>{date}</p>}
+                </div>
+              )}
+            </div>
+
+            <div className="col-xs-12 col-md-12 full-width-divider">
+              {showDivider && items.length != Number(index) + Number(1) && (
+                <div className="divider-icon"></div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
     return (
       <div key={item._id || index} className={layouts[layout].classes}>
         <div className="btn-most-popular-news-item row">
@@ -269,9 +345,9 @@ const Story = ({ customFields }) => {
   return (
     <div className="container">
       <div className="d-flex flex-wrap row news-section">
-        {items.map(renderItem)}
+        {items?.map(renderItem)}
       </div>
-      {hasMore && enableLoadMore && !loading && items.length > 0 && (
+      {hasMore && enableLoadMore && !loading && items?.length > 0 && (
         <div className="col-md-12 load-more">
           <button onClick={handleLoadMore}>Load More</button>
         </div>

@@ -34,6 +34,11 @@
 .mb-0 {
   margin-bottom: 0;
 }
+
+.sub-news-content {
+  margin-top: 10px;
+}
+
 @media (max-width: $tablet-breakpoint) {
   .beacon-publication-specific-news {
     .tbn-publication-main-news {
@@ -55,7 +60,6 @@
         height: 200px;
       }
     }
-
   }
 }
 

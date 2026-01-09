@@ -73,33 +73,32 @@ const CategoryFeaturePost = ({ customFields }) => {
                     src={DefaultImage}
                     className="banner-image redirect-link"
                   />
-                )}
-                <h4
-                  className="publication-news-header line-height m-2 redirect-link"
-                  onClick={() =>
-                    handleRedirect(requestUri, obj?.canonical_url)
-                  }>
-                  {truncateByCharacters(obj?.headlines?.basic, 70)}
-                </h4>
-                {enableSubheading &&
-                  (obj?.description?.basic || obj.subheadlines?.basic) && (
-                    <p className="publication-news-description line-height mb-2 ">
-                      {truncateByCharacters(
-                        obj?.description?.basic || obj.subheadlines?.basic,
-                        150
-                      )}
-                    </p>
-                  )}
-                <div className="beacon-article-summary">
-                  {enablePublicationName && findParent(obj) && (
-                    <p>{findParent(obj)}</p>
-                  )}
-
-                  {enableCategoryName && findCategory(obj) && (
-                    <p>{findCategory(obj)}</p>
-                  )}
-
-                  {enableDate && <p>{date}</p>}
+                )}{" "}
+                <div className="sub-news-content">
+                  <div className="beacon-article-summary">
+                    {enablePublicationName && findParent(obj) && (
+                      <p className="publication-name">{findParent(obj)}</p>
+                    )}
+                  </div>
+                  <h4
+                    className="beacon-feature-heading category redirect-link"
+                    onClick={() =>
+                      handleRedirect(requestUri, obj?.canonical_url)
+                    }>
+                    {obj?.headlines?.basic}
+                  </h4>
+                  {enableSubheading &&
+                    (obj?.description?.basic || obj.subheadlines?.basic) && (
+                      <p className="publication-news-description line-height mb-2 ">
+                        {truncateByCharacters(
+                          obj?.description?.basic || obj.subheadlines?.basic,
+                          150
+                        )}
+                      </p>
+                    )}
+                  <div className="beacon-article-summary">
+                    {enableDate && <p>{date}</p>}
+                  </div>
                 </div>
               </div>
             );
@@ -112,12 +111,17 @@ const CategoryFeaturePost = ({ customFields }) => {
               <div
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-4 col-lg-4 beacon-small-layout news-blog">
+                <div className="beacon-article-summary">
+                  {enablePublicationName && findParent(obj) && (
+                    <p className="publication-name-small">{findParent(obj)}</p>
+                  )}
+                </div>
                 <h4
-                  className="publication-news-headr line-height  mb-0 redirect-link"
+                  className="beacon-feature-heading redirect-link"
                   onClick={() =>
                     handleRedirect(requestUri, obj?.canonical_url)
                   }>
-                  {truncateByCharacters(obj?.headlines?.basic, 70)}
+                  {obj?.headlines?.basic}
                 </h4>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">
@@ -128,14 +132,6 @@ const CategoryFeaturePost = ({ customFields }) => {
                   </p>
                 )}
                 <div className="beacon-article-summary">
-                  {enablePublicationName && findParent(obj) && (
-                    <p>{findParent(obj)}</p>
-                  )}
-
-                  {enableCategoryName && findCategory(obj) && (
-                    <p>{findCategory(obj)}</p>
-                  )}
-
                   {enableDate && <p>{date}</p>}
                 </div>
               </div>

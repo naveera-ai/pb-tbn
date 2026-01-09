@@ -7,6 +7,11 @@
     .beacon-feature-heading {
       font-size: 33px;
       line-height: $common-line-height-lg;
+
+      &.category {
+        font-size: 20px;
+        line-height: 30px;
+      }
     }
 
     .beacon-feature-vertical-heading {
@@ -80,6 +85,10 @@
     .beacon-feature-heading {
       font-size: 25px;
       line-height: 35px;
+      &.category {
+        font-size: 20px;
+        line-height: 30px;
+      }
     }
 
     .beacon-feature-vertical-heading {
@@ -128,6 +137,10 @@
     .beacon-feature-heading {
       font-size: 26px;
       line-height: $common-line-height-lg;
+      &.category {
+        font-size: 20px;
+        line-height: 30px;
+      }
     }
 
     .beacon-feature-vertical-heading {
@@ -247,6 +260,10 @@
     .beacon-feature-heading {
       font-size: 18px;
       line-height: 27px;
+      &.category {
+        font-size: 15px;
+        line-height: 30px;
+      }
     }
 
     .beacon-feature-vertical-heading {
