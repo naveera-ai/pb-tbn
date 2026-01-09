@@ -49,6 +49,7 @@
     margin: 0;
     display: inline;
     margin-right: 6px;
+    font-family: $font-light !important;
 
     &::after {
       content: "|";
@@ -75,27 +76,26 @@
     margin: 0;
   }
 
-&.bullets-style {
-        
-            display: flex;
-            align-items: flex-start; // Aligns bullet with first line
-            gap: 0.6em; // Space between bullet and text
-            display: flex;
-            align-items: flex-start;
-            gap: 0.6em;
-        
-            &::before {
-              content: "•";
-              color: currentColor;
-              font-weight: bold;
-              font-size: 20px;
-              flex-shrink: 0;
-            }
-        
-            &:not(:first-child)::before {
-              margin-top: 0.10em;  // percentage
-            }
-          }
+  &.bullets-style {
+    display: flex;
+    align-items: flex-start; // Aligns bullet with first line
+    gap: 0.6em; // Space between bullet and text
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6em;
+
+    &::before {
+      content: "•";
+      color: currentColor;
+      font-weight: bold;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    &:not(:first-child)::before {
+      margin-top: 0.1em; // percentage
+    }
+  }
 }
 
 .beacon-medium-layout {
@@ -271,11 +271,15 @@
 }
 
 .obituaries-category {
-  font-weight: 600;
+  font-weight: 600 !important;
+  font-family: $font-heading !important;
 }
 
 .obituaries-subtitle {
   margin-bottom: 5px;
+  font-family: $font-body !important;
+  font-weight: 400 !important;
+  letter-spacing: 1px;
 }
 
 .vertical-news-header {
@@ -304,6 +308,11 @@
       line-height: 100%;
       font-family: $font-heading;
       font-weight: 900;
+    }
+
+    &.obituaries-headline {
+      font-family: $font-heading !important;
+      font-weight: 900 !important;
     }
   }
 }

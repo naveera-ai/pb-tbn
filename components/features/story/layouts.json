@@ -6,7 +6,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "two-col": {
     "classes": "col-xs-12 col-md-6 beacon-small-layout",
@@ -15,7 +16,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "three-col": {
     "classes": "col-xs-12 col-md-4 beacon-small-layout three-col",
@@ -24,7 +26,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "one-col-with-image": {
     "classes": "col-xs-12 col-sm-6 col-md-12 beacon-large-layout",
@@ -33,7 +36,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "two-col-with-image": {
     "classes": "col-xs-12 col-sm-6 col-md-6 beacon-small-layout",
@@ -42,7 +46,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "three-col-with-image": {
     "classes": "col-xs-12  col-sm-6 col-md-4 beacon-small-layout",
@@ -51,7 +56,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "four-col-with-image": {
     "classes": "col-xs-12  col-sm-6 col-md-3 beacon-small-layout",
@@ -60,7 +66,8 @@
     "divider": false,
     "articleCount": false,
     "articleSummary": true,
-    "date": true
+    "date": true,
+    "obituaries": false
   },
   "one-col-with-image-vertical": {
     "classes": "col-xs-12 col-md-12 news-description-vertical",
@@ -70,7 +77,8 @@
     "articleCount": false,
     "articleSummary": false,
     "date": false,
-    "subheading": false
+    "subheading": false,
+    "obituaries": false
   },
   "two-col-with-image-vertical": {
     "classes": "col-xs-12 col-md-6 news-description-vertical vertical-section",
@@ -119,7 +127,8 @@
   },
   "newsletter-small-layout": {
     "classes": "col-md-12 right-side-newsletter",
-    "image": false
+    "image": false,
+    "obituaries": false
   },
   "one-col-with-image-vertical-list": {
     "classes": "col-xs-12 col-md-12",
@@ -129,6 +138,18 @@
     "articleCount": false,
     "articleSummary": false,
     "date": false,
-    "subheading": false
+    "subheading": false,
+    "obituaries": false
+  },
+  "two-col-with-image-vertical-obituaries": {
+    "classes": "col-xs-12 col-md-6 news-description-vertical vertical-section",
+    "articleImage": true,
+    "vertical": true,
+    "divider": false,
+    "articleCount": false,
+    "articleSummary": true,
+    "date": true,
+    "subheading": true,
+    "obituaries": true
   }
 }
