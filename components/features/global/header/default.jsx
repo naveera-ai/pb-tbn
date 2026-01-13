@@ -1,275 +1,262 @@
 import React, { useEffect, useState } from "react";
-import { ENVIRONMENT } from "fusion:environment";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
-import Weather from "~/components/global/weather/default.jsx";
-import { useContent } from "fusion:content"; // <-- import this
 import {
   getPublicationAndCategoryFromUrl,
   getSocialLinks,
-  bindMxIdwithUrl,
 } from "~/helpers/utils";
 import "./header.scss";
-import BeaconLogo from "~/resources/icons/BeaconLogoWhite";
-import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
-import Menu from "~/resources/images/listMenu.svg";
 import { generatePath } from "../../../../helpers/utils";
+import { sections, countyMenuStatic } from "~/config/section-data";
+import HomeIcon from "~/resources/icons/HomeIcon";
+import SquareInstagram from "~/resources/icons/SquareInstagram";
+import SquareFacebook from "~/resources/icons/SquareFacebook";
+import SquareTwitter from "~/resources/icons/SquareTwitter";
+import BeaconLogoWhite from "~/resources/icons/BeaconLogoWhite";
 
 const Header = () => {
-  const { customFields, deployment, contextPath } = useFusionContext();
-
-  const [showSocialIcons, setShowSocialIcons] = useState(false);
-  const [socialLinks, setSocialLinks] = useState(null);
-  const [publicationName, setPublicationName] = useState("");
-  const [weatherData, setWeatherData] = useState({});
-
-  // Fetch weather with useContent
-  const county = "hillsborough";
-
   const fusionContext = useFusionContext();
+  const { customFields } = fusionContext || {};
   const currentPath = fusionContext?.requestUri || "";
 
+  const [socialLinks, setSocialLinks] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Get A&E and CENTRO from countyMenuStatic
+  const aeItem = countyMenuStatic.find((item) => item.id === "A&E");
+  const centroItem = countyMenuStatic.find((item) => item.id === "centro-tampa");
+
   useEffect(() => {
-    const requestUri = fusionContext && fusionContext.requestUri;
+    if (!fusionContext) return;
+
+    const requestUri = fusionContext.requestUri;
     const pathName = requestUri
-      ? getPublicationAndCategoryFromUrl(requestUri, customFields.isArticle)
+      ? getPublicationAndCategoryFromUrl(requestUri, customFields?.isArticle)
       : null;
 
     if (pathName?.publication) {
       const links = getSocialLinks(pathName.publication);
       setSocialLinks(links);
-      setShowSocialIcons(!!links);
     }
-  }, []);
+  }, [fusionContext, customFields?.isArticle]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      window.location.href = generatePath(`/search?q=${encodeURIComponent(searchQuery)}`);
+    }
+  };
+
+  // Filter sections to only include counties (prevents crash on items without URL)
+  const countySections = sections.filter((s) => s.type === "county");
+
+  // Determine active community from current path
+  const getActiveCommunity = () => {
+    if (!currentPath || currentPath === "/") return null;
+    return countySections.find((section) => currentPath.includes(section.url)) || null;
+  };
+
+  const activeCommunity = getActiveCommunity();
 
   return (
-    <header className="beacon-header">
-      <div className="btn-main-header ">
-        <div className="btn-header-container container">
-          <div className="tbn-header-left">
-            <div className="btn-logo-section">
-              <a href={generatePath("")} className="btn-main-logo">
-                <BeaconLogo />
-              </a>
-            </div>
-          </div>
-
-          <button className="beacon-global-search" aria-label="Search">
-            <BeaconSearchIcon className="beacon-global-search" />
-          </button>
-
-          <nav className="btn-primary-navigation">
-            <ul className="nav-menu">
-              <li
-                className={`nav-item ${
-                  currentPath.includes("/about") ? "active" : ""
-                }`}>
-                <a href={generatePath("/about")}>About Us</a>
-              </li>
-              <li
-                className={`nav-item ${
-                  currentPath.includes("/contact") ? "active" : ""
-                }`}>
-                <a href={generatePath("/contact")}>Contact Us</a>
-              </li>
-              <li
-                className={`nav-item ${
-                  currentPath.includes("/e-edition") ? "active" : ""
-                }`}>
-                <a href={generatePath("/e-edition")}>
-                  <span style={{ textTransform: "lowercase" }}>e</span>-Edition
-                </a>
-              </li>
-              <li
-                className={`nav-item ${
-                  currentPath.includes("/beacon-delivery") ? "active" : ""
-                }`}>
-                <a href={generatePath("/beacon-delivery")}>Delivery</a>
-              </li>
-            </ul>
-          </nav>
-
-          <div className="beacon-large-rightside btn-header-right">
-            {showSocialIcons && (
-              <>
-                <div className="social-icons">
-                  {socialLinks?.facebook && (
-                    <a
-                      href={socialLinks.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <img
-                        className="social-icon fb"
-                        alt="facebookIcon"
-                        src={bindMxIdwithUrl(
-                          deployment(
-                            `${contextPath}/resources/images/socialIcons/facebook.svg`
-                          )
-                        )}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.youtube && (
-                    <a
-                      href={socialLinks.youtube}
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <img
-                        className="social-icon yt"
-                        alt="youtubeIcon"
-                        src={bindMxIdwithUrl(
-                          deployment(
-                            `${contextPath}/resources/images/socialIcons/youtube.svg`
-                          )
-                        )}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.instagram && (
-                    <a
-                      href={socialLinks.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <img
-                        className="social-icon in"
-                        alt="instagramIcon"
-                        src={bindMxIdwithUrl(
-                          deployment(
-                            `${contextPath}/resources/images/socialIcons/instagram.svg`
-                          )
-                        )}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.twitter && (
-                    <a
-                      href={socialLinks.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <img
-                        className="social-icon x"
-                        alt="xIcon"
-                        src={bindMxIdwithUrl(
-                          deployment(
-                            `${contextPath}/resources/images/socialIcons/twitter.svg`
-                          )
-                        )}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.linkedin && (
-                    <a
-                      href={socialLinks.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <img
-                        className="social-icon other"
-                        alt="otherIcon"
-                        src={bindMxIdwithUrl(
-                          deployment(
-                            `${contextPath}/resources/images/socialIcons/linkedin.svg`
-                          )
-                        )}
-                      />
-                    </a>
-                  )}
-                </div>
-
-                <Weather isArticle={customFields?.isArticle} />
-              </>
-            )}
-          </div>
+    <header className="beacon-header-new">
+      {/* Top Navigation Bar */}
+      <div className="top-nav-bar">
+        <div className="top-nav-container">
+          <a href={generatePath("/about-us")} className="top-nav-link">About Us</a>
+          <a href={generatePath("/contact-us")} className="top-nav-link">Contact Us</a>
+          <a href={generatePath("/delivery")} className="top-nav-link">Delivery</a>
+          <a href={generatePath("/e-editions")} className="top-nav-link">e-Editions</a>
+          <a href={generatePath("/advertising")} className="top-nav-link">Advertising</a>
+          <a href={generatePath("/newsletters")} className="top-nav-link">Newsletters</a>
         </div>
       </div>
-      <div className="beacon-medium-rightside btn-header-right">
-        {showSocialIcons && (
-          <>
-            <div className="social-icons">
-              {socialLinks?.facebook && (
-                <a
-                  href={socialLinks.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  <img
-                    className="social-icon fb"
-                    alt="facebookIcon"
-                    src={bindMxIdwithUrl(
-                      deployment(
-                        `${contextPath}/resources/images/socialIcons/facebook.svg`
-                      )
-                    )}
-                  />
-                </a>
-              )}
-              {socialLinks?.youtube && (
-                <a
-                  href={socialLinks.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  <img
-                    className="social-icon yt"
-                    alt="youtubeIcon"
-                    src={bindMxIdwithUrl(
-                      deployment(
-                        `${contextPath}/resources/images/socialIcons/youtube.svg`
-                      )
-                    )}
-                  />
-                </a>
-              )}
-              {socialLinks?.instagram && (
-                <a
-                  href={socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  <img
-                    className="social-icon in"
-                    alt="instagramIcon"
-                    src={bindMxIdwithUrl(
-                      deployment(
-                        `${contextPath}/resources/images/socialIcons/instagram.svg`
-                      )
-                    )}
-                  />
-                </a>
-              )}
-              {socialLinks?.twitter && (
-                <a
-                  href={socialLinks.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  <img
-                    className="social-icon x"
-                    alt="xIcon"
-                    src={bindMxIdwithUrl(
-                      deployment(
-                        `${contextPath}/resources/images/socialIcons/twitter.svg`
-                      )
-                    )}
-                  />
-                </a>
-              )}
-              {socialLinks?.linkedin && (
-                <a
-                  href={socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  <img
-                    className="social-icon other"
-                    alt="otherIcon"
-                    src={bindMxIdwithUrl(
-                      deployment(
-                        `${contextPath}/resources/images/socialIcons/linkedin.svg`
-                      )
-                    )}
-                  />
-                </a>
-              )}
-            </div>
 
-            <Weather isArticle={customFields?.isArticle} />
-          </>
-        )}
+      <div className="header-container">
+        {/* Left Section - Blue with Logo */}
+        <div className="header-left-section">
+          <div className="logo-content">
+            <a href={generatePath("")} className="logo-link">
+              <div className="logo-brand">
+                <span className="logo-tampa-bay">Tampa Bay</span>
+                <span className="logo-beacons">BEACONS</span>
+                <span className="logo-tagline">COVERING YOUR COMMUNITIES</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        {/* Right Section - Orange */}
+        <div className="header-right-section">
+          {/* Top Row - Icons, Search */}
+          <div className="header-top-row">
+            {/* Home Icon */}
+            <a href={generatePath("")} className="icon-button home-icon">
+              <HomeIcon />
+            </a>
+
+            {/* Hardcoded Social Icons for Design Match */}
+            <a href="https://instagram.com" className="icon-button instagram-icon">
+              <SquareInstagram />
+            </a>
+            <a href="https://facebook.com" className="icon-button facebook-icon">
+              <SquareFacebook />
+            </a>
+            <a href="https://twitter.com" className="icon-button twitter-icon">
+              <SquareTwitter />
+            </a>
+
+            {/* Search Input with Button Inside */}
+            <form onSubmit={handleSearch} className="search-container">
+              <div className="search-input-wrapper">
+                <input
+                  type="text"
+                  className="search-input"
+                  placeholder=""
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <button type="submit" className="search-button" aria-label="Search">
+                  Search
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {/* Middle Section - Find your Community with Double Lines */}
+          <div className="header-middle-section">
+            <div className="community-divider-left">
+              <div className="divider-line"></div>
+              <div className="divider-line"></div>
+            </div>
+            <span className="find-community-text">Find your Community</span>
+            <div className="community-divider-right">
+              <div className="divider-line"></div>
+              <div className="divider-line"></div>
+            </div>
+          </div>
+
+          {/* Bottom Row - Community Navigation */}
+          <div className="header-bottom-row">
+            {(() => {
+              // 1. Resolve Context Logic
+              // Determine active publication (City/Community under County)
+              const activePublication = activeCommunity?.publication?.find(p => currentPath.includes(p.url));
+
+              let navItems = countySections; // Default Level 1 (Global)
+              let contextLevel = 'global';   // global | county | publication
+              let dropdownKey = 'publication';
+
+              if (activePublication && activePublication.category && activePublication.category.length > 0) {
+                navItems = activePublication.category;
+                contextLevel = 'publication';
+                dropdownKey = 'subcategory';
+              } else if (activeCommunity && activeCommunity.publication) {
+                navItems = activeCommunity.publication;
+                contextLevel = 'county';
+                dropdownKey = 'category';
+              }
+
+              // Calculate Best Match Active Item
+              const activeNavItem = navItems.reduce((best, item) => {
+                if (currentPath.includes(item.url)) {
+                  if (!best || item.url.length > best.url.length) return item;
+                }
+                return best;
+              }, null);
+
+              const showMore = navItems.length > 4;
+              const PREVIEW_COUNT = 3;
+
+              const visibleItems = showMore ? navItems.slice(0, PREVIEW_COUNT) : navItems;
+              const moreItems = showMore ? navItems.slice(PREVIEW_COUNT) : [];
+              const isMoreActive = moreItems.includes(activeNavItem);
+
+              const isGlobal = contextLevel === 'global';
+
+              return (
+                <>
+                  {visibleItems.map((section, index) => {
+                    const subItems = section[dropdownKey];
+                    const showSeparator = index < visibleItems.length - 1 || showMore;
+
+                    return (
+                      <div key={section.url} className="community-link-wrapper">
+                        <a
+                          href={generatePath(section.url)}
+                          className={`community-link ${section === activeNavItem ? "active" : ""
+                            }`}>
+                          {section.name}
+                        </a>
+                        {/* Dropdown Menu */}
+                        {subItems && subItems.length > 0 && (
+                          <div className="community-dropdown">
+                            {subItems.map((subItem) => (
+                              <a
+                                key={subItem.url}
+                                href={generatePath(subItem.url)}
+                                className="dropdown-item">
+                                {subItem.name}
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                        {showSeparator && (
+                          <span className="community-separator">|</span>
+                        )}
+                      </div>
+                    );
+                  })}
+
+                  {/* More Menu */}
+                  {showMore && (
+                    <div className="community-link-wrapper">
+                      <span className={`community-link ${isMoreActive ? "active" : ""}`} style={{ cursor: 'pointer' }}>More</span>
+                      {/* More Dropdown */}
+                      <div className="community-dropdown">
+                        {moreItems.map(item => (
+                          <a
+                            key={item.url}
+                            href={generatePath(item.url)}
+                            className="dropdown-item"
+                          >
+                            {item.name}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Always show A&E at the end (User Request) */}
+                  {aeItem && (
+                    <>
+                      <span className="community-separator">|</span>
+                      <a
+                        href={generatePath(aeItem.url)}
+                        className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
+                          }`}>
+                        {aeItem.name}
+                      </a>
+                    </>
+                  )}
+
+                  {isGlobal && centroItem && (
+                    <>
+                      <span className="community-separator">|</span>
+                      <a
+                        href={centroItem.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="community-link centro-button">
+                        {centroItem.name}
+                      </a>
+                    </>
+                  )}
+                </>
+              );
+            })()}
+          </div>
+        </div>
       </div>
     </header>
   );
@@ -283,5 +270,7 @@ Header.propTypes = {
     }),
   }),
 };
+
+Header.label = "Header";
 
 export default Header;
