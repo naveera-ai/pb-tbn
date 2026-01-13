@@ -270,7 +270,7 @@ const Story = ({ customFields }) => {
           <div
             className={
               showNumber || contentSource === "clavis"
-                ? "col-md-7 vertical-section-content latest-news-index"
+                ? "col-md-7 col-xs-7 vertical-section-content latest-news-index"
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             <h4
@@ -344,7 +344,7 @@ const Story = ({ customFields }) => {
 
   return (
     <div className="container">
-      <div className="d-flex flex-wrap row news-section">
+      <div className="d-flex flex-wrap news-section">
         {items?.map(renderItem)}
       </div>
       {hasMore && enableLoadMore && !loading && items?.length > 0 && (

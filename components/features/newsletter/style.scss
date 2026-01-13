@@ -42,6 +42,7 @@
     max-width: 500px;
     width: 100%;
     padding: 0 10px;
+    flex-direction: row;
 
     input,
     button {
@@ -55,7 +56,7 @@
       padding-inline: 1.5rem;
       border: 1px solid $color-grey-200;
       border-right: 0;
-      border-radius: 6px 0 0 6px;
+      // border-radius: 6px 0 0 6px;
       background: $text-color-white;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
       &.error {
@@ -138,11 +139,8 @@
       margin-top: 1rem;
     }
     .newsletter-form {
-      flex-direction: column;
       input,
       button {
-        width: 100%;
-        border-radius: 6px;
         border-right: 1px solid $color-grey-200;
       }
     }
