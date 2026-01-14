@@ -24,7 +24,9 @@ const Header = () => {
 
   // Get A&E and CENTRO from countyMenuStatic
   const aeItem = countyMenuStatic.find((item) => item.id === "A&E");
-  const centroItem = countyMenuStatic.find((item) => item.id === "centro-tampa");
+  const centroItem = countyMenuStatic.find(
+    (item) => item.id === "centro-tampa"
+  );
 
   useEffect(() => {
     if (!fusionContext) return;
@@ -43,7 +45,9 @@ const Header = () => {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      window.location.href = generatePath(`/search?q=${encodeURIComponent(searchQuery)}`);
+      window.location.href = generatePath(
+        `/search?q=${encodeURIComponent(searchQuery)}`
+      );
     }
   };
 
@@ -53,7 +57,10 @@ const Header = () => {
   // Determine active community from current path
   const getActiveCommunity = () => {
     if (!currentPath || currentPath === "/") return null;
-    return countySections.find((section) => currentPath.includes(section.url)) || null;
+    return (
+      countySections.find((section) => currentPath.includes(section.url)) ||
+      null
+    );
   };
 
   const activeCommunity = getActiveCommunity();
@@ -63,12 +70,24 @@ const Header = () => {
       {/* Top Navigation Bar */}
       <div className="top-nav-bar">
         <div className="top-nav-container">
-          <a href={generatePath("/about/")} className="top-nav-link">About Us</a>
-          <a href={generatePath("/contact/")} className="top-nav-link">Contact Us</a>
-          <a href={generatePath("/beacon-delivery/")} className="top-nav-link">Delivery</a>
-          <a href={generatePath("/e-edition/")} className="top-nav-link">e-Editions</a>
-          <a href="#" className="top-nav-link">Advertising</a>
-          <a href={generatePath("/newsletter/")} className="top-nav-link">Newsletters</a>
+          <a href={generatePath("/about/")} className="top-nav-link">
+            About Us
+          </a>
+          <a href={generatePath("/contact/")} className="top-nav-link">
+            Contact Us
+          </a>
+          <a href={generatePath("/beacon-delivery/")} className="top-nav-link">
+            Delivery
+          </a>
+          <a href={generatePath("/e-edition/")} className="top-nav-link">
+            e-Editions
+          </a>
+          <a href="#" className="top-nav-link">
+            Advertising
+          </a>
+          <a href={generatePath("/newsletter/")} className="top-nav-link">
+            Newsletters
+          </a>
         </div>
       </div>
 
@@ -96,10 +115,14 @@ const Header = () => {
             </a>
 
             {/* Hardcoded Social Icons for Design Match */}
-            <a href="https://instagram.com" className="icon-button instagram-icon">
+            <a
+              href="https://instagram.com"
+              className="icon-button instagram-icon">
               <SquareInstagram />
             </a>
-            <a href="https://facebook.com" className="icon-button facebook-icon">
+            <a
+              href="https://facebook.com"
+              className="icon-button facebook-icon">
               <SquareFacebook />
             </a>
             <a href="https://twitter.com" className="icon-button twitter-icon">
@@ -116,7 +139,10 @@ const Header = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
-                <button type="submit" className="search-button" aria-label="Search">
+                <button
+                  type="submit"
+                  className="search-button"
+                  aria-label="Search">
                   Search
                 </button>
               </div>
@@ -141,20 +167,29 @@ const Header = () => {
             {(() => {
               // 1. Resolve Context Logic
               // Determine active publication (City/Community under County)
-              const activePublication = activeCommunity?.publication?.find(p => currentPath.includes(p.url));
+              const activePublication = activeCommunity?.publication?.find(
+                (p) => currentPath.includes(p.url)
+              );
 
               let navItems = countySections; // Default Level 1 (Global)
-              let contextLevel = 'global';   // global | county | publication
-              let dropdownKey = 'publication';
+              let contextLevel = "global"; // global | county | publication
+              let dropdownKey = "publication";
 
-              if (activePublication && activePublication.category && activePublication.category.length > 0) {
+              console.log("navItems before context:", navItems);
+
+              if (
+                activePublication &&
+                activePublication.category &&
+                activePublication.category.length > 0
+              ) {
                 navItems = activePublication.category;
-                contextLevel = 'publication';
-                dropdownKey = 'subcategory';
+                navItems = navItems.filter((cat) => cat.order && cat.order > 0); // Ensure URL exists
+                contextLevel = "publication";
+                dropdownKey = "subcategory";
               } else if (activeCommunity && activeCommunity.publication) {
                 navItems = activeCommunity.publication;
-                contextLevel = 'county';
-                dropdownKey = 'category';
+                contextLevel = "county";
+                dropdownKey = "category";
               }
 
               // Calculate Best Match Active Item
@@ -168,24 +203,28 @@ const Header = () => {
               const showMore = navItems.length > 4;
               const PREVIEW_COUNT = 3;
 
-              const visibleItems = showMore ? navItems.slice(0, PREVIEW_COUNT) : navItems;
+              const visibleItems = showMore
+                ? navItems.slice(0, PREVIEW_COUNT)
+                : navItems;
               const moreItems = showMore ? navItems.slice(PREVIEW_COUNT) : [];
               const isMoreActive = moreItems.includes(activeNavItem);
 
-              const isGlobal = contextLevel === 'global';
+              const isGlobal = contextLevel === "global";
 
               return (
                 <>
                   {visibleItems.map((section, index) => {
                     const subItems = section[dropdownKey];
-                    const showSeparator = index < visibleItems.length - 1 || showMore;
+                    const showSeparator =
+                      index < visibleItems.length - 1 || showMore;
 
                     return (
                       <div key={section.url} className="community-link-wrapper">
                         <a
                           href={generatePath(section.url)}
-                          className={`community-link ${section === activeNavItem ? "active" : ""
-                            }`}>
+                          className={`community-link ${
+                            section === activeNavItem ? "active" : ""
+                          }`}>
                           {section.name}
                         </a>
                         {/* Dropdown Menu */}
@@ -211,15 +250,20 @@ const Header = () => {
                   {/* More Menu */}
                   {showMore && (
                     <div className="community-link-wrapper">
-                      <span className={`community-link ${isMoreActive ? "active" : ""}`} style={{ cursor: 'pointer' }}>More</span>
+                      <span
+                        className={`community-link ${
+                          isMoreActive ? "active" : ""
+                        }`}
+                        style={{ cursor: "pointer" }}>
+                        More
+                      </span>
                       {/* More Dropdown */}
                       <div className="community-dropdown">
-                        {moreItems.map(item => (
+                        {moreItems.map((item) => (
                           <a
                             key={item.url}
                             href={generatePath(item.url)}
-                            className="dropdown-item"
-                          >
+                            className="dropdown-item">
                             {item.name}
                           </a>
                         ))}
@@ -234,8 +278,9 @@ const Header = () => {
                       <div className="community-link-wrapper">
                         <a
                           href={generatePath(aeItem.url)}
-                          className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
-                            }`}>
+                          className={`community-link ${
+                            currentPath.includes(aeItem.url) ? "active" : ""
+                          }`}>
                           {aeItem.name}
                         </a>
                       </div>
@@ -254,7 +299,6 @@ const Header = () => {
                           {centroItem.name}
                         </a>
                       </div>
-
                     </>
                   )}
                 </>
