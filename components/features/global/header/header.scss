@@ -419,6 +419,16 @@ $text-gray: #999999;
       display: none;
     }
 
+    .community-link-wrapper-centro {
+      position: relative;
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
+      left: 100px;
+
+    }
+
+
     .community-link-wrapper {
       position: relative;
       display: flex;

@@ -231,25 +231,30 @@ const Header = () => {
                   {aeItem && (
                     <>
                       <span className="community-separator">|</span>
-                      <a
-                        href={generatePath(aeItem.url)}
-                        className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
-                          }`}>
-                        {aeItem.name}
-                      </a>
+                      <div className="community-link-wrapper">
+                        <a
+                          href={generatePath(aeItem.url)}
+                          className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
+                            }`}>
+                          {aeItem.name}
+                        </a>
+                      </div>
                     </>
                   )}
 
                   {isGlobal && centroItem && (
                     <>
                       <span className="community-separator">|</span>
-                      <a
-                        href={centroItem.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="community-link centro-button">
-                        {centroItem.name}
-                      </a>
+                      <div className="community-link-wrapper-centro">
+                        <a
+                          href={centroItem.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="community-link centro-button">
+                          {centroItem.name}
+                        </a>
+                      </div>
+
                     </>
                   )}
                 </>
