@@ -63,12 +63,12 @@ const Header = () => {
       {/* Top Navigation Bar */}
       <div className="top-nav-bar">
         <div className="top-nav-container">
-          <a href={generatePath("/about-us")} className="top-nav-link">About Us</a>
-          <a href={generatePath("/contact-us")} className="top-nav-link">Contact Us</a>
-          <a href={generatePath("/delivery")} className="top-nav-link">Delivery</a>
-          <a href={generatePath("/e-editions")} className="top-nav-link">e-Editions</a>
-          <a href={generatePath("/advertising")} className="top-nav-link">Advertising</a>
-          <a href={generatePath("/newsletters")} className="top-nav-link">Newsletters</a>
+          <a href={generatePath("/about/")} className="top-nav-link">About Us</a>
+          <a href={generatePath("/contact/")} className="top-nav-link">Contact Us</a>
+          <a href={generatePath("/beacon-delivery/")} className="top-nav-link">Delivery</a>
+          <a href={generatePath("/e-edition/")} className="top-nav-link">e-Editions</a>
+          <a href="#" className="top-nav-link">Advertising</a>
+          <a href={generatePath("/newsletter/")} className="top-nav-link">Newsletters</a>
         </div>
       </div>
 
@@ -231,25 +231,30 @@ const Header = () => {
                   {aeItem && (
                     <>
                       <span className="community-separator">|</span>
-                      <a
-                        href={generatePath(aeItem.url)}
-                        className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
-                          }`}>
-                        {aeItem.name}
-                      </a>
+                      <div className="community-link-wrapper">
+                        <a
+                          href={generatePath(aeItem.url)}
+                          className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
+                            }`}>
+                          {aeItem.name}
+                        </a>
+                      </div>
                     </>
                   )}
 
                   {isGlobal && centroItem && (
                     <>
                       <span className="community-separator">|</span>
-                      <a
-                        href={centroItem.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="community-link centro-button">
-                        {centroItem.name}
-                      </a>
+                      <div className="community-link-wrapper-centro">
+                        <a
+                          href={centroItem.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="community-link centro-button">
+                          {centroItem.name}
+                        </a>
+                      </div>
+
                     </>
                   )}
                 </>

@@ -4346,7 +4346,7 @@ export const hamburgerAdditionalData = [
 ];
 
 export const countyMenuStatic = [
-  { id: "A&E", name: "A&E", url: "/arts-entertainment" },
+  { id: "A&E", name: "A&E", url: "/arts-entertainment/" },
   { id: "Newsletter", name: "Newsletter", url: "/newsletter" },
   {
     id: "centro-tampa",
@@ -4356,7 +4356,7 @@ export const countyMenuStatic = [
 ];
 
 export const publicationMenuStatic = [
-  { id: "A&E", name: "A&E", url: "/arts-entertainment" },
+  { id: "A&E", name: "A&E", url: "/arts-entertainment/" },
   {
     id: "centro-tampa",
     name: "CENTRO",
