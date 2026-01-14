@@ -63,12 +63,12 @@ const Header = () => {
       {/* Top Navigation Bar */}
       <div className="top-nav-bar">
         <div className="top-nav-container">
-          <a href={generatePath("/about-us")} className="top-nav-link">About Us</a>
-          <a href={generatePath("/contact-us")} className="top-nav-link">Contact Us</a>
-          <a href={generatePath("/delivery")} className="top-nav-link">Delivery</a>
-          <a href={generatePath("/e-editions")} className="top-nav-link">e-Editions</a>
-          <a href={generatePath("/advertising")} className="top-nav-link">Advertising</a>
-          <a href={generatePath("/newsletters")} className="top-nav-link">Newsletters</a>
+          <a href={generatePath("/about/")} className="top-nav-link">About Us</a>
+          <a href={generatePath("/contact/")} className="top-nav-link">Contact Us</a>
+          <a href={generatePath("/beacon-delivery/")} className="top-nav-link">Delivery</a>
+          <a href={generatePath("/e-edition/")} className="top-nav-link">e-Editions</a>
+          <a href="#" className="top-nav-link">Advertising</a>
+          <a href={generatePath("/newsletter/")} className="top-nav-link">Newsletters</a>
         </div>
       </div>
 
