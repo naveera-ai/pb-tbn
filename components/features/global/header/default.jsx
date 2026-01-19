@@ -150,7 +150,7 @@ const Header = () => {
           </div>
 
           {/* Middle Section - Find your Community with Double Lines */}
-          <div className="header-middle-section">
+          {/* <div className="header-middle-section">
             <div className="community-divider-left">
               <div className="divider-line"></div>
               <div className="divider-line"></div>
@@ -160,7 +160,7 @@ const Header = () => {
               <div className="divider-line"></div>
               <div className="divider-line"></div>
             </div>
-          </div>
+          </div> */}
 
           {/* Bottom Row - Community Navigation */}
           <div className="header-bottom-row">
@@ -290,7 +290,7 @@ const Header = () => {
                   {isGlobal && centroItem && (
                     <>
                       <span className="community-separator">|</span>
-                      <div className="community-link-wrapper-centro">
+                      <div className="community-link-wrapper">
                         <a
                           href={centroItem.url}
                           target="_blank"

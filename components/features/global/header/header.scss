@@ -191,7 +191,6 @@ $text-gray: #999999;
     min-height: 130px;
     position: relative;
     z-index: 1;
-
   }
 
   // =========================
@@ -229,8 +228,6 @@ $text-gray: #999999;
       cursor: pointer;
       padding: 0;
 
-
-
       &:hover {
         opacity: 0.85;
       }
@@ -240,8 +237,6 @@ $text-gray: #999999;
         height: 18px;
         flex-shrink: 0;
         display: block;
-
-
       }
 
       &.home-icon {
@@ -287,8 +282,6 @@ $text-gray: #999999;
       width: auto;
       min-width: 300px;
 
-
-
       .search-input-wrapper {
         position: relative;
         display: flex;
@@ -308,8 +301,6 @@ $text-gray: #999999;
           font-size: 15px;
           font-family: vars.$primary-font, sans-serif;
           outline: none;
-
-
 
           &::placeholder {
             color: $text-gray;
@@ -339,8 +330,6 @@ $text-gray: #999999;
           position: absolute;
           z-index: 1;
           right: 0px;
-
-
 
           &:hover {
             background: darken($search-blue, 5%);
@@ -425,17 +414,13 @@ $text-gray: #999999;
       align-items: center;
       pointer-events: auto;
       left: 100px;
-
     }
-
 
     .community-link-wrapper {
       position: relative;
       display: flex;
       align-items: center;
       pointer-events: auto; // Re-enable pointer events for content
-
-
 
       &:hover {
         .community-dropdown {
@@ -461,8 +446,6 @@ $text-gray: #999999;
       display: block;
       flex-shrink: 0; // Prevent shrinking on mobile
 
-
-
       &:hover {
         opacity: 0.8;
       }
@@ -485,6 +468,7 @@ $text-gray: #999999;
         transition: background-color 0.2s ease;
         flex-shrink: 0;
         font-family: vars.$font-heading, sans-serif;
+        margin-left: 10px;
 
         &:hover {
           background: darken($centro-red, 8%);
@@ -517,7 +501,8 @@ $text-gray: #999999;
       transform: translateY(10px);
 
       // Delay visibility hide to allow mouse to cross gap
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+      transition: opacity 0.2s ease, transform 0.2s ease,
+        visibility 0s linear 0.2s;
 
       // Triangle pointer
       &::before {
