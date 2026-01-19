@@ -157,7 +157,7 @@ const Article = (props) => {
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
               {globalContent?.headlines?.basic}
             </h2>
-            <p className="tbn-specific-article-description margin-bottom line-height  ">
+            <p className="tbn-specific-article-description margin-bottom line-height">
               {globalContent?.description?.basic ||
                 globalContent?.subheadlines?.basic}
             </p>
@@ -165,22 +165,19 @@ const Article = (props) => {
               {authors && `By ${authors}`}
             </p>
             <div className="beacon-article-summary margin-top">
-              {findParent(globalContent) && (
-                <p className="tbn-specific-article-description">
+              {/* {findParent(globalContent) && (
+                <p className="tbn-specific-article-date">
                   {findParent(globalContent)}
                 </p>
               )}
               {findCategory(globalContent) && (
-                <p className="tbn-specific-article-description">
+                <p className="tbn-specific-article-date">
                   {findCategory(globalContent)}
                 </p>
-              )}
+              )} */}
 
-              <p className="tbn-specific-article-description">
-                {formatToDayLabel(
-                  globalContent?.publish_date || globalContent?.display_date,
-                  true
-                )}
+              <p className="tbn-specific-article-date">
+                {formatToDayLabel(globalContent?.display_date, true)}
               </p>
             </div>
 

@@ -18,12 +18,21 @@
       object-position: top;
       border-radius: 10px;
     }
-    .tbn-specific-article-description {
-      font-size: vars.$font-size-h5;
+    .tbn-specific-article-description,
+    .tbn-specific-article-date {
+      font-size: vars.$font-size-h3;
       font-family: vars.$font-body !important;
       font-weight: 400 !important;
       letter-spacing: 1px;
+      &.common-description {
+        font-size: vars.$font-size-h5;
+      }
     }
+
+    .tbn-specific-article-date {
+      font-size: vars.$font-size-h5;
+    }
+
     .tbn-social-media-icons {
       margin: 16px 0;
     }
@@ -533,7 +542,11 @@ div
       }
 
       .tbn-specific-article-description {
-        font-size: vars.$font-size-h4;
+        font-size: vars.$font-size-h3;
+
+        &.common-description {
+          font-size: vars.$font-size-h5;
+        }
       }
     }
   }
