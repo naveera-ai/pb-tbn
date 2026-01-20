@@ -1,23 +1,23 @@
 export const footerContactSection = [
-  {
-    name: "Help Chat",
-    url: "https://help.tampabay.com/",
-    order: 1,
-  },
+  // {
+  //   name: "Help Chat",
+  //   url: "https://help.tampabay.com/",
+  //   order: 1,
+  // },
   {
     name: "Customer Service",
     url: "/custserv",
-    order: 2,
+    order: 1,
   },
   {
     name: "Submit a News Tip",
     url: "/newstips",
-    order: 3,
+    order: 2,
   },
   {
     name: "Contact",
     url: "/contact",
-    order: 4,
+    order: 3,
   },
 ];
 export const footerPublicationSection = [
