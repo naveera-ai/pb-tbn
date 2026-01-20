@@ -15,11 +15,9 @@ const BannerImage = ({ customFields = {} }) => {
   // Check visibility and match image in one pass
   const isVisible = sections.some(({ url, publication }) =>
     [url, ...(publication?.map((p) => p.url) || [])].some((path) =>
-      currentPath.startsWith(path)
-    )
+      currentPath.startsWith(path),
+    ),
   );
-
-  console.log("isVisible", isVisible);
 
   const imageId = images[lastSegment];
 

@@ -25,7 +25,7 @@ const Header = () => {
   // Get A&E and CENTRO from countyMenuStatic
   const aeItem = countyMenuStatic.find((item) => item.id === "A&E");
   const centroItem = countyMenuStatic.find(
-    (item) => item.id === "centro-tampa"
+    (item) => item.id === "centro-tampa",
   );
 
   useEffect(() => {
@@ -46,7 +46,7 @@ const Header = () => {
     e.preventDefault();
     if (searchQuery.trim()) {
       window.location.href = generatePath(
-        `/search?q=${encodeURIComponent(searchQuery)}`
+        `/search?q=${encodeURIComponent(searchQuery)}`,
       );
     }
   };
@@ -168,14 +168,12 @@ const Header = () => {
               // 1. Resolve Context Logic
               // Determine active publication (City/Community under County)
               const activePublication = activeCommunity?.publication?.find(
-                (p) => currentPath.includes(p.url)
+                (p) => currentPath.includes(p.url),
               );
 
               let navItems = countySections; // Default Level 1 (Global)
               let contextLevel = "global"; // global | county | publication
               let dropdownKey = "publication";
-
-              console.log("navItems before context:", navItems);
 
               if (
                 activePublication &&

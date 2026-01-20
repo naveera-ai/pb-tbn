@@ -8,7 +8,7 @@ export const formatToDayLabel = (date, year) => {
   const updateDate = new Date(date);
   const currentDate = new Date();
   const diff = Math.round(
-    (currentDate.getTime() - updateDate.getTime()) / (60 * 1000)
+    (currentDate.getTime() - updateDate.getTime()) / (60 * 1000),
   );
 
   let timestamp;
@@ -68,7 +68,7 @@ export const findParent = (data) => {
     .flatMap((section) =>
       Array.isArray(section.publication)
         ? section.publication.map((pub) => ({ [pub.url]: pub.name }))
-        : []
+        : [],
     )
     .reduce((acc, curr) => ({ ...acc, ...curr }), {});
 
@@ -127,9 +127,9 @@ export function truncateByCharacters(text, charLimit) {
 export const findCategory = (item) => {
   return item?.websites?.["beacon-media"]?.website_section?.name
     ? item.websites["beacon-media"].website_section.name
-      .charAt(0)
-      .toUpperCase() +
-    item.websites["beacon-media"].website_section.name.slice(1)
+        .charAt(0)
+        .toUpperCase() +
+        item.websites["beacon-media"].website_section.name.slice(1)
     : "";
 };
 
@@ -191,13 +191,14 @@ export const generatePath = (path) => {
     ENVIRONMENT === "tbt-sandbox-2a693e6d" || ENVIRONMENT === "localhost"
       ? "/pf"
       : "";
-
+  console.log("ENVIRONMENT====>", ENVIRONMENT);
   if (ENVIRONMENT !== "tbt-sandbox-2a693e6d" && ENVIRONMENT !== "localhost") {
     return `${basePath}${path}/`;
   }
 
-  return `${basePath}${path}/?_website=beacon-media&mxId=${ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
-    }`;
+  return `${basePath}${path}/?_website=beacon-media&mxId=${
+    ENVIRONMENT === "localhost" ? "00000000" : "2a693e6d"
+  }`;
 };
 
 export const getFullPath = (requestUri = "") => {
@@ -263,7 +264,7 @@ export function getSocialLinks(publication = "") {
   const formattedPub = publication.toLowerCase().trim();
 
   const found = socialLinksBasedOnPublication.find(
-    (item) => item.name.toLowerCase().trim() === formattedPub
+    (item) => item.name.toLowerCase().trim() === formattedPub,
   );
 
   return found || null;
@@ -408,9 +409,9 @@ export const getV2ImageUrl = (imageData) => {
   const focalPoint =
     focal_point && focal_point.min[0] && focal_point.min[1]
       ? {
-        x: focal_point.min[0],
-        y: focal_point.min[1],
-      }
+          x: focal_point.min[0],
+          y: focal_point.min[1],
+        }
       : {};
   const hasFocalPoint = Object.keys(focalPoint).length !== 0;
 
@@ -479,8 +480,9 @@ export const getV2ImageUrl = (imageData) => {
       media = `(max-width: ${a[i - 1].width + 1}px)`;
     } else {
       // Everything in between...
-      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${s.width
-        }px)`;
+      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${
+        s.width
+      }px)`;
     }
     return {
       type: `image/${fileExtension.toLowerCase()}`,
