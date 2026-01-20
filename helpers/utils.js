@@ -192,7 +192,7 @@ export const generatePath = (path) => {
       ? "/pf"
       : "";
   console.log("ENVIRONMENT====>", ENVIRONMENT);
-  if (ENVIRONMENT !== "tbt-sandbox-2a693e6d" && ENVIRONMENT !== "localhost") {
+  if (ENVIRONMENT === "tbt-sandbox-2a693e6d") {
     return `${basePath}${path}/`;
   }
 
