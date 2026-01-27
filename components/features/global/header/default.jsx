@@ -36,7 +36,7 @@ const Header = () => {
   // Get A&E and CENTRO from countyMenuStatic
   const aeItem = countyMenuStatic.find((item) => item.id === "A&E");
   const centroItem = countyMenuStatic.find(
-    (item) => item.id === "centro-tampa"
+    (item) => item.id === "centro-tampa",
   );
 
   useEffect(() => {
@@ -169,7 +169,7 @@ const Header = () => {
           </div>
 
           {/* Middle Section - Find your Community with Double Lines */}
-          <div className="header-middle-section">
+          {/* <div className="header-middle-section">
             <div className="community-divider-left">
               <div className="divider-line"></div>
               <div className="divider-line"></div>
@@ -179,7 +179,7 @@ const Header = () => {
               <div className="divider-line"></div>
               <div className="divider-line"></div>
             </div>
-          </div>
+          </div> */}
 
           {/* Bottom Row - Community Navigation */}
           <div className="header-bottom-row">
@@ -187,14 +187,12 @@ const Header = () => {
               // 1. Resolve Context Logic
               // Determine active publication (City/Community under County)
               const activePublication = activeCommunity?.publication?.find(
-                (p) => currentPath.includes(p.url)
+                (p) => currentPath.includes(p.url),
               );
 
               let navItems = countySections; // Default Level 1 (Global)
               let contextLevel = "global"; // global | county | publication
               let dropdownKey = "publication";
-
-              console.log("navItems before context:", navItems);
 
               if (
                 activePublication &&
@@ -306,7 +304,7 @@ const Header = () => {
                   {isGlobal && centroItem && (
                     <>
                       <span className="community-separator">|</span>
-                      <div className="community-link-wrapper-centro">
+                      <div className="community-link-wrapper">
                         <a
                           href={centroItem.url}
                           target="_blank"

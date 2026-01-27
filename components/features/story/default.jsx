@@ -96,9 +96,7 @@ const Story = ({ customFields }) => {
     const obituaries = layouts[layout]?.obituaries;
     const showDivider = layouts[layout]?.divider;
     const authorName = item?.credits?.by?.[0]?.name.replace(/^By\s+/i, "");
-    if (contentSource == "clavis") {
-      console.log("Story Feed: Content source not configured.", item);
-    }
+
     let urls;
 
     if (contentSource == "clavis") {
