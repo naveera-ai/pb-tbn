@@ -61,7 +61,11 @@ const Footer = () => {
               </div>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a href={generatePath("/")} className="ourStory">
+                  <a
+                    href="https://new.evvnt.com/?with_navbar&force_snap_sell&partner=TBNWEEKLY&publisher_url:tbnweekly.com#/quick"
+                    className="ourStory"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     Submit an Event
                   </a>
                 </span>

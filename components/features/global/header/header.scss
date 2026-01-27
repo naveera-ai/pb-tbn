@@ -50,12 +50,24 @@ $text-gray: #999999;
   .top-nav-container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 20px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
     gap: 50px;
     min-width: min-content; // Prevent wrapping
+
+    .hamburger-trigger {
+      display: flex;
+      align-items: center;
+      margin-right: 10px;
+      cursor: pointer;
+      color: $brand-blue;
+
+      svg {
+        fill: currentColor; // Ensure icon inherits the blue color
+      }
+    }
 
     // On mobile, reduce padding
     @media (max-width: 768px) {
@@ -154,7 +166,7 @@ $text-gray: #999999;
         font-weight: 900;
         color: vars.$text-color-white;
         line-height: 0.8;
-        letter-spacing: -1px;
+        letter-spacing: 0.02em;
         text-transform: uppercase;
         font-family: vars.$font-heading, sans-serif;
         margin: 0;

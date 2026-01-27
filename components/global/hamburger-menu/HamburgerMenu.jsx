@@ -50,7 +50,7 @@ const MenuContent = ({
   onClose,
 }) => {
   const { requestUri } = useFusionContext();
-  const currentPath = requestUri || window.location.pathname;
+  const currentPath = requestUri || (typeof window !== "undefined" ? window.location.pathname : "/");
 
   const sortedMenu = useMemo(
     () =>
@@ -163,9 +163,8 @@ const MenuContent = ({
                 </a>
                 {showChevron && (
                   <span
-                    className={`chevron ${
-                      openDropdown === section.name ? "open" : ""
-                    }`}>
+                    className={`chevron ${openDropdown === section.name ? "open" : ""
+                      }`}>
                     ›
                   </span>
                 )}

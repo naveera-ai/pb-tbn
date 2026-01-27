@@ -28,7 +28,7 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const moreCategories = headerMenus.slice(5);
   const fusionContext = useFusionContext();
   const [isToggle, setToggle] = useState(false);
-  const isMobile = window.innerWidth <= 768;
+  const isMobile = typeof window !== "undefined" ? window.innerWidth <= 768 : false;
 
   const togglePublication = () => {
     if (isMobile) {
@@ -61,9 +61,9 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const isCategoryActive = (categoryUrl) => {
     if (!currentPath || !categoryUrl) return false;
 
-    const cleanCurrent = currentPath.split("?")[0].replace(/\/+$/, "");
-    const cleanCategory = categoryUrl.replace(/\/+$/, "");
-    const publicationBasePath = publicationUrl?.replace(/\/+$/, "");
+    const cleanCurrent = (currentPath || "").split("?")[0].replace(/\/+$/, "");
+    const cleanCategory = (categoryUrl || "").replace(/\/+$/, "");
+    const publicationBasePath = (publicationUrl || "").replace(/\/+$/, "");
 
     // Highlight Home only
     if (cleanCategory === publicationBasePath) {
@@ -103,9 +103,8 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
               return (
                 <li
                   key={cat.url}
-                  className={`nav-parent-menu ${
-                    isCategoryActive(cat.url) ? "active" : ""
-                  }`}>
+                  className={`nav-parent-menu ${isCategoryActive(cat.url) ? "active" : ""
+                    }`}>
                   <a href={generatePath(cat.url)} className="nav-text">
                     {cat.name}
                   </a>
@@ -118,9 +117,8 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                         {cat.subcategory.map((sub) => (
                           <li
                             key={sub.url}
-                            className={`${
-                              isCategoryActive(sub.url) ? "active" : ""
-                            }`}>
+                            className={`${isCategoryActive(sub.url) ? "active" : ""
+                              }`}>
                             <a href={generatePath(sub.url)}>{sub.name}</a>
                           </li>
                         ))}
@@ -134,15 +132,14 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
             {/* More Categories Dropdown - FIXED */}
             {moreCategories.length > 0 && (
               <li
-                className={`nav-parent-menu more-item ${
-                  moreCategories.some(
-                    (cat) =>
-                      url.startsWith(cat.url) ||
-                      cat.subcategory?.some((sub) => url.startsWith(sub.url))
-                  )
-                    ? "active"
-                    : ""
-                }`}
+                className={`nav-parent-menu more-item ${moreCategories.some(
+                  (cat) =>
+                    url.startsWith(cat.url) ||
+                    cat.subcategory?.some((sub) => url.startsWith(sub.url))
+                )
+                  ? "active"
+                  : ""
+                  }`}
                 onMouseEnter={() => setIsMoreOpen(true)}
                 onMouseLeave={() => setIsMoreOpen(false)}>
                 <span
@@ -161,9 +158,8 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                 </span>
 
                 <div
-                  className={`beacon-dropdown-wrapper ${
-                    isMoreOpen ? "open" : ""
-                  }`}>
+                  className={`beacon-dropdown-wrapper ${isMoreOpen ? "open" : ""
+                    }`}>
                   <BeaconDropdownArrow
                     className={`dropdown-arrow ${isMoreOpen ? "open" : ""}`}
                   />
@@ -171,14 +167,13 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                     {moreCategories.map((cat) => (
                       <li
                         key={cat.url}
-                        className={`nav-parent-menu ${
-                          url.startsWith(cat.url) ||
+                        className={`nav-parent-menu ${url.startsWith(cat.url) ||
                           cat.subcategory?.some((sub) =>
                             url.startsWith(sub.url)
                           )
-                            ? "active"
-                            : ""
-                        }`}>
+                          ? "active"
+                          : ""
+                          }`}>
                         <a href={generatePath(cat.url)}>{cat.name}</a>
                       </li>
                     ))}
@@ -191,9 +186,8 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
             {categoryMenuStatic.map((item) => (
               <li
                 key={item.id}
-                className={`beacon-secondary-item ${
-                  url.startsWith(item.url) ? "active" : ""
-                }`}>
+                className={`beacon-secondary-item ${url.startsWith(item.url) ? "active" : ""
+                  }`}>
                 <div className="nav-parent-menu">
                   <a
                     href={

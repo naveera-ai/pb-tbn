@@ -4,6 +4,7 @@
 // Common beacon layout styles
 
 .tbn-side-articles {
+
   .beacon-large-layout:not(:first-child),
   .beacon-medium-layout:not(:first-child),
   .beacon-small-layout:not(:first-child) {
@@ -14,6 +15,7 @@
   .beacon-medium-layout:first-child,
   .beacon-small-layout:first-child {
     margin: 0 0 7px 0;
+
     h4 {
       margin-top: 0px !important;
     }
@@ -34,11 +36,12 @@
     min-height: $common-min-height;
     line-height: $common-line-height-md;
   }
+
   // p {
   //   @include mix.overflow-lines();
   // }
 
-  &:not(.beacon-article-summary) > p {
+  &:not(.beacon-article-summary)>p {
     margin-bottom: 7px;
   }
 }
@@ -186,6 +189,7 @@
   position: relative;
   width: 100%;
   height: auto;
+
   img {
     width: 100%;
     height: auto;
@@ -297,10 +301,12 @@
     align-items: flex-start;
     gap: 8px; // spacing between number and text
   }
+
   .latest-news-headline {
     font-weight: 400;
     font-family: $font-light;
     letter-spacing: 1px;
+
     .latest-news-id {
       float: left;
       width: 0.7em;
@@ -318,6 +324,7 @@
 }
 
 @media only screen and (max-width: 1440px) {
+
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -334,6 +341,7 @@
 }
 
 @media only screen and (max-width: 1200px) {
+
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -366,6 +374,7 @@
 }
 
 @media only screen and (max-width: 991px) {
+
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -382,6 +391,7 @@
 }
 
 @media only screen and (max-width: 768px) {
+
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -425,6 +435,7 @@
 }
 
 @media only screen and (max-width: 520px) {
+
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {

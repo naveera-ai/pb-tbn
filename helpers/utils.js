@@ -270,7 +270,7 @@ export function getSocialLinks(publication = "") {
 }
 
 export function findNodeBySiteUrl(node, target) {
-  if (node?._id && node?._id === target.replace(/\/$/, "")) {
+  if (node?._id && target && node?._id === target.replace(/\/$/, "")) {
     return node;
   }
 

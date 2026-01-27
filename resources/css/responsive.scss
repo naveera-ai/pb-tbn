@@ -2,6 +2,7 @@
 @use "./mixins" as mix;
 
 @mixin responsive-styles {
+
   /* responsive styles */
   @media only screen and (max-width: 1440px) {
     .beacon-feature-heading {
@@ -42,6 +43,7 @@
   }
 
   @media only screen and (max-width: 1200px) {
+
     //   .beacon-feature-heading {
     //     font-size: 35px;
     //     line-height: $common-line-height-lg;
@@ -65,6 +67,7 @@
   }
 
   @media only screen and (max-width: 1024px) {
+
     .sub-news,
     .opinions-cards {
       flex-direction: column;
@@ -85,6 +88,7 @@
     .beacon-feature-heading {
       font-size: 25px;
       line-height: 35px;
+
       &.category {
         font-size: 20px;
         line-height: 30px;
@@ -137,6 +141,7 @@
     .beacon-feature-heading {
       font-size: 26px;
       line-height: $common-line-height-lg;
+
       &.category {
         font-size: 20px;
         line-height: 30px;
@@ -176,6 +181,7 @@
   }
 
   @media only screen and (max-width: 767px) and (min-width: 521px) {
+
     .viewpoint-images,
     .blog-viewpoint-images {
       img {
@@ -259,7 +265,8 @@
 
     .beacon-feature-heading {
       font-size: 18px;
-      line-height: 27px;
+      line-height: 24px;
+
       &.category {
         font-size: 15px;
         line-height: 30px;
