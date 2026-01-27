@@ -13,6 +13,8 @@ import SquareInstagram from "~/resources/icons/SquareInstagram";
 import SquareFacebook from "~/resources/icons/SquareFacebook";
 import SquareTwitter from "~/resources/icons/SquareTwitter";
 import BeaconLogoWhite from "~/resources/icons/BeaconLogoWhite";
+import HamburgerMenu from "~/components/global/hamburger-menu/HamburgerMenu";
+import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 
 const Header = () => {
   const fusionContext = useFusionContext();
@@ -20,7 +22,16 @@ const Header = () => {
   const currentPath = fusionContext?.requestUri || "";
 
   const [socialLinks, setSocialLinks] = useState(null);
+
   const [searchQuery, setSearchQuery] = useState("");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [currentView, setCurrentView] = useState("main");
+  const [selectedCounty, setSelectedCounty] = useState(null);
+
+  const handleViewChange = (view, county = null) => {
+    setCurrentView(view);
+    setSelectedCounty(county);
+  };
 
   // Get A&E and CENTRO from countyMenuStatic
   const aeItem = countyMenuStatic.find((item) => item.id === "A&E");
@@ -45,9 +56,11 @@ const Header = () => {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      window.location.href = generatePath(
-        `/search?q=${encodeURIComponent(searchQuery)}`,
-      );
+      const searchPath = generatePath("/search");
+      const separator = searchPath.includes("?") ? "&" : "?";
+      window.location.href = `${searchPath}${separator}q=${encodeURIComponent(
+        searchQuery
+      )}`;
     }
   };
 
@@ -70,6 +83,12 @@ const Header = () => {
       {/* Top Navigation Bar */}
       <div className="top-nav-bar">
         <div className="top-nav-container">
+          <div
+            className="hamburger-trigger"
+            onClick={() => setIsMobileMenuOpen(true)}
+          >
+            <BeaconHamburgerMenu width={24} height={24} />
+          </div>
           <a href={generatePath("/about/")} className="top-nav-link">
             About Us
           </a>
@@ -220,9 +239,8 @@ const Header = () => {
                       <div key={section.url} className="community-link-wrapper">
                         <a
                           href={generatePath(section.url)}
-                          className={`community-link ${
-                            section === activeNavItem ? "active" : ""
-                          }`}>
+                          className={`community-link ${section === activeNavItem ? "active" : ""
+                            }`}>
                           {section.name}
                         </a>
                         {/* Dropdown Menu */}
@@ -249,9 +267,8 @@ const Header = () => {
                   {showMore && (
                     <div className="community-link-wrapper">
                       <span
-                        className={`community-link ${
-                          isMoreActive ? "active" : ""
-                        }`}
+                        className={`community-link ${isMoreActive ? "active" : ""
+                          }`}
                         style={{ cursor: "pointer" }}>
                         More
                       </span>
@@ -276,9 +293,8 @@ const Header = () => {
                       <div className="community-link-wrapper">
                         <a
                           href={generatePath(aeItem.url)}
-                          className={`community-link ${
-                            currentPath.includes(aeItem.url) ? "active" : ""
-                          }`}>
+                          className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
+                            }`}>
                           {aeItem.name}
                         </a>
                       </div>
@@ -305,7 +321,14 @@ const Header = () => {
           </div>
         </div>
       </div>
-    </header>
+      <HamburgerMenu
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        currentView={currentView}
+        selectedCounty={selectedCounty}
+        onViewChange={handleViewChange}
+      />
+    </header >
   );
 };
 

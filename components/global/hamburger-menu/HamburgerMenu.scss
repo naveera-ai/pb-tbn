@@ -9,12 +9,12 @@
 $menu-width: 350px;
 $menu-width-sm: 285px;
 $transition-speed: 0.3s;
-$dark-bg: #1a252f;
-$darker-bg: #000;
-$highlight-bg: #3d566e;
-$border-color: #fff;
-$text-color: #fff;
-$text-secondary: rgba(255, 255, 255, 0.7);
+$dark-bg: #e8f1f8; // Match top-bar background
+$darker-bg: #e8f1f8; // Match top-bar background
+$highlight-bg: #d0e4f5; // Slightly darker for hover/active
+$border-color: #ccdbe8; // Visible border on light bg
+$text-color: #1b62b7; // Brand blue text
+$text-secondary: #0f3564; // Darker blue for secondary text
 
 // =========================
 // Mixins
@@ -73,7 +73,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   width: 100%;
   max-width: $menu-width;
   height: 100vh;
-  background: $darker-bg;
+  background: $darker-bg !important;
   transition: left $transition-speed ease;
   z-index: 1000;
   font-family: $primary-font;
@@ -92,6 +92,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     padding: 0;
     list-style: none;
   }
+
   li {
     border-bottom: 1px solid $border-color;
     position: relative;
@@ -103,9 +104,9 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     font-weight: bold;
     font-size: $font-size-ham-lg;
     color: $text-color;
-    background: $dark-bg;
+    background: $dark-bg !important;
     text-transform: uppercase;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid $border-color !important;
   }
 
   .close-btn {
@@ -145,9 +146,9 @@ $text-secondary: rgba(255, 255, 255, 0.7);
   // =========================
   // Active State Highlight
   // =========================
-  li.active > .menu-item,
-  li.active > .menu-item a,
-  .dropdown .active > a {
+  li.active>.menu-item,
+  li.active>.menu-item a,
+  .dropdown .active>a {
     color: $text-color;
     font-weight: bold;
     background-color: $highlight-bg;
@@ -191,6 +192,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
     li {
       border-bottom: 1px solid $border-color;
     }
+
     a {
       color: $text-color;
       text-decoration: none;
@@ -240,19 +242,24 @@ $text-secondary: rgba(255, 255, 255, 0.7);
       font-size: $font-size-ham-md;
       padding: $spacing-md;
     }
+
     .close-btn {
       @include circle-btn(30px, 16px);
     }
+
     .back-button {
       font-size: 20px;
       padding: 8px 12px;
     }
+
     .menu-item {
       font-size: $font-size-ham-sm;
     }
+
     .chevron {
       font-size: 20px;
     }
+
     .dropdown {
       li {
         .dropdown-link:hover {
@@ -269,13 +276,16 @@ $text-secondary: rgba(255, 255, 255, 0.7);
       font-size: 18px;
       padding: $spacing-sm;
     }
+
     .menu-item {
       padding: 10px 15px;
       font-size: $font-size-ham-sm;
     }
+
     .menu-section h1 {
       font-size: 18px;
     }
+
     .close-btn {
       @include circle-btn(28px, 14px);
     }
