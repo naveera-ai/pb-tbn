@@ -428,6 +428,19 @@ $text-gray: #999999;
       left: 100px;
     }
 
+    .hamburger-trigger {
+      display: flex;
+      align-items: center;
+      margin-right: 15px; // spacing
+      cursor: pointer;
+      color: vars.$text-color-white; // Make sure icon inherits white
+      pointer-events: auto;
+
+      svg {
+        fill: currentColor;
+      }
+    }
+
     .community-link-wrapper {
       position: relative;
       display: flex;

@@ -1,4 +1,5 @@
 @use "../../../resources/css/variables" as *;
+
 /* Base styles */
 .btn-feature-sub-news {
   display: flex;
@@ -50,6 +51,7 @@
   flex-wrap: wrap;
   gap: $gap-sm;
   margin: 0 !important;
+
   .publication-name,
   .publication-name-small {
     margin: 0;
@@ -74,7 +76,8 @@
 @media (max-width: 767px) {
   .btn-feature-sub-news {
     flex-direction: row;
-    align-items: flex-start; /* align top */
+    align-items: flex-start;
+    /* align top */
     min-height: auto !important;
     align-items: center;
   }
@@ -85,7 +88,8 @@
     margin-bottom: 0;
     border-radius: 6px;
     object-fit: cover;
-    flex-shrink: 0; /* don’t shrink image */
+    flex-shrink: 0;
+    /* don’t shrink image */
   }
 
   .btn-feature-sub-news .news-text {
@@ -104,10 +108,12 @@
   .btn-feature-sub-news .beacon-article-summary {
     margin: 0;
   }
+
   .sub-news-content {
     margin: 10px 0 15px 15px !important;
   }
 }
+
 @media (max-width: 560px) {
   .btn-feature-sub-news {
     figure {
@@ -118,6 +124,7 @@
         height: 120px !important;
       }
     }
+
     img {
       width: 38% !important;
       height: 120px !important;
@@ -130,5 +137,6 @@
 
   .btn-feature-sub-news h4 {
     margin: 0 0 5px 0 !important;
+    line-height: 18px !important;
   }
 }

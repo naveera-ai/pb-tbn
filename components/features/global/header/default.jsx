@@ -83,12 +83,7 @@ const Header = () => {
       {/* Top Navigation Bar */}
       <div className="top-nav-bar">
         <div className="top-nav-container">
-          <div
-            className="hamburger-trigger"
-            onClick={() => setIsMobileMenuOpen(true)}
-          >
-            <BeaconHamburgerMenu width={24} height={24} />
-          </div>
+
           <a href={generatePath("/about/")} className="top-nav-link">
             About Us
           </a>
@@ -183,6 +178,13 @@ const Header = () => {
 
           {/* Bottom Row - Community Navigation */}
           <div className="header-bottom-row">
+            <div
+              className="hamburger-trigger"
+              onClick={() => setIsMobileMenuOpen(true)}
+              style={{ cursor: "pointer", marginRight: "10px", display: "flex", alignItems: "center" }}
+            >
+              <BeaconHamburgerMenu width={24} height={24} />
+            </div>
             {(() => {
               // 1. Resolve Context Logic
               // Determine active publication (City/Community under County)
