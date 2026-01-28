@@ -67,12 +67,17 @@ $text-secondary: #0f3564; // Darker blue for secondary text
 // Navigation Container
 // =========================
 .global-slide-out-nav {
-  position: fixed;
-  top: 0;
+  position: absolute;
+  top: 100%;
   left: -$menu-width;
   width: 100%;
   max-width: $menu-width;
+  // height: 100vh; // Removed accessing 100vh to avoid covering too much if not needed, or keep it if it's a full side drawer. 
+  // Better to let it be auto or specific height if known, but for "reveal from below", absolute is key.
+  // Actually, standard slide-out often uses fixed. But requirement is "should not hide logo and it should reveal from below logo".
+  // If we use absolute on a relative header, it will start from the bottom of the header.
   height: 100vh;
+  // height: calc(100vh - 150px); // Approximate remaining height or just big enough.
   background: $darker-bg !important;
   transition: left $transition-speed ease;
   z-index: 1000;

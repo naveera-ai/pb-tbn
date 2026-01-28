@@ -31,7 +31,7 @@ const MenuLink = ({ label, url, className = "" }) => {
         tabIndex={0}
         onClick={handleNavigate}
         onKeyDown={(e) => e.key === "Enter" && handleNavigate()}>
-        <a href={generatePath(url)} className={className}>
+        <a href={url ? generatePath(url) : "#"} className={className}>
           {label}
         </a>
       </div>
@@ -156,7 +156,7 @@ const MenuContent = ({
                 onKeyDown={(e) =>
                   e.key === "Enter" && handleItemClick(section)
                 }>
-                <a href={generatePath(section.url)}>
+                <a href={section.url ? generatePath(section.url) : "#"}>
                   {section.type === "county"
                     ? `${section.name} County`
                     : section.name}
