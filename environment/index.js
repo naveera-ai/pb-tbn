@@ -1,5 +1,5 @@
 export default {
-  DEBUG: "*",
+  DEBUG: false,
   GTM_ID: "GTM-WCNWZV6",
   GTM_AUTH: "eAmoZRO_gM9ZYRI_iYRm_A",
   GTM_PREVIEW: "env-5",
@@ -12,7 +12,8 @@ export default {
   CLAVIS_BASE_URI:
     "https://clavis-tbt-prod.arc-perso.aws.arc.pub/clavis/training/site/tbt/documents/",
   S3_BUCKET_URL: "https://tbn-beacon-media.s3.us-east-2.amazonaws.com",
-  API_BASE_URL: "https://sandbox-services.tampabay.com/apis",
-  API_AUTHORIZATION: "dbb8add7-7488-4dcc-a259-0946f2062817",
+  API_BASE_URL: "https://services.tampabay.com/apis",
+  //API_AUTHORIZATION: "dbb8add7-7488-4dcc-a259-0946f2062817",
+  API_AUTHORIZATION: "ba1e95fd-094f-4ab4-9843-003b61a7c389",
   WEATHER_DEFAULT_COUNTY: "hillsborough",
 };
