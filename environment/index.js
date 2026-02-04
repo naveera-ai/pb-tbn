@@ -6,9 +6,9 @@ export default {
   ADMIN_PATHS: [],
   ARC_MX_ID: "2a693e6d",
   COMMENT_START_DATE: "2025-06-11",
-  DOMAIN_NAME: "https://www.tampabaytest.com",
+  DOMAIN_NAME: "https://www.tampabay.com",
   RESIZER_TOKEN_VERSION: 1,
-  RESIZER_URL: "https://www.tampabaytest.com/resizer/v2",
+  RESIZER_URL: "https://www.tampabay.com/resizer/v2",
   CLAVIS_BASE_URI:
     "https://clavis-tbt-prod.arc-perso.aws.arc.pub/clavis/training/site/tbt/documents/",
   S3_BUCKET_URL: "https://tbn-beacon-media.s3.us-east-2.amazonaws.com",
