@@ -7,13 +7,15 @@ const AdvertiseWithUs = ({ customFields }) => {
   return (
     <div className="col-xs-12" style={{ height: "200px", marginTop: "20px" }}>
       {/* Left column – PDF */}
-      <div className="col-xs-5">
+      <div
+        className="col-xs-5"
+        onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
+        style={{ cursor: "pointer" }}>
         <iframe
-          onClick={() => window.open(url, "_blank", "noopener,noreferrer")}
           width="100%"
           height="200px"
           title="2025 Media Kit PDF"
-          style={{ border: "1px solid #ddd", cursor: "pointer" }}
+          style={{ border: "1px solid #ddd", pointerEvents: "none" }}
         />
       </div>
 
