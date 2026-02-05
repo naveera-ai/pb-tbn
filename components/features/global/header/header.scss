@@ -108,20 +108,20 @@ $text-gray: #999999;
   // Left Section - Blue with Logo
   // =========================
   .header-left-section {
-    background: $brand-blue;
+    // Linear gradient: Blue on left to hide orange gap, Transparent on right to show logo curves
+    background: linear-gradient(to right, $brand-blue 0%, $brand-blue 80%, transparent 80%);
     position: relative;
-    flex: 0 0 280px; // Wider to match design breathing room
-    min-height: 130px;
+    flex: 0 0 auto; // Allow it to size to content, or keep fixed width but no background
+    min-height: 130px; // Maintain height match
     display: flex;
     align-items: center;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding: 0; // Remove padding so logo fits flush
     z-index: 10;
     overflow: visible;
 
     // Smooth gentle convex curve extending to the right - curves the right edge
     // Smooth gentle convex curve
-    &::after {
+    /* &::after {
       content: "";
       position: absolute;
       right: -40px;
@@ -131,7 +131,7 @@ $text-gray: #999999;
       background: $brand-blue;
       clip-path: ellipse(100% 70% at 0% 50%);
       z-index: 9;
-    }
+    } */
 
     .logo-content {
       position: relative;
@@ -142,49 +142,11 @@ $text-gray: #999999;
         display: block;
       }
 
-      .logo-brand {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        position: relative;
-        align-items: flex-start;
-      }
-
-      .logo-tampa-bay {
-        font-size: 24px;
-        font-style: italic;
-        font-weight: 500;
-        color: vars.$text-color-white;
-        line-height: 1;
-        font-family: vars.$font-body, serif;
-        letter-spacing: 0.5px;
-        margin-bottom: 4px;
-      }
-
-      .logo-beacons {
-        font-size: 48px;
-        font-weight: 900;
-        color: vars.$text-color-white;
-        line-height: 0.8;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        font-family: vars.$font-heading, sans-serif;
-        margin: 0;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      }
-
-      .logo-tagline {
-        font-size: 12px;
-        font-weight: 500;
-        color: vars.$text-color-white;
-        line-height: 1.2;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        font-family: vars.$font-body, sans-serif;
-        margin-top: 6px;
-        width: 100%;
-        text-align: left;
-        white-space: nowrap;
+      .logo-image {
+        max-width: 100%;
+        height: auto;
+        max-height: 150px; // increased to allow it to fill space if needed
+        display: block;
       }
     }
   }
@@ -195,7 +157,7 @@ $text-gray: #999999;
   .header-right-section {
     background: $brand-orange;
     flex: 1;
-    padding: 10px 40px 10px 70px;
+    padding: 10px 40px 10px 30px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -590,27 +552,18 @@ $text-gray: #999999;
 @media (max-width: 1024px) {
   .beacon-header-new {
     .header-left-section {
-      flex: 0 0 240px; // Shrink width
+      /* flex: 0 0 240px; // Shrink width
       padding-left: 15px;
-      padding-right: 15px;
+      padding-right: 15px; */
 
-      &::after {
+      /* &::after {
         width: 30px;
         right: -30px;
-      }
+      } */
 
       .logo-content {
-        .logo-tampa-bay {
-          font-size: 20px;
-        }
-
-        .logo-beacons {
-          font-size: 40px;
-        }
-
-        .logo-tagline {
-          font-size: 10px;
-          letter-spacing: 1.2px;
+        .logo-image {
+          max-height: 100px;
         }
       }
     }
@@ -628,97 +581,151 @@ $text-gray: #999999;
   }
 }
 
-// Mobile Landscape / Small Tablet - Keep Side-by-Side
+// Mobile Landscape / Small Tablet - Unified Robust Layout
 @media (max-width: 768px) {
   .beacon-header-new {
     .header-left-section {
-      flex: 0 0 190px; // Shrink further
-      padding-left: 10px;
-      padding-right: 10px;
-
-      &::after {
-        width: 20px;
-        right: -20px;
-      }
+      min-height: auto;
+      height: auto;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      background: transparent !important; // Override desktop gradient
 
       .logo-content {
-        .logo-tampa-bay {
-          font-size: 16px;
-          margin-bottom: 2px;
-        }
-
-        .logo-beacons {
-          font-size: 32px;
-        }
-
-        .logo-tagline {
-          font-size: 8px;
-          letter-spacing: 1px;
-          margin-top: 4px;
+        .logo-image {
+          max-height: 70px; // Slightly smaller to match compact look
         }
       }
+    }
+
+    .header-container {
+      min-height: auto;
+      display: flex;
+      align-items: stretch;
     }
 
     .header-right-section {
-      padding: 10px 15px 10px 35px;
+      padding: 5px 5px 5px 10px; // Minimal padding, close to logo
       gap: 5px;
+      min-height: auto;
+      justify-content: space-between;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     .header-top-row {
-      gap: 4px;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
       width: 100%;
-
-      .icon-button {
-        width: 28px;
-        height: 28px;
-
-        svg {
-          width: 16px;
-          height: 16px;
-        }
-      }
+      max-width: 100%;
+      box-sizing: border-box;
+      gap: 5px;
 
       .search-container {
-        margin-left: 8px;
-        min-width: 140px;
-        flex-basis: 180px;
+        order: 0;
+        width: auto;
+        flex: 1;
+        margin-left: 0;
+        margin-top: 0;
+        min-width: 50px;
+        height: 24px;
+        flex-basis: auto;
 
         .search-input-wrapper {
           .search-input {
-            height: 28px;
-            padding: 0 15px;
-            font-size: 13px;
+            height: 24px;
+            font-size: 12px;
+            padding: 0 10px;
           }
 
           .search-button {
-            height: 28px;
-            padding: 0 15px;
-            font-size: 12px;
-            right: 0; // Reset position to be inside container logic if needed, or keep absolute
+            height: 24px;
+            font-size: 11px;
+            padding: 0 10px;
           }
+        }
+      }
+
+      .icon-button {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+
+        &.instagram-icon,
+        &.facebook-icon,
+        &.twitter-icon,
+        &.home-icon {
+          display: none;
+        }
+
+        svg {
+          width: 14px;
+          height: 14px;
         }
       }
     }
 
     .header-middle-section {
-      width: 100%;
-      margin-top: 10px;
-      gap: 8px;
-
-      .find-community-text {
-        font-size: 11px;
-      }
+      display: none;
     }
 
     .header-bottom-row {
+      flex-wrap: nowrap;
+      gap: 8px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-top: 2px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+
+      margin-bottom: 0;
+      padding-bottom: 5px;
+      pointer-events: auto;
+
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hamburger-trigger {
+        display: flex;
+        color: white;
+        margin-right: 5px;
+        flex-shrink: 0;
+        position: sticky; // Fix position during scroll
+        left: 0;
+        z-index: 5;
+        background: #f8b038; // Match orange background to hide scrolling text
+        padding-right: 5px; // spacing
+      }
+
+      .community-separator {
+        display: inline-block;
+        margin: 0 2px;
+      }
+
       .community-link {
         font-size: 11px;
-        padding: 2px 8px;
+        padding: 3px 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
 
         &.centro-button {
-          padding: 2px 10px;
-          font-size: 11px;
+          margin-left: 5px;
+          padding: 3px 8px;
+          font-size: 10px;
         }
+      }
+
+      .community-link-wrapper {
+        flex-shrink: 0;
       }
     }
   }
@@ -728,73 +735,129 @@ $text-gray: #999999;
 @media (max-width: 480px) {
   .beacon-header-new {
     .header-left-section {
-      flex: 0 0 140px; // Very narrow
+      /* flex: 0 0 140px; // Very narrow
       padding-left: 8px;
-      padding-right: 8px;
+      padding-right: 8px; */
 
-      &::after {
+      /* &::after {
         width: 15px;
         right: -15px;
-      }
+      } */
 
-      .logo-content {
-        .logo-tampa-bay {
-          font-size: 12px;
-          margin-bottom: 0;
-        }
+      .header-left-section {
+        min-height: auto; // Let it stretch
+        height: auto; // Allow growing
+        display: flex;
+        align-items: center; // Vertically center logo
 
-        .logo-beacons {
-          font-size: 24px;
-        }
-
-        .logo-tagline {
-          display: none; // Hide tagline on very small screens to save space
+        .logo-content {
+          .logo-image {
+            max-height: 60px;
+          }
         }
       }
-    }
 
-    .header-right-section {
-      padding: 8px 10px 8px 25px;
-      gap: 4px;
-      min-height: 100px;
-    }
+      .header-container {
+        min-height: auto; // Remove fixed height constraint
+        display: flex; // Ensure flex context
+        align-items: stretch; // Force left and right to be same height
+      }
 
-    .header-top-row {
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      .header-right-section {
+        padding: 5px 5px 5px 10px; // Reduced left padding (was 25px)
+        gap: 5px;
+        min-height: auto;
+        justify-content: space-between; // Distribute Search and Menu
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
 
-      .search-container {
-        order: 2;
+      .header-top-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
         width: 100%;
-        margin-left: 0;
+        max-width: 100%; // Ensure it doesn't exceed parent
+        box-sizing: border-box;
+
+        .search-container {
+          order: 0;
+          width: auto;
+          flex: 1;
+          margin-left: 5px;
+          margin-top: 0;
+          min-width: 50px;
+          height: 30px;
+        }
+
+        .icon-button {
+          width: 24px;
+          height: 24px;
+          flex-shrink: 0;
+
+          &.instagram-icon,
+          &.facebook-icon,
+          &.twitter-icon {
+            display: none; // Hide social icons on mobile portrait
+          }
+        }
+      }
+
+      .header-middle-section {
+        display: none; // Hide divider on very small mobile to save vertical space
+      }
+
+      .header-bottom-row {
+        flex-wrap: nowrap; // Single line
+        gap: 10px;
+        justify-content: flex-start; // Start from left for scrolling
+        overflow-x: auto; // Enable horizontal scroll
+        padding-bottom: 5px; // Space for scrollbar (if visible) or touch
         margin-top: 5px;
-        min-width: auto;
-        flex: 1 1 100%;
-      }
+        width: 100%;
+        max-width: 100%; // constrain width
+        box-sizing: border-box; // include padding/borders
 
-      .icon-button {
-        width: 24px;
-        height: 24px;
-      }
-    }
+        // Hide scrollbar
+        scrollbar-width: none;
 
-    .header-middle-section {
-      display: none; // Hide divider on very small mobile to save vertical space
-    }
+        &::-webkit-scrollbar {
+          display: none;
+        }
 
-    .header-bottom-row {
-      flex-wrap: wrap;
-      gap: 2px;
-      justify-content: flex-end;
+        // Re-enable hamburger visibility
+        .hamburger-trigger {
+          display: flex;
+          color: white;
+          margin-right: 5px;
+          flex-shrink: 0;
+        }
 
-      .community-separator {
-        display: none;
-      }
+        .community-separator {
+          display: inline-block; // Keep separator visible if feasible, or hide
+          margin: 0 2px;
+        }
 
-      // Stack community links or make them tiny blocks
-      .community-link {
-        font-size: 10px;
-        padding: 2px 4px;
+        // Ensure links don't wrap and have touch targets
+        .community-link {
+          font-size: 13px; // Readable size
+          padding: 4px 8px;
+          white-space: nowrap; // No wrapping text
+          flex-shrink: 0; // Don't shrink
+        }
+
+        .community-link-wrapper {
+          flex-shrink: 0;
+        }
+
+        // Centro Button inline
+        .community-link.centro-button {
+          margin-left: 5px;
+          padding: 4px 12px;
+          font-size: 12px;
+        }
       }
     }
   }

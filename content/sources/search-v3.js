@@ -43,7 +43,7 @@ const resolve = (query) => {
     }
 
     // Sort Logic
-    const sortParam = sort === "latest" ? "display_date:desc" : "score:desc";
+    const sortParam = sort === "latest" ? "display_date:desc" : "relevance:desc";
 
     const params = new URLSearchParams({
         website: "beacon-media",
