@@ -92,7 +92,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
       setItems((prev) => {
         const allItems = [...prev, ...newItems];
         const uniqueItems = Array.from(
-          new Map(allItems.map((item) => [item._id, item])).values()
+          new Map(allItems.map((item) => [item._id, item])).values(),
         );
         return uniqueItems;
       });
@@ -155,7 +155,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                             {truncateByCharacters(
                               item?.description?.basic ||
                                 item.subheadlines?.basic,
-                              50
+                              50,
                             )}
                           </p>
                         )}
@@ -165,7 +165,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                           {enableDate && (
                             <p>
                               {formatToDayLabel(
-                                item?.publish_date || item?.display_date
+                                item?.publish_date || item?.display_date,
                               )}
                             </p>
                           )}
@@ -212,15 +212,12 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         }
                       />
                     )}
-                    {layouts[layout].count == true &&
-                      enableImageCount &&
-                      path == "/ae" &&
-                      urls?.length > 0 && (
-                        <div className="count-list">
-                          <CameraIcon />
-                          <p>{urls?.length}</p>
-                        </div>
-                      )}
+                    {enableImageCount && urls?.length > 0 && (
+                      <div className="count-list">
+                        <CameraIcon />
+                        <p>{urls?.length}</p>
+                      </div>
+                    )}
                   </div>
                   <div className="col-xs-12 col-sm-8 col-md-7 vertical-section-content">
                     <h4
@@ -228,16 +225,8 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       onClick={() =>
                         handleRedirect(requestUri, item?.canonical_url)
                       }>
-                      {truncateByCharacters(item?.headlines?.basic, 70)}
+                      {item?.headlines?.basic}
                     </h4>
-                    {enableSubheading && (
-                      <p>
-                        {truncateByCharacters(
-                          item?.description?.basic || item.subheadlines?.basic,
-                          50
-                        )}
-                      </p>
-                    )}
                     <div className="beacon-article-summary vertical-news-details">
                       {enablePublicationName && <p>{findParent(item)}</p>}
                       {enableCategoryName && <p>{findCategory(item)}</p>}
@@ -245,11 +234,16 @@ const CountyPublicationsBlog = ({ customFields }) => {
                         <p>
                           {formatToDayLabel(
                             item?.publish_date || item?.display_date,
-                            year
+                            year,
                           )}
                         </p>
                       )}
                     </div>
+                    {enableSubheading && (
+                      <p className="feature-subtitle">
+                        {item?.subheadlines?.basic}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -273,11 +267,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
 
 CountyPublicationsBlog.propTypes = {
   customFields: PropTypes.shape({
-    contentSource: PropTypes.select([
-      "county-publications-blog",
-      "collections",
-      "stories-by-section",
-    ]).tag({
+    contentSource: PropTypes.select(["collections", "stories-by-section"]).tag({
       label: "Content Source",
     }),
     sectionId: PropTypes.string.tag({

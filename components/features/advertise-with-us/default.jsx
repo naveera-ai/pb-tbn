@@ -15,6 +15,7 @@ const AdvertiseWithUs = ({ customFields }) => {
           width="100%"
           height="200px"
           title="2025 Media Kit PDF"
+          src={url}
           style={{ border: "1px solid #ddd", pointerEvents: "none" }}
         />
       </div>

@@ -4,7 +4,6 @@
 // Common beacon layout styles
 
 .tbn-side-articles {
-
   .beacon-large-layout:not(:first-child),
   .beacon-medium-layout:not(:first-child),
   .beacon-small-layout:not(:first-child) {
@@ -41,7 +40,7 @@
   //   @include mix.overflow-lines();
   // }
 
-  &:not(.beacon-article-summary)>p {
+  &:not(.beacon-article-summary) > p {
     margin-bottom: 7px;
   }
 }
@@ -295,6 +294,8 @@
   line-height: 1.3;
   cursor: pointer;
   padding: 4px 0;
+  font-weight: 900 !important;
+  font-family: $font-heading !important;
 
   .latest-news-wrapper {
     display: flex;
@@ -324,7 +325,6 @@
 }
 
 @media only screen and (max-width: 1440px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -341,7 +341,6 @@
 }
 
 @media only screen and (max-width: 1200px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -374,7 +373,6 @@
 }
 
 @media only screen and (max-width: 991px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -391,7 +389,6 @@
 }
 
 @media only screen and (max-width: 768px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
@@ -435,7 +432,6 @@
 }
 
 @media only screen and (max-width: 520px) {
-
   .beacon-large-layout,
   .beacon-medium-layout,
   .beacon-small-layout {
