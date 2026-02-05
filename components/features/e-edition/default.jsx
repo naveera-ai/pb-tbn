@@ -35,7 +35,7 @@ const Edition = ({ customFields }) => {
       const target =
         document.getElementById(id) ||
         document.querySelector(
-          `[id="${id == "e-edition" ? "week-edition" : "special-editions"}"]`
+          `[id="${id == "e-edition" ? "week-edition" : "special-editions"}"]`,
         );
       if (target && typeof target.scrollIntoView === "function") {
         target.scrollIntoView({ behavior: "smooth" });
@@ -60,7 +60,7 @@ const Edition = ({ customFields }) => {
       window.open(
         `${S3_BUCKET_URL}/${edition.pdf}`,
         "_blank",
-        "noopener,noreferrer"
+        "noopener,noreferrer",
       );
     }
   };

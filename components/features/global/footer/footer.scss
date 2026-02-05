@@ -7,6 +7,7 @@
 .btn-news-footer {
   .heading {
     padding: 0 70px;
+    margin: 20px 0;
     .frameChild {
       width: 46px;
       position: relative;
@@ -60,7 +61,7 @@
       box-sizing: border-box;
     }
     align-self: stretch;
-    border-bottom: 1.5px solid $divider-color;
+    //border-bottom: 1.5px solid $divider-color;
     display: flex;
     flex-direction: row;
     align-items: center;
