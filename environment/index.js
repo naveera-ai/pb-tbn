@@ -10,7 +10,7 @@ export default {
   RESIZER_TOKEN_VERSION: 1,
   RESIZER_URL: "https://www.tampabay.com/resizer/v2",
   CLAVIS_BASE_URI:
-    "https://clavis-tbt-prod.arc-perso.aws.arc.pub/clavis/training/site/tbt/documents/",
+    "https://clavis-tbt-prod.arc-perso.aws.arc.pub/clavis/training/site/beacon-media/documents/",
   //S3_BUCKET_URL: "https://tbn-beacon-media.s3.us-east-2.amazonaws.com",
   S3_BUCKET_URL: "https://prod-beacon-media.s3.us-east-1.amazonaws.com",
   //API_BASE_URL: "https://sandbox-services.tampabay.com/apis",
