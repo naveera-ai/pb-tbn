@@ -109,7 +109,7 @@ $text-gray: #999999;
   // =========================
   .header-left-section {
     // Linear gradient: Blue on left to hide orange gap, Transparent on right to show logo curves
-    background: linear-gradient(to right, $brand-blue 0%, $brand-blue 80%, transparent 80%);
+    background: $brand-blue;
     position: relative;
     flex: 0 0 auto; // Allow it to size to content, or keep fixed width but no background
     min-height: 130px; // Maintain height match
@@ -119,34 +119,70 @@ $text-gray: #999999;
     z-index: 10;
     overflow: visible;
 
-    // Smooth gentle convex curve extending to the right - curves the right edge
-    // Smooth gentle convex curve
-    /* &::after {
+    // Smooth gentle convex curve using border-radius to allow inner shadow
+    &::after {
       content: "";
       position: absolute;
-      right: -40px;
+      right: -45px;
       top: 0;
-      width: 40px;
+      width: 45px;
       height: 100%;
       background: $brand-blue;
-      clip-path: ellipse(100% 70% at 0% 50%);
+      // Reverting to clip-path for perfect arc control
+      // Tall ellipse: 100% width, 58% height (user adjusted)
+      clip-path: ellipse(100% 58% at 0% 50%);
+      // Inner shadow on top-right (top half of curve)
+      // inset -10px (right) 15px (top) blur spread
       z-index: 9;
-    } */
+    }
 
     .logo-content {
       position: relative;
       z-index: 11;
+      padding-left: 30px; // Add padding to position text correctly
+      padding-right: 5px; // Reduced spacing after text (was 15px)
 
       .logo-link {
         text-decoration: none;
         display: block;
       }
 
-      .logo-image {
-        max-width: 100%;
-        height: auto;
-        max-height: 150px; // increased to allow it to fill space if needed
-        display: block;
+      .text-logo-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        color: vars.$text-color-white;
+        line-height: 1;
+
+        .logo-top-text {
+          font-family: vars.$font-body, sans-serif; // Or italic if needed, checking variable availability
+          font-style: italic;
+          font-size: 27px;
+          margin-bottom: 2px;
+          font-weight: 400; // Lighter weight
+          letter-spacing: 0px;
+        }
+
+        .logo-main-text {
+          font-family: vars.$font-heading, sans-serif;
+          font-size: 52px;
+          font-weight: 900;
+          text-transform: uppercase;
+          margin: 0;
+          line-height: 0.85;
+          letter-spacing: 0px;
+        }
+
+        .logo-sub-text {
+          font-family: vars.$font-body, sans-serif;
+          font-size: 20px;
+          text-transform: uppercase;
+          letter-spacing: 0px;
+          margin-top: 5px;
+          font-weight: 400;
+          opacity: 0.9;
+        }
       }
     }
   }
@@ -157,7 +193,7 @@ $text-gray: #999999;
   .header-right-section {
     background: $brand-orange;
     flex: 1;
-    padding: 10px 40px 10px 30px;
+    padding: 10px 30px 10px 50px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -190,7 +226,8 @@ $text-gray: #999999;
     .icon-button {
       width: 32px;
       height: 32px;
-      display: flex;
+      display: none; // Hiding all icons globally as per request
+      // display: flex; // Original: display: flex
       align-items: center;
       justify-content: center;
       border-radius: 3px;
@@ -552,18 +589,20 @@ $text-gray: #999999;
 @media (max-width: 1024px) {
   .beacon-header-new {
     .header-left-section {
-      /* flex: 0 0 240px; // Shrink width
+      flex: 0 0 240px; // Shrink width
       padding-left: 15px;
-      padding-right: 15px; */
+      padding-right: 15px;
 
-      /* &::after {
+      &::after {
         width: 30px;
         right: -30px;
-      } */
+      }
 
       .logo-content {
-        .logo-image {
-          max-height: 100px;
+        .text-logo-container {
+          .logo-main-text {
+            font-size: 42px;
+          }
         }
       }
     }
@@ -590,11 +629,29 @@ $text-gray: #999999;
       display: flex;
       align-items: center;
       padding: 0;
-      background: transparent !important; // Override desktop gradient
+      flex: 0 0 auto; // FIX: Override the 240px fixed width from tablet view
+      width: auto; // Ensure it sizes to content
+      // background: transparent !important; // REMOVED to keep blue background
 
       .logo-content {
-        .logo-image {
-          max-height: 70px; // Slightly smaller to match compact look
+        padding-left: 15px; // Reduce padding on mobile
+        padding-right: 5px;
+
+        .text-logo-container {
+
+          // Scale down text for mobile
+          .logo-top-text {
+            font-size: 14px;
+          }
+
+          .logo-main-text {
+            font-size: 32px;
+          }
+
+          .logo-sub-text {
+            font-size: 9px;
+            margin-top: 2px;
+          }
         }
       }
     }
@@ -731,133 +788,163 @@ $text-gray: #999999;
   }
 }
 
-// Mobile Portrait - Extreme Shrink but KEEP ROW
+// Mobile Portrait - Extreme Shrink but KEEP    // Mobile Portrait - Compact Optimization (Fixed Search & Hamburger & Overlap)
 @media (max-width: 480px) {
   .beacon-header-new {
     .header-left-section {
-      /* flex: 0 0 140px; // Very narrow
-      padding-left: 8px;
-      padding-right: 8px; */
+      min-height: auto;
+      height: auto;
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      width: auto;
 
-      /* &::after {
-        width: 15px;
-        right: -15px;
-      } */
+      .logo-content {
+        padding-left: 8px; // Left padding for logo text
 
-      .header-left-section {
-        min-height: auto; // Let it stretch
-        height: auto; // Allow growing
-        display: flex;
-        align-items: center; // Vertically center logo
+        .text-logo-container {
+          .logo-top-text {
+            font-size: 10px;
+          }
 
-        .logo-content {
-          .logo-image {
-            max-height: 60px;
+          .logo-main-text {
+            font-size: 20px;
+            line-height: 1;
+          }
+
+          .logo-sub-text {
+            font-size: 7px;
+            margin-top: 0;
+          }
+        }
+      }
+    }
+
+    .header-container {
+      min-height: auto;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .header-right-section {
+      // FIX: Adjusted padding to 48px to close gap but clear curve
+      padding: 4px 4px 4px 40px !important;
+      gap: 2px;
+      min-height: auto;
+      justify-content: center;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative; // Ensure z-index context
+      z-index: 1;
+    }
+
+    .header-top-row {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+
+      .search-container {
+        order: 0;
+        width: auto;
+        flex: 1; // FIX: Allow full grow
+        max-width: 100%; // FIX: Remove width restriction
+        margin-left: 0; // Padding takes care of spacing
+        margin-top: 0;
+        min-width: 40px;
+        height: 26px;
+
+        .search-input-wrapper {
+          .search-input {
+            height: 26px;
+            font-size: 11px;
+            width: 100%;
+          }
+
+          .search-button {
+            height: 26px;
+            padding: 0 6px;
+            font-size: 10px;
           }
         }
       }
 
-      .header-container {
-        min-height: auto; // Remove fixed height constraint
-        display: flex; // Ensure flex context
-        align-items: stretch; // Force left and right to be same height
-      }
+      .icon-button {
+        width: 20px;
+        height: 20px;
 
-      .header-right-section {
-        padding: 5px 5px 5px 10px; // Reduced left padding (was 25px)
-        gap: 5px;
-        min-height: auto;
-        justify-content: space-between; // Distribute Search and Menu
-        min-width: 0;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .header-top-row {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        align-items: center;
-        width: 100%;
-        max-width: 100%; // Ensure it doesn't exceed parent
-        box-sizing: border-box;
-
-        .search-container {
-          order: 0;
-          width: auto;
-          flex: 1;
-          margin-left: 5px;
-          margin-top: 0;
-          min-width: 50px;
-          height: 30px;
-        }
-
-        .icon-button {
-          width: 24px;
-          height: 24px;
-          flex-shrink: 0;
-
-          &.instagram-icon,
-          &.facebook-icon,
-          &.twitter-icon {
-            display: none; // Hide social icons on mobile portrait
-          }
-        }
-      }
-
-      .header-middle-section {
-        display: none; // Hide divider on very small mobile to save vertical space
-      }
-
-      .header-bottom-row {
-        flex-wrap: nowrap; // Single line
-        gap: 10px;
-        justify-content: flex-start; // Start from left for scrolling
-        overflow-x: auto; // Enable horizontal scroll
-        padding-bottom: 5px; // Space for scrollbar (if visible) or touch
-        margin-top: 5px;
-        width: 100%;
-        max-width: 100%; // constrain width
-        box-sizing: border-box; // include padding/borders
-
-        // Hide scrollbar
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
+        &.instagram-icon,
+        &.facebook-icon,
+        &.twitter-icon {
           display: none;
         }
+      }
+    }
 
-        // Re-enable hamburger visibility
-        .hamburger-trigger {
-          display: flex;
-          color: white;
-          margin-right: 5px;
-          flex-shrink: 0;
-        }
+    .header-middle-section {
+      display: none;
+    }
 
-        .community-separator {
-          display: inline-block; // Keep separator visible if feasible, or hide
-          margin: 0 2px;
-        }
+    .header-bottom-row {
+      flex-wrap: nowrap;
+      gap: 8px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-top: 2px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
 
-        // Ensure links don't wrap and have touch targets
-        .community-link {
-          font-size: 13px; // Readable size
-          padding: 4px 8px;
-          white-space: nowrap; // No wrapping text
-          flex-shrink: 0; // Don't shrink
-        }
+      scrollbar-width: none;
 
-        .community-link-wrapper {
-          flex-shrink: 0;
-        }
+      &::-webkit-scrollbar {
+        display: none;
+      }
 
-        // Centro Button inline
-        .community-link.centro-button {
-          margin-left: 5px;
-          padding: 4px 12px;
-          font-size: 12px;
+      .hamburger-trigger {
+        display: flex !important;
+        color: white;
+        // margin-right: 4px; // REMOVED: Managed by sticky padding
+        flex-shrink: 0;
+
+        // FIX: Make sticky to stay on left while items scroll
+        position: sticky;
+        left: 0;
+        background: $brand-orange; // Match header background
+        z-index: 30; // Ensure on top of scrolling items
+        padding-right: 5px; // Gap between icon and scrolling text
+
+        svg {
+          width: 18px;
+          height: 18px;
         }
+      }
+
+      .community-separator {
+        display: inline-block;
+        margin: 0 1px;
+      }
+
+      .community-link {
+        font-size: 10px;
+        padding: 2px 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .community-link-wrapper {
+        flex-shrink: 0;
+      }
+
+      .community-link.centro-button {
+        margin-left: 4px;
+        padding: 2px 8px;
+        font-size: 9px;
       }
     }
   }

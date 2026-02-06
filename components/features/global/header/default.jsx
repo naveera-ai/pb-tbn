@@ -113,11 +113,11 @@ const Header = (props) => {
         <div className="header-left-section">
           <div className="logo-content">
             <a href={generatePath("")} className="logo-link">
-              <img
-                src={BeaconLogo}
-                alt="Tampa Bay Beacons"
-                className="logo-image"
-              />
+              <div className="text-logo-container">
+                <span className="logo-top-text">Tampa Bay</span>
+                <h1 className="logo-main-text">BEACONS</h1>
+                <span className="logo-sub-text">COVERING YOUR COMMUNITIES</span>
+              </div>
             </a>
           </div>
         </div>
