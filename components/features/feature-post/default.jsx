@@ -63,7 +63,7 @@ const FeatureStory = ({ customFields }) => {
       collectionId = collectionIds[section];
     }
 
-    if (["/business", "/sports"].includes(section)) {
+    if (["/business"].includes(section)) {
       const searchKey = section?.replace("/", "");
       matchedIds = getBusinessIds(globalContent, searchKey);
     }

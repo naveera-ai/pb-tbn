@@ -4,7 +4,7 @@ const sdkConfig = {
   protocol: "https",
   host: `clavis-tbt-${env}.arc-perso.aws.arc.pub`,
   port: "",
-  site: "tbt",
+  site: "beacon-media",
 };
 
 const clavis = ClavisSDK?.default ? ClavisSDK.default.newInstanceFromConfig(sdkConfig) : null;
@@ -29,7 +29,7 @@ document.addEventListener("click", (event) => {
     timestamp: Date.now(),
     document: {
       id: clavisStoryID,
-      site: "tbt",
+      site: "beacon-media",
     },
     user: { id: clavis_UUID },
   };

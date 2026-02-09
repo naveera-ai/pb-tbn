@@ -74,11 +74,11 @@ const Article = (props) => {
   const articleBodyElements = disableAds
     ? contentElements
     : inlineAdLogic(
-        contentElements,
-        globalContent,
-        showTopMedRect,
-        continuousScroll1Ads
-      );
+      contentElements,
+      globalContent,
+      showTopMedRect,
+      continuousScroll1Ads
+    );
 
   useEffect(() => {
     if (
@@ -188,13 +188,13 @@ const Article = (props) => {
               }}
             />
 
-            {inlineImages &&
+            {/* {inlineImages &&
               inlineImages.length > 0 &&
               segments?.[0] == "viewpoints" && (
                 <div className="mt-4 mb-4">
                   <Carousel images={inlineImages} />
                 </div>
-              )}
+              )} */}
 
             {articleBodyElements && (
               <article
@@ -297,22 +297,22 @@ const Article = (props) => {
                     }
                     if (type === "divider")
                       return <div className="article__body-divider">• • •</div>;
-                    if (type === "image") {
-                      return (
-                        <InlineImages
-                          imageClasses={addAlignmentClass(
-                            elementClasses.imageClasses
-                          )}
-                          imageObject={element}
-                          publishDate={publishDate}
-                          published={published}
-                          subtype={subtype}
-                        />
-                      );
-                    }
-                    if (type === "gallery") {
-                      return <InlineGallery element={element} />;
-                    }
+                    // if (type === "image") {
+                    //   return (
+                    //     <InlineImages
+                    //       imageClasses={addAlignmentClass(
+                    //         elementClasses.imageClasses
+                    //       )}
+                    //       imageObject={element}
+                    //       publishDate={publishDate}
+                    //       published={published}
+                    //       subtype={subtype}
+                    //     />
+                    //   );
+                    // }
+                    // if (type === "gallery") {
+                    //   return <InlineGallery element={element} />;
+                    // }
                     if (type === "raw_html") {
                       return (
                         <RawHTML

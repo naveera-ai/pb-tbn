@@ -7,7 +7,8 @@ import { bindMxIdwithUrl } from "~/helpers/utils";
 const Favicons = props => {
   const { contextPath: propContextPath, deployment, alternate = null } = props;
   const contextPath = propContextPath || "";
-  const faviconFolder = alternate || "default";
+  // Ensure we fallback to "default" if alternate is undefined, null, or their string representations
+  const faviconFolder = (alternate && alternate !== "undefined" && alternate !== "null") ? alternate : "default";
 
   return (
     <>
