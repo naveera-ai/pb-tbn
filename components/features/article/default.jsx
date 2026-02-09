@@ -74,11 +74,11 @@ const Article = (props) => {
   const articleBodyElements = disableAds
     ? contentElements
     : inlineAdLogic(
-      contentElements,
-      globalContent,
-      showTopMedRect,
-      continuousScroll1Ads
-    );
+        contentElements,
+        globalContent,
+        showTopMedRect,
+        continuousScroll1Ads,
+      );
 
   useEffect(() => {
     if (
@@ -265,7 +265,7 @@ const Article = (props) => {
                       return (
                         <div
                           className={addAlignmentClass(
-                            elementClasses.interstitialClasses
+                            elementClasses.interstitialClasses,
                           )}>
                           <span className={`article__body-interstitial-span`}>
                             Related:{" "}
@@ -277,7 +277,7 @@ const Article = (props) => {
                       return (
                         <div
                           className={addAlignmentClass(
-                            elementClasses.linkListClasses
+                            elementClasses.linkListClasses,
                           )}>
                           <LinkList element={element} />
                         </div>
@@ -287,7 +287,7 @@ const Article = (props) => {
                       return (
                         <div
                           className={addAlignmentClass(
-                            elementClasses.tableClasses
+                            elementClasses.tableClasses,
                           )}>
                           <table className={"element-table"}>
                             <Table element={element} />
@@ -297,27 +297,28 @@ const Article = (props) => {
                     }
                     if (type === "divider")
                       return <div className="article__body-divider">• • •</div>;
-                    // if (type === "image") {
-                    //   return (
-                    //     <InlineImages
-                    //       imageClasses={addAlignmentClass(
-                    //         elementClasses.imageClasses
-                    //       )}
-                    //       imageObject={element}
-                    //       publishDate={publishDate}
-                    //       published={published}
-                    //       subtype={subtype}
-                    //     />
-                    //   );
-                    // }
-                    // if (type === "gallery") {
-                    //   return <InlineGallery element={element} />;
-                    // }
+                    if (type === "image") {
+                      return (
+                        // <InlineImages
+                        //   imageClasses={addAlignmentClass(
+                        //     elementClasses.imageClasses,
+                        //   )}
+                        //   imageObject={element}
+                        //   publishDate={publishDate}
+                        //   published={published}
+                        //   subtype={subtype}
+                        // />
+                        <></>
+                      );
+                    }
+                    if (type === "gallery") {
+                      return <InlineGallery element={element} />;
+                    }
                     if (type === "raw_html") {
                       return (
                         <RawHTML
                           rawHTMLClasses={addAlignmentClass(
-                            elementClasses.rawHTMLClasses
+                            elementClasses.rawHTMLClasses,
                           )}
                           content={element.content}
                           id={element._id}
