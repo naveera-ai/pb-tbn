@@ -150,6 +150,7 @@ pipelines:
               -H "Content-Type: multipart/form-data"
               -F "bundle=@bundle.zip"
               -F "org-id=$orgid"
+              -F "name=$BITBUCKET_COMMIT"
               -F "pagebuilder-version=6.1.0"     
       
       - step:
