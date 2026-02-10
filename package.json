@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "pipeline": "node scripts/clean.js && webpack --config ./config/webpack.base.js --env pipeline --progress",
     "fusion": "fusion",
     "start": "fusion start",
     "build": "fusion build",
