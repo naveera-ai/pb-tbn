@@ -4288,6 +4288,7 @@ export const sections = [
       { name: "Sports", order: 9, url: "/sports" },
       { name: "Transportation", order: 10, url: "/transportation" },
       { name: "Viewpoints", order: 11, url: "/viewpoints" },
+      { name: "High School Huddle", order: 12, url: "/high_school_huddle" },
     ],
   },
 ];
@@ -4483,4 +4484,5 @@ export const staticMenuHeader = [
   "special-sections",
   "privacy-policy",
   "submit-your-news",
+  "high_school_huddle",
 ];

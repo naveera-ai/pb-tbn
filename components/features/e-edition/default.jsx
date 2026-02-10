@@ -2,7 +2,7 @@ import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
 import { S3_BUCKET_URL } from "fusion:environment";
-import { getPublicationDetails } from "../../../helpers/utils";
+import { generatePath, getPublicationDetails } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/E-edition.png";
 import "./style.scss";
 
@@ -92,6 +92,9 @@ const Edition = ({ customFields }) => {
 
               const isSpecialVertical = viewType === "vertical";
 
+              console.log("viewType==>", viewType);
+              console.log("editionType==>", editionType);
+
               return (
                 <React.Fragment key={index}>
                   {isSpecialVertical ? (
@@ -100,7 +103,13 @@ const Edition = ({ customFields }) => {
                       style={{ marginTop: "10px" }}>
                       <div
                         className="special-edition-row"
-                        onClick={() => handleImageClick(edition)}
+                        onClick={() =>
+                          viewType == "vertical" &&
+                          editionType == "week-edition"
+                            ? (window.location.href =
+                                generatePath("/e-edition"))
+                            : handleImageClick(edition)
+                        }
                         style={{ cursor: "pointer" }}>
                         <img
                           src={
