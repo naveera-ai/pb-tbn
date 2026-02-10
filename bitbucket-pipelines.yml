@@ -141,7 +141,7 @@ pipelines:
             - npm install @arc-fusion/cli@canary
             - npm install
             - echo "Building Fusion Bundle..."
-            - npm run pipeline || { echo "Pipeline script failed"; exit 1; }
+            - npm run build || { echo "Pipeline script failed"; exit 1; }
             - npm run zip
             - du -h bundle.zip
             - echo "Uploading Fusion Bundle for production..."
