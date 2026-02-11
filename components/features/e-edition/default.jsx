@@ -155,9 +155,7 @@ const Edition = ({ customFields }) => {
                         onClick={() => handleImageClick(edition)}>
                         <img
                           src={
-                            editionType == "week-edition"
-                              ? DefaultImage
-                              : `${S3_BUCKET_URL}/${edition?.cover}`
+                            `${S3_BUCKET_URL}/${edition?.cover}`
                           }
                           alt={`Edition ${edition?.id}`}
                           className={
