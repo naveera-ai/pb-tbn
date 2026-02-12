@@ -122,7 +122,7 @@
     "count": true
   },
   "newsletter-full-layout": {
-    "classes": "col-md-8",
+    "classes": "col-md-12",
     "image": true
   },
   "newsletter-small-layout": {

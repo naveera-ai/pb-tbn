@@ -165,7 +165,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                           {enableDate && (
                             <p>
                               {formatToDayLabel(
-                                item?.publish_date || item?.display_date,
+                                item?.display_date || item?.publish_date,
                               )}
                             </p>
                           )}
@@ -233,7 +233,7 @@ const CountyPublicationsBlog = ({ customFields }) => {
                       {enableDate && (
                         <p>
                           {formatToDayLabel(
-                            item?.publish_date || item?.display_date,
+                            item?.display_date || item?.publish_date,
                             year,
                           )}
                         </p>

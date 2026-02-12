@@ -58,7 +58,7 @@ const Categories = ({ customFields }) => {
       subPath = subPath
         ?.filter(
           (item, index, self) =>
-            index === self.findIndex((obj) => obj.url === item.url)
+            index === self.findIndex((obj) => obj.url === item.url),
         )
         ?.filter((item) => (item.order > 1 ? true : false));
     }
@@ -121,7 +121,7 @@ const Categories = ({ customFields }) => {
                     onClick={() =>
                       handleRedirect(
                         requestUri,
-                        story?.content_elements?.[0]?.canonical_url
+                        story?.content_elements?.[0]?.canonical_url,
                       )
                     }
                   />
@@ -131,7 +131,7 @@ const Categories = ({ customFields }) => {
                     onClick={() =>
                       handleRedirect(
                         requestUri,
-                        story?.content_elements?.[0]?.canonical_url
+                        story?.content_elements?.[0]?.canonical_url,
                       )
                     }
                     // alt={"image"}
@@ -153,7 +153,7 @@ const Categories = ({ customFields }) => {
                   onClick={() =>
                     handleRedirect(
                       requestUri,
-                      story?.content_elements?.[0]?.canonical_url
+                      story?.content_elements?.[0]?.canonical_url,
                     )
                   }>
                   {story?.content_elements?.[0]?.headlines?.basic}
@@ -162,7 +162,7 @@ const Categories = ({ customFields }) => {
                   {truncateByCharacters(
                     story?.content_elements?.[0]?.description?.basic ||
                       story?.content_elements?.[0]?.subheadlines?.basic,
-                    70
+                    70,
                   )}
                 </p>
                 <span className="beacon-article-summary no-wrap ">
@@ -174,7 +174,7 @@ const Categories = ({ customFields }) => {
                     <p>
                       {formatToDayLabel(
                         story?.content_elements?.[0]?.publish_date,
-                        year
+                        year,
                       )}
                     </p>
                   )}
@@ -210,7 +210,12 @@ const Categories = ({ customFields }) => {
                         <p>{findCategory(item)}</p>
                       )} */}
                         {enableDate && (
-                          <p>{formatToDayLabel(item?.publish_date, year)}</p>
+                          <p>
+                            {formatToDayLabel(
+                              item?.display_date || item?.publish_date,
+                              year,
+                            )}
+                          </p>
                         )}
                       </span>
                     </li>

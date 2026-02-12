@@ -128,7 +128,7 @@ const FeatureStory = ({ customFields }) => {
                 onClick={() =>
                   handleRedirect(
                     requestUri,
-                    postDetails?.content_elements[0]?.canonical_url
+                    postDetails?.content_elements[0]?.canonical_url,
                   )
                 }
               />
@@ -139,7 +139,7 @@ const FeatureStory = ({ customFields }) => {
                 onClick={() =>
                   handleRedirect(
                     requestUri,
-                    postDetails?.content_elements[0]?.canonical_url
+                    postDetails?.content_elements[0]?.canonical_url,
                   )
                 }
               />
@@ -161,7 +161,7 @@ const FeatureStory = ({ customFields }) => {
               onClick={() =>
                 handleRedirect(
                   requestUri,
-                  postDetails?.content_elements[0]?.canonical_url
+                  postDetails?.content_elements[0]?.canonical_url,
                 )
               }>
               {postDetails?.content_elements[0]?.headlines?.basic}
@@ -180,7 +180,10 @@ const FeatureStory = ({ customFields }) => {
           </div>
           <div className="row">
             {postDetails?.content_elements.slice(1).map((item, index) => {
-              const date = formatToDayLabel(item?.publish_date, year);
+              const date = formatToDayLabel(
+                item?.display_date || item?.publish_date,
+                year,
+              );
               const image = getImageValues(item) || "";
 
               if (layout === "one-col-with-image-vertical-list") {
