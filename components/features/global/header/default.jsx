@@ -116,7 +116,7 @@ const Header = (props) => {
               <div className="text-logo-container">
                 <span className="logo-top-text">Tampa Bay</span>
                 <h1 className="logo-main-text">BEACONS</h1>
-                <span className="logo-sub-text">COVERING YOUR COMMUNITIES</span>
+                <span className="logo-sub-text">COVERING YOUR COMMUNITY</span>
               </div>
             </a>
           </div>
