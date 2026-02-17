@@ -37,7 +37,7 @@ export default ({
       ></script>
       {/* CLAVIS! */}
       <script
-        src={`https://cdn-clavis-tbt-${ENVIRONMENT === "production" ? "prod" : "sandbox"}.arc-perso.aws.arc.pub/clavis.main.js.gz`}
+        src={`https://cdn-clavis-tbt-prod.arc-perso.aws.arc.pub/clavis.main.js.gz`}
       />
       <script
         type="module"
