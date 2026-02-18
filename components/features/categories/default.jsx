@@ -191,33 +191,35 @@ const Categories = ({ customFields }) => {
                           : "beacon-small-layout"
                       }
                       key={index}>
-                      <span className="beacon-article-summary no-wrap">
-                        {enablePublicationName && findParent(item) && (
-                          <p className="publication-name-small">
-                            {findParent(item)}
-                          </p>
-                        )}
-                      </span>
-                      <h4
-                        className="redirect-link catgegory-side-article-title"
-                        onClick={() =>
-                          handleRedirect(requestUri, item?.canonical_url)
-                        }>
-                        {item?.headlines?.basic}
-                      </h4>
-                      <span className="beacon-article-summary no-wrap">
-                        {/* {enableCategoryName && findCategory(item) && (
+                      <div>
+                        <span className="beacon-article-summary no-wrap">
+                          {enablePublicationName && findParent(item) && (
+                            <p className="publication-name-small">
+                              {findParent(item)}
+                            </p>
+                          )}
+                        </span>
+                        <h4
+                          className="redirect-link catgegory-side-article-title"
+                          onClick={() =>
+                            handleRedirect(requestUri, item?.canonical_url)
+                          }>
+                          {item?.headlines?.basic}
+                        </h4>
+                        <span className="beacon-article-summary no-wrap">
+                          {/* {enableCategoryName && findCategory(item) && (
                         <p>{findCategory(item)}</p>
                       )} */}
-                        {enableDate && (
-                          <p>
-                            {formatToDayLabel(
-                              item?.display_date || item?.publish_date,
-                              year,
-                            )}
-                          </p>
-                        )}
-                      </span>
+                          {enableDate && (
+                            <p>
+                              {formatToDayLabel(
+                                item?.display_date || item?.publish_date,
+                                year,
+                              )}
+                            </p>
+                          )}
+                        </span>
+                      </div>
                     </li>
                   ))}
                 </ul>

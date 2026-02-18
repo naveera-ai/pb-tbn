@@ -20,10 +20,7 @@ const Heading = ({ customFields }) => {
         <div className="col-xs-12 col-md-12">
           <div className="beacon-divider-new"></div>
         </div>
-        <div
-          className={`${
-            newsUrl ? "col-xs-6" : "col-xs-12"
-          } col-md-10 news-details-header-title`}>
+        <div className={`col-xs-12 col-md-10 news-details-header-title`}>
           <h2 className="beacon-feature-title">
             {newsUrl ? (
               <a href={generatePath(newsUrl)}>{heading || section?.name}</a>
@@ -48,10 +45,6 @@ Heading.propTypes = {
     }),
     subHeading: PropTypes.string.tag({
       label: "Sub Heading Text",
-      defaultValue: "",
-    }),
-    newsUrl: PropTypes.string.tag({
-      label: "URL",
       defaultValue: "",
     }),
     newsUrl: PropTypes.string.tag({
