@@ -322,7 +322,7 @@ export const adTypes = [
 const slotCounters = {};
 
 const AdComponent = ({ adType, index }) => {
-  const adConfig = 
+  const adConfig =
     typeof adType === "string" ? getAdTypeByName(adType) : adType;
 
   // Guard: Don't render slot if minViewport is defined and current width is too small

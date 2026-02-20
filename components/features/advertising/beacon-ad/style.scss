@@ -8,7 +8,7 @@
 
   @include mix.flex-direction(column);
 
-  & > * {
+  &>* {
     @include mix.flex-basis(auto);
     margin: auto;
   }
@@ -80,17 +80,30 @@
     margin: 0 auto;
   }
 
+  // Prevent wide ads from overflowing their column into adjacent sidebars.
+  &.html-advertisement {
+    max-width: 100%;
+    overflow: hidden;
+
+    iframe,
+    div[id^="div-gpt-ad"] {
+      max-width: 100% !important;
+    }
+  }
+
   &__ad {
     &.revcontent {
       width: 100%;
 
-      @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+      @media all and (-ms-high-contrast: none),
+      (-ms-high-contrast: active) {
         width: 100%;
         margin: auto;
       }
     }
   }
 }
+
 
 .vert-feed {
   margin: 0 0 2.4rem;
@@ -131,6 +144,7 @@
 }
 
 @media screen and (max-width: 1024px) {
+
   .admin-vert__ad.topleaderboard,
   .admin-vert__ad.additionalleaderboard {
     width: 100% !important;
