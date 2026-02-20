@@ -1,4 +1,4 @@
-const env = window?.Fusion?.environment?.ENVIRONMENT === "production" ? "prod" : "sandbox";
+const env = window?.Fusion?.environment?.ENVIRONMENT === "tbt-fff3c4e3" ? "prod" : "sandbox";
 
 const sdkConfig = {
   protocol: "https",
