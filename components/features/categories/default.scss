@@ -28,7 +28,8 @@
         border-radius: $border-radius;
       }
 
-      .tbn-featured-article-header {
+      .tbn-featured-article-header,
+      .tbn-featured-article-header &a {
         // @include mix.overflow-lines();
         font-size: $font-size-xs-article-header;
         line-height: 25px;

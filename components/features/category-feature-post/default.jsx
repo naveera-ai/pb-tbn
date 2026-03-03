@@ -53,26 +53,21 @@ const CategoryFeaturePost = ({ customFields }) => {
                 key={index}
                 className="col-xs-12 col-sm-6 col-md-6 col-lg-6 news-blog">
                 {image?.additional_properties ? (
-                  <BasicImageV2
-                    displayCaption={false}
-                    imageSizes={imageSizes}
-                    imageObject={{ ...image }}
-                    published={image?.additional_properties?.published}
-                    publishDate={
-                      image?.created_date || image?.last_updated_date
-                    }
-                    onClick={() =>
-                      handleRedirect(requestUri, obj?.canonical_url)
-                    }
-                  />
+                  <a href={obj?.canonical_url} data-clavis={obj?._id}>
+                    <BasicImageV2
+                      displayCaption={false}
+                      imageSizes={imageSizes}
+                      imageObject={{ ...image }}
+                      published={image?.additional_properties?.published}
+                      publishDate={
+                        image?.created_date || image?.last_updated_date
+                      }
+                    />
+                  </a>
                 ) : (
-                  <img
-                    onClick={() =>
-                      handleRedirect(requestUri, obj?.canonical_url)
-                    }
-                    src={DefaultImage}
-                    className="banner-image redirect-link"
-                  />
+                  <a href={obj?.canonical_url} data-clavis={obj?._id}>
+                    <img src={DefaultImage} className="banner-image redirect-link" />
+                  </a>
                 )}{" "}
                 <div className="sub-news-content">
                   <div className="beacon-article-summary">
@@ -80,12 +75,13 @@ const CategoryFeaturePost = ({ customFields }) => {
                       <p className="publication-name">{findParent(obj)}</p>
                     )}
                   </div>
-                  <h4
-                    className="beacon-feature-heading category redirect-link"
-                    onClick={() =>
-                      handleRedirect(requestUri, obj?.canonical_url)
-                    }>
-                    {obj?.headlines?.basic}
+                  <h4 className="beacon-feature-heading category">
+                    <a
+                      className="redirect-link"
+                      href={obj?.canonical_url}
+                      data-clavis={obj?._id}>
+                      {obj?.headlines?.basic}
+                    </a>
                   </h4>
                   {enableSubheading &&
                     (obj?.description?.basic || obj.subheadlines?.basic) && (
@@ -116,12 +112,13 @@ const CategoryFeaturePost = ({ customFields }) => {
                     <p className="publication-name-small">{findParent(obj)}</p>
                   )}
                 </div>
-                <h4
-                  className="beacon-feature-heading redirect-link"
-                  onClick={() =>
-                    handleRedirect(requestUri, obj?.canonical_url)
-                  }>
-                  {obj?.headlines?.basic}
+                <h4 className="beacon-feature-heading">
+                  <a
+                    className="redirect-link"
+                    href={obj?.canonical_url}
+                    data-clavis={obj?._id}>
+                    {obj?.headlines?.basic}
+                  </a>
                 </h4>
                 {enableSubheading && (
                   <p className="publication-news-description line-height common-description mb-0">

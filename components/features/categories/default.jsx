@@ -106,37 +106,32 @@ const Categories = ({ customFields }) => {
                 </>
               )}
               <div
-                className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${
-                  isDynamic ? "beacon-article-blogs" : ""
-                }`}>
+                className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${isDynamic ? "beacon-article-blogs" : ""
+                  }`}>
                 {image?.additional_properties ? (
-                  <BasicImageV2
-                    displayCaption={false}
-                    imageSizes={imageSizes}
-                    imageObject={{ ...image }}
-                    published={image?.additional_properties?.published}
-                    publishDate={
-                      image?.created_date || image?.last_updated_date
-                    }
-                    onClick={() =>
-                      handleRedirect(
-                        requestUri,
-                        story?.content_elements?.[0]?.canonical_url,
-                      )
-                    }
-                  />
+                  <a
+                    href={story?.content_elements?.[0]?.canonical_url}
+                    data-clavis={story?.content_elements?.[0]?._id}>
+                    <BasicImageV2
+                      displayCaption={false}
+                      imageSizes={imageSizes}
+                      imageObject={{ ...image }}
+                      published={image?.additional_properties?.published}
+                      publishDate={
+                        image?.created_date || image?.last_updated_date
+                      }
+                    />
+                  </a>
                 ) : (
-                  <img
-                    src={DefaultImage}
-                    onClick={() =>
-                      handleRedirect(
-                        requestUri,
-                        story?.content_elements?.[0]?.canonical_url,
-                      )
-                    }
-                    // alt={"image"}
-                    className="tbn-featured-article-img redirect-link"
-                  />
+                  <a
+                    href={story?.content_elements?.[0]?.canonical_url}
+                    data-clavis={story?.content_elements?.[0]?._id}>
+                    <img
+                      src={DefaultImage}
+                      // alt={"image"}
+                      className="tbn-featured-article-img redirect-link"
+                    />
+                  </a>
                 )}
                 <span className="beacon-article-summary no-wrap ">
                   {enablePublicationName &&
@@ -148,20 +143,18 @@ const Categories = ({ customFields }) => {
                       </p>
                     )}
                 </span>
-                <h3
-                  className="tbn-featured-article-header redirect-link"
-                  onClick={() =>
-                    handleRedirect(
-                      requestUri,
-                      story?.content_elements?.[0]?.canonical_url,
-                    )
-                  }>
-                  {story?.content_elements?.[0]?.headlines?.basic}
+                <h3 className="tbn-featured-article-header">
+                  <a
+                    className="redirect-link"
+                    href={story?.content_elements?.[0]?.canonical_url}
+                    data-clavis={story?.content_elements?.[0]?._id}>
+                    {story?.content_elements?.[0]?.headlines?.basic}
+                  </a>
                 </h3>
                 <p className="tbn-featured-article-description">
                   {truncateByCharacters(
                     story?.content_elements?.[0]?.description?.basic ||
-                      story?.content_elements?.[0]?.subheadlines?.basic,
+                    story?.content_elements?.[0]?.subheadlines?.basic,
                     70,
                   )}
                 </p>
@@ -199,12 +192,13 @@ const Categories = ({ customFields }) => {
                             </p>
                           )}
                         </span>
-                        <h4
-                          className="redirect-link catgegory-side-article-title"
-                          onClick={() =>
-                            handleRedirect(requestUri, item?.canonical_url)
-                          }>
-                          {item?.headlines?.basic}
+                        <h4 className="catgegory-side-article-title">
+                          <a
+                            className="redirect-link"
+                            href={item?.canonical_url}
+                            data-clavis={item?._id}>
+                            {item?.headlines?.basic}
+                          </a>
                         </h4>
                         <span className="beacon-article-summary no-wrap">
                           {/* {enableCategoryName && findCategory(item) && (
