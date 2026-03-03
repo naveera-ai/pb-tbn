@@ -218,7 +218,7 @@ const FeatureStory = ({ customFields }) => {
                     />
                   ) : (
                     <img
-                      src={DefaultImageTwo}
+                      src={DefaultImage}
                       alt={item.title}
                       className="redirect-link"
                       onClick={() =>
