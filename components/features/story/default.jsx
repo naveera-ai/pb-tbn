@@ -59,7 +59,7 @@ const Story = ({ customFields }) => {
     size,
     offset: currentOffset,
     limit: size,
-    documentID: isArticle ? globalContent?._id ?? null : null,
+    documentID: isArticle ? (globalContent?._id ?? null) : null,
   };
 
   const story = useContent({
@@ -74,7 +74,7 @@ const Story = ({ customFields }) => {
       // Avoid duplicates by _id
       const allItems = [...prev, ...newItems];
       const uniqueItems = Array.from(
-        new Map(allItems.map((item) => [item._id, item])).values()
+        new Map(allItems.map((item) => [item._id, item])).values(),
       );
       return uniqueItems;
     });
@@ -100,7 +100,7 @@ const Story = ({ customFields }) => {
     let urls;
 
     if (contentSource == "clavis") {
-      urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
+      urls = `https://www.tampabay.com/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`;
     } else {
       urls = item?.content_elements
         ?.map((el) => el.type == "image" && el.url)
@@ -110,7 +110,7 @@ const Story = ({ customFields }) => {
     const headline = item?.headlines?.basic;
     const subtitle = truncateByCharacters(
       item.description?.basic || item?.subheadlines?.basic,
-      enablePassedDate ? 30 : 50
+      enablePassedDate ? 30 : 50,
     );
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
     const selectedDate = enablePassedDate
