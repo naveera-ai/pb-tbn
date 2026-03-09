@@ -4314,7 +4314,7 @@ export const hamburgerAdditionalData = [
       {
         name: "Advertise With Us",
         order: 1,
-        url: "https://marketplace.tampabay.com/",
+        url: "/advertise_with_us",
       },
       { name: "Submit an Ad Request", order: 2, url: "/submitAnAdRequest" },
     ],
