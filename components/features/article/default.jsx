@@ -119,25 +119,27 @@ const Article = (props) => {
 
   const urlList =
     contentElements
-      ?.filter((el) => el.type === "image")
-      ?.map((el) => {
-        return getV2ImageUrl({
+      ?.filter((el) => el?.type === "image")
+      ?.map((el) =>
+        getV2ImageUrl({
           imageObject: el,
-          imageSizes: imageSizes,
-        });
-      }) || [];
-  const inlineImages =
-    urlList?.map((el) => ({
-      original: el,
-      thumbnail: el,
-    })) || [];
+          imageSizes,
+        }),
+      )
+      ?.filter(Boolean) || [];
 
-  if (globalContent?.promo_items?.basic?.url) {
-    inlineImages.unshift({
-      original: urlList[0],
-      thumbnail: urlList[0],
-    });
-  }
+  const inlineImages = urlList.map((url) => ({
+    original: url,
+    thumbnail: url,
+  }));
+
+  // if (globalContent?.promo_items?.basic?.url) {
+  //   inlineImages.unshift({
+  //     original: urlList[0],
+  //     thumbnail: urlList[0],
+  //   });
+  // }
+
   const image = getImageValues(globalContent) || "";
   return (
     <div className="beacon-publication-specific-article ">
@@ -188,13 +190,11 @@ const Article = (props) => {
               }}
             />
 
-            {/* {inlineImages &&
-              inlineImages.length > 0 &&
-              segments?.[0] == "viewpoints" && (
-                <div className="mt-4 mb-4">
-                  <Carousel images={inlineImages} />
-                </div>
-              )} */}
+            {inlineImages && inlineImages.length > 0 && (
+              <div className="mt-4 mb-4">
+                <Carousel images={inlineImages} />
+              </div>
+            )}
 
             {articleBodyElements && (
               <article
