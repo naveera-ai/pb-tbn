@@ -63,7 +63,7 @@ const FeatureStory = ({ customFields }) => {
       collectionId = collectionIds[section];
     }
 
-    if (["/business", "/sports"].includes(section)) {
+    if (["/business"].includes(section)) {
       const searchKey = section?.replace("/", "");
       matchedIds = getBusinessIds(globalContent, searchKey);
     }
@@ -119,30 +119,26 @@ const FeatureStory = ({ customFields }) => {
             {enableCarousel ? (
               <Carousel images={inlineImages} />
             ) : image?.additional_properties ? (
-              <BasicImageV2
-                displayCaption={false}
-                imageSizes={imageSizes}
-                imageObject={{ ...image }}
-                published={image?.additional_properties?.published}
-                publishDate={image?.created_date || image?.last_updated_date}
-                onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    postDetails?.content_elements[0]?.canonical_url
-                  )
-                }
-              />
+              <a
+                href={postDetails?.content_elements[0]?.canonical_url}
+                data-clavis={postDetails?.content_elements[0]?._id}>
+                <BasicImageV2
+                  displayCaption={false}
+                  imageSizes={imageSizes}
+                  imageObject={{ ...image }}
+                  published={image?.additional_properties?.published}
+                  publishDate={image?.created_date || image?.last_updated_date}
+                />
+              </a>
             ) : (
-              <img
-                src={DefaultImage}
-                className="banner-image redirect-link"
-                onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    postDetails?.content_elements[0]?.canonical_url
-                  )
-                }
-              />
+              <a
+                href={postDetails?.content_elements[0]?.canonical_url}
+                data-clavis={postDetails?.content_elements[0]?._id}>
+                <img
+                  src={DefaultImage}
+                  className="banner-image redirect-link"
+                />
+              </a>
             )}
             <div className="beacon-article-summary">
               {enablePublicationName &&
@@ -156,15 +152,14 @@ const FeatureStory = ({ customFields }) => {
               className={
                 layout === "one-col-with-image-vertical-list"
                   ? "beacon-feature-vertical-heading"
-                  : "beacon-feature-heading redirect-link"
-              }
-              onClick={() =>
-                handleRedirect(
-                  requestUri,
-                  postDetails?.content_elements[0]?.canonical_url
-                )
+                  : "beacon-feature-heading"
               }>
-              {postDetails?.content_elements[0]?.headlines?.basic}
+              <a
+                className="redirect-link"
+                href={postDetails?.content_elements[0]?.canonical_url}
+                data-clavis={postDetails?.content_elements[0]?._id}>
+                {postDetails?.content_elements[0]?.headlines?.basic}
+              </a>
             </h1>
             <p className="feature-subtitle">
               {postDetails?.content_elements[0]?.subheadlines?.basic}
@@ -180,18 +175,22 @@ const FeatureStory = ({ customFields }) => {
           </div>
           <div className="row">
             {postDetails?.content_elements.slice(1).map((item, index) => {
-              const date = formatToDayLabel(item?.publish_date, year);
+              const date = formatToDayLabel(
+                item?.display_date || item?.publish_date,
+                year,
+              );
               const image = getImageValues(item) || "";
 
               if (layout === "one-col-with-image-vertical-list") {
                 return (
                   <div className="col-xs-12" key={index}>
-                    <h4
-                      className="beacon-feature-list-view-sub-heading redirect-link"
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }>
-                      {item?.headlines?.basic}
+                    <h4 className="beacon-feature-list-view-sub-heading">
+                      <a
+                        className="redirect-link"
+                        href={item?.canonical_url}
+                        data-clavis={item?._id}>
+                        {item?.headlines?.basic}
+                      </a>
                     </h4>
                   </div>
                 );
@@ -201,27 +200,25 @@ const FeatureStory = ({ customFields }) => {
                   className="col-xs-12 col-sm-4 col-md-4 beacon-small-layout btn-feature-sub-news"
                   key={index}>
                   {image?.additional_properties ? (
-                    <BasicImageV2
-                      displayCaption={false}
-                      imageSizes={imageSizes}
-                      imageObject={{ ...image }}
-                      published={image?.additional_properties?.published}
-                      publishDate={
-                        image?.created_date || image?.last_updated_date
-                      }
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }
-                    />
+                    <a href={item?.canonical_url} data-clavis={item?._id}>
+                      <BasicImageV2
+                        displayCaption={false}
+                        imageSizes={imageSizes}
+                        imageObject={{ ...image }}
+                        published={image?.additional_properties?.published}
+                        publishDate={
+                          image?.created_date || image?.last_updated_date
+                        }
+                      />
+                    </a>
                   ) : (
-                    <img
-                      src={DefaultImageTwo}
-                      alt={item.title}
-                      className="redirect-link"
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }
-                    />
+                    <a href={item?.canonical_url} data-clavis={item?._id}>
+                      <img
+                        src={DefaultImage}
+                        alt={item.title}
+                        className="redirect-link"
+                      />
+                    </a>
                   )}
                   <div className="sub-news-content">
                     <div className="beacon-article-summary">
@@ -231,12 +228,13 @@ const FeatureStory = ({ customFields }) => {
                         </p>
                       )}
                     </div>
-                    <h4
-                      className="beacon-feature-sub-heading redirect-link"
-                      onClick={() =>
-                        handleRedirect(requestUri, item?.canonical_url)
-                      }>
-                      {item?.headlines?.basic}
+                    <h4 className="beacon-feature-sub-heading">
+                      <a
+                        className="redirect-link"
+                        href={item?.canonical_url}
+                        data-clavis={item?._id}>
+                        {item?.headlines?.basic}
+                      </a>
                     </h4>
                     <div className="beacon-article-summary">
                       {/* {enableCategoryName && findCategory(item) && (

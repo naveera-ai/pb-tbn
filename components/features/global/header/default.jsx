@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Consumer from "fusion:consumer";
 import { useFusionContext } from "fusion:context";
 import PropTypes from "prop-types";
 import {
@@ -15,8 +16,10 @@ import SquareTwitter from "~/resources/icons/SquareTwitter";
 import BeaconLogoWhite from "~/resources/icons/BeaconLogoWhite";
 import HamburgerMenu from "~/components/global/hamburger-menu/HamburgerMenu";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
+import BeaconLogo from "~/resources/images/logo/beaconLogo.png";
 
-const Header = () => {
+const Header = (props) => {
+  const { deployment, contextPath } = props;
   const fusionContext = useFusionContext();
   const { customFields } = fusionContext || {};
   const currentPath = fusionContext?.requestUri || "";
@@ -96,7 +99,7 @@ const Header = () => {
           <a href={generatePath("/e-edition/")} className="top-nav-link">
             e-Editions
           </a>
-          <a href="#" className="top-nav-link">
+          <a href={generatePath("/advertise/")} className="top-nav-link">
             Advertising
           </a>
           <a href={generatePath("/newsletter/")} className="top-nav-link">
@@ -110,10 +113,10 @@ const Header = () => {
         <div className="header-left-section">
           <div className="logo-content">
             <a href={generatePath("")} className="logo-link">
-              <div className="logo-brand">
-                <span className="logo-tampa-bay">Tampa Bay</span>
-                <span className="logo-beacons">BEACONS</span>
-                <span className="logo-tagline">COVERING YOUR COMMUNITIES</span>
+              <div className="text-logo-container">
+                <span className="logo-top-text">Tampa Bay</span>
+                <h1 className="logo-main-text">BEACONS</h1>
+                <span className="logo-sub-text">COVERING YOUR COMMUNITY</span>
               </div>
             </a>
           </div>
@@ -130,16 +133,16 @@ const Header = () => {
 
             {/* Hardcoded Social Icons for Design Match */}
             <a
-              href="https://instagram.com"
+              href="#"
               className="icon-button instagram-icon">
               <SquareInstagram />
             </a>
             <a
-              href="https://facebook.com"
+              href="#"
               className="icon-button facebook-icon">
               <SquareFacebook />
             </a>
-            <a href="https://twitter.com" className="icon-button twitter-icon">
+            <a href="#" className="icon-button twitter-icon">
               <SquareTwitter />
             </a>
 
@@ -345,4 +348,4 @@ Header.propTypes = {
 
 Header.label = "Header";
 
-export default Header;
+export default Consumer(Header);

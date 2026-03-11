@@ -4288,7 +4288,7 @@ export const sections = [
       { name: "Sports", order: 9, url: "/sports" },
       { name: "Transportation", order: 10, url: "/transportation" },
       { name: "Viewpoints", order: 11, url: "/viewpoints" },
-      { name: "Food Matters", order: 11, url: "/foodmatters" },
+      { name: "High School Huddle", order: 12, url: "/high_school_huddle" },
     ],
   },
 ];
@@ -4314,7 +4314,7 @@ export const hamburgerAdditionalData = [
       {
         name: "Advertise With Us",
         order: 1,
-        url: "https://marketplace.tampabay.com/",
+        url: "/advertise_with_us",
       },
       { name: "Submit an Ad Request", order: 2, url: "/submitAnAdRequest" },
     ],
@@ -4484,4 +4484,5 @@ export const staticMenuHeader = [
   "special-sections",
   "privacy-policy",
   "submit-your-news",
+  "high_school_huddle",
 ];

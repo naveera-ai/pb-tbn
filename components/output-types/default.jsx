@@ -1,7 +1,7 @@
 import React from "react";
 import { bindMxIdwithUrl } from "~/helpers/utils";
 import Favicons from "./../features/favicons";
-import { ENVIRONMENT } from "fusion:environment";
+import { ENVIRONMENT, CLAVIS_CDN_URL } from "fusion:environment";
 export default ({
   children,
   contextPath,
@@ -20,32 +20,32 @@ export default ({
       <Libs />
       <CssLinks />
       <Favicons
-          contextPath={contextPath}
-          deployment={deployment}
-          alternate={metaValue("favicon")}
-        />
+        contextPath={contextPath}
+        deployment={deployment}
+        alternate={metaValue("favicon")}
+      />
       {/* START: jQuery 3.5.1 */}
       {/* Downloaded from: https://jquery.com/download/ */}
       {/* Documentation: https://tampabaytimes.atlassian.net/l/c/ULyM7sk2 */}
       <script
-        src={bindMxIdwithUrl(deployment(`${contextPath}/resources/js/jquery-3.5.1.min.js`))}
+        src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/jquery-3.5.1.min.js`))}
       />
       <script
-          async
-          src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
-          crossOrigin="anonymous"
-        ></script>
+        async
+        src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"
+        crossOrigin="anonymous"
+      ></script>
       {/* CLAVIS! */}
       <script
-        src={`https://cdn-clavis-tbt-${ENVIRONMENT === "production" ? "prod" : "sandbox"}.arc-perso.aws.arc.pub/clavis.main.js.gz`}
+        src={CLAVIS_CDN_URL}
       />
       <script
         type="module"
-        src={bindMxIdwithUrl(deployment(`${contextPath}/resources/js/clavis/clavis.js`))}
+        src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/clavis/clavis.js`))}
       />
       {/* Google Tag Manager */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZX61TSW3GT"></script>
-        <script src={bindMxIdwithUrl(deployment(`${contextPath}/resources/js/google-analytics.js`))}></script>
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZX61TSW3GT"></script>
+      <script src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/google-analytics.js`))}></script>
     </head>
     <body>
       <div id="fusion-app" className="output-type--default">{children}</div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
-import { ENVIRONMENT } from "fusion:environment";
+import { ENVIRONMENT, DOMAIN_NAME } from "fusion:environment";
 import layouts from "./layouts.json";
 import "./style.scss";
 import {
@@ -59,7 +59,7 @@ const Story = ({ customFields }) => {
     size,
     offset: currentOffset,
     limit: size,
-    documentID: isArticle ? globalContent?._id ?? null : null,
+    documentID: isArticle ? (globalContent?._id ?? null) : null,
   };
 
   const story = useContent({
@@ -74,7 +74,7 @@ const Story = ({ customFields }) => {
       // Avoid duplicates by _id
       const allItems = [...prev, ...newItems];
       const uniqueItems = Array.from(
-        new Map(allItems.map((item) => [item._id, item])).values()
+        new Map(allItems.map((item) => [item._id, item])).values(),
       );
       return uniqueItems;
     });
@@ -100,7 +100,7 @@ const Story = ({ customFields }) => {
     let urls;
 
     if (contentSource == "clavis") {
-      urls = `https://www.tampabay.com/${item.promo_items.basic.additional_properties.resizeUrl}`;
+      urls = `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`;
     } else {
       urls = item?.content_elements
         ?.map((el) => el.type == "image" && el.url)
@@ -110,7 +110,7 @@ const Story = ({ customFields }) => {
     const headline = item?.headlines?.basic;
     const subtitle = truncateByCharacters(
       item.description?.basic || item?.subheadlines?.basic,
-      enablePassedDate ? 30 : 50
+      enablePassedDate ? 30 : 50,
     );
     const year = dateType === "Date Format 2 (MMMM DD,YYYY)";
     const selectedDate = enablePassedDate
@@ -272,9 +272,8 @@ const Story = ({ customFields }) => {
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             <h4
-              className={`redirect-link vertical-news-header${
-                showNumber ? " headline-unboned" : ""
-              }`}
+              className={`redirect-link vertical-news-header${showNumber ? " headline-unboned" : ""
+                }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
               <span className="latest-news-headline">
                 <span className="latest-news-id">{index + 1}</span>

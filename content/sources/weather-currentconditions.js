@@ -5,7 +5,7 @@ const schemaName = "weather";
 
 const fetch = (query) => {
   const county = query.county || WEATHER_DEFAULT_COUNTY;
-  const apiBaseURL = TBT_API_BASE || "https://api.tampabay.com/svc";
+  const apiBaseURL = TBT_API_BASE;
   const requestUri = `${apiBaseURL}/weather/currentconditions?county=${county}`;
   return axios
     .get(requestUri, { responseType: "json" })

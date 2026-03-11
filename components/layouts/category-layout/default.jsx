@@ -32,6 +32,6 @@ CategoryLayout.propTypes = {
   children: PropTypes.node,
 };
 
-CategoryLayout.sections = ["Tops", "Main", "Rail","Section", "Bottom"];
+CategoryLayout.sections = ["Tops", "Main", "Rail", "Section", "Bottom"];
 
 export default CategoryLayout;

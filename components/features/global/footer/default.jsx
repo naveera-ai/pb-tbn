@@ -6,10 +6,10 @@ import {
   footerContactSection,
   // footerStatic,
 } from "~/config/footer-section-data";
-import BeaconLogo from "~/resources/icons/BeaconLogoBlack";
+import BeaconLogo from "~/resources/images/BeaconLogoBlack.svg";
 import { generatePath } from "~/helpers/utils";
-const DataObject = React.lazy(() =>
-  import("../../../../components/features/analytics/data-object/default")
+const DataObject = React.lazy(
+  () => import("../../../../components/features/analytics/data-object/default"),
 );
 
 const Footer = () => {
@@ -39,7 +39,7 @@ const Footer = () => {
         <div className="btn-news-footer newsFooter container">
           <div className="heading">
             <a href={generatePath("")}>
-              <BeaconLogo />
+              <img src={BeaconLogo} />
             </a>
           </div>
           <div className="footerlinkcolumnParent">

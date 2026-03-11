@@ -45,7 +45,7 @@ const NewsletterSignup = ({
             source: "newsletter-subscription-api",
             query: { email, _key: requestTrigger },
           }
-        : null
+        : null,
     ) || {};
 
   const {
@@ -98,7 +98,7 @@ const NewsletterSignup = ({
       e.preventDefault();
       handleAPI();
     },
-    [handleAPI]
+    [handleAPI],
   );
 
   const errorId = error ? "newsletter-email-error" : undefined;
@@ -152,7 +152,7 @@ const NewsletterSignup = ({
           )}
         </div>
       </div>
-      {layouts[layout].image && (
+      {/* {layouts[layout].image && (
         <div className="col-xs-12 col-sm-12 col-md-4">
           {photoSrc && (
             <div className="newsletter-image">
@@ -160,7 +160,7 @@ const NewsletterSignup = ({
             </div>
           )}
         </div>
-      )}
+      )} */}
     </div>
   );
 };
