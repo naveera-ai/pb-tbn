@@ -1,7 +1,7 @@
 import React from "react";
 import { bindMxIdwithUrl } from "~/helpers/utils";
 import Favicons from "./../features/favicons";
-import { ENVIRONMENT, CLAVIS_CDN_URL } from "fusion:environment";
+import { ENVIRONMENT, CLAVIS_CDN_URL, GA_TRACKING_ID } from "fusion:environment";
 export default ({
   children,
   contextPath,
@@ -44,7 +44,7 @@ export default ({
         src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/clavis/clavis.js`))}
       />
       {/* Google Tag Manager */}
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZX61TSW3GT"></script>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}></script>
       <script src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/google-analytics.js`))}></script>
     </head>
     <body>
