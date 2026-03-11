@@ -1,7 +1,7 @@
 import React from "react";
 import { bindMxIdwithUrl } from "~/helpers/utils";
 import Favicons from "./../features/favicons";
-import { ENVIRONMENT } from "fusion:environment";
+import { ENVIRONMENT, CLAVIS_CDN_URL } from "fusion:environment";
 export default ({
   children,
   contextPath,
@@ -37,7 +37,7 @@ export default ({
       ></script>
       {/* CLAVIS! */}
       <script
-        src={`https://cdn-clavis-tbt-prod.arc-perso.aws.arc.pub/clavis.main.js.gz`}
+        src={CLAVIS_CDN_URL}
       />
       <script
         type="module"

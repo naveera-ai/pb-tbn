@@ -5,9 +5,16 @@
   "scripts": {
     "pipeline": "node scripts/clean.js && webpack --config ./config/webpack.base.js --env pipeline --progress",
     "fusion": "fusion",
+    "start:sandbox": "cp environment/sandbox.js environment/index.js && fusion start",
+    "start:localhost": "cp environment/localhost.js environment/index.js && fusion start",
     "start": "fusion start",
     "build": "fusion build",
-    "zip": "mkdir dist; zip bundle.zip -r . -x .git/\\* node_modules/\\* coverage/\\* .github/\\* .fusion/\\* mocks/\\* dist/\\* data/\\* README.md .env .npmrc",
+    "set-env:localhost": "cp environment/localhost.js environment/index.js",
+    "set-env:sandbox": "cp environment/sandbox.js environment/index.js",
+    "set-env:prod": "cp environment/prod.js environment/index.js",
+    "zip": "mkdir -p dist; zip bundle.zip -r . -x .git/\\* node_modules/\\* coverage/\\* .github/\\* .fusion/\\* mocks/\\* dist/\\* data/\\* README.md .env .npmrc",
+    "zip:sandbox": "npm run set-env:sandbox && npm run zip",
+    "zip:prod": "npm run set-env:prod && npm run zip",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
