@@ -20,5 +20,6 @@ export default {
   //API_AUTHORIZATION: "dbb8add7-7488-4dcc-a259-0946f2062817",
   API_AUTHORIZATION: "ba1e95fd-094f-4ab4-9843-003b61a7c389",
   TBT_API_BASE: "https://api.tampabay.com/svc",
+  GA_TRACKING_ID: "G-ZX61TSW3GT",
   WEATHER_DEFAULT_COUNTY: "hillsborough",
 };
