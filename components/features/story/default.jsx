@@ -100,7 +100,12 @@ const Story = ({ customFields }) => {
     let urls;
 
     if (contentSource == "clavis") {
-      urls = `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`;
+      urls = urls =
+        item?.promo_items?.basic?.additional_properties?.resizeUrl &&
+        item?.promo_items?.basic?.additional_properties?.resizeUrl !==
+          "undefined"
+          ? `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`
+          : DefaultImage;
     } else {
       urls = item?.content_elements
         ?.map((el) => el.type == "image" && el.url)
@@ -272,8 +277,9 @@ const Story = ({ customFields }) => {
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             <h4
-              className={`redirect-link vertical-news-header${showNumber ? " headline-unboned" : ""
-                }`}
+              className={`redirect-link vertical-news-header${
+                showNumber ? " headline-unboned" : ""
+              }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
               <span className="latest-news-headline">
                 <span className="latest-news-id">{index + 1}</span>
