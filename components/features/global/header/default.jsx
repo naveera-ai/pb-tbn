@@ -111,6 +111,12 @@ const Header = (props) => {
       <div className="header-container">
         {/* Left Section - Blue with Logo */}
         <div className="header-left-section">
+          {/* Mobile Hamburger Trigger */}
+          <div
+            className="hamburger-trigger-mobile"
+            onClick={() => setIsMobileMenuOpen(true)}>
+            <BeaconHamburgerMenu width={24} height={24} />
+          </div>
           <div className="logo-content">
             <a href={generatePath("")} className="logo-link">
               <div className="text-logo-container">
@@ -182,10 +188,14 @@ const Header = (props) => {
           {/* Bottom Row - Community Navigation */}
           <div className="header-bottom-row">
             <div
-              className="hamburger-trigger"
+              className="hamburger-trigger-desktop"
               onClick={() => setIsMobileMenuOpen(true)}
-              style={{ cursor: "pointer", marginRight: "10px", display: "flex", alignItems: "center" }}
-            >
+              style={{
+                cursor: "pointer",
+                marginRight: "10px",
+                display: "flex",
+                alignItems: "center",
+              }}>
               <BeaconHamburgerMenu width={24} height={24} />
             </div>
             {(() => {
