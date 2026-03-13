@@ -57,7 +57,8 @@ $text-gray: #999999;
     gap: 50px;
     min-width: min-content; // Prevent wrapping
 
-    .hamburger-trigger {
+    .hamburger-trigger-desktop,
+    .hamburger-trigger-mobile {
       display: flex;
       align-items: center;
       margin-right: 10px;
@@ -67,6 +68,10 @@ $text-gray: #999999;
       svg {
         fill: currentColor; // Ensure icon inherits the blue color
       }
+    }
+
+    .hamburger-trigger-mobile {
+      display: none;
     }
 
     // On mobile, reduce padding
@@ -134,6 +139,22 @@ $text-gray: #999999;
       // Inner shadow on top-right (top half of curve)
       // inset -10px (right) 15px (top) blur spread
       z-index: 9;
+    }
+
+    .hamburger-trigger-mobile {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #195e9e; // Requested background color
+      padding: 0 15px; // Centered horizontal padding
+      color: white;
+      cursor: pointer;
+      height: 100%; // Ensure it fills the bar height
+      flex-shrink: 0;
+
+      svg {
+        fill: currentColor;
+      }
     }
 
     .logo-content {
@@ -427,7 +448,7 @@ $text-gray: #999999;
       left: 100px;
     }
 
-    .hamburger-trigger {
+    .hamburger-trigger-desktop {
       display: flex;
       align-items: center;
       margin-right: 15px; // spacing
@@ -438,6 +459,10 @@ $text-gray: #999999;
       svg {
         fill: currentColor;
       }
+    }
+
+    .hamburger-trigger-mobile {
+      display: none;
     }
 
     .community-link-wrapper {
@@ -627,30 +652,35 @@ $text-gray: #999999;
       min-height: auto;
       height: auto;
       display: flex;
-      align-items: center;
-      padding: 0;
+      align-items: stretch; // ALLOW CHILDREN TO TAKE FULL HEIGHT
+      padding: 0; // REMOVE PARENT PADDING
+      background: $brand-blue;
       flex: 0 0 auto; // FIX: Override the 240px fixed width from tablet view
       width: auto; // Ensure it sizes to content
       // background: transparent !important; // REMOVED to keep blue background
 
       .logo-content {
+        padding-top: 8px; // VERTICAL PADDING ON LOGO INSTEAD OF PARENT
+        padding-bottom: 8px;
         padding-left: 15px; // Reduce padding on mobile
         padding-right: 5px;
+        display: flex;
+        align-items: center;
 
         .text-logo-container {
 
-          // Scale down text for mobile
+          // Scale down text for mobile for better spacing
           .logo-top-text {
-            font-size: 14px;
+            font-size: 13px;
           }
 
           .logo-main-text {
-            font-size: 32px;
+            font-size: 28px;
           }
 
           .logo-sub-text {
-            font-size: 9px;
-            margin-top: 2px;
+            font-size: 10px;
+            margin-top: 1px;
           }
         }
       }
@@ -683,14 +713,7 @@ $text-gray: #999999;
       gap: 5px;
 
       .search-container {
-        order: 0;
-        width: auto;
-        flex: 1;
-        margin-left: 0;
-        margin-top: 0;
-        min-width: 50px;
-        height: 24px;
-        flex-basis: auto;
+        display: none; // HIDE ON MOBILE
 
         .search-input-wrapper {
           .search-input {
@@ -731,6 +754,7 @@ $text-gray: #999999;
     }
 
     .header-bottom-row {
+      display: none; // HIDE ENTIRE BOTTOM ROW (MENU ITEMS) ON MOBILE
       flex-wrap: nowrap;
       gap: 8px;
       justify-content: flex-start;
@@ -795,157 +819,163 @@ $text-gray: #999999;
       min-height: auto;
       height: auto;
       display: flex;
-      align-items: center;
+      align-items: stretch; // ALLOW CHILDREN TO TAKE FULL HEIGHT
       flex: 0 0 auto;
       width: auto;
 
-      .logo-content {
-        padding-left: 8px; // Left padding for logo text
+      .hamburger-trigger-mobile {
+        display: flex; // SHOW ON MOBILE
+      }
+    }
 
-        .text-logo-container {
-          .logo-top-text {
-            font-size: 10px;
-          }
+    .logo-content {
+      padding-top: 6px; // VERTICAL PADDING
+      padding-bottom: 6px;
+      padding-left: 8px; // Left padding for logo text
 
-          .logo-main-text {
-            font-size: 20px;
-            line-height: 1;
-          }
+      .text-logo-container {
+        .logo-top-text {
+          font-size: 9px;
+        }
 
-          .logo-sub-text {
-            font-size: 7px;
-            margin-top: 0;
-          }
+        .logo-main-text {
+          font-size: 18px;
+          line-height: 1;
+        }
+
+        .logo-sub-text {
+          font-size: 8px;
+          margin-top: 0;
+        }
+      }
+    }
+  }
+
+  .header-container {
+    min-height: auto;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .header-right-section {
+    // FIX: Adjusted padding to 48px to close gap but clear curve
+    padding: 4px 4px 4px 40px !important;
+    gap: 2px;
+    min-height: auto;
+    justify-content: center;
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative; // Ensure z-index context
+    z-index: 1;
+  }
+
+  .header-top-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    .search-container {
+      order: 0;
+      width: auto;
+      flex: 1; // FIX: Allow full grow
+      max-width: 100%; // FIX: Remove width restriction
+      margin-left: 0; // Padding takes care of spacing
+      margin-top: 0;
+      min-width: 40px;
+      height: 26px;
+
+      .search-input-wrapper {
+        .search-input {
+          height: 26px;
+          font-size: 11px;
+          width: 100%;
+        }
+
+        .search-button {
+          height: 26px;
+          padding: 0 6px;
+          font-size: 10px;
         }
       }
     }
 
-    .header-container {
-      min-height: auto;
-      display: flex;
-      align-items: stretch;
-    }
+    .icon-button {
+      width: 20px;
+      height: 20px;
 
-    .header-right-section {
-      // FIX: Adjusted padding to 48px to close gap but clear curve
-      padding: 4px 4px 4px 40px !important;
-      gap: 2px;
-      min-height: auto;
-      justify-content: center;
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      position: relative; // Ensure z-index context
-      z-index: 1;
-    }
-
-    .header-top-row {
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      align-items: center;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-
-      .search-container {
-        order: 0;
-        width: auto;
-        flex: 1; // FIX: Allow full grow
-        max-width: 100%; // FIX: Remove width restriction
-        margin-left: 0; // Padding takes care of spacing
-        margin-top: 0;
-        min-width: 40px;
-        height: 26px;
-
-        .search-input-wrapper {
-          .search-input {
-            height: 26px;
-            font-size: 11px;
-            width: 100%;
-          }
-
-          .search-button {
-            height: 26px;
-            padding: 0 6px;
-            font-size: 10px;
-          }
-        }
-      }
-
-      .icon-button {
-        width: 20px;
-        height: 20px;
-
-        &.instagram-icon,
-        &.facebook-icon,
-        &.twitter-icon {
-          display: none;
-        }
+      &.instagram-icon,
+      &.facebook-icon,
+      &.twitter-icon {
+        display: none;
       }
     }
+  }
 
-    .header-middle-section {
+  .header-middle-section {
+    display: none;
+  }
+
+  .header-bottom-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    margin-top: 2px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
       display: none;
     }
 
-    .header-bottom-row {
-      flex-wrap: nowrap;
-      gap: 8px;
-      justify-content: flex-start;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      margin-top: 2px;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
+    .hamburger-trigger {
+      display: flex !important;
+      color: white;
+      // margin-right: 4px; // REMOVED: Managed by sticky padding
+      flex-shrink: 0;
 
-      scrollbar-width: none;
+      // FIX: Make sticky to stay on left while items scroll
+      position: sticky;
+      left: 0;
+      background: $brand-orange; // Match header background
+      z-index: 30; // Ensure on top of scrolling items
+      padding-right: 5px; // Gap between icon and scrolling text
 
-      &::-webkit-scrollbar {
-        display: none;
+      svg {
+        width: 18px;
+        height: 18px;
       }
+    }
 
-      .hamburger-trigger {
-        display: flex !important;
-        color: white;
-        // margin-right: 4px; // REMOVED: Managed by sticky padding
-        flex-shrink: 0;
+    .community-separator {
+      display: inline-block;
+      margin: 0 1px;
+    }
 
-        // FIX: Make sticky to stay on left while items scroll
-        position: sticky;
-        left: 0;
-        background: $brand-orange; // Match header background
-        z-index: 30; // Ensure on top of scrolling items
-        padding-right: 5px; // Gap between icon and scrolling text
+    .community-link {
+      font-size: 10px;
+      padding: 2px 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-        svg {
-          width: 18px;
-          height: 18px;
-        }
-      }
+    .community-link-wrapper {
+      flex-shrink: 0;
+    }
 
-      .community-separator {
-        display: inline-block;
-        margin: 0 1px;
-      }
-
-      .community-link {
-        font-size: 10px;
-        padding: 2px 4px;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .community-link-wrapper {
-        flex-shrink: 0;
-      }
-
-      .community-link.centro-button {
-        margin-left: 4px;
-        padding: 2px 8px;
-        font-size: 9px;
-      }
+    .community-link.centro-button {
+      margin-left: 4px;
+      padding: 2px 8px;
+      font-size: 9px;
     }
   }
 }
