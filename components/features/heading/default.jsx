@@ -13,6 +13,10 @@ const Heading = ({ customFields }) => {
   let path = getFullPath(requestUri).replace(/\/$/, "");
   const section = findByUrl(sections, path);
 
+  if (section?.name === "Hernando" && heading === "Things to Do") {
+    return null;
+  }
+
   return (
     <div className="container">
       <div
