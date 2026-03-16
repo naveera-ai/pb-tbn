@@ -17,6 +17,9 @@ export default {
   API_BASE_URL: "https://sandbox-services.tampabay.com/apis",
   API_AUTHORIZATION: "dbb8add7-7488-4dcc-a259-0946f2062817",
   TBT_API_BASE: "https://api.sandbox.tampabay.com/svc",
+  CONTENT_BASE: "https://api.sandbox.tbt.arcpublishing.com",
+  ARC_ACCESS_TOKEN:
+    "G5VE3CMP20A45J3MKTBTE57HU8E4ASUTUbNFx1ADtPtN3u9UWhc1Hx1yUQG+lFGuK6/hswqv",
   GA_TRACKING_ID: "G-KTBPRMT45T",
   WEATHER_DEFAULT_COUNTY: "hillsborough",
 };
