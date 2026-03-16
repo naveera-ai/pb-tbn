@@ -533,6 +533,13 @@ div
   margin-top: -2px;
 }
 
+.image-caption {
+  font-size: 13px;
+  color: #8a8a8a;
+  margin-top: 10px;
+  font-family: vars.$font-light !important;
+}
+
 @media only screen and (max-width: 1200px) {
   .beacon-publication-specific-article {
     .article-news-blog {
