@@ -1,0 +1,12 @@
+[
+    {
+        "path": "/ellipsis-preview",
+        "layout": "basic",
+        "contentSource": "content-api-v4-preview"
+    },
+    {
+        "path": "/gallery-preview",
+        "layout": "basic",
+        "contentSource": "content-api-v4-preview"
+    }
+]
