@@ -65,40 +65,48 @@ pipelines:
           name: Verify the Deployment Version
           script:
             - apt-get update && apt-get install -y jq
+            - retry_limit="10"
+            - retry_delay="30"
+            - attempt=0
+            - deployment_successful=false
+            - echo "Starting deployment verification loop..."
             - >
-              retry_limit=10;
-              retry_delay=30;
-              attempt=0;
-              deployment_successful=false;
-              echo "Starting deployment verification loop...";
-              PRIOR_VERSION=$(curl -s -X GET "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d" -H "Authorization: Bearer ${Access_token}" | jq -r '.lambdas[-1].Version');
-              echo "Prior version: $PRIOR_VERSION";
-              while [ "$attempt" -lt "$retry_limit" ] && [ "$deployment_successful" = "false" ]; do
-                attempt=$((attempt + 1));
-                echo "Attempt: $attempt / $retry_limit";
-                response=$(curl -s -H "Authorization: Bearer $Access_token" "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d");
+              PRIOR_VERSION=$(curl -X GET "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d" -H 
+              "Authorization: Bearer ${Access_token}" | jq -r
+              '.lambdas[-1].Version')
+            - echo $PRIOR_VERSION
+            - >
+              while [ "$attempt" -lt "$retry_limit" ] && [
+              "$deployment_successful" == "false" ]; do
+                attempt=$((attempt + 1))
+                echo "Attempt: $attempt / $retry_limit"
+                # Replace this with your actual verification logic (e.g., checking API version, deployment status)
+                # Example: Checking a version endpoint                 
+            - >
+              response=$(curl -s -H "Authorization: Bearer $Access_token"
+              "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d")
                 if [ $? -eq 0 ]; then
-                  current_version=$(echo "$response" | jq -r '.lambdas[-1].Version');
-                  echo "Current version: $current_version";
-                  if [ "$current_version" != "$PRIOR_VERSION" ] && [ -n "$current_version" ]; then
-                    echo "Deployment successful: Version updated to $current_version";
-                    deployment_successful=true;
+                  current_version=$(echo "$response" | jq -r '.lambdas[-1].Version')
+                  if [ "$current_version" -gt "$PRIOR_VERSION" ]; then 
+                    echo "Deployment successful: Version updated to $current_version"
+                    deployment_successful=true
                   else
-                    echo "Version not yet updated (Current: $current_version, Prior: $PRIOR_VERSION).";
-                  fi;
+                    echo "Version not yet updated (Current: $current_version, Expected > $PRIOR_VERSION)."
+                  fi                    
                 else
-                  echo "Error calling Fusion API for verification.";
-                fi;
-                if [ "$deployment_successful" = "false" ] && [ "$attempt" -lt "$retry_limit" ]; then
-                  echo "Waiting $retry_delay seconds before next retry...";
-                  sleep "$retry_delay";
-                fi;
-              done;
-              if [ "$deployment_successful" = "true" ]; then
-                echo "Deployment Verified: The new bundle has been deployed successfully.";
+                  echo "Error calling Fusion API for verification."
+                fi
+                if [ "$deployment_successful" == "false" ] && [ "$attempt" -lt "$retry_limit" ]; then
+                  echo "Waiting $retry_delay seconds before next retry..."
+                  sleep "$retry_delay"
+                fi
+              done
+            - >
+              if [ "$deployment_successful" == "true" ]; then
+                echo "::notice title=Deployment Verified::The new bundle appears to have been deployed successfully."
               else
-                echo "Deployment Verification Failed: The deployment did not succeed within the retry limit.";
-                exit 1;
+                echo "::error title=Deployment Verification Failed::The deployment did not succeed within the retry limit."
+                exit 1
               fi
       - step:
           name: Promote the New Version
@@ -186,38 +194,47 @@ pipelines:
           name: Verify the Deployment Version
           script:
             - apt-get update && apt-get install -y jq
+            - retry_limit="10"
+            - retry_delay="30"
+            - attempt=0
+            - deployment_successful=false
+            - echo "Starting deployment verification loop..."
             - >
-              retry_limit=10;
-              retry_delay=30;
-              attempt=0;
-              deployment_successful=false;
-              echo "Starting deployment verification loop...";
-              PRIOR_VERSION=$(curl -s -X GET "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3" -H "Authorization: Bearer ${Access_token_prod}" | jq -r '.lambdas[-1].Version');
-              echo "Prior version: $PRIOR_VERSION";
-              while [ "$attempt" -lt "$retry_limit" ] && [ "$deployment_successful" = "false" ]; do
-                attempt=$((attempt + 1));
-                echo "Attempt: $attempt / $retry_limit";
-                response=$(curl -s -H "Authorization: Bearer $Access_token_prod" "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3");
+              PRIOR_VERSION=$(curl -X GET "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3" -H 
+              "Authorization: Bearer ${Access_token_prod}" | jq -r
+              '.lambdas[-1].Version')
+            - echo $PRIOR_VERSION
+            - >
+              while [ "$attempt" -lt "$retry_limit" ] && [
+              "$deployment_successful" == "false" ]; do
+                attempt=$((attempt + 1))
+                echo "Attempt: $attempt / $retry_limit"
+                # Replace this with your actual verification logic (e.g., checking API version, deployment status)
+                # Example: Checking a version endpoint                 
+            - >
+              response=$(curl -s -H "Authorization: Bearer $Access_token_prod"
+              "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3")
                 if [ $? -eq 0 ]; then
-                  current_version=$(echo "$response" | jq -r '.lambdas[-1].Version');
-                  echo "Current version: $current_version";
-                  if [ "$current_version" != "$PRIOR_VERSION" ] && [ -n "$current_version" ]; then
-                    echo "Deployment successful: Version updated to $current_version";
-                    deployment_successful=true;
+                  current_version=$(echo "$response" | jq -r '.lambdas[-1].Version')
+                  if [ "$current_version" -gt "$PRIOR_VERSION" ]; then 
+                    echo "Deployment successful: Version updated to $current_version"
+                    deployment_successful=true
                   else
-                    echo "Version not yet updated (Current: $current_version, Prior: $PRIOR_VERSION).";
-                  fi;
+                    echo "Version not yet updated (Current: $current_version, Expected > $PRIOR_VERSION)."
+                  fi                    
                 else
-                  echo "Error calling Fusion API for verification.";
-                fi;
-                if [ "$deployment_successful" = "false" ] && [ "$attempt" -lt "$retry_limit" ]; then
-                  echo "Waiting $retry_delay seconds before next retry...";
-                  sleep "$retry_delay";
-                fi;
-              done;
-              if [ "$deployment_successful" = "true" ]; then
-                echo "Deployment Verified: The new bundle has been deployed successfully.";
+                  echo "Error calling Fusion API for verification."
+                fi
+                if [ "$deployment_successful" == "false" ] && [ "$attempt" -lt "$retry_limit" ]; then
+                  echo "Waiting $retry_delay seconds before next retry..."
+                  sleep "$retry_delay"
+                fi
+              done
+            - >
+              if [ "$deployment_successful" == "true" ]; then
+                echo "::notice title=Deployment Verified::The new bundle appears to have been deployed successfully."
               else
-                echo "Deployment Verification Failed: The deployment did not succeed within the retry limit.";
-                exit 1;
+                echo "::error title=Deployment Verification Failed::The deployment did not succeed within the retry limit."
+                exit 1
               fi
+                       
