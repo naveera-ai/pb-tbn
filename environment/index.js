@@ -21,4 +21,5 @@ export default {
   ARC_ACCESS_TOKEN: "G5VE3CMP20A45J3MKTBTE57HU8E4ASUTUbNFx1ADtPtN3u9UWhc1Hx1yUQG+lFGuK6/hswqv",
   GA_TRACKING_ID: "G-KTBPRMT45T",
   WEATHER_DEFAULT_COUNTY: "hillsborough",
+  ADMIN_PATHS: ["/ellipsis-preview", "/gallery-preview"],
 };
