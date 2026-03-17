@@ -65,7 +65,7 @@ pipelines:
           name: Verify the Deployment Version
           script:
             - apt-get update && apt-get install -y jq
-            - retry_limit="10"
+            - retry_limit="20"
             - retry_delay="30"
             - attempt=0
             - deployment_successful=false
