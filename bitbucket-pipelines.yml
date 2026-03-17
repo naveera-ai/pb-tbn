@@ -71,12 +71,14 @@ pipelines:
               attempt=0;
               deployment_successful=false;
               echo "Starting deployment verification loop...";
-              PRIOR_VERSION=$(curl -s -X GET "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d" -H "Authorization: Bearer ${Access_token}" | jq -r '.lambdas[-1].Version');
+              PRIOR_VERSION=$(curl -s -X GET "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d"
+                -H "Authorization: Bearer ${Access_token}" | jq -r '.lambdas[-1].Version');
               echo "Prior version: $PRIOR_VERSION";
               while [ "$attempt" -lt "$retry_limit" ] && [ "$deployment_successful" = "false" ]; do
                 attempt=$((attempt + 1));
                 echo "Attempt: $attempt / $retry_limit";
-                response=$(curl -s -H "Authorization: Bearer $Access_token" "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d");
+                response=$(curl -s -H "Authorization: Bearer $Access_token"
+                  "https://$arcApiSandbox/deployments/fusion/services/?mxId=2a693e6d");
                 if [ $? -eq 0 ]; then
                   current_version=$(echo "$response" | jq -r '.lambdas[-1].Version');
                   echo "Current version: $current_version";
@@ -192,12 +194,14 @@ pipelines:
               attempt=0;
               deployment_successful=false;
               echo "Starting deployment verification loop...";
-              PRIOR_VERSION=$(curl -s -X GET "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3" -H "Authorization: Bearer ${Access_token_prod}" | jq -r '.lambdas[-1].Version');
+              PRIOR_VERSION=$(curl -s -X GET "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3"
+                -H "Authorization: Bearer ${Access_token_prod}" | jq -r '.lambdas[-1].Version');
               echo "Prior version: $PRIOR_VERSION";
               while [ "$attempt" -lt "$retry_limit" ] && [ "$deployment_successful" = "false" ]; do
                 attempt=$((attempt + 1));
                 echo "Attempt: $attempt / $retry_limit";
-                response=$(curl -s -H "Authorization: Bearer $Access_token_prod" "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3");
+                response=$(curl -s -H "Authorization: Bearer $Access_token_prod"
+                  "https://$arcApiProduction/deployments/fusion/services/?mxId=fff3c4e3");
                 if [ $? -eq 0 ]; then
                   current_version=$(echo "$response" | jq -r '.lambdas[-1].Version');
                   echo "Current version: $current_version";
