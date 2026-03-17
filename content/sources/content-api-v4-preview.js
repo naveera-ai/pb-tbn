@@ -1,5 +1,5 @@
-import { addResizedUrls } from "~/modules/resizer/image-helpers";
-import resizerSets from "~/modules/resizer/resizer-sets";
+import { addResizedUrls } from "~/helpers/resizer/image-helpers";
+import resizerSets from "~/helpers/resizer/resizer-sets";
 
 const params = {
     id: "text",
