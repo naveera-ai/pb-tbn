@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
-import { ENVIRONMENT } from "fusion:environment";
+import { ENVIRONMENT, DOMAIN_NAME } from "fusion:environment";
 import layouts from "./layouts.json";
 import "./style.scss";
 import {
@@ -100,7 +100,7 @@ const Story = ({ customFields }) => {
     let urls;
 
     if (contentSource == "clavis") {
-      urls = `https://www.tampabay.com/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`;
+      urls = `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`;
     } else {
       urls = item?.content_elements
         ?.map((el) => el.type == "image" && el.url)
@@ -272,9 +272,8 @@ const Story = ({ customFields }) => {
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             <h4
-              className={`redirect-link vertical-news-header${
-                showNumber ? " headline-unboned" : ""
-              }`}
+              className={`redirect-link vertical-news-header${showNumber ? " headline-unboned" : ""
+                }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
               <span className="latest-news-headline">
                 <span className="latest-news-id">{index + 1}</span>
