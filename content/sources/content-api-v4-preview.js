@@ -8,7 +8,7 @@ const params = {
 };
 
 const resolve = (key = {}) => {
-    const website = key["arc-site"] || "your-site-id"; // replace with your site ID
+    const website = key["arc-site"] || "beacon-media"; // replace with your site ID
     const { id } = key;
     return `/content/v4/?website=${website}&_id=${id}&published=false`;
 };
