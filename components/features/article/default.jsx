@@ -156,6 +156,9 @@ const Article = (props) => {
                 onClick={() => handleRedirect(requestUri, item?.canonical_url)}
               />
             )}
+            <p className="image-caption">
+              {globalContent?.promo_items?.basic?.caption}
+            </p>
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
               {globalContent?.headlines?.basic}
             </h2>
@@ -189,12 +192,6 @@ const Article = (props) => {
                 networks: ["facebook", "twitter", "linkedin", "instagram"],
               }}
             />
-
-            {inlineImages && inlineImages.length > 0 && (
-              <div className="mt-4 mb-4">
-                <Carousel images={inlineImages} />
-              </div>
-            )}
 
             {articleBodyElements && (
               <article
@@ -342,6 +339,12 @@ const Article = (props) => {
                   }}
                 />
               </article>
+            )}
+
+            {inlineImages && inlineImages.length > 0 && (
+              <div className="mt-4 mb-4">
+                <Carousel images={inlineImages} />
+              </div>
             )}
 
             <div class="author-box">
