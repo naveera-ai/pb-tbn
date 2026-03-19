@@ -50,11 +50,10 @@ const Article = (props) => {
     const id = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
 
     if (requestUri.includes("/ellipsis-preview")) {
-      if (globalContent?.redirect_to_tbt) {
-        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${globalContent?._id}/?_ignoreCache=true`;
-      } else if (globalContent?.websites?.tbt) {
-        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${globalContent?._id}/?_ignoreCache=true`;
-      } else if (!globalContent?._id && id) {
+      const isBeaconMediaStory = globalContent?._id && !globalContent?.redirect_to_tbt;
+      if (globalContent?.redirect_to_tbt && !isBeaconMediaStory) {
+        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
+      } else if (globalContent?.websites?.tbt && !isBeaconMediaStory) {
         window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
       }
     }

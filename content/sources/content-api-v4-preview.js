@@ -13,7 +13,8 @@ const params = {
 const resolve = (key = {}) => {
     const { id } = key;
     // Search API returns 200 OK (empty) instead of 404, allowing the component to mount.
-    return `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&published=false`;
+    // Using a simpler query to ensure it finds beacon-media stories locally.
+    return `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:${id}&published=false`;
 };
 
 const transform = (data, query) => {
