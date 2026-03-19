@@ -28,6 +28,7 @@ import BasicImageV2 from "../../global/images/basic-image-v2";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
+  const { requestUri } = useFusionContext();
   const globalContent = props.globalContent || {};
 
   // Client-side fallback fetch logic
