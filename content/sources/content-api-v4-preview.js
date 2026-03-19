@@ -10,14 +10,14 @@ const params = {
 };
 
 const resolve = (key = {}) => {
-    const website = key.website || key["arc-site"] || "beacon-media";
     const { id } = key;
-    return `/content/v4/?website=${website}&_id=${id}&published=false`;
+    return `/content/v4/search/?website=tbt,beacon-media&q=_id:${id}&published=false`;
 };
 
 const transform = (data, query) => {
+    const result = data?.results?.[0] || {};
     const preset = resizerSets[query.imageResizerSet];
-    return addResizedUrls(data, { presets: { ...preset } });
+    return addResizedUrls(result, { presets: { ...preset } });
 };
 
 export default { resolve, transform, params, schemaName: "ans-document" };
