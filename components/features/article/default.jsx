@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useFusionContext } from "fusion:context";
+import { useContent } from "fusion:content";
 import classnames from "classnames";
 import "./default.scss";
 import Consumer from "fusion:consumer";
@@ -27,15 +28,55 @@ import BasicImageV2 from "../../global/images/basic-image-v2";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
-  const { requestUri } = useFusionContext();
   const globalContent = props.globalContent || {};
+
+  // Client-side fallback fetch logic
+  const pathParts = requestUri?.split("/") || [];
+  const previewId = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
+  const isEllipsisPath = requestUri?.includes("/ellipsis-preview");
+  const shouldFetchFallback = isEllipsisPath && !globalContent?._id;
+
+  const fetchedContent = useContent(
+    shouldFetchFallback
+      ? {
+        source: "content-api-v4-by-Id-Unpublished",
+        query: { id: previewId, website: "beacon-media" },
+      }
+      : null
+  );
+
+  useEffect(() => {
+    if (isEllipsisPath) {
+      console.log("DEBUG SSR: globalContent", globalContent);
+      if (shouldFetchFallback) {
+        console.log("DEBUG CLIENT: Starting fallback fetch for ID", previewId);
+      }
+    }
+  }, [isEllipsisPath, globalContent, shouldFetchFallback, previewId]);
+
+  useEffect(() => {
+    if (shouldFetchFallback && fetchedContent) {
+      console.log("DEBUG CLIENT: Fallback fetch result", fetchedContent);
+
+      // If fetchedContent is still empty (404), then we finally REDIRECT to TBT
+      if (!fetchedContent._id && fetchedContent.redirect_to_tbt !== false) {
+        console.log("DEBUG CLIENT: Story not found in Beacon Media. REDIRECTING TO TBT...");
+        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
+      }
+    }
+  }, [fetchedContent, shouldFetchFallback, previewId]);
+
+  // Unified content object (prioritize fetched content if available)
+  const currentContent = (shouldFetchFallback && fetchedContent?._id) ? fetchedContent : globalContent;
+
   const {
-    content_elements: contentElements,
+    content_elements: contentElements = [],
     publish_date: publishDate,
     revision,
     taxonomy: { tags } = {},
     subtype = null,
-  } = globalContent;
+  } = currentContent;
+
   const published = revision?.published ?? false;
   const { disableAds = false, continuousScroll1Ads = 15 } =
     props && props.customFields;
@@ -44,29 +85,6 @@ const Article = (props) => {
 
   const articleBody = useRef(null);
   const [showTopMedRect, setShowTopMedRect] = useState(false);
-
-  useEffect(() => {
-    const pathParts = requestUri?.split("/") || [];
-    const id = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
-
-    if (requestUri.includes("/ellipsis-preview")) {
-      const isBeaconMediaStory = globalContent?._id && !globalContent?.redirect_to_tbt;
-      console.log("DEBUG: globalContent", globalContent);
-      console.log("DEBUG: raw data from source", globalContent?._debug_raw_data);
-      console.log("DEBUG: id", id);
-      console.log("DEBUG: redirect_to_tbt flag", globalContent?.redirect_to_tbt);
-      console.log("DEBUG: isBeaconMediaStory calculation", isBeaconMediaStory);
-
-      if (globalContent?.redirect_to_tbt && !isBeaconMediaStory) {
-        console.log("DEBUG: WOULD REDIRECT TO TBT");
-        // window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
-      } else if (globalContent?.websites?.tbt && !isBeaconMediaStory) {
-        console.log("DEBUG: WOULD REDIRECT TO TBT (via websites.tbt)");
-        // window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
-      }
-    }
-  }, [requestUri, globalContent]);
-
   const elementClasses = {
     imageClasses: "article__body-image",
     oembedClasses: "article__body-oembed",
@@ -84,7 +102,7 @@ const Article = (props) => {
     center: "article__body-align article__body-align-center",
   };
 
-  const authordetails = globalContent?.credits?.by?.[0];
+  const authordetails = currentContent?.credits?.by?.[0];
 
   const authorImage =
     authordetails?.image?.url ||
@@ -95,7 +113,7 @@ const Article = (props) => {
     ? contentElements
     : inlineAdLogic(
       contentElements,
-      globalContent,
+      currentContent,
       showTopMedRect,
       continuousScroll1Ads,
     );
@@ -133,7 +151,7 @@ const Article = (props) => {
     { isDefault: true, height: 0, width: 620 },
   ];
 
-  const authors = globalContent?.credits?.by
+  const authors = currentContent?.credits?.by
     ?.map((author) => author?.name?.replace(/^By\s+/i, ""))
     .join(", ");
 
@@ -160,13 +178,13 @@ const Article = (props) => {
   //   });
   // }
 
-  const image = getImageValues(globalContent) || "";
+  const image = getImageValues(currentContent) || "";
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {globalContent?.promo_items && segments?.[0] != "viewpoints" && (
+            {currentContent?.promo_items && segments?.[0] != "viewpoints" && (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
@@ -176,43 +194,41 @@ const Article = (props) => {
                 onClick={() =>
                   handleRedirect(
                     requestUri,
-                    globalContent?.canonical_url,
+                    currentContent?.canonical_url,
                   )
                 }
               />
             )}
             <p className="image-caption">
-              {globalContent?.promo_items?.basic?.caption}
+              {currentContent?.promo_items?.basic?.caption}
             </p>
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
-              {globalContent?.headlines?.basic}
+              {currentContent?.headlines?.basic}
             </h2>
             <p className="tbn-specific-article-description margin-bottom line-height">
-              {globalContent?.description?.basic ||
-                globalContent?.subheadlines?.basic}
+              {currentContent?.description?.basic ||
+                currentContent?.subheadlines?.basic}
             </p>
             <p className="tbn-specific-article-description common-description line-height mb-0 ">
               {authors && `By ${authors}`}
             </p>
             <div className="beacon-article-summary margin-top">
-              {/* {findParent(globalContent) && (
+              {/* {findParent(currentContent) && (
                 <p className="tbn-specific-article-date">
-                  {findParent(globalContent)}
+                  {findParent(currentContent)}
                 </p>
               )}
-              {findCategory(globalContent) && (
+              {findCategory(currentContent) && (
                 <p className="tbn-specific-article-date">
-                  {findCategory(globalContent)}
+                  {findCategory(currentContent)}
                 </p>
               )} */}
-
               <p className="tbn-specific-article-date">
-                {formatToDayLabel(globalContent?.display_date, true)}
+                {formatToDayLabel(currentContent?.display_date, true)}
               </p>
             </div>
-
             <SocialShare
-              item={globalContent}
+              item={currentContent}
               customFields={{
                 networks: ["facebook", "twitter", "linkedin", "instagram"],
               }}
