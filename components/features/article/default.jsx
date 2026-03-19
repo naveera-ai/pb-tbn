@@ -46,19 +46,22 @@ const Article = (props) => {
       : null
   );
 
+  // Server-side guard to prevent content flashing
+  if (isEllipsisPath && globalContent?.redirect_to_tbt) {
+    const redirectUrl = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
+    return (
+      <div className="container" style={{ textAlign: "center", padding: "100px 0" }}>
+        <p>Redirecting...</p>
+        <meta httpEquiv="refresh" content={`0;url=${redirectUrl}`} />
+      </div>
+    );
+  }
+
   useEffect(() => {
     if (isEllipsisPath && globalContent?.redirect_to_tbt) {
       window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
     }
   }, [isEllipsisPath, globalContent, previewId]);
-
-  useEffect(() => {
-    if (shouldFetchFallback && fetchedContent) {
-      if (!fetchedContent._id) {
-        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
-      }
-    }
-  }, [fetchedContent, shouldFetchFallback, previewId]);
 
   // Unified content object (prioritize fetched content if available)
   const currentContent = (shouldFetchFallback && fetchedContent?._id) ? fetchedContent : globalContent;
