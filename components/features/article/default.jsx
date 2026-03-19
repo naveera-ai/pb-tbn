@@ -28,17 +28,15 @@ import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
   const { requestUri } = useFusionContext();
+  const globalContent = props.globalContent || {};
   const {
-    globalContent: {
-      content_elements: contentElements,
-      publish_date: publishDate,
-      revision,
-      taxonomy: { tags } = {},
-      subtype = null,
-    } = {},
-  } = props;
+    content_elements: contentElements,
+    publish_date: publishDate,
+    revision,
+    taxonomy: { tags } = {},
+    subtype = null,
+  } = globalContent;
   const published = revision?.published ?? false;
-  const { globalContent } = props;
   const { disableAds = false, continuousScroll1Ads = 15 } =
     props && props.customFields;
 
@@ -48,11 +46,15 @@ const Article = (props) => {
   const [showTopMedRect, setShowTopMedRect] = useState(false);
 
   useEffect(() => {
-    if (
-      requestUri.includes("/ellipsis-preview") &&
-      globalContent?.websites?.tbt
-    ) {
-      window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${globalContent?._id}/?_ignoreCache=true`;
+    const pathParts = requestUri?.split("/") || [];
+    const id = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
+
+    if (requestUri.includes("/ellipsis-preview")) {
+      if (globalContent?.websites?.tbt) {
+        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${globalContent?._id}/?_ignoreCache=true`;
+      } else if (!props.globalContent && id) {
+        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
+      }
     }
   }, [requestUri, globalContent]);
 
