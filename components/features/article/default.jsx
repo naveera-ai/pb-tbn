@@ -52,9 +52,10 @@ const Article = (props) => {
     if (requestUri.includes("/ellipsis-preview")) {
       const isBeaconMediaStory = globalContent?._id && !globalContent?.redirect_to_tbt;
       console.log("DEBUG: globalContent", globalContent);
+      console.log("DEBUG: raw data from source", globalContent?._debug_raw_data);
       console.log("DEBUG: id", id);
-      console.log("DEBUG: redirect_to_tbt", globalContent?.redirect_to_tbt);
-      console.log("DEBUG: isBeaconMediaStory", isBeaconMediaStory);
+      console.log("DEBUG: redirect_to_tbt flag", globalContent?.redirect_to_tbt);
+      console.log("DEBUG: isBeaconMediaStory calculation", isBeaconMediaStory);
 
       if (globalContent?.redirect_to_tbt && !isBeaconMediaStory) {
         console.log("DEBUG: WOULD REDIRECT TO TBT");
