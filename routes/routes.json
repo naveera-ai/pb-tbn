@@ -1,0 +1,7 @@
+[
+    {
+        "path": "/ellipsis-preview/:id/",
+        "type": "default",
+        "layout": "basic"
+    }
+]
