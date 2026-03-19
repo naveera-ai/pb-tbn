@@ -12,22 +12,27 @@ const params = {
 
 const resolve = (key = {}) => {
     const { id } = key;
-    const url = `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&published=false`;
-    console.log("DEBUG SOURCE: resolve URL", url);
+    const url = `${CONTENT_BASE}/content/v4/stories/?_id=${id}&published=false`;
+    console.log("DEBUG SOURCE: resolve URL (Direct Fetch)", url);
     return url;
 };
 
 const transform = (data, query) => {
-    console.log("DEBUG SOURCE: transform data results length", data?.results?.length);
-    if (!data || !data.results || data.results.length === 0) {
+    console.log("DEBUG SOURCE: transform data results count", data?.results?.length);
+    console.log("DEBUG SOURCE: transform direct ID", data?._id);
+
+    // Support both direct story objects and search results array
+    const story = data?.results?.[0] || (data?._id ? data : null);
+
+    if (!story) {
         return {
             redirect_to_tbt: true,
-            _debug_raw_data: data // Pass data for inspection
+            _debug_raw_data: data
         };
     }
     const preset = resizerSets[query.imageResizerSet];
     return {
-        ...addResizedUrls(data.results[0], { presets: { ...preset } }),
+        ...addResizedUrls(story, { presets: { ...preset } }),
         _debug_raw_data: data
     };
 };
