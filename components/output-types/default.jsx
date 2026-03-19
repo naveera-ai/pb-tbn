@@ -50,29 +50,6 @@ export default ({
     <body>
       <div id="fusion-app" className="output-type--default">{children}</div>
       <Fusion />
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-        (function() {
-          if (window.location.pathname.includes('/ellipsis-preview/')) {
-              // If we see "Not Found" or if the article component is missing, redirect.
-              // We use a timeout to give the page a chance to render locally if it's beacon-media.
-              setTimeout(function() {
-                  var isNotFound = document.body.innerText.trim() === 'Not Found';
-                  var isNoArticle = !document.querySelector('.article');
-                  if (isNotFound || isNoArticle) {
-                      var pathParts = window.location.pathname.split('/');
-                      var id = pathParts[pathParts.indexOf('ellipsis-preview') + 1];
-                      if (id) {
-                          window.location.href = 'https://www.tampabaytest.com/ellipsis-preview/' + id + '/?_ignoreCache=true';
-                      }
-                  }
-              }, 500);
-          }
-        })();
-      `,
-        }}
-      />
     </body>
   </html>
 );
