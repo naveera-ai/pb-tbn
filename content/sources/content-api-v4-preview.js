@@ -1,5 +1,6 @@
 import { addResizedUrls } from "~/helpers/resizer/image-helpers";
 import resizerSets from "~/helpers/resizer/resizer-sets";
+import { CONTENT_BASE } from "fusion:environment";
 
 const params = {
     id: "text",
@@ -11,7 +12,9 @@ const params = {
 
 const resolve = (key = {}) => {
     const { id } = key;
-    return `/content/v4/search/?website=tbt,beacon-media&q=_id:${id}&published=false`;
+    // Using Search API instead of direct fetch because Search returns 200 (empty) instead of 404
+    // which allows the component to mount and redirect gracefully.
+    return `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:${id}&published=false`;
 };
 
 const transform = (data, query) => {
