@@ -52,7 +52,7 @@ const Article = (props) => {
     if (requestUri.includes("/ellipsis-preview")) {
       if (globalContent?.websites?.tbt) {
         window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${globalContent?._id}/?_ignoreCache=true`;
-      } else if ((!props.globalContent || Object.keys(globalContent).length === 0) && id) {
+      } else if (!globalContent?._id && id) {
         window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
       }
     }
