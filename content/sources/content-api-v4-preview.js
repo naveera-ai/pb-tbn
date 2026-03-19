@@ -12,7 +12,7 @@ const params = {
 
 const resolve = (key = {}) => {
     const { id } = key;
-    const url = `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&published=false`;
+    const url = `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&size=1`;
     console.log("DEBUG SOURCE: resolve URL (Search Wrapper)", url);
     return url;
 };

@@ -180,6 +180,16 @@ const Article = (props) => {
   // }
 
   const image = getImageValues(currentContent) || "";
+
+  // Show loading indicator during fallback fetch
+  if (shouldFetchFallback && !fetchedContent) {
+    return (
+      <div className="container" style={{ textAlign: "center", padding: "100px 0" }}>
+        <p>Loading story details...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container">
