@@ -47,6 +47,15 @@ const Article = (props) => {
   const articleBody = useRef(null);
   const [showTopMedRect, setShowTopMedRect] = useState(false);
 
+  useEffect(() => {
+    if (
+      requestUri.includes("/ellipsis-preview") &&
+      globalContent?.websites?.tbt
+    ) {
+      window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${globalContent?._id}/?_ignoreCache=true`;
+    }
+  }, [requestUri, globalContent]);
+
   const elementClasses = {
     imageClasses: "article__body-image",
     oembedClasses: "article__body-oembed",
@@ -74,11 +83,11 @@ const Article = (props) => {
   const articleBodyElements = disableAds
     ? contentElements
     : inlineAdLogic(
-        contentElements,
-        globalContent,
-        showTopMedRect,
-        continuousScroll1Ads,
-      );
+      contentElements,
+      globalContent,
+      showTopMedRect,
+      continuousScroll1Ads,
+    );
 
   useEffect(() => {
     if (
@@ -153,7 +162,12 @@ const Article = (props) => {
                 imageObject={{ ...image }}
                 published={image?.additional_properties?.published}
                 publishDate={image?.created_date || image?.last_updated_date}
-                onClick={() => handleRedirect(requestUri, item?.canonical_url)}
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    globalContent?.canonical_url,
+                  )
+                }
               />
             )}
             <p className="image-caption">

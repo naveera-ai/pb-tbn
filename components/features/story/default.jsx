@@ -102,7 +102,7 @@ const Story = ({ customFields }) => {
     if (contentSource == "clavis") {
       urls = urls =
         item?.promo_items?.basic?.additional_properties?.resizeUrl &&
-        item?.promo_items?.basic?.additional_properties?.resizeUrl !==
+          item?.promo_items?.basic?.additional_properties?.resizeUrl !==
           "undefined"
           ? `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`
           : DefaultImage;
@@ -144,12 +144,22 @@ const Story = ({ customFields }) => {
                 imageObject={{ ...image }}
                 published={image?.additional_properties?.published}
                 publishDate={image?.created_date || image?.last_updated_date}
-                onClick={() => handleRedirect(requestUri, newPath)}
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    newPath,
+                  )
+                }
               />
             ) : (
               <img
                 src={DefaultImage}
-                onClick={() => handleRedirect(requestUri, newPath)}
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    newPath,
+                  )
+                }
                 className="redirect-link"
                 alt={headline}
               />
@@ -222,7 +232,11 @@ const Story = ({ customFields }) => {
                     className="redirect-link"
                     style={{ objectFit: "contain" }}
                     onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
+                      handleRedirect(
+                        requestUri,
+                        item?.canonical_url,
+                        item?.websites?.tbt ? "tbt" : "beacon-media",
+                      )
                     }
                   />
                 ))}
@@ -277,9 +291,8 @@ const Story = ({ customFields }) => {
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             <h4
-              className={`redirect-link vertical-news-header${
-                showNumber ? " headline-unboned" : ""
-              }`}
+              className={`redirect-link vertical-news-header${showNumber ? " headline-unboned" : ""
+                }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
               <span className="latest-news-headline">
                 <span className="latest-news-id">{index + 1}</span>
@@ -319,7 +332,10 @@ const Story = ({ customFields }) => {
                       image?.created_date || image?.last_updated_date
                     }
                     onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
+                      handleRedirect(
+                        requestUri,
+                        item?.canonical_url,
+                      )
                     }
                   />
                 ) : (
@@ -329,7 +345,10 @@ const Story = ({ customFields }) => {
                     className="redirect-link"
                     style={{ objectFit: "contain" }}
                     onClick={() =>
-                      handleRedirect(requestUri, item?.canonical_url)
+                      handleRedirect(
+                        requestUri,
+                        item?.canonical_url,
+                      )
                     }
                   />
                 ))}
