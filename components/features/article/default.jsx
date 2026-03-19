@@ -5,7 +5,7 @@ import "./default.scss";
 import Consumer from "fusion:consumer";
 import PropTypes from "prop-types";
 import ArticleBody from "@arc-core-components/feature_article-body";
-import { useContent } from "fusion:content";
+
 import {
   findCategory,
   findParent,
@@ -28,20 +28,7 @@ import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
   const { requestUri } = useFusionContext();
-  const pathParts = requestUri?.split("/") || [];
-  const id = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
-
-  // Manual fetch to bypass system-level 404
-  const manualContent = useContent(
-    requestUri.includes("/ellipsis-preview")
-      ? {
-        source: "content-api-v4-preview",
-        query: { id, imageResizerSet: "article-body" },
-      }
-      : null,
-  );
-
-  const globalContent = manualContent || props.globalContent || {};
+  const globalContent = props.globalContent || {};
   const {
     content_elements: contentElements,
     publish_date: publishDate,
@@ -59,13 +46,18 @@ const Article = (props) => {
   const [showTopMedRect, setShowTopMedRect] = useState(false);
 
   useEffect(() => {
+    const pathParts = requestUri?.split("/") || [];
+    const id = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
+
     if (requestUri.includes("/ellipsis-preview")) {
-      // If manual fetch returns an error OR null AND we have an ID, it's a TBT story
-      if ((manualContent === null || manualContent?.error) && id) {
+      const isBeaconMediaStory = globalContent?._id && !globalContent?.redirect_to_tbt;
+      if (globalContent?.redirect_to_tbt && !isBeaconMediaStory) {
+        window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
+      } else if (globalContent?.websites?.tbt && !isBeaconMediaStory) {
         window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${id}/?_ignoreCache=true`;
       }
     }
-  }, [requestUri, manualContent, id]);
+  }, [requestUri, globalContent]);
 
   const elementClasses = {
     imageClasses: "article__body-image",
