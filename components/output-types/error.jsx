@@ -1,39 +1,7 @@
 import React from "react";
 import { DOMAIN_NAME } from "fusion:environment";
 
-const ErrorOutputType = ({ requestUri }) => {
-    const isEllipsisPreview = requestUri?.includes("/ellipsis-preview/");
-
-    if (isEllipsisPreview) {
-        // Extract the story ID from the path: /ellipsis-preview/{id}/
-        const pathParts = requestUri?.split("/") || [];
-        const previewIndex = pathParts.indexOf("ellipsis-preview");
-        const id = pathParts[previewIndex + 1] || "";
-
-        const redirectUrl = `${DOMAIN_NAME}/ellipsis-preview/${id}/?_ignoreCache=true`;
-
-        console.log("ERROR OUTPUT: TBT redirect triggered for", requestUri);
-        console.log("ERROR OUTPUT: Redirecting to", redirectUrl);
-
-        return (
-            <html lang="en">
-                <head>
-                    <title>Redirecting...</title>
-                    {/* Immediate meta-refresh redirect (server-side safe) */}
-                    <meta httpEquiv="refresh" content={`0;url=${redirectUrl}`} />
-                </head>
-                <body>
-                    <p>Redirecting to Tampa Bay Times preview...</p>
-                    {/* Client-side JS redirect as backup */}
-                    <script
-                        dangerouslySetInnerHTML={{
-                            __html: `window.location.replace("${redirectUrl}");`,
-                        }}
-                    />
-                </body>
-            </html>
-        );
-    }
+const ErrorOutputType = () => {
 
     // Default 404 page for all other missing pages
     return (

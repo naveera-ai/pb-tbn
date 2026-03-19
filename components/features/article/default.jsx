@@ -47,21 +47,14 @@ const Article = (props) => {
   );
 
   useEffect(() => {
-    if (isEllipsisPath) {
-      console.log("DEBUG SSR: globalContent", globalContent);
-      if (shouldFetchFallback) {
-        console.log("DEBUG CLIENT: Starting fallback fetch for ID", previewId);
-      }
+    if (isEllipsisPath && globalContent?.redirect_to_tbt) {
+      window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
     }
-  }, [isEllipsisPath, globalContent, shouldFetchFallback, previewId]);
+  }, [isEllipsisPath, globalContent, previewId]);
 
   useEffect(() => {
     if (shouldFetchFallback && fetchedContent) {
-      console.log("DEBUG CLIENT: Fallback fetch result", fetchedContent);
-
-      // If fetchedContent is still empty (404), then we finally REDIRECT to TBT
-      if (!fetchedContent._id && fetchedContent.redirect_to_tbt !== false) {
-        console.log("DEBUG CLIENT: Story not found in Beacon Media. REDIRECTING TO TBT...");
+      if (!fetchedContent._id) {
         window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
       }
     }
