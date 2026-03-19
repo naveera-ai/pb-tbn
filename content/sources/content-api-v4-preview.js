@@ -12,19 +12,24 @@ const params = {
 
 const resolve = (key = {}) => {
     const { id } = key;
-    // Search API returns 200 OK (empty) instead of 404, allowing the component to mount.
-    // Using the exact syntax provided: q=_id:"ID"
-    return `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&published=false`;
+    const url = `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&published=false`;
+    console.log("DEBUG SOURCE: resolve URL", url);
+    return url;
 };
 
 const transform = (data, query) => {
+    console.log("DEBUG SOURCE: transform data results length", data?.results?.length);
     if (!data || !data.results || data.results.length === 0) {
-        // Return a special flag for the component to handle the redirect
-        return { redirect_to_tbt: true };
+        return {
+            redirect_to_tbt: true,
+            _debug_raw_data: data // Pass data for inspection
+        };
     }
     const preset = resizerSets[query.imageResizerSet];
-    // Since search returns an array, we take the first result
-    return addResizedUrls(data.results[0], { presets: { ...preset } });
+    return {
+        ...addResizedUrls(data.results[0], { presets: { ...preset } }),
+        _debug_raw_data: data
+    };
 };
 
 export default { resolve, transform, params, schemaName: "ans-document" };
