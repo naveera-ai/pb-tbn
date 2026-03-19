@@ -11,8 +11,8 @@ const params = {
 };
 
 const resolve = (key = {}) => {
-    const { id } = key;
-    const url = `${CONTENT_BASE}/content/v4/stories/?_id=${id}&published=false`;
+    const { id, website } = key;
+    const url = `${CONTENT_BASE}/content/v4/stories/?_id=${id}&website=${website || "beacon-media"}&published=false`;
     console.log("DEBUG SOURCE: resolve URL (Direct Fetch)", url);
     return url;
 };
