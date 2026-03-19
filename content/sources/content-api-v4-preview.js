@@ -1,6 +1,7 @@
+import axios from "axios";
 import { addResizedUrls } from "~/helpers/resizer/image-helpers";
 import resizerSets from "~/helpers/resizer/resizer-sets";
-import { CONTENT_BASE } from "fusion:environment";
+import { CONTENT_BASE, ARC_ACCESS_TOKEN } from "fusion:environment";
 
 const params = {
     id: "text",
@@ -10,31 +11,35 @@ const params = {
     imageResizerSetAdditions: "text"
 };
 
-const resolve = (key = {}) => {
+const fetch = (key = {}) => {
     const { id } = key;
-    const url = `${CONTENT_BASE}/content/v4/search/?website=beacon-media&q=_id:"${id}"&size=1`;
-    console.log("DEBUG SOURCE: resolve URL (Search Wrapper)", url);
-    return url;
+    const url = `${CONTENT_BASE}/content/v4/?website=beacon-media&_id=${id}`;
+
+    const headers = {
+        Authorization: `Bearer ${ARC_ACCESS_TOKEN}`
+    };
+
+    return axios.get(url, { headers })
+        .then(response => response.data)
+        .catch(error => {
+            if (error.response && error.response.status === 404) {
+                return { redirect_to_tbt: true };
+            }
+            throw error;
+        });
 };
 
 const transform = (data, query) => {
-    console.log("DEBUG SOURCE: transform data results count", data?.results?.length);
-    console.log("DEBUG SOURCE: transform direct ID", data?._id);
-
-    // Support both direct story objects and search results array
-    const story = data?.results?.[0] || (data?._id ? data : null);
-
-    if (!story) {
+    if (!data || data.redirect_to_tbt) {
         return {
             redirect_to_tbt: true,
-            _debug_raw_data: data
         };
     }
+
     const preset = resizerSets[query.imageResizerSet];
     return {
-        ...addResizedUrls(story, { presets: { ...preset } }),
-        _debug_raw_data: data
+        ...addResizedUrls(data, { presets: { ...preset } }),
     };
 };
 
-export default { resolve, transform, params, schemaName: "ans-document" };
+export default { fetch, transform, params, schemaName: "ans-document" };
