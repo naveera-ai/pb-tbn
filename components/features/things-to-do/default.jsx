@@ -19,24 +19,25 @@ const ThingsToDo = ({ customFields = {} }) => {
 
   const isVisible = sections.some(({ url, publication }) =>
     [url, ...(publication?.map((p) => p.url) || [])].some((path) =>
-      currentPath.startsWith(path)
-    )
+      currentPath.startsWith(path),
+    ),
   );
 
   const articleId = articles[lastSegment];
 
-  if (!isVisible || !articleId) return null;
+  if (!isVisible || !articleId || articles[lastSegment] === "hernando")
+    return null;
 
-  const query = {
-    website_url: articleId,
-  };
-
-  const story = useContent({
-    source: "content-api",
-    query,
+  const postDetails = useContent({
+    source: "collections",
+    query: {
+      collectionId: articleId,
+      size: 1,
+      offset: 0,
+    },
   });
 
-  const image = getImageValues(story) || "";
+  const image = getImageValues(postDetails?.content_elements[0]) || "";
 
   return (
     <div className="container">
@@ -48,7 +49,12 @@ const ThingsToDo = ({ customFields = {} }) => {
             imageObject={{ ...image }}
             published={image?.additional_properties?.published}
             publishDate={image?.created_date || image?.last_updated_date}
-            onClick={() => handleRedirect(requestUri, story?.canonical_url)}
+            onClick={() =>
+              handleRedirect(
+                requestUri,
+                postDetails?.content_elements[0]?.canonical_url,
+              )
+            }
           />
           <h4>
             <span
@@ -58,8 +64,13 @@ const ThingsToDo = ({ customFields = {} }) => {
                 fontSize: "20px",
                 cursor: "pointer",
               }}
-              onClick={() => handleRedirect(requestUri, story?.canonical_url)}>
-              {story?.headlines.basic}
+              onClick={() =>
+                handleRedirect(
+                  requestUri,
+                  postDetails?.content_elements[0]?.canonical_url,
+                )
+              }>
+              {postDetails?.content_elements[0]?.headlines?.basic}
             </span>
           </h4>
         </div>

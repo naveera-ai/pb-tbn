@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useContent } from "fusion:content";
 import { useFusionContext } from "fusion:context";
-import { ENVIRONMENT } from "fusion:environment";
+import { ENVIRONMENT, DOMAIN_NAME } from "fusion:environment";
 import layouts from "./layouts.json";
 import "./style.scss";
 import {
@@ -100,7 +100,12 @@ const Story = ({ customFields }) => {
     let urls;
 
     if (contentSource == "clavis") {
-      urls = `https://www.tampabay.com/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`;
+      urls = urls =
+        item?.promo_items?.basic?.additional_properties?.resizeUrl &&
+        item?.promo_items?.basic?.additional_properties?.resizeUrl !==
+          "undefined"
+          ? `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`
+          : DefaultImage;
     } else {
       urls = item?.content_elements
         ?.map((el) => el.type == "image" && el.url)

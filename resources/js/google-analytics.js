@@ -3,4 +3,4 @@ function gtag() {
   dataLayer.push(arguments);
 }
 gtag("js", new Date());
-gtag("config", "G-ZX61TSW3GT");
+gtag("config", window?.Fusion?.environment?.GA_TRACKING_ID);

@@ -1,5 +1,5 @@
 const env =
-  window?.Fusion?.environment?.ENVIRONMENT === "tbt-fff3c4e3"
+  window?.Fusion?.environment?.ENVIRONMENT === `tbt-${window?.Fusion?.environment?.ARC_MX_ID}`
     ? "prod"
     : "sandbox";
 
@@ -24,8 +24,6 @@ const clavis_UUID = localStorage.getItem("Clavis_UUID");
 
 // Detect clicks, but only parse clicks on links that have the data attribute `data-clavis`.
 document.addEventListener("click", (event) => {
-  debugger;
-  debugger;
   const element = event.target.closest("[data-clavis]");
   if (!element) return;
 
