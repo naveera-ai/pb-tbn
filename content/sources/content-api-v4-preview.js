@@ -13,7 +13,7 @@ const params = {
 
 const fetch = (key = {}) => {
     const { id } = key;
-    const url = `${CONTENT_BASE}/content/v4/?website=beacon-media&_id=${id}`;
+    const url = `${CONTENT_BASE}/content/v4/?website=beacon-media&_id=${id}&published=false`;
 
     const headers = {
         Authorization: `Bearer ${ARC_ACCESS_TOKEN}`
