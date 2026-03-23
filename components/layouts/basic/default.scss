@@ -2,11 +2,13 @@
   background: #fffbfa;
   padding: 0;
 }
+
 .right-side-section {
   margin-top: 10px;
+
   .container:first-child {
     .news-details-header {
-      margin-top: 5px !important;
+      margin-top: 20px !important;
     }
   }
 
@@ -18,6 +20,7 @@
 .common-header {
   padding: 0;
 }
+
 /* Tablet */
 @media (max-width: 1024px) {
   .min-h-screen {
