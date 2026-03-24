@@ -16,6 +16,7 @@ const Heading = ({ customFields }) => {
   if (section?.name === "Hernando" && heading === "Things to Do") {
     return null;
   }
+
   return (
     <div className="container">
       <div
