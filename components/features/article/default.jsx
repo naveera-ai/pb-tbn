@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useFusionContext } from "fusion:context";
+import { useContent } from "fusion:content";
 import classnames from "classnames";
 import "./default.scss";
 import Consumer from "fusion:consumer";
@@ -28,17 +29,52 @@ import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
   const { requestUri } = useFusionContext();
+  const globalContent = props.globalContent || {};
+
+  // Client-side fallback fetch logic
+  const pathParts = requestUri?.split("/") || [];
+  const previewId = pathParts[pathParts.indexOf("ellipsis-preview") + 1];
+  const isEllipsisPath = requestUri?.includes("/ellipsis-preview");
+  const shouldFetchFallback = isEllipsisPath && !globalContent?._id;
+
+  const fetchedContent = useContent(
+    shouldFetchFallback
+      ? {
+        source: "content-api-v4-by-Id-Unpublished",
+        query: { id: previewId, website: "beacon-media" },
+      }
+      : null
+  );
+
+  // Server-side guard to prevent content flashing
+  if (isEllipsisPath && globalContent?.redirect_to_tbt) {
+    const redirectUrl = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
+    return (
+      <div className="container" style={{ textAlign: "center", padding: "100px 0" }}>
+        <p>Redirecting...</p>
+        <meta httpEquiv="refresh" content={`0;url=${redirectUrl}`} />
+      </div>
+    );
+  }
+
+  useEffect(() => {
+    if (isEllipsisPath && globalContent?.redirect_to_tbt) {
+      window.location.href = `https://www.tampabaytest.com/ellipsis-preview/${previewId}/?_ignoreCache=true`;
+    }
+  }, [isEllipsisPath, globalContent, previewId]);
+
+  // Unified content object (prioritize fetched content if available)
+  const currentContent = (shouldFetchFallback && fetchedContent?._id) ? fetchedContent : globalContent;
+
   const {
-    globalContent: {
-      content_elements: contentElements,
-      publish_date: publishDate,
-      revision,
-      taxonomy: { tags } = {},
-      subtype = null,
-    } = {},
-  } = props;
+    content_elements: contentElements = [],
+    publish_date: publishDate,
+    revision,
+    taxonomy: { tags } = {},
+    subtype = null,
+  } = currentContent;
+
   const published = revision?.published ?? false;
-  const { globalContent } = props;
   const { disableAds = false, continuousScroll1Ads = 15 } =
     props && props.customFields;
 
@@ -46,7 +82,6 @@ const Article = (props) => {
 
   const articleBody = useRef(null);
   const [showTopMedRect, setShowTopMedRect] = useState(false);
-
   const elementClasses = {
     imageClasses: "article__body-image",
     oembedClasses: "article__body-oembed",
@@ -64,7 +99,7 @@ const Article = (props) => {
     center: "article__body-align article__body-align-center",
   };
 
-  const authordetails = globalContent?.credits?.by?.[0];
+  const authordetails = currentContent?.credits?.by?.[0];
 
   const authorImage =
     authordetails?.image?.url ||
@@ -74,11 +109,11 @@ const Article = (props) => {
   const articleBodyElements = disableAds
     ? contentElements
     : inlineAdLogic(
-        contentElements,
-        globalContent,
-        showTopMedRect,
-        continuousScroll1Ads,
-      );
+      contentElements,
+      currentContent,
+      showTopMedRect,
+      continuousScroll1Ads,
+    );
 
   useEffect(() => {
     if (
@@ -113,7 +148,7 @@ const Article = (props) => {
     { isDefault: true, height: 0, width: 620 },
   ];
 
-  const authors = globalContent?.credits?.by
+  const authors = currentContent?.credits?.by
     ?.map((author) => author?.name?.replace(/^By\s+/i, ""))
     .join(", ");
 
@@ -140,54 +175,67 @@ const Article = (props) => {
   //   });
   // }
 
-  const image = getImageValues(globalContent) || "";
+  const image = getImageValues(currentContent) || "";
+
+  // Show loading indicator during fallback fetch
+  if (shouldFetchFallback && !fetchedContent) {
+    return (
+      <div className="container" style={{ textAlign: "center", padding: "100px 0" }}>
+        <p>Loading story details...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="beacon-publication-specific-article ">
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {globalContent?.promo_items && segments?.[0] != "viewpoints" && (
+            {currentContent?.promo_items && segments?.[0] != "viewpoints" && (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
                 imageObject={{ ...image }}
                 published={image?.additional_properties?.published}
                 publishDate={image?.created_date || image?.last_updated_date}
-                onClick={() => handleRedirect(requestUri, item?.canonical_url)}
+                onClick={() =>
+                  handleRedirect(
+                    requestUri,
+                    currentContent?.canonical_url,
+                  )
+                }
               />
             )}
             <p className="image-caption">
-              {globalContent?.promo_items?.basic?.caption}
+              {currentContent?.promo_items?.basic?.caption}
             </p>
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
-              {globalContent?.headlines?.basic}
+              {currentContent?.headlines?.basic}
             </h2>
             <p className="tbn-specific-article-description margin-bottom line-height">
-              {globalContent?.description?.basic ||
-                globalContent?.subheadlines?.basic}
+              {currentContent?.description?.basic ||
+                currentContent?.subheadlines?.basic}
             </p>
             <p className="tbn-specific-article-description common-description line-height mb-0 ">
               {authors && `By ${authors}`}
             </p>
             <div className="beacon-article-summary margin-top">
-              {/* {findParent(globalContent) && (
+              {/* {findParent(currentContent) && (
                 <p className="tbn-specific-article-date">
-                  {findParent(globalContent)}
+                  {findParent(currentContent)}
                 </p>
               )}
-              {findCategory(globalContent) && (
+              {findCategory(currentContent) && (
                 <p className="tbn-specific-article-date">
-                  {findCategory(globalContent)}
+                  {findCategory(currentContent)}
                 </p>
               )} */}
-
               <p className="tbn-specific-article-date">
-                {formatToDayLabel(globalContent?.display_date, true)}
+                {formatToDayLabel(currentContent?.display_date, true)}
               </p>
             </div>
-
             <SocialShare
-              item={globalContent}
+              item={currentContent}
               customFields={{
                 networks: ["facebook", "twitter", "linkedin", "instagram"],
               }}
