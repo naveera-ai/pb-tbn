@@ -3,7 +3,6 @@ export default {
     GTM_ID: "GTM-WCNWZV6",
     GTM_AUTH: "eAmoZRO_gM9ZYRI_iYRm_A",
     GTM_PREVIEW: "env-5",
-    ADMIN_PATHS: [],
     ARC_MX_ID: "2a693e6d",
     COMMENT_START_DATE: "2025-06-11",
     DOMAIN_NAME: "https://www.tampabaytest.com",
@@ -21,4 +20,5 @@ export default {
     ARC_ACCESS_TOKEN: "G5VE3CMP20A45J3MKTBTE57HU8E4ASUTUbNFx1ADtPtN3u9UWhc1Hx1yUQG+lFGuK6/hswqv",
     GA_TRACKING_ID: "G-KTBPRMT45T",
     WEATHER_DEFAULT_COUNTY: "hillsborough",
+    ADMIN_PATHS: ["/ellipsis-preview", "/gallery-preview"],
 };
