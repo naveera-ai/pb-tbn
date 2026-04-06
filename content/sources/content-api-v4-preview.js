@@ -23,19 +23,18 @@ const fetch = (key = {}) => {
         .then(response => response.data)
         .catch(error => {
             if (error.response && error.response.status === 404) {
-                return { redirect_to_tbt: true };
+                // Throw a redirect error — Arc Fusion's PageBuilder catches this and
+                // issues a true HTTP 302 redirect before rendering any HTML.
+                const redirectError = new Error("Redirecting to TBT for preview");
+                redirectError.statusCode = 302;
+                redirectError.location = `https://www.tampabay.com/ellipsis-preview/${id}/?_ignoreCache=true`;
+                throw redirectError;
             }
             throw error;
         });
 };
 
 const transform = (data, query) => {
-    if (!data || data.redirect_to_tbt) {
-        return {
-            redirect_to_tbt: true,
-        };
-    }
-
     const preset = resizerSets[query.imageResizerSet];
     return {
         ...addResizedUrls(data, { presets: { ...preset } }),
