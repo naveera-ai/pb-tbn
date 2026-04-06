@@ -1,7 +1,7 @@
 import axios from "axios";
 import { addResizedUrls } from "~/helpers/resizer/image-helpers";
 import resizerSets from "~/helpers/resizer/resizer-sets";
-import { CONTENT_BASE, ARC_ACCESS_TOKEN } from "fusion:environment";
+import { CONTENT_BASE, ARC_ACCESS_TOKEN, DOMAIN_NAME } from "fusion:environment";
 
 const params = {
     id: "text",
@@ -27,7 +27,7 @@ const fetch = (key = {}) => {
                 // issues a true HTTP 302 redirect before rendering any HTML.
                 const redirectError = new Error("Redirecting to TBT for preview");
                 redirectError.statusCode = 302;
-                redirectError.location = `https://www.tampabay.com/ellipsis-preview/${id}/?_ignoreCache=true`;
+                redirectError.location = `${DOMAIN_NAME}/ellipsis-preview/${id}/?_ignoreCache=true`;
                 throw redirectError;
             }
             throw error;
