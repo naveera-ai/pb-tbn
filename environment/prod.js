@@ -22,4 +22,7 @@ export default {
     GA_TRACKING_ID: "G-ZX61TSW3GT",
     WEATHER_DEFAULT_COUNTY: "hillsborough",
     ADMIN_PATHS: ["/ellipsis-preview", "/gallery-preview"],
+    INSTA_URL: "https://www.instagram.com/tampabaybeacons/",
+    FB_URL: "https://www.facebook.com/tampabaybeacons",
+    NEXTDOOR_URL: "https://nextdoor.com/page/tampa-bay-beacons/",
 };
