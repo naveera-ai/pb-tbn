@@ -177,7 +177,8 @@ $text-gray: #999999;
         line-height: 1;
 
         .logo-top-text {
-          font-family: vars.$font-body, sans-serif; // Or italic if needed, checking variable availability
+          font-family:
+            vars.$font-body, sans-serif; // Or italic if needed, checking variable availability
           font-style: italic;
           font-size: 27px;
           margin-bottom: 2px;
@@ -247,8 +248,8 @@ $text-gray: #999999;
     .icon-button {
       width: 32px;
       height: 32px;
-      display: none; // Hiding all icons globally as per request
-      // display: flex; // Original: display: flex
+      //display: none; // Hiding all icons globally as per request
+      display: flex; // Original: display: flex
       align-items: center;
       justify-content: center;
       border-radius: 3px;
@@ -299,7 +300,7 @@ $text-gray: #999999;
       }
 
       &.twitter-icon {
-        background-color: $twitter-black;
+        background-color: white;
 
         svg path {
           fill: white;
@@ -550,7 +551,9 @@ $text-gray: #999999;
       transform: translateY(10px);
 
       // Delay visibility hide to allow mouse to cross gap
-      transition: opacity 0.2s ease, transform 0.2s ease,
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
         visibility 0s linear 0.2s;
 
       // Triangle pointer
@@ -668,7 +671,6 @@ $text-gray: #999999;
         align-items: center;
 
         .text-logo-container {
-
           // Scale down text for mobile for better spacing
           .logo-top-text {
             font-size: 13px;

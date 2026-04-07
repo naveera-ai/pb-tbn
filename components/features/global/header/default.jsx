@@ -12,11 +12,12 @@ import { sections, countyMenuStatic } from "~/config/section-data";
 import HomeIcon from "~/resources/icons/HomeIcon";
 import SquareInstagram from "~/resources/icons/SquareInstagram";
 import SquareFacebook from "~/resources/icons/SquareFacebook";
-import SquareTwitter from "~/resources/icons/SquareTwitter";
+import Nextdoor from "~/resources/images/nextdoor.svg";
 import BeaconLogoWhite from "~/resources/icons/BeaconLogoWhite";
 import HamburgerMenu from "~/components/global/hamburger-menu/HamburgerMenu";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
 import BeaconLogo from "~/resources/images/logo/beaconLogo.png";
+import { INSTA_URL, FB_URL, NEXTDOOR_URL } from "fusion:environment";
 
 const Header = (props) => {
   const { deployment, contextPath } = props;
@@ -62,7 +63,7 @@ const Header = (props) => {
       const searchPath = generatePath("/search");
       const separator = searchPath.includes("?") ? "&" : "?";
       window.location.href = `${searchPath}${separator}q=${encodeURIComponent(
-        searchQuery
+        searchQuery,
       )}`;
     }
   };
@@ -86,7 +87,6 @@ const Header = (props) => {
       {/* Top Navigation Bar */}
       <div className="top-nav-bar">
         <div className="top-nav-container">
-
           <a href={generatePath("/about/")} className="top-nav-link">
             About Us
           </a>
@@ -139,17 +139,27 @@ const Header = (props) => {
 
             {/* Hardcoded Social Icons for Design Match */}
             <a
-              href="#"
+              href={INSTA_URL}
+              target="_blank"
               className="icon-button instagram-icon">
               <SquareInstagram />
             </a>
             <a
-              href="#"
+              href={FB_URL}
+              target="_blank"
               className="icon-button facebook-icon">
               <SquareFacebook />
             </a>
-            <a href="#" className="icon-button twitter-icon">
-              <SquareTwitter />
+            <a
+              href={NEXTDOOR_URL}
+              target="_blank"
+              className="icon-button twitter-icon">
+              <img
+                src={Nextdoor}
+                onClick={() => handleRedirect(requestUri, newPath)}
+                className="redirect-link"
+                alt={"Nextdoor"}
+              />
             </a>
 
             {/* Search Input with Button Inside */}
@@ -254,8 +264,9 @@ const Header = (props) => {
                       <div key={section.url} className="community-link-wrapper">
                         <a
                           href={generatePath(section.url)}
-                          className={`community-link ${section === activeNavItem ? "active" : ""
-                            }`}>
+                          className={`community-link ${
+                            section === activeNavItem ? "active" : ""
+                          }`}>
                           {section.name}
                         </a>
                         {/* Dropdown Menu */}
@@ -282,8 +293,9 @@ const Header = (props) => {
                   {showMore && (
                     <div className="community-link-wrapper">
                       <span
-                        className={`community-link ${isMoreActive ? "active" : ""
-                          }`}
+                        className={`community-link ${
+                          isMoreActive ? "active" : ""
+                        }`}
                         style={{ cursor: "pointer" }}>
                         More
                       </span>
@@ -308,8 +320,9 @@ const Header = (props) => {
                       <div className="community-link-wrapper">
                         <a
                           href={generatePath(aeItem.url)}
-                          className={`community-link ${currentPath.includes(aeItem.url) ? "active" : ""
-                            }`}>
+                          className={`community-link ${
+                            currentPath.includes(aeItem.url) ? "active" : ""
+                          }`}>
                           {aeItem.name}
                         </a>
                       </div>
@@ -343,7 +356,7 @@ const Header = (props) => {
         selectedCounty={selectedCounty}
         onViewChange={handleViewChange}
       />
-    </header >
+    </header>
   );
 };
 
