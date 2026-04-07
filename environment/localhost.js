@@ -23,6 +23,6 @@ export default {
     WEATHER_DEFAULT_COUNTY: "hillsborough",
     ADMIN_PATHS: ["/ellipsis-preview", "/gallery-preview"],
     INSTA_URL: "https://www.instagram.com/tampabaybeacons/",
-    FB_URL: "https://www.facebook.com/tampabaybeacons",
+    FB_URL: "https://www.facebook.com/profile.php?id=61585836085183",
     NEXTDOOR_URL: "https://nextdoor.com/page/tampa-bay-beacons/",
 };
