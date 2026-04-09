@@ -190,11 +190,20 @@ export const generatePath = (path) => {
   const isSandboxOrLocal =
     ENVIRONMENT === `tbt-sandbox-${ARC_MX_ID}` || ENVIRONMENT === "localhost";
   const basePath = isSandboxOrLocal ? "/pf" : "";
+
+  // Split path into base and query if present
+  const [purePath, query] = path.split("?");
+  const formattedPath = purePath.replace(/\/$/, "") + "/";
+  const connector = query ? "&" : "?";
+  const existingQuery = query ? `?${query}` : "";
+
   if (ENVIRONMENT === "localhost") {
-    return `${basePath}${path}/?_website=beacon-media&mxId=00000000`;
+    const finalPath = `${basePath}${formattedPath}${existingQuery}`;
+    const devParams = `_website=beacon-media&mxId=00000000`;
+    return finalPath.includes("?") ? `${finalPath}&${devParams}` : `${finalPath}?${devParams}`;
   }
 
-  return `${basePath}${path}/`;
+  return `${basePath}${formattedPath}${existingQuery}`;
 };
 
 export const getFullPath = (requestUri = "") => {
@@ -233,7 +242,13 @@ export function getPublicationAndCategoryFromUrl(requestUri, isArticle) {
   if (requestUri) path = requestUri.split("?")[0];
   if (!path) return null; // Guard: if path is undefined/null, return null
   if (isArticle) path = sessionStorage.getItem("previousUrl") || "/";
-  let segments = path.replace(/^\//, "").split("/").filter(Boolean);
+
+  let segments = path.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+
+  // Skip 'pf' segment in local development
+  if (segments[0] === "pf") {
+    segments = segments.slice(1);
+  }
 
   if (segments.length >= 2) {
     return {
@@ -244,6 +259,75 @@ export function getPublicationAndCategoryFromUrl(requestUri, isArticle) {
   }
   return null;
 }
+
+export const normalizePath = (path = "") => {
+  if (!path) return "";
+
+  let pathname = path.split("?")[0];
+
+  // If it's an absolute URL, extract the pathname
+  if (pathname.includes("://")) {
+    try {
+      pathname = new URL(pathname).pathname;
+    } catch (e) {
+      // Fallback: manually strip protocol and domain
+      pathname = pathname.replace(/^https?:\/\/[^\/]+/, "");
+    }
+  }
+
+  // Ensure leading slash
+  if (!pathname.startsWith("/")) pathname = "/" + pathname;
+
+  // Remove trailing slashes
+  let cleanPath = pathname.replace(/\/+$/, "");
+
+  // Ensure the base is still "/" if we stripped everything
+  if (cleanPath === "") cleanPath = "/";
+
+  // Remove /pf prefix if present
+  if (cleanPath.startsWith("/pf/")) {
+    return cleanPath.replace(/^\/pf/, "");
+  } else if (cleanPath === "/pf") {
+    return "/";
+  }
+
+  return cleanPath;
+};
+export const isItemActive = (itemUrl, currentPath, publicationUrl = "") => {
+  if (!currentPath || !itemUrl) return false;
+
+  const [pureItem, itemQuery] = itemUrl.split("?");
+  const cleanCurrent = normalizePath(currentPath || "");
+  const cleanItem = normalizePath(pureItem || "");
+  const publicationBasePath = normalizePath(publicationUrl || "");
+
+  // If this item has a specific query parameter (like ?category=news), 
+  // it's only active if the current URL contains that exact query.
+  if (itemQuery) {
+    const queryRegex = new RegExp(`([?&])${itemQuery}(&|$)`);
+    return (
+      cleanCurrent === cleanItem &&
+      (queryRegex.test(currentPath || "") ||
+        (typeof window !== "undefined" && queryRegex.test(window.location.search)))
+    );
+  }
+
+  // Highlight Home only if we are on the base page AND no special category query is present.
+  if (publicationBasePath && cleanItem === publicationBasePath) {
+    const isOnBasePage = cleanCurrent === publicationBasePath;
+    const queryRegex = /([?&])category=news(&|$)/;
+    const hasCategoryQuery = queryRegex.test(currentPath || "") ||
+      (typeof window !== "undefined" && queryRegex.test(window.location.search));
+
+    return isOnBasePage && !hasCategoryQuery;
+  }
+
+  return (
+    cleanCurrent === cleanItem ||
+    cleanCurrent.startsWith(cleanItem + "/")
+  );
+};
+
 export function bindMxIdwithUrl(url) {
   const mxId = ARC_MX_ID || "";
 
@@ -282,16 +366,17 @@ export function findNodeBySiteUrl(node, target) {
 }
 
 export function findByUrl(sections, path) {
+  const normPath = normalizePath(path);
   for (const section of sections) {
-    if (section.url === path) return section;
+    if (normalizePath(section.url) === normPath) return section;
 
     if (section.publication) {
       for (const pub of section.publication) {
-        if (pub.url === path) return pub;
+        if (normalizePath(pub.url) === normPath) return pub;
 
         if (pub.category) {
           for (const cat of pub.category) {
-            if (cat.url === path) return cat;
+            if (normalizePath(cat.url) === normPath) return cat;
           }
         }
       }
