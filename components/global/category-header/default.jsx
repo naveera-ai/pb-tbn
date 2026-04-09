@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { categoryMenuStatic, sections } from "~/config/section-data";
 import { generatePath } from "~/helpers/utils";
 import BeaconHamburgerMenu from "~/resources/icons/BeaconHamburgerMenu";
@@ -7,11 +7,15 @@ import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
 import "../county-header/styles.scss";
 import HamburgerMenu from "../hamburger-menu/HamburgerMenu";
 import useSlideOutNav from "~/hooks/useSlideOutNav";
-import { getPublicationAndCategoryFromUrl } from "~/helpers/utils";
+import {
+  truncateByCharacters,
+  normalizePath,
+  getPublicationAndCategoryFromUrl,
+  isItemActive,
+} from "~/helpers/utils";
+import PointOnMapIcon from "~/resources/icons/PointOnMap";
 import { useFusionContext } from "fusion:context";
 import "./style.scss";
-import { truncateByCharacters } from "~/helpers/utils";
-import PointOnMapIcon from "~/resources/icons/PointOnMap";
 
 export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const {
@@ -58,25 +62,8 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
   const currentPath = isArticle
     ? sessionStorage.getItem("previousUrl") || "/"
     : fusionContext?.requestUri || url?.split("?")[0];
-  const isCategoryActive = (categoryUrl) => {
-    if (!currentPath || !categoryUrl) return false;
-
-    const cleanCurrent = (currentPath || "").split("?")[0].replace(/\/+$/, "");
-    const cleanCategory = (categoryUrl || "").replace(/\/+$/, "");
-    const publicationBasePath = (publicationUrl || "").replace(/\/+$/, "");
-
-    // Highlight Home only
-    if (cleanCategory === publicationBasePath) {
-      return (
-        cleanCurrent === publicationBasePath ||
-        cleanCurrent === `${publicationBasePath}/`
-      );
-    }
-
-    return (
-      cleanCurrent === cleanCategory ||
-      cleanCurrent.startsWith(cleanCategory + "/")
-    );
+  const isCategoryActive = (categoryUrl, html) => {
+    return isItemActive(categoryUrl, currentPath, publicationUrl);
   };
 
   return (
@@ -102,10 +89,12 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
             {visibleCategories.map((cat, index) => {
               return (
                 <li
-                  key={cat.url}
-                  className={`nav-parent-menu ${isCategoryActive(cat.url) ? "active" : ""
+                  key={cat.html || cat.url}
+                  className={`nav-parent-menu ${isCategoryActive(cat.url, cat.html) ? "active" : ""
                     }`}>
-                  <a href={generatePath(cat.url)} className="nav-text">
+                  <a
+                    href={generatePath(cat.url)}
+                    className="nav-text">
                     {cat.name}
                   </a>
 
@@ -117,7 +106,7 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                         {cat.subcategory.map((sub) => (
                           <li
                             key={sub.url}
-                            className={`${isCategoryActive(sub.url) ? "active" : ""
+                            className={`${isCategoryActive(sub.url, sub.html) ? "active" : ""
                               }`}>
                             <a href={generatePath(sub.url)}>{sub.name}</a>
                           </li>

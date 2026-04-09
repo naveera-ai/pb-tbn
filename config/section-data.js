@@ -19,7 +19,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pinellas/st-petersburg/news",
+            url: "/pinellas/st-petersburg?category=news",
             html: "news",
           },
           {
@@ -322,7 +322,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pinellas/seminole-beaches/news",
+            url: "/pinellas/seminole-beaches?category=news",
             html: "news",
           },
           {
@@ -625,7 +625,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pinellas/belleair-largo/news",
+            url: "/pinellas/belleair-largo?category=news",
             html: "news",
           },
           {
@@ -928,7 +928,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pinellas/clearwater-dunedin/news",
+            url: "/pinellas/clearwater-dunedin?category=news",
             html: "news",
           },
           {
@@ -1231,7 +1231,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pinellas/tarpon-springs-east-lake/news",
+            url: "/pinellas/tarpon-springs-east-lake?category=news",
             html: "news",
           },
           {
@@ -1534,7 +1534,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pinellas/palm-harbor-safety-harbor-oldsmar/news",
+            url: "/pinellas/palm-harbor-safety-harbor-oldsmar?category=news",
             html: "news",
           },
           {
@@ -1845,7 +1845,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pasco/land-o-lakes/news",
+            url: "/pasco/land-o-lakes?category=news",
             html: "news",
           },
           {
@@ -2148,7 +2148,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pasco/wesley-chapel/news",
+            url: "/pasco/wesley-chapel?category=news",
             html: "news",
           },
           {
@@ -2451,7 +2451,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pasco/new-port-richey/news",
+            url: "/pasco/new-port-richey?category=news",
             html: "news",
           },
           {
@@ -2754,7 +2754,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/pasco/port-richey/news",
+            url: "/pasco/port-richey?category=news",
             html: "news",
           },
           {
@@ -3065,7 +3065,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/hillsborough/carrollwood-westchase-citrus-park/news",
+            url: "/hillsborough/carrollwood-westchase-citrus-park?category=news",
             html: "news",
           },
           {
@@ -3368,7 +3368,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/hillsborough/new-tampa-temple-terrace/news",
+            url: "/hillsborough/new-tampa-temple-terrace?category=news",
             html: "news",
           },
           {
@@ -3679,7 +3679,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/hernando/spring-hill/news",
+            url: "/hernando/spring-hill?category=news",
             html: "news",
           },
           {
@@ -3982,7 +3982,7 @@ export const sections = [
           {
             order: 2,
             name: "News",
-            url: "/hernando/brooksville/news",
+            url: "/hernando/brooksville?category=news",
             html: "news",
           },
           {

@@ -27,7 +27,9 @@ const SubHeader = ({ customFields }) => {
     ? previousUrl?.split("?")[0] || "/"
     : requestUri?.split("?")[0] || "/";
 
-  const segments = path
+  const cleanPath = path.startsWith("/pf") ? path.replace(/^\/pf/, "") : path;
+
+  const segments = cleanPath
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean);
@@ -52,16 +54,6 @@ const SubHeader = ({ customFields }) => {
     const currentPublication = currentCounty.publication?.find(
       (p) => p.url === `/${countyName}/${publicationName}`
     );
-
-    // Filter out duplicate categories based on their URL
-    if (currentPublication?.category) {
-      const uniqueCategories = Array.from(
-        new Map(
-          currentPublication.category.map((item) => [item.url, item])
-        ).values()
-      );
-      currentPublication.category = uniqueCategories;
-    }
 
     headerMenus = currentPublication?.category || [];
   } else if (checkHeaderType >= 3 && isNaN(categoryName)) {

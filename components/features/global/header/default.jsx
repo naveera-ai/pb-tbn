@@ -5,6 +5,8 @@ import PropTypes from "prop-types";
 import {
   getPublicationAndCategoryFromUrl,
   getSocialLinks,
+  isItemActive,
+  normalizePath,
 } from "~/helpers/utils";
 import "./header.scss";
 import { generatePath } from "../../../../helpers/utils";
@@ -212,8 +214,9 @@ const Header = (props) => {
               // 1. Resolve Context Logic
               // Determine active publication (City/Community under County)
               const activePublication = activeCommunity?.publication?.find(
-                (p) => currentPath.includes(p.url),
+                (p) => normalizePath(currentPath).includes(normalizePath(p.url)),
               );
+              const publicationUrl = activePublication?.url || "";
 
               let navItems = countySections; // Default Level 1 (Global)
               let contextLevel = "global"; // global | county | publication
@@ -236,8 +239,8 @@ const Header = (props) => {
 
               // Calculate Best Match Active Item
               const activeNavItem = navItems.reduce((best, item) => {
-                if (currentPath.includes(item.url)) {
-                  if (!best || item.url.length > best.url.length) return item;
+                if (isItemActive(item.url, currentPath, publicationUrl)) {
+                  if (!best || item.url.replace(/\?.*$/, "").length > best.url.replace(/\?.*$/, "").length) return item;
                 }
                 return best;
               }, null);
@@ -264,9 +267,8 @@ const Header = (props) => {
                       <div key={section.url} className="community-link-wrapper">
                         <a
                           href={generatePath(section.url)}
-                          className={`community-link ${
-                            section === activeNavItem ? "active" : ""
-                          }`}>
+                          className={`community-link ${section === activeNavItem ? "active" : ""
+                            }`}>
                           {section.name}
                         </a>
                         {/* Dropdown Menu */}
@@ -293,9 +295,8 @@ const Header = (props) => {
                   {showMore && (
                     <div className="community-link-wrapper">
                       <span
-                        className={`community-link ${
-                          isMoreActive ? "active" : ""
-                        }`}
+                        className={`community-link ${isMoreActive ? "active" : ""
+                          }`}
                         style={{ cursor: "pointer" }}>
                         More
                       </span>
@@ -320,9 +321,8 @@ const Header = (props) => {
                       <div className="community-link-wrapper">
                         <a
                           href={generatePath(aeItem.url)}
-                          className={`community-link ${
-                            currentPath.includes(aeItem.url) ? "active" : ""
-                          }`}>
+                          className={`community-link ${isItemActive(aeItem.url, currentPath) ? "active" : ""
+                            }`}>
                           {aeItem.name}
                         </a>
                       </div>
