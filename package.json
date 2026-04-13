@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "@arc-core-components/feature_article-body": "^1.0.3-beta.0",
-    "axios": "^1.13.1",
+    "axios": "~1.13.1",
     "classnames": "^2.5.1",
     "intersection-observer": "^0.7.0",
     "prop-types": "^15.8.1",
