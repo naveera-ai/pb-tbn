@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useFusionContext } from "fusion:context";
 import { useContent } from "fusion:content";
 import BeaconSearchIcon from "~/resources/icons/BeaconSearchIcon";
-import { generatePath } from "~/helpers/utils";
+import { generatePath, getImageValues, imageSizes } from "~/helpers/utils";
+import BasicImageV2 from "../../../global/images/basic-image-v2";
+import DefaultImage from "~/resources/images/default-image.svg";
 import "./search.scss";
 
 const SearchResults = () => {
@@ -170,7 +172,8 @@ const SearchResults = () => {
                 <>
                     <ul className="results-list">
                         {results.map((item, index) => {
-                            const imageUrl = item.promotional_media?.basic?.url || item.first_image?.url;
+                            const image = getImageValues(item);
+                            const imageUrl = image?.url;
                             const publication = item.taxonomy?.primary_section?.name ||
                                 (item.taxonomy?.sections || [])[0]?.name ||
                                 "Tampa Bay Times";
@@ -185,8 +188,22 @@ const SearchResults = () => {
 
                             return (
                                 <li key={`${item._id}-${index}`} className="result-item">
+                                    <div className="result-image">
+                                        <a href={linkUrl}>
+                                            {image ? (
+                                                <BasicImageV2
+                                                    displayCaption={false}
+                                                    imageSizes={imageSizes}
+                                                    imageObject={{ ...image }}
+                                                    published={image?.additional_properties?.published}
+                                                    publishDate={image?.created_date || image?.last_updated_date}
+                                                />
+                                            ) : (
+                                                <img src={DefaultImage} alt={item.headlines?.basic} />
+                                            )}
+                                        </a>
+                                    </div>
                                     <div className="result-content">
-                                        <span className="publication-name">{publication}</span>
                                         <h3>
                                             <a href={linkUrl}>
                                                 {item.headlines?.basic || "No Headline"}
@@ -199,11 +216,6 @@ const SearchResults = () => {
                                             {item.description?.basic || item.subheadlines?.basic}
                                         </p>
                                     </div>
-                                    {imageUrl && (
-                                        <div className="result-image">
-                                            <img src={imageUrl} alt={item.headlines?.basic} />
-                                        </div>
-                                    )}
                                 </li>
                             );
                         })}

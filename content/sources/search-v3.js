@@ -49,7 +49,7 @@ const resolve = (query) => {
         website: "beacon-media",
         q: searchQuery,
         sort: sortParam,
-        _sourceInclude: "_id,created_date,headlines,additional_properties,promotional_media,taxonomy,subheadlines,description,canonical_url,website_url,display_date,first_image",
+        _sourceInclude: "_id,created_date,headlines,additional_properties,promotional_media,promo_items,taxonomy,subheadlines,description,canonical_url,website_url,display_date,first_image",
         from: p_offset,
         size: p_limit
     });
