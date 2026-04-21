@@ -4316,7 +4316,6 @@ export const hamburgerAdditionalData = [
         order: 1,
         url: "/advertise_with_us",
       },
-      { name: "Submit an Ad Request", order: 2, url: "/submitAnAdRequest" },
     ],
   },
   {
