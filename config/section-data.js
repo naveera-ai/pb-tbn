@@ -3043,6 +3043,13 @@ export const sections = [
           },
         ],
       },
+      {
+        order: 5,
+        name: "West Pasco",
+        url: "/pasco/west_pasco",
+        category: [
+        ],
+      },
     ],
   },
   {
