@@ -40,16 +40,17 @@ const Article = (props) => {
   const fetchedContent = useContent(
     shouldFetchFallback
       ? {
-        source: "content-api-v4-by-Id-Unpublished",
-        query: { id: previewId, website: "beacon-media" },
-      }
-      : null
+          source: "content-api-v4-by-Id-Unpublished",
+          query: { id: previewId, website: "beacon-media" },
+        }
+      : null,
   );
 
 
 
   // Unified content object (prioritize fetched content if available)
-  const currentContent = (shouldFetchFallback && fetchedContent?._id) ? fetchedContent : globalContent;
+  const currentContent =
+    shouldFetchFallback && fetchedContent?._id ? fetchedContent : globalContent;
 
   const {
     content_elements: contentElements = [],
@@ -94,11 +95,11 @@ const Article = (props) => {
   const articleBodyElements = disableAds
     ? contentElements
     : inlineAdLogic(
-      contentElements,
-      currentContent,
-      showTopMedRect,
-      continuousScroll1Ads,
-    );
+        contentElements,
+        currentContent,
+        showTopMedRect,
+        continuousScroll1Ads,
+      );
 
   useEffect(() => {
     if (
@@ -165,11 +166,16 @@ const Article = (props) => {
   // Show loading indicator during fallback fetch
   if (shouldFetchFallback && !fetchedContent) {
     return (
-      <div className="container" style={{ textAlign: "center", padding: "100px 0" }}>
+      <div
+        className="container"
+        style={{ textAlign: "center", padding: "100px 0" }}>
         <p>Loading story details...</p>
       </div>
     );
   }
+
+  const inputDate = new Date(currentContent?.display_date);
+  const compareDate = new Date("2026-04-03T00:00:00Z");
 
   return (
     <div className="beacon-publication-specific-article ">
@@ -184,10 +190,7 @@ const Article = (props) => {
                 published={image?.additional_properties?.published}
                 publishDate={image?.created_date || image?.last_updated_date}
                 onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    currentContent?.canonical_url,
-                  )
+                  handleRedirect(requestUri, currentContent?.canonical_url)
                 }
               />
             )}
@@ -327,18 +330,17 @@ const Article = (props) => {
                     }
                     if (type === "divider")
                       return <div className="article__body-divider">• • •</div>;
-                    if (type === "image") {
+                    if (type === "image" && inputDate > compareDate) {
                       return (
-                        // <InlineImages
-                        //   imageClasses={addAlignmentClass(
-                        //     elementClasses.imageClasses,
-                        //   )}
-                        //   imageObject={element}
-                        //   publishDate={publishDate}
-                        //   published={published}
-                        //   subtype={subtype}
-                        // />
-                        <></>
+                        <InlineImages
+                          imageClasses={addAlignmentClass(
+                            elementClasses.imageClasses,
+                          )}
+                          imageObject={element}
+                          publishDate={publishDate}
+                          published={published}
+                          subtype={subtype}
+                        />
                       );
                     }
                     if (type === "gallery") {
@@ -374,11 +376,13 @@ const Article = (props) => {
               </article>
             )}
 
-            {inlineImages && inlineImages.length > 0 && (
-              <div className="mt-4 mb-4">
-                <Carousel images={inlineImages} />
-              </div>
-            )}
+            {inlineImages &&
+              inlineImages.length > 0 &&
+              inputDate < compareDate && (
+                <div className="mt-4 mb-4">
+                  <Carousel images={inlineImages} />
+                </div>
+              )}
 
             <div class="author-box">
               <img
