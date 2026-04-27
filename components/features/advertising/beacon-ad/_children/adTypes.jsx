@@ -3,7 +3,7 @@ import { renderGptSlot } from "./renderGptSlot";
 
 export const leaderboardOneAdType = {
   name: "LeaderboardOne",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/topleaderboard",
   adId: "div-gpt-ad-1264981-0",
   dimensions: [
     [320, 50],
@@ -35,7 +35,7 @@ export const leaderboardOneAdType = {
 };
 export const leaderboardTwoAdType = {
   name: "LeaderboardTwo",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/bottomleaderboard",
   adId: "div-gpt-ad-1264984-0",
   dimensions: [
     [320, 50],
@@ -67,7 +67,7 @@ export const leaderboardTwoAdType = {
 };
 export const leaderboardFourAdType = {
   name: "LeaderboardFour",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/additionalleaderboard",
   adId: "div-gpt-ad-1264990-0",
   dimensions: [
     [320, 50],
@@ -99,7 +99,7 @@ export const leaderboardFourAdType = {
 };
 export const rectangleOneAdType = {
   name: "RectangleOne",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/topmediumrectangle",
   adId: "div-gpt-ad-1264993-0",
   dimensions: [
     [300, 250],
@@ -129,7 +129,7 @@ export const rectangleOneAdType = {
 };
 export const rectangleTwoAdType = {
   name: "RectangleTwo",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/bottommediumrectangle",
   adId: "div-gpt-ad-1264996-0",
   dimensions: [
     [300, 250],
@@ -159,7 +159,7 @@ export const rectangleTwoAdType = {
 };
 export const rectangleThreeAdType = {
   name: "RectangleThree",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/additionalmediumrectangle",
   adId: "div-gpt-ad-1265002-0",
   dimensions: [
     [300, 250],
@@ -189,7 +189,7 @@ export const rectangleThreeAdType = {
 };
 export const rectangleFourAdType = {
   name: "RectangleFour",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/bottommediumrectangle",
   adId: "div-gpt-ad-1265005-0",
   dimensions: [
     [300, 250],
@@ -219,7 +219,7 @@ export const rectangleFourAdType = {
 };
 export const rectangleFiveAdType = {
   name: "RectangleFive",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/bottommediumrectangle",
   adId: "div-gpt-ad-1265017-0",
   dimensions: [
     [300, 250],
@@ -249,7 +249,7 @@ export const rectangleFiveAdType = {
 };
 export const continuousScroll1AdType = {
   name: "RectangleOne",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/continuousscroll-1",
   adId: "div-gpt-ad-1264993-0",
   dimensions: [
     [300, 250],
@@ -280,7 +280,7 @@ export const continuousScroll1AdType = {
 
 export const continuousScroll2AdType = {
   name: "LeaderboardTwo",
-  slotName: "/132916964/tbnweekly.com",
+  slotName: "/4605/tampabeacon/continuousscroll-2",
   adId: "div-gpt-ad-1264984-0",
   dimensions: [
     [320, 50],
@@ -334,7 +334,7 @@ const AdComponent = ({ adType, index }) => {
     if (isClient && window.innerWidth >= minViewport) {
       setShouldRender(true);
     }
-  }, [minViewport]);
+  }, [minViewport, isClient]);
 
   // Generate slotId with lowest available index for slotName
   const [slotId] = useState(() => {
@@ -360,6 +360,7 @@ const AdComponent = ({ adType, index }) => {
 
   useEffect(() => {
     if (!shouldRender || !adConfig || !slotId) return;
+
     const interval = setInterval(() => {
       if (window?._AdReady) {
         renderGptSlot(slotId, adConfig);
@@ -380,6 +381,7 @@ const AdComponent = ({ adType, index }) => {
   if (!adConfig || !shouldRender) {
     return null;
   }
+
   return (
     <div
       id={slotId}
