@@ -3,6 +3,7 @@ export default {
     GTM_ID: "GTM-WCNWZV6",
     GTM_AUTH: "eAmoZRO_gM9ZYRI_iYRm_A",
     GTM_PREVIEW: "env-5",
+    ADMIN_PATHS: [],
     ARC_MX_ID: "2a693e6d",
     COMMENT_START_DATE: "2025-06-11",
     DOMAIN_NAME: "https://www.tampabaytest.com",
@@ -21,4 +22,7 @@ export default {
     GA_TRACKING_ID: "G-KTBPRMT45T",
     WEATHER_DEFAULT_COUNTY: "hillsborough",
     ADMIN_PATHS: ["/ellipsis-preview", "/gallery-preview"],
+    INSTA_URL: "https://www.instagram.com/tampabaybeacons/",
+    FB_URL: "https://www.facebook.com/profile.php?id=61585836085183",
+    NEXTDOOR_URL: "https://nextdoor.com/page/tampa-bay-beacons/",
 };
