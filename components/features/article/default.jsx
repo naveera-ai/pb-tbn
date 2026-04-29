@@ -330,7 +330,10 @@ const Article = (props) => {
                     }
                     if (type === "divider")
                       return <div className="article__body-divider">• • •</div>;
-                    if (type === "image" && inputDate > compareDate) {
+                    if (type === "image") {
+                      if (inputDate < compareDate) { 
+                          return (<></>)
+                      }
                       return (
                         <InlineImages
                           imageClasses={addAlignmentClass(
