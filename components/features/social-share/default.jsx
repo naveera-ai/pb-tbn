@@ -16,17 +16,21 @@ const SocialShare = ({ customFields, item }) => {
   }, []);
 
   const handleSocialShare = (item, network) => {
-    const canonicalWebsite = item.canonical_website;
     const canonicalUrl = item.canonical_url;
     const title = item.headlines?.basic || "";
 
-    if (!canonicalWebsite || !canonicalUrl) return;
+    if (!canonicalUrl) return;
 
     const newPath = canonicalUrl && typeof canonicalUrl === "string"
       ? canonicalUrl.replace(/^\/photos/, "")
       : canonicalUrl || "";
 
-    const fullUrl = `https://${canonicalWebsite}.com${newPath}`;
+    // Use window.location.origin so we always use the real live site domain.
+    // canonical_website is an Arc XP site key (e.g. "beacon-media"), NOT a real domain.
+    const siteOrigin =
+      typeof window !== "undefined" ? window.location.origin : "";
+
+    const fullUrl = `${siteOrigin}${newPath}`;
     const baseUrl = properties.SOCIAL_SHARE_BASE[network];
 
     if (!baseUrl) return;
@@ -44,12 +48,15 @@ const SocialShare = ({ customFields, item }) => {
       return;
     }
 
-    const shareUrl =
-      network === "twitter"
-        ? `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(
-            title
-          )}`
-        : `${baseUrl}${encodeURIComponent(fullUrl)}`;
+    let shareUrl;
+    if (network === "twitter") {
+      shareUrl = `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(title)}`;
+    } else if (network === "facebook") {
+      // Append &quote= so Facebook's sharer.php displays the article headline
+      shareUrl = `${baseUrl}${encodeURIComponent(fullUrl)}&quote=${encodeURIComponent(title)}`;
+    } else {
+      shareUrl = `${baseUrl}${encodeURIComponent(fullUrl)}`;
+    }
 
     const width = 600;
     const height = 500;
