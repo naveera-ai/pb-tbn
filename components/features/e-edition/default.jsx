@@ -92,9 +92,6 @@ const Edition = ({ customFields }) => {
 
               const isSpecialVertical = viewType === "vertical";
 
-              console.log("viewType==>", viewType);
-              console.log("editionType==>", editionType);
-
               return (
                 <React.Fragment key={index}>
                   {isSpecialVertical ? (
