@@ -26,7 +26,7 @@ const Carousel = ({ images, cucanonical_url, requestUri }) => {
 
     const target = cuUrl || fallbackUrl;
     if (target) {
-      handleRedirect(requestUri, target);
+      fallbackUrl ? window.open(target, "_blank") : handleRedirect(requestUri, target);
     }
   };
 
