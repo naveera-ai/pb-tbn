@@ -106,8 +106,8 @@ const FeatureStory = ({ customFields }) => {
 
   if (postDetails?.content_elements[0]?.promo_items?.basic?.url) {
     inlineImages.unshift({
-      original: urlList[0],
-      thumbnail: urlList[0],
+      original: urlList[0] || postDetails?.content_elements[0]?.promo_items?.basic?.url,
+      thumbnail: urlList[0] || postDetails?.content_elements[0]?.promo_items?.basic?.url,
     });
   }
 
