@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import ArticleFacebook from "~/resources/icons/ArticleFacebook";
-import ArticleLinkedIn from "~resources/icons/ArticleLinkedIn";
+import ArticleLinkedIn from "~/resources/icons/ArticleLinkedIn";
 import ArticleInstagram from "~/resources/icons/ArticleInstagram";
 import ArticleTwitter from "~/resources/icons/ArticleTwitter";
-import properties from '../../../properties/index.json';
+import properties from "../../../properties/index.json";
 
 const SocialShare = ({ customFields, item }) => {
   const { networks } = customFields;
@@ -15,31 +15,46 @@ const SocialShare = ({ customFields, item }) => {
     setIsMobile(isMobileDevice);
   }, []);
 
-  const handleSocialShare = (item, network) => {
-    const canonicalUrl = item.canonical_url;
-    const title = item.headlines?.basic || "";
+  const buildShareTargetUrl = (contentItem) => {
+    const websiteUrl = contentItem?.website_url;
+    if (websiteUrl && /^https?:\/\//i.test(websiteUrl)) return websiteUrl;
 
-    if (!canonicalUrl) return;
+    const canonicalUrl = contentItem?.canonical_url;
+    if (!canonicalUrl) {
+      return typeof window !== "undefined" ? window.location?.href || "" : "";
+    }
+    if (/^https?:\/\//i.test(canonicalUrl)) return canonicalUrl;
+
+    if (typeof window !== "undefined" && window.location?.origin) {
+      return `${window.location.origin}${canonicalUrl}`;
+    }
+
+    return "";
+  };
+
+  const handleSocialShare = (contentItem, network) => {
+    const canonicalUrl = contentItem?.canonical_url;
+    const title = contentItem?.headlines?.basic || "";
+    if (!canonicalUrl && !contentItem?.website_url) return;
 
     const newPath = canonicalUrl && typeof canonicalUrl === "string"
       ? canonicalUrl.replace(/^\/photos/, "")
       : canonicalUrl || "";
-
-    // Use window.location.origin so we always use the real live site domain.
-    // canonical_website is an Arc XP site key (e.g. "beacon-media"), NOT a real domain.
-    const siteOrigin =
-      typeof window !== "undefined" ? window.location.origin : "";
-
-    const fullUrl = `${siteOrigin}${newPath}`;
     const baseUrl = properties.SOCIAL_SHARE_BASE[network];
 
     if (!baseUrl) return;
 
+    const shareTarget = buildShareTargetUrl({
+      ...contentItem,
+      canonical_url: newPath
+    });
+    if (!shareTarget) return;
+
     if (network === "instagram" && isMobile) {
-      window.location.href = `${baseUrl}${encodeURIComponent(fullUrl)}`;
+      window.location.href = `${baseUrl}${encodeURIComponent(shareTarget)}`;
       setTimeout(() => {
         navigator.clipboard
-          .writeText(fullUrl)
+          .writeText(shareTarget)
           .then(() =>
             console.log("Link copied! Share it on Instagram manually.")
           )
@@ -48,15 +63,14 @@ const SocialShare = ({ customFields, item }) => {
       return;
     }
 
-    let shareUrl;
-    if (network === "twitter") {
-      shareUrl = `${baseUrl}${encodeURIComponent(fullUrl)}&text=${encodeURIComponent(title)}`;
-    } else if (network === "facebook") {
-      // Append &quote= so Facebook's sharer.php displays the article headline
-      shareUrl = `${baseUrl}${encodeURIComponent(fullUrl)}&quote=${encodeURIComponent(title)}`;
-    } else {
-      shareUrl = `${baseUrl}${encodeURIComponent(fullUrl)}`;
-    }
+    const shareUrl =
+      network === "facebook"
+        ? `${baseUrl}${encodeURIComponent(shareTarget)}&quote=${encodeURIComponent(title)}`
+        : network === "twitter"
+        ? `${baseUrl}${encodeURIComponent(shareTarget)}&text=${encodeURIComponent(
+            title
+          )}`
+        : `${baseUrl}${encodeURIComponent(shareTarget)}`;
 
     const width = 600;
     const height = 500;
@@ -76,7 +90,7 @@ const SocialShare = ({ customFields, item }) => {
         <div
           onClick={makeAccessibleClick(() => handleSocialShare(item, "facebook"))}
           onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "facebook"))}
-          className="more-item" tabindex="0"
+          className="more-item" tabIndex="0"
         >
           <ArticleFacebook />
         </div>
@@ -85,7 +99,7 @@ const SocialShare = ({ customFields, item }) => {
         <div
           onClick={makeAccessibleClick(() => handleSocialShare(item, "twitter"))}
           onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "twitter"))}
-          className="more-item" tabindex="0"
+          className="more-item" tabIndex="0"
         >
           <ArticleTwitter />
         </div>
@@ -94,7 +108,7 @@ const SocialShare = ({ customFields, item }) => {
         <div
           onClick={makeAccessibleClick(() => handleSocialShare(item, "linkedin"))}
           onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "linkedin"))}
-          className="more-item" tabindex="0"
+          className="more-item" tabIndex="0"
         >
           <ArticleLinkedIn />
         </div>
@@ -103,7 +117,7 @@ const SocialShare = ({ customFields, item }) => {
         <div
           onClick={makeAccessibleClick(() => handleSocialShare(item, "instagram"))}
           onKeyDown={makeAccessibleClick(() => handleSocialShare(item, "instagram"))}
-          className="more-item" tabindex="0"
+          className="more-item" tabIndex="0"
         >
           <ArticleInstagram />
         </div>
