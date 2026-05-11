@@ -179,8 +179,9 @@ const SearchResults = () => {
                                 "Tampa Bay Times";
 
                             const dateStr = item.display_date || item.created_date;
-                            const displayDate = dateStr ? new Date(dateStr).toLocaleDateString(undefined, {
-                                year: 'numeric', month: 'long', day: 'numeric'
+                            const displayDate = dateStr ? new Date(dateStr).toLocaleDateString("en-US", {
+                                year: 'numeric', month: 'long', day: 'numeric',
+                                timeZone: 'America/New_York'
                             }) : "";
 
                             // Ensure correct link generation

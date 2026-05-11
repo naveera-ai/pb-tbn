@@ -3,6 +3,20 @@ import { socialLinksBasedOnPublication, sections } from "~/config/section-data";
 import friendlyURL from "../components/global/images/basic-image-v2/_helpers";
 import { RESIZER_URL, RESIZER_TOKEN_VERSION } from "fusion:environment";
 
+const US_EASTERN_TZ = "America/New_York";
+
+const getETDateParts = (date) => {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: US_EASTERN_TZ,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(date);
+  const get = (type) =>
+    parseInt(parts.find((p) => p.type === type)?.value || "0", 10);
+  return { month: get("month"), day: get("day"), year: get("year") };
+};
+
 export const formatToDayLabel = (date, year) => {
   if (!date) return null;
   const updateDate = new Date(date);
@@ -27,7 +41,19 @@ export const formatToDayLabel = (date, year) => {
     return timestamp;
   }
   if (diff < 60 * 48) {
-    if (updateDate.getDay() === currentDate.getDay()) {
+    const updateETDay = new Intl.DateTimeFormat("en-US", {
+      timeZone: US_EASTERN_TZ,
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+    }).format(updateDate);
+    const currentETDay = new Intl.DateTimeFormat("en-US", {
+      timeZone: US_EASTERN_TZ,
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+    }).format(currentDate);
+    if (updateETDay === currentETDay) {
       timestamp = "Earlier today";
     } else {
       timestamp = "Yesterday";
@@ -48,9 +74,11 @@ export const formatToDayLabel = (date, year) => {
     "November",
     "December",
   ];
-  let text = `${months[updateDate.getMonth()]} ${updateDate.getDate()}`;
-  if (updateDate.getFullYear() !== currentDate.getFullYear() || year) {
-    text = `${text}, ${updateDate.getFullYear()}`;
+  const { month, day, year: updateYear } = getETDateParts(updateDate);
+  const { year: currentYear } = getETDateParts(currentDate);
+  let text = `${months[month - 1]} ${day}`;
+  if (updateYear !== currentYear || year) {
+    text = `${text}, ${updateYear}`;
   }
 
   return text;
