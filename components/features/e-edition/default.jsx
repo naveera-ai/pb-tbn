@@ -1,10 +1,67 @@
 import { useContent } from "fusion:content";
 import PropTypes from "prop-types";
 import { useFusionContext } from "fusion:context";
-import { S3_BUCKET_URL } from "fusion:environment";
 import { generatePath, getPublicationDetails } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/E-edition.png";
 import "./style.scss";
+
+const PAGESUITE_BASE_URL =
+  "https://enewspaper.tampabay.com/html5/reader/production/default.aspx";
+const PAGESUITE_THUMBNAIL_URL = "https://edition.pagesuite.com/get_image.aspx";
+
+// Maps section-data publication names to PageSuite pub ID(s).
+// Exact pub IDs from the TBN Publications document.
+const PUB_NAME_TO_IDS = {
+  // Pinellas
+  "St. Petersburg": [
+    "a1beeff6-e2cd-463a-a162-33fe1e0db5cd", // St Petersburg East
+    "3c362c78-f20f-4217-96c3-841094cb3712", // St Petersburg West
+  ],
+  "Seminole & Beaches":                  ["09ee388c-b9da-4050-8471-7ff78b449741"],
+  "Belleair & Largo":                    ["3510cf0d-51d2-4b83-b842-8c4b814b7643"],
+  "Clearwater & Dunedin":                ["6f4c144d-1804-4eca-8644-bbb50f3e0d37"],
+  "Tarpon Springs & East Lake":          ["ec34f443-cfb9-4141-97c4-e9352a8a494b"],
+  "Palm Harbor, Safety Harbor & Oldsmar":["9e5f81d7-2b10-4506-8da4-c60d8e4db855"],
+  // Pasco
+  "Land O' Lakes":                       ["9172d43e-3c6d-41d6-b57a-0f0ab0490a48"],
+  "Wesley Chapel":                       ["6319c62d-ec24-49e5-a135-273b17e1d421"],
+  "New Port Richey":                     ["80e47d49-e817-46ce-af12-f8b1bcacfcea"],
+  "Port Richey":                         ["80e47d49-e817-46ce-af12-f8b1bcacfcea"],
+  // Hillsborough
+  "Carrollwood, Westchase & Citrus Park":["b8433df0-7a26-4f54-ac7c-5d488d9cd2df"],
+  "New Tampa & Temple Terrace":          ["2521dd58-b5e5-46ea-8367-1b8d21fd4444"],
+  // Hernando
+  "Spring Hill":                         ["d51937bc-7903-40f5-bf71-68b4f5c96e5a"],
+  "Brooksville":                         ["d51937bc-7903-40f5-bf71-68b4f5c96e5a"],
+};
+
+// Converts an array of section-data publication names into a comma-separated
+// pub ID string for the pagesuite-content-source query.
+const getPubIds = (publicationsName) => {
+  if (!publicationsName) return "";
+  const names = Array.isArray(publicationsName) ? publicationsName : [publicationsName];
+  const seen = new Set();
+  names.forEach((name) => {
+    (PUB_NAME_TO_IDS[name] || []).forEach((id) => seen.add(id));
+  });
+  return Array.from(seen).join(",");
+};
+
+// Formats a PageSuite editionDate string ("M/DD/YYYY") or ISO publishDateTime
+// into a readable label like "Oct 29, 2025".
+const formatEditionDate = (edition) => {
+  if (!edition) return "";
+  // Prefer the ISO publishDateTime for reliable parsing
+  const raw = edition.publishDateTime || edition.editionDate;
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};
 
 const Edition = ({ customFields }) => {
   const {
@@ -13,9 +70,10 @@ const Edition = ({ customFields }) => {
     enableDate = true,
     enableName = true,
     editionType = "week-edition",
-    pageTitle = "Last Week’s e-Edition",
+    pageTitle = "Last Week's e-Edition",
     enableHeading = false,
   } = customFields;
+
   const { requestUri } = useFusionContext();
   const isHorizontal = viewType === "horizontal";
 
@@ -35,7 +93,7 @@ const Edition = ({ customFields }) => {
       const target =
         document.getElementById(id) ||
         document.querySelector(
-          `[id="${id == "e-edition" ? "week-edition" : "special-editions"}"]`,
+          `[id="${id === "e-edition" ? "week-edition" : "special-editions"}"]`,
         );
       if (target && typeof target.scrollIntoView === "function") {
         target.scrollIntoView({ behavior: "smooth" });
@@ -43,22 +101,35 @@ const Edition = ({ customFields }) => {
     }
   }
 
-  let publicationsName = getPublicationDetails(path.replace(/\/$/, ""));
+  const publicationsName = getPublicationDetails(path.replace(/\/$/, ""));
+  const pubIds = getPubIds(publicationsName);
 
   let { editions = [] } =
     useContent({
-      source: "week-edition-content-source",
-      query: { publicationsName, editionType },
+      source: "pagesuite-content-source",
+      query: { pubIds },
     }) || {};
 
-  viewType == "vertical" && editionType == "week-edition"
-    ? (editions = editions.slice(0, 1))
-    : (editions = editions);
+  if (viewType === "vertical" && editionType === "week-edition") {
+    editions = editions.slice(0, 1);
+  }
+
+  // Thumbnail uses the edition-specific GUID from PageSuite for precision
+  const getPageSuiteThumbnail = (edition) => {
+    if (edition?.editionguid) {
+      return `${PAGESUITE_THUMBNAIL_URL}?w=280&eid=${edition.editionguid}&pnum=1`;
+    }
+    if (edition?.pubId) {
+      return `${PAGESUITE_THUMBNAIL_URL}?w=280&pbid=${edition.pubId}&pnum=1`;
+    }
+    return DefaultImage;
+  };
 
   const handleImageClick = (edition) => {
-    if (edition.pdf) {
+    const pubId = edition?.pubId;
+    if (pubId) {
       window.open(
-        `${S3_BUCKET_URL}/${edition.pdf}`,
+        `${PAGESUITE_BASE_URL}?pubname=&pubid=${pubId}`,
         "_blank",
         "noopener,noreferrer",
       );
@@ -66,7 +137,7 @@ const Edition = ({ customFields }) => {
   };
 
   return (
-    editions?.length != 0 && (
+    editions?.length !== 0 && (
       <div className="beacon-most-popular-news" id={editionType}>
         <div className="container">
           <div className="beacon-divider-new"></div>
@@ -82,18 +153,8 @@ const Edition = ({ customFields }) => {
               flexWrap: isHorizontal ? "wrap" : "",
             }}>
             {editions?.map((edition, index) => {
-              const [day, month, year] = edition?.editionDate.split("-");
-              const dateObj = new Date(`${year}-${month}-${day}`);
-              const formattedDate = dateObj.toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              });
-
+              const formattedDate = formatEditionDate(edition);
               const isSpecialVertical = viewType === "vertical";
-
-              console.log("viewType==>", viewType);
-              console.log("editionType==>", editionType);
 
               return (
                 <React.Fragment key={index}>
@@ -104,36 +165,31 @@ const Edition = ({ customFields }) => {
                       <div
                         className="special-edition-row"
                         onClick={() =>
-                          viewType == "vertical" &&
-                          editionType == "week-edition"
-                            ? (window.location.href =
-                                generatePath("/e-edition"))
+                          viewType === "vertical" && editionType === "week-edition"
+                            ? (window.location.href = generatePath("/e-edition"))
                             : handleImageClick(edition)
                         }
                         style={{ cursor: "pointer" }}>
                         <img
                           src={
-                            editionType == "week-edition"
+                            editionType === "week-edition"
                               ? DefaultImage
-                              : `${S3_BUCKET_URL}/${edition?.cover}`
+                              : getPageSuiteThumbnail(edition)
                           }
-                          alt={edition?.editionName}
+                          alt={edition?.publicationName}
                           className={
-                            editionType == "week-edition"
+                            editionType === "week-edition"
                               ? "special-edition-thumb week-edtion-thumb"
                               : "special-edition-thumb"
                           }
                         />
-                        {editionType != "week-edition" && (
+                        {editionType !== "week-edition" && (
                           <div className="special-edition-content">
                             <h3 className="special-edition-title">
-                              {edition?.editionName}
+                              {edition?.publicationName}
                             </h3>
-
                             <p className="special-edition-desc">
-                              {editionType == "week-edition"
-                                ? "To view our latest e-Edition click the image on the left."
-                                : "Check out our latest special section."}
+                              {"Check out our latest special section."}
                             </p>
                           </div>
                         )}
@@ -147,29 +203,21 @@ const Edition = ({ customFields }) => {
                           : "e-dition-vertical-layout"
                       }>
                       <div
-                        key={edition?.id}
-                        style={{
-                          cursor: "pointer",
-                          textAlign: "center",
-                        }}
+                        key={edition?.pubId}
+                        style={{ cursor: "pointer", textAlign: "center" }}
                         onClick={() => handleImageClick(edition)}>
                         <img
-                          src={
-                            `${S3_BUCKET_URL}/${edition?.cover}`
-                          }
-                          alt={`Edition ${edition?.id}`}
+                          src={getPageSuiteThumbnail(edition)}
+                          alt={edition?.publicationName}
                           className={
-                            editionType == "week-edition"
+                            editionType === "week-edition"
                               ? "e-dition-image-week"
                               : "e-dition-image"
                           }
                         />
-
-                        <label
-                          style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
-                          {enableName && isHorizontal && edition?.editionName}
+                        <label style={{ marginTop: "0.5rem", fontSize: "1.5rem" }}>
+                          {enableName && isHorizontal && edition?.publicationName}
                         </label>
-
                         <p>{enableDate && isHorizontal && formattedDate}</p>
                       </div>
                     </div>
@@ -193,7 +241,7 @@ Edition.propTypes = {
     }),
     pageTitle: PropTypes.string.tag({
       label: "Title",
-      defaultValue: "Last Weekâ€™s e-Edition",
+      defaultValue: "Last Week's e-Edition",
     }),
     enableDate: PropTypes.bool.tag({
       label: "Enable Date",
