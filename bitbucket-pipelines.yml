@@ -27,7 +27,7 @@ pipelines:
               -F "bundle=@bundle.zip"
               -F "org-id=$orgid"
               -F "name=$BITBUCKET_COMMIT"
-              -F "pagebuilder-version=6.0.1"
+              -F "pagebuilder-version=7.0.2"
       - step:
          name: Terminate Old Version
          caches:
@@ -43,7 +43,7 @@ pipelines:
             - echo "Old version $version"
             - echo “Bind version in url”  
             - >
-              curl -X POST "https://$arcApiSandbox/deployments/fusion/services/$version/terminate?mxId=2a693e6d&pagebuilder-version=6.0.1" -H "Authorization: Bearer ${Access_token}"
+              curl -X POST "https://$arcApiSandbox/deployments/fusion/services/$version/terminate?mxId=2a693e6d&pagebuilder-version=7.0.2" -H "Authorization: Bearer ${Access_token}"
               -o __TERMINATE_OUTPUT__
             - cat __TERMINATE_OUTPUT__
             - echo “Remove latest version in deployer”
@@ -54,7 +54,7 @@ pipelines:
           script:
             - echo "Deploying Bundle..."
             - >
-              curl -X POST "https://$arcApiSandbox/deployments/fusion/services?mxId=2a693e6d&bundle=$BITBUCKET_COMMIT&version=6.0.1"
+              curl -X POST "https://$arcApiSandbox/deployments/fusion/services?mxId=2a693e6d&bundle=$BITBUCKET_COMMIT&version=7.0.2"
               -H "Authorization: Bearer $Access_token"
               -H "Content-Type: multipart/form-data"
               -F "org-id=$orgid"
@@ -120,16 +120,16 @@ pipelines:
               "Authorization: Bearer ${Access_token}" | jq -r
               '.lambdas[-1].Version')
             - echo $latest_version
-            - echo "Promoting version 6.0.1 to sandbox..."
+            - echo "Promoting version 7.0.2 to sandbox..."
             - >
               curl -X POST "https://$arcApiSandbox/deployments/fusion/services/$latest_version/promote?mxId=2a693e6d" 
               -H "Authorization: Bearer $Access_token" 
               -H "Content-Type: multipart/form-data"
               -F "org-id=$orgid"
-              -F "pagebuilder-version=6.0.1"
+              -F "pagebuilder-version=7.0.2"
               -o __PROMOTE_OUTPUT__
             - cat __PROMOTE_OUTPUT__
-            - echo "Promoted version 6.0.1 to sandbox" 
+            - echo "Promoted version 7.0.2 to sandbox" 
     deploy-to-prod:
       -  step:
           name: Build and Upload Fusion Bundle for Production 
@@ -155,7 +155,7 @@ pipelines:
               -F "bundle=@bundle.zip"
               -F "org-id=$orgid"
               -F "name=$BITBUCKET_COMMIT"
-              -F "pagebuilder-version=6.1.0"     
+              -F "pagebuilder-version=7.0.2"     
       
       - step:
          name: Terminate Old Version
@@ -172,7 +172,7 @@ pipelines:
             - echo "Old version $version"
             - echo “Bind version in url”  
             - >
-              curl -X POST "https://$arcApiProduction/deployments/fusion/services/$version/terminate?mxId=fff3c4e3&pagebuilder-version=6.1.0" -H "Authorization: Bearer ${Access_token_prod}"
+              curl -X POST "https://$arcApiProduction/deployments/fusion/services/$version/terminate?mxId=fff3c4e3&pagebuilder-version=7.0.2" -H "Authorization: Bearer ${Access_token_prod}"
               -o __TERMINATE_OUTPUT__
             - cat __TERMINATE_OUTPUT__
             - echo “Remove latest version in deployer”
@@ -183,7 +183,7 @@ pipelines:
           script:
             - echo "Deploying Bundle..."
             - >
-              curl -X POST "https://$arcApiProduction/deployments/fusion/services?mxId=fff3c4e3&bundle=$BITBUCKET_COMMIT&version=6.1.0"
+              curl -X POST "https://$arcApiProduction/deployments/fusion/services?mxId=fff3c4e3&bundle=$BITBUCKET_COMMIT&version=7.0.2"
               -H "Authorization: Bearer $Access_token_prod"
               -H "Content-Type: multipart/form-data"
               -F "org-id=$orgid"

@@ -24,10 +24,11 @@ export default ({
   const pageDescription =
     metaValue("description") ||
     metaValue("subheadline") ||
-    globalContent?.description?.basic || globalContent?.subheadlines?.basic ||
-    "";
-
+    globalContent?.description?.basic || globalContent?.subheadlines?.basic
+  "";
+  
   const image = getImageValues(globalContent) || "";
+  console.log("🚀 ~ file: default.jsx:34 ~ image:", image);
   const shareImage =
     metaValue("image") ||
     metaValue("promo_image") ||
@@ -110,16 +111,14 @@ export default ({
           type="module"
           src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/clavis/clavis.js`))}
         />
-        {/* Google Analytics 4 */}
+        {/* Google Tag Manager */}
         <script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
         ></script>
         <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_TRACKING_ID}');`,
-          }}
-        />
+          src={bindMxIdwithUrl(deployment(`${contextPath ? `${contextPath}/` : ""}resources/js/google-analytics.js`))}
+        ></script>
       </head>
       <body>
         <div id="fusion-app" className="output-type--default">
