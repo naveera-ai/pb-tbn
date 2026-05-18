@@ -4,8 +4,15 @@ import { addResizedUrls } from "~/helpers/resizer/image-helpers";
 import imageSizes from "~/helpers/resizer/resizer-sizes";
 import { getFieldsDetails } from "../../helpers/utils";
 
-const resolve = ({ section, size = 10, offset = 0 }) => {
+const resolve = ({ section, size = 10, offset = 0, excludeTags }) => {
   const sections = Array.isArray(section) ? section : [section];
+
+  const itemsToArray = (itemString = "") => {
+    if (itemString === "" || itemString === null) return [];
+    return itemString.split(",").map((item) => {
+      return item.replace(/"/g, "");
+    });
+  };
 
   const body = encodeURIComponent(
     JSON.stringify({
@@ -30,9 +37,16 @@ const resolve = ({ section, size = 10, offset = 0 }) => {
               },
             },
           ],
+          must_not: [
+            {
+              terms: {
+                "taxonomy.tags.slug": itemsToArray(excludeTags),
+              },
+            },
+          ],
         },
       },
-    })
+    }),
   );
 
   const fields = getFieldsDetails();
@@ -53,7 +67,7 @@ const transform = (data) => {
             ...imageSizes.horizontalLarge,
           },
         },
-      })
+      }),
     ),
   };
 };
@@ -76,6 +90,11 @@ export default {
       name: "offset",
       displayName: "Offset",
       type: "number",
+    },
+    {
+      name: "excludeTags",
+      displayName: "Exclude Tags (comma separated)",
+      type: "text",
     },
   ],
 };

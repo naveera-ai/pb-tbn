@@ -31,6 +31,7 @@ const Categories = ({ customFields }) => {
     dateType,
     isDynamic = false,
     isBullets = false,
+    excludeTags = "",
   } = customFields;
   const { requestUri } = useFusionContext();
   const details = useContent({
@@ -39,6 +40,7 @@ const Categories = ({ customFields }) => {
       section: sectionId,
       size: size,
       offset: offset,
+      excludeTags: excludeTags,
     },
   });
 
@@ -68,7 +70,7 @@ const Categories = ({ customFields }) => {
         seeAllLink: pub.url,
         story: useContent({
           source: contentSource,
-          query: { section: pub.url, size, offset },
+          query: { section: pub.url, size, offset, excludeTags: excludeTags },
         }),
       })) || [];
   }
@@ -106,8 +108,9 @@ const Categories = ({ customFields }) => {
                 </>
               )}
               <div
-                className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${isDynamic ? "beacon-article-blogs" : ""
-                  }`}>
+                className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${
+                  isDynamic ? "beacon-article-blogs" : ""
+                }`}>
                 {image?.additional_properties ? (
                   <a
                     href={story?.content_elements?.[0]?.canonical_url}
@@ -154,7 +157,7 @@ const Categories = ({ customFields }) => {
                 <p className="tbn-featured-article-description">
                   {truncateByCharacters(
                     story?.content_elements?.[0]?.description?.basic ||
-                    story?.content_elements?.[0]?.subheadlines?.basic,
+                      story?.content_elements?.[0]?.subheadlines?.basic,
                     70,
                   )}
                 </p>
@@ -240,6 +243,10 @@ Categories.propTypes = {
     offset: PropTypes.string.tag({
       label: "Offset",
     }).isRequired,
+    excludeTags: PropTypes.string.tag({
+      label: "Exclude Tags",
+      defaultValue: "",
+    }),
     dateType: PropTypes.oneOf([
       "Date Format 1 (MM/DD/YYYY)",
       "Date Format 2 (MMMM DD,YYYY)",
