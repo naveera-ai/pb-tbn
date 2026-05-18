@@ -47,20 +47,21 @@ const getPubIds = (publicationsName) => {
   return Array.from(seen).join(",");
 };
 
-// Formats a PageSuite editionDate string ("M/DD/YYYY") or ISO publishDateTime
-// into a readable label like "Oct 29, 2025".
+const MONTH_ABBR = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+// Formats a PageSuite editionDate string ("M/DD/YYYY") into "Oct 29, 2025".
+// Deliberately avoids new Date() so the result is never affected by the
+// browser's local timezone.
 const formatEditionDate = (edition) => {
   if (!edition) return "";
-  // Prefer the ISO publishDateTime for reliable parsing
-  const raw = edition.publishDateTime || edition.editionDate;
+  const raw = edition.editionDate;
   if (!raw) return "";
-  const d = new Date(raw);
-  if (isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const parts = raw.split("/");
+  if (parts.length !== 3) return raw;
+  const [m, d, y] = parts;
+  const monthName = MONTH_ABBR[parseInt(m, 10) - 1];
+  if (!monthName) return raw;
+  return `${monthName} ${parseInt(d, 10)}, ${y}`;
 };
 
 const Edition = ({ customFields }) => {
