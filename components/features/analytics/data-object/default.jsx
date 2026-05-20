@@ -10,11 +10,18 @@ const DataObject = (props) => {
     cms: "Arc",
   };
 
-  const { isAdmin, layout: pbLayout, template: pbTemplate, requestUri } = props;
+  const { isAdmin, layout: pbLayout, template: pbTemplate, requestUri, metaValue } = props;
+
+  const pageType = metaValue ? metaValue("pageType") : null;
 
   useEffect(() => {
     if (window) window.beaconMedia = beaconMedia;
     if (typeof window !== "undefined") {
+      if (pageType && window.googletag && window.googletag.cmd) {
+        window.googletag.cmd.push(() => {
+          window.googletag.pubads().setTargeting("PAGE-TYPE", pageType);
+        });
+      }
       window._AdReady = true;
     }
   }, []);
