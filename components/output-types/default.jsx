@@ -28,7 +28,6 @@ export default ({
   "";
   
   const image = getImageValues(globalContent) || "";
-  console.log("🚀 ~ file: default.jsx:34 ~ image:", image);
   const shareImage =
     metaValue("image") ||
     metaValue("promo_image") ||
