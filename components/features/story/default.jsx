@@ -43,6 +43,7 @@ const Story = ({ customFields }) => {
     enableAuthorName,
     isArticle,
     enablePassedDate,
+    excludeTags
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -59,6 +60,7 @@ const Story = ({ customFields }) => {
     size,
     offset: currentOffset,
     limit: size,
+    excludeTags:excludeTags,
     documentID: isArticle ? (globalContent?._id ?? null) : null,
   };
 
@@ -426,6 +428,10 @@ Story.propTypes = {
     }),
     offset: PropTypes.string.isRequired.tag({
       label: "Offset",
+    }),
+    excludeTags: PropTypes.string.tag({
+      label: "Exclude Tags",
+      defaultValue: "",
     }),
     enablePublicationName: PropTypes.bool.tag({
       label: "Enable Publication Name",
