@@ -67,10 +67,18 @@
 
 // Beacon layouts with images & text
 .beacon-small-layout {
+  .lazy-container--constrained {
+    width: 100%;
+  }
+
   img {
     height: 205px;
     width: 100%;
     border-radius: $border-radius;
+  }
+
+  .lazy-container--constrained img {
+    height: 100%;
   }
 
   p {
@@ -367,6 +375,10 @@
     height: 160px;
   }
 
+  .beacon-small-layout .lazy-container--constrained img {
+    height: 100%;
+  }
+
   .beacon-large-layout img {
     height: $banner-image-max-height;
   }
@@ -417,6 +429,10 @@
     }
   }
 
+  .beacon-small-layout .lazy-container--constrained img {
+    height: 100%;
+  }
+
   .latest-news-index {
     padding: 0 !important;
   }
@@ -462,6 +478,10 @@
     img {
       height: 220px;
     }
+  }
+
+  .beacon-small-layout .lazy-container--constrained img {
+    height: 100%;
   }
 
   .banner-news {
