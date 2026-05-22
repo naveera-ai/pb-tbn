@@ -97,12 +97,12 @@ const BasicImageV2 = (props) => {
     const imageConfig = {
       altText: imageObject?.alt_text || imageObject?.caption || null,
       fallbackSrc: fallbackSource,
-      height: displayDimensions?.height || null,
+      height: displayDimensions?.height ?? undefined,
       lazy: true,
       sources: null,
       src: imageObject?.url || fallbackSource,
       style,
-      width: displayDimensions?.width || null,
+      width: displayDimensions?.width ?? undefined,
       onClick: onClick,
     };
 
