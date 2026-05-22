@@ -4481,7 +4481,7 @@ export const staticMenuHeader = [
   "sports",
   "transportation",
   "viewpoints",
-  "local-events",
+  "arts-entertainment-calendar",
   "obituaries",
   "gallery",
   "custserv",
