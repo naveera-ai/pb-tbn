@@ -25,4 +25,5 @@ export default {
     INSTA_URL: "https://www.instagram.com/tampabaybeacons/",
     FB_URL: "https://www.facebook.com/profile.php?id=61585836085183",
     NEXTDOOR_URL: "https://nextdoor.com/page/tampa-bay-beacons/",
+    DEFAULT_IMAGE_URL:"/resizer/v2/VRDWND5OFBETFIHMMIGYGHSZVA.png?auth=b36dc06d51b0a9c3f152492e7c6be4721b013bf85072f6545040d9ba373bdc3d",
 };

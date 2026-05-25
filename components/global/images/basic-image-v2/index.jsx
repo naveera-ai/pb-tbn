@@ -5,8 +5,11 @@ import React from "react";
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import {
+  DOMAIN_NAME,
   RESIZER_URL,
   RESIZER_TOKEN_VERSION,
+  DEFAULT_IMAGE_URL,
+    
 } from "fusion:environment";
 import { getIptcCaption } from "../../image-caption/default";
 import { notLodashGet, getFileExtension } from "../../../../helpers/utils";
@@ -30,9 +33,8 @@ const BasicImageV2 = (props) => {
 
   const fallbackSource =
     fallbackSrc ||
-    props.deployment(
-      `${props.contextPath}/resources/images/default-image.svg`
-    );
+      `${DOMAIN_NAME}/${DEFAULT_IMAGE_URL}`
+    ;
 
   const baseH = imageObject?.height;
   const baseW = imageObject?.width;
