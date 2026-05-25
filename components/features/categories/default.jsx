@@ -111,7 +111,6 @@ const Categories = ({ customFields }) => {
                 className={`col-xs-12 col-sm-6 col-md-6 tbn-featured-article ${
                   isDynamic ? "beacon-article-blogs" : ""
                 }`}>
-                {image?.additional_properties ? (
                   <a
                     href={story?.content_elements?.[0]?.canonical_url}
                     data-clavis={story?.content_elements?.[0]?._id}>
@@ -125,17 +124,6 @@ const Categories = ({ customFields }) => {
                       }
                     />
                   </a>
-                ) : (
-                  <a
-                    href={story?.content_elements?.[0]?.canonical_url}
-                    data-clavis={story?.content_elements?.[0]?._id}>
-                    <img
-                      src={DefaultImage}
-                      // alt={"image"}
-                      className="tbn-featured-article-img redirect-link"
-                    />
-                  </a>
-                )}
                 <span className="beacon-article-summary no-wrap ">
                   {enablePublicationName &&
                     findParent(story?.content_elements?.[0]) && (

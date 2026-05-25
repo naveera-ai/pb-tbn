@@ -106,8 +106,10 @@ const FeatureStory = ({ customFields }) => {
 
   if (postDetails?.content_elements[0]?.promo_items?.basic?.url) {
     inlineImages.unshift({
-      original: urlList[0] || postDetails?.content_elements[0]?.promo_items?.basic?.url,
-      thumbnail: urlList[0] || postDetails?.content_elements[0]?.promo_items?.basic?.url,
+      original:
+        urlList[0] || postDetails?.content_elements[0]?.promo_items?.basic?.url,
+      thumbnail:
+        urlList[0] || postDetails?.content_elements[0]?.promo_items?.basic?.url,
     });
   }
 
@@ -118,7 +120,7 @@ const FeatureStory = ({ customFields }) => {
           <div className="banner-image-container">
             {enableCarousel ? (
               <Carousel images={inlineImages} />
-            ) : image?.additional_properties ? (
+            ) : (
               <a
                 href={postDetails?.content_elements[0]?.canonical_url}
                 data-clavis={postDetails?.content_elements[0]?._id}>
@@ -128,15 +130,6 @@ const FeatureStory = ({ customFields }) => {
                   imageObject={{ ...image }}
                   published={image?.additional_properties?.published}
                   publishDate={image?.created_date || image?.last_updated_date}
-                />
-              </a>
-            ) : (
-              <a
-                href={postDetails?.content_elements[0]?.canonical_url}
-                data-clavis={postDetails?.content_elements[0]?._id}>
-                <img
-                  src={DefaultImage}
-                  className="banner-image redirect-link"
                 />
               </a>
             )}

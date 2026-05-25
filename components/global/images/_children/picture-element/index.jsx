@@ -24,6 +24,12 @@ const PictureElement = (props) => {
 
   const [hasLoaded, setHasLoaded] = useState(false);
 
+  const numericWidth =
+    typeof width === "number" ? width : parseInt(width, 10);
+  const numericHeight =
+    typeof height === "number" ? height : parseInt(height, 10);
+  const hasAspectRatio = numericWidth > 0 && numericHeight > 0;
+
   // Generate an SVG image source as a placeholder slot for lazy loading images.
   const placeholderSrc = (w = 16, h = 9) => {
     return `data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"/%3E`;
@@ -83,13 +89,18 @@ const PictureElement = (props) => {
       transition: "opacity 0.5s ease 0.5s",
       opacity: lazy ? (hasLoaded ? "1" : "0") : "1",
       width: "100%",
-      height: "auto",
+      ...(hasAspectRatio && { display: "block", height: "100%" }),
     },
     title: title || altText,
     onError: () => {
       imgRef.current.onError = null;
       imgRef.current.removeAttribute("srcset");
-      imgRef.current.src = fallbackSrc || placeholderSrc();
+      imgRef.current.src =
+        fallbackSrc ||
+        placeholderSrc(
+          hasAspectRatio ? numericWidth : undefined,
+          hasAspectRatio ? numericHeight : undefined
+        );
       for (let i = 0; i < imgRef.current.parentNode.children.length; i += 1) {
         if (imgRef.current.parentNode.children[i].tagName === "SOURCE") {
           imgRef.current.parentNode.removeChild(
@@ -120,8 +131,8 @@ const PictureElement = (props) => {
         {...imgProps}
         {...restProps}
         itemProp="image"
-        width={width}
-        height="auto"
+        width={hasAspectRatio ? undefined : width}
+        height={hasAspectRatio ? undefined : "auto"}
       />
       <meta itemProp="url" content={src} />
       <meta itemProp="width" content={width} />
@@ -129,17 +140,35 @@ const PictureElement = (props) => {
     </picture>
   ) : (
     <>
-      <img ref={imgRef} width={width} {...imgProps} {...restProps} />
+      <img
+        ref={imgRef}
+        width={hasAspectRatio ? undefined : width}
+        height={hasAspectRatio ? undefined : "auto"}
+        {...imgProps}
+        {...restProps}
+      />
       <meta itemProp="url" content={src} />
       <meta itemProp="width" content={width} />
       <meta itemProp="height" content={height} />
     </>
   );
 
+  const containerStyle = {
+    backgroundColor: placeholdercolor,
+    borderRadius: "10px",
+    ...(hasAspectRatio && {
+      aspectRatio: `${numericWidth} / ${numericHeight}`,
+      overflow: "hidden",
+      width: "100%",
+    }),
+  };
+
   return (
     <div
-      className="lazy-container"
-      style={{ backgroundColor: placeholdercolor, borderRadius: "10px" }}>
+      className={classnames("lazy-container", {
+        "lazy-container--constrained": hasAspectRatio,
+      })}
+      style={containerStyle}>
       {image}
     </div>
   );
