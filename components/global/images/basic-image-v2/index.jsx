@@ -5,7 +5,6 @@ import React from "react";
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import {
-  DOMAIN_NAME,
   RESIZER_URL,
   RESIZER_TOKEN_VERSION,
 } from "fusion:environment";
@@ -32,7 +31,7 @@ const BasicImageV2 = (props) => {
   const fallbackSource =
     fallbackSrc ||
     props.deployment(
-      `${DOMAIN_NAME}${props.contextPath}/resources/images/default-image.svg`
+      `${props.contextPath}/resources/images/default-image.svg`
     );
 
   const baseH = imageObject?.height;
