@@ -182,7 +182,7 @@ const Article = (props) => {
       <div className="container">
         <div className="row">
           <div className="col-xs-12  col-md-12  article-news-blog">
-            {currentContent?.promo_items && segments?.[0] != "viewpoints" && (
+            {currentContent?.promo_items && (
               <BasicImageV2
                 displayCaption={false}
                 imageSizes={imageSizes}
