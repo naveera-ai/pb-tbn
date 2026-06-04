@@ -32,12 +32,18 @@ const getIptcCredits = (photographers, affiliations) => {
     .join("");
 
   const credit = affiliations.length > 0 ? affiliations[0].name : "";
+  const photographerPart = photographerNames
+    ? photographerNames.toUpperCase()
+    : "";
 
-  const combinedCredits = `${
-    photographerNames && photographerNames.toUpperCase()
-  }${credit && photographerNames ? `  |  ${credit}` : credit}`;
+  if (photographerPart && credit) {
+    return `Photo by ${photographerPart}/${credit}`;
+  }
+  if (photographerPart) {
+    return `Photo by ${photographerPart}`;
+  }
 
-  return combinedCredits;
+  return credit;
 };
 
 const getPhotographers = (image) => {
@@ -60,6 +66,15 @@ const getAffiliations = (image) => {
   return affiliations;
 };
 
+export const getImageCaptionCredit = (image, publishDate) => {
+  if (!image || iptcCaptionCheck(publishDate)) return null;
+
+  const photographers = getPhotographers(image);
+  const affiliations = getAffiliations(image);
+
+  return getIptcCredits(photographers, affiliations) || null;
+};
+
 export const getIptcCaption = (image, publishDate, creditWrapper) => {
   if (!image) return null;
 
@@ -68,16 +83,11 @@ export const getIptcCaption = (image, publishDate, creditWrapper) => {
   const photographers = getPhotographers(image);
   const affiliations = getAffiliations(image);
 
-  if (iptcCaptionCheck(publishDate))
-    return (
-      <>
-        <span
-          dangerouslySetInnerHTML={{
-            __html: caption,
-          }}
-        />
-      </>
-    );
+  if (iptcCaptionCheck(publishDate)) {
+    return caption ? (
+      <span dangerouslySetInnerHTML={{ __html: caption }} />
+    ) : null;
+  }
 
   const captionCredit = getIptcCredits(photographers, affiliations);
   let finalCaptionCredit = null;
@@ -97,47 +107,41 @@ export const getIptcCaption = (image, publishDate, creditWrapper) => {
     );
   }
 
-  return captionCredit ? (
-    <>
-      {caption}{" "}
+  if (caption && finalCaptionCredit) {
+    return (
+      <>
+        <span dangerouslySetInnerHTML={{ __html: caption }} />{" "}
+        <span
+          className="caption__credit"
+          dangerouslySetInnerHTML={{ __html: finalCaptionCredit }}
+        />
+      </>
+    );
+  }
+
+  if (caption) {
+    return <span dangerouslySetInnerHTML={{ __html: caption }} />;
+  }
+
+  if (finalCaptionCredit) {
+    return (
       <span
         className="caption__credit"
         dangerouslySetInnerHTML={{ __html: finalCaptionCredit }}
       />
-    </>
-  ) : (
-    <>{caption}</>
-  );
+    );
+  }
+
+  return null;
 };
 
 const ImageCaption = (props) => {
-  const {
-    image,
-    image: { caption },
-    publishDate,
-  } = props;
+  const { image, publishDate } = props;
+  const captionContent = getIptcCaption(image, publishDate);
 
-  const photographers = getPhotographers(image);
-  const affiliations = getAffiliations(image);
+  if (!captionContent) return null;
 
-  // News wants to be able to embed anchor tags in the caption, thus the dangerouslySetInnerHTML
-  if (iptcCaptionCheck(publishDate))
-    return <div dangerouslySetInnerHTML={{ __html: caption }} />;
-
-  const captionCredit = getIptcCredits(photographers, affiliations);
-
-  return (
-    <React.Fragment>
-      <figcaption>
-        {caption && <div dangerouslySetInnerHTML={{ __html: caption }} />}
-        {captionCredit && (
-          <>
-            <span className="caption__credit">[ {captionCredit} ]</span>
-          </>
-        )}
-      </figcaption>
-    </React.Fragment>
-  );
+  return <figcaption>{captionContent}</figcaption>;
 };
 
 ImageCaption.propTypes = {
