@@ -25,6 +25,7 @@ import LinkList from "../../global/ad/linkList";
 import SocialShare from "../social-share/default";
 import Carousel from "../carousel/default";
 import BasicImageV2 from "../../global/images/basic-image-v2";
+import { getIptcCaption } from "../../global/image-caption/default";
 import DefaultImage from "~/resources/images/default-image_1024x640.svg";
 
 const Article = (props) => {
@@ -162,6 +163,9 @@ const Article = (props) => {
   // }
 
   const image = getImageValues(currentContent) || "";
+  const imagePublishDate =
+    image?.created_date || image?.last_updated_date || currentContent?.publish_date;
+  const promoImageCaption = getIptcCaption(image, imagePublishDate);
 
   // Show loading indicator during fallback fetch
   if (shouldFetchFallback && !fetchedContent) {
@@ -194,9 +198,9 @@ const Article = (props) => {
                 }
               />
             )}
-            <p className="image-caption">
-              {currentContent?.promo_items?.basic?.caption}
-            </p>
+            {promoImageCaption && (
+              <p className="future-post-image-caption">{promoImageCaption}</p>
+            )}
             <h2 className="tbn-specific-article-header  mb-0 margin-top">
               {currentContent?.headlines?.basic}
             </h2>
