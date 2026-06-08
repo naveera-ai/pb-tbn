@@ -310,4 +310,10 @@ a.redirect-link {
   }
 }
 
+.lazy-container--constrained {
+  picture {
+    height: auto;
+  }
+}
+
 @include res.responsive-styles;
