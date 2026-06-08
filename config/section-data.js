@@ -4281,8 +4281,925 @@ export const sections = [
     ],
   },
   {
-    name: "Topics",
+    name: "Manatee",
+    url: "/manatee",
+    type: "county",
     order: 5,
+    publication: [
+      {
+        order: 1,
+        name: "Bradenton",
+        url: "/manatee/bradenton",
+        category: [
+          {
+            order: 1,
+            name: "Home",
+            url: "/manatee/bradenton",
+            html: "home",
+          },
+          {
+            order: 2,
+            name: "News",
+            url: "/manatee/bradenton/news",
+            html: "news",
+          },
+          {
+            order: 3,
+            name: "Sports",
+            url: "/manatee/bradenton/sports",
+            html: "sports",
+            subcategory: [
+              {
+                order: 1,
+                name: "Football",
+                url: "/manatee/bradenton/sports/football",
+              },
+              {
+                order: 2,
+                name: "Baseball",
+                url: "/manatee/bradenton/sports/baseball",
+              },
+              {
+                order: 3,
+                name: "Basketball",
+                url: "/manatee/bradenton/sports/basketball",
+              },
+              {
+                order: 4,
+                name: "Soccer",
+                url: "/manatee/bradenton/sports/soccer",
+              },
+              {
+                order: 5,
+                name: "Hockey",
+                url: "/manatee/bradenton/sports/hockey",
+              },
+              {
+                order: 6,
+                name: "Tennis",
+                url: "/manatee/bradenton/sports/tennis",
+              },
+              {
+                order: 7,
+                name: "High School",
+                url: "/manatee/bradenton/sports/high-school",
+              },
+              {
+                order: 8,
+                name: "College",
+                url: "/manatee/bradenton/sports/college",
+              },
+              {
+                order: 9,
+                name: "Leagues",
+                url: "/manatee/bradenton/sports/leagues",
+              },
+            ],
+          },
+          {
+            order: 4,
+            name: "Business",
+            url: "/manatee/bradenton/business",
+            html: "business",
+            subcategory: [
+              {
+                order: 1,
+                name: "Economy",
+                url: "/manatee/bradenton/business/economy",
+              },
+              {
+                order: 2,
+                name: "Real Estate",
+                url: "/manatee/bradenton/business/real-estate",
+              },
+              {
+                order: 3,
+                name: "Startups",
+                url: "/manatee/bradenton/business/startups",
+              },
+              {
+                order: 4,
+                name: "Small Business",
+                url: "/manatee/bradenton/business/small-business",
+              },
+              {
+                order: 5,
+                name: "Finance",
+                url: "/manatee/bradenton/business/finance",
+              },
+              {
+                order: 6,
+                name: "Banking",
+                url: "/manatee/bradenton/business/banking",
+              },
+              {
+                order: 7,
+                name: "Jobs",
+                url: "/manatee/bradenton/business/jobs",
+              },
+              {
+                order: 8,
+                name: "Employment",
+                url: "/manatee/bradenton/business/employment",
+              },
+              {
+                order: 9,
+                name: "Market Trends",
+                url: "/manatee/bradenton/business/market-trends",
+              },
+            ],
+          },
+          {
+            order: 5,
+            name: "Food",
+            url: "/manatee/bradenton/food",
+            html: "food",
+            subcategory: [
+              {
+                order: 1,
+                name: "Restaurants",
+                url: "/manatee/bradenton/food/restaurants",
+              },
+              {
+                order: 2,
+                name: "Reviews",
+                url: "/manatee/bradenton/food/reviews",
+              },
+              {
+                order: 3,
+                name: "Recipes",
+                url: "/manatee/bradenton/food/recipes",
+              },
+              {
+                order: 4,
+                name: "Dining Guides",
+                url: "/manatee/bradenton/food/dining-guides",
+              },
+              {
+                order: 5,
+                name: "Food Events",
+                url: "/manatee/bradenton/food/food-events",
+              },
+              {
+                order: 6,
+                name: "Local Chefs",
+                url: "/manatee/bradenton/food/local-chefs",
+              },
+              {
+                order: 7,
+                name: "Beverages",
+                url: "/manatee/bradenton/food/beverages",
+              },
+            ],
+          },
+          {
+            order: 6,
+            name: "Schools",
+            url: "/manatee/bradenton/schools",
+            html: "schools",
+            subcategory: [
+              {
+                order: 1,
+                name: "Elementary",
+                url: "/manatee/bradenton/schools/elementary",
+              },
+              {
+                order: 2,
+                name: "Middle School",
+                url: "/manatee/bradenton/schools/middle-school",
+              },
+              {
+                order: 3,
+                name: "High School",
+                url: "/manatee/bradenton/schools/high-school",
+              },
+              {
+                order: 4,
+                name: "College",
+                url: "/manatee/bradenton/schools/college",
+              },
+              {
+                order: 5,
+                name: "University",
+                url: "/manatee/bradenton/schools/university",
+              },
+              {
+                order: 6,
+                name: "Achievements",
+                url: "/manatee/bradenton/schools/achievements",
+              },
+              {
+                order: 7,
+                name: "School Events",
+                url: "/manatee/bradenton/schools/school-events",
+              },
+              {
+                order: 8,
+                name: "Education",
+                url: "/manatee/bradenton/schools/education",
+              },
+            ],
+          },
+          {
+            order: 7,
+            name: "Pet",
+            url: "/manatee/bradenton/pet",
+            html: "pet",
+            subcategory: [
+              {
+                order: 1,
+                name: "Adoption",
+                url: "/manatee/bradenton/pet/adoption",
+              },
+              {
+                order: 2,
+                name: "Care Tips",
+                url: "/manatee/bradenton/pet/care-tips",
+              },
+              {
+                order: 3,
+                name: "Lost & Found",
+                url: "/manatee/bradenton/pet/lost-found",
+              },
+              {
+                order: 4,
+                name: "Pet Events",
+                url: "/manatee/bradenton/pet/pet-events",
+              },
+              {
+                order: 5,
+                name: "Veterinary Advice",
+                url: "/manatee/bradenton/pet/veterinary-advice",
+              },
+              {
+                order: 6,
+                name: "Pet Stories",
+                url: "/manatee/bradenton/pet/pet-stories",
+              },
+            ],
+          },
+          {
+            order: 8,
+            name: "Outdoors",
+            url: "/manatee/bradenton/outdoors",
+            html: "outdoors",
+            subcategory: [
+              {
+                order: 1,
+                name: "Fishing",
+                url: "/manatee/bradenton/outdoors/fishing",
+              },
+              {
+                order: 2,
+                name: "Boating",
+                url: "/manatee/bradenton/outdoors/boating",
+              },
+              {
+                order: 3,
+                name: "Hiking",
+                url: "/manatee/bradenton/outdoors/hiking",
+              },
+              {
+                order: 4,
+                name: "Wildlife",
+                url: "/manatee/bradenton/outdoors/wildlife",
+              },
+              {
+                order: 5,
+                name: "Parks & Recreation",
+                url: "/manatee/bradenton/outdoors/parks-recreation",
+              },
+              {
+                order: 6,
+                name: "Camping",
+                url: "/manatee/bradenton/outdoors/camping",
+              },
+              {
+                order: 7,
+                name: "Gardening",
+                url: "/manatee/bradenton/outdoors/gardening",
+              },
+            ],
+          },
+          {
+            order: 9,
+            name: "Multimedia",
+            url: "/manatee/bradenton/multimedia",
+            html: "multimedia",
+          },
+        ],
+      },
+      {
+        order: 2,
+        name: "Palmetto & Ellenton",
+        url: "/manatee/palmetto-ellenton",
+        category: [
+          {
+            order: 1,
+            name: "Home",
+            url: "/manatee/palmetto-ellenton",
+            html: "home",
+          },
+          {
+            order: 2,
+            name: "News",
+            url: "/manatee/palmetto-ellenton/news",
+            html: "news",
+          },
+          {
+            order: 3,
+            name: "Sports",
+            url: "/manatee/palmetto-ellenton/sports",
+            html: "sports",
+            subcategory: [
+              {
+                order: 1,
+                name: "Football",
+                url: "/manatee/palmetto-ellenton/sports/football",
+              },
+              {
+                order: 2,
+                name: "Baseball",
+                url: "/manatee/palmetto-ellenton/sports/baseball",
+              },
+              {
+                order: 3,
+                name: "Basketball",
+                url: "/manatee/palmetto-ellenton/sports/basketball",
+              },
+              {
+                order: 4,
+                name: "Soccer",
+                url: "/manatee/palmetto-ellenton/sports/soccer",
+              },
+              {
+                order: 5,
+                name: "Hockey",
+                url: "/manatee/palmetto-ellenton/sports/hockey",
+              },
+              {
+                order: 6,
+                name: "Tennis",
+                url: "/manatee/palmetto-ellenton/sports/tennis",
+              },
+              {
+                order: 7,
+                name: "High School",
+                url: "/manatee/palmetto-ellenton/sports/high-school",
+              },
+              {
+                order: 8,
+                name: "College",
+                url: "/manatee/palmetto-ellenton/sports/college",
+              },
+              {
+                order: 9,
+                name: "Leagues",
+                url: "/manatee/palmetto-ellenton/sports/leagues",
+              },
+            ],
+          },
+          {
+            order: 4,
+            name: "Business",
+            url: "/manatee/palmetto-ellenton/business",
+            html: "business",
+            subcategory: [
+              {
+                order: 1,
+                name: "Economy",
+                url: "/manatee/palmetto-ellenton/business/economy",
+              },
+              {
+                order: 2,
+                name: "Real Estate",
+                url: "/manatee/palmetto-ellenton/business/real-estate",
+              },
+              {
+                order: 3,
+                name: "Startups",
+                url: "/manatee/palmetto-ellenton/business/startups",
+              },
+              {
+                order: 4,
+                name: "Small Business",
+                url: "/manatee/palmetto-ellenton/business/small-business",
+              },
+              {
+                order: 5,
+                name: "Finance",
+                url: "/manatee/palmetto-ellenton/business/finance",
+              },
+              {
+                order: 6,
+                name: "Banking",
+                url: "/manatee/palmetto-ellenton/business/banking",
+              },
+              {
+                order: 7,
+                name: "Jobs",
+                url: "/manatee/palmetto-ellenton/business/jobs",
+              },
+              {
+                order: 8,
+                name: "Employment",
+                url: "/manatee/palmetto-ellenton/business/employment",
+              },
+              {
+                order: 9,
+                name: "Market Trends",
+                url: "/manatee/palmetto-ellenton/business/market-trends",
+              },
+            ],
+          },
+          {
+            order: 5,
+            name: "Food",
+            url: "/manatee/palmetto-ellenton/food",
+            html: "food",
+            subcategory: [
+              {
+                order: 1,
+                name: "Restaurants",
+                url: "/manatee/palmetto-ellenton/food/restaurants",
+              },
+              {
+                order: 2,
+                name: "Reviews",
+                url: "/manatee/palmetto-ellenton/food/reviews",
+              },
+              {
+                order: 3,
+                name: "Recipes",
+                url: "/manatee/palmetto-ellenton/food/recipes",
+              },
+              {
+                order: 4,
+                name: "Dining Guides",
+                url: "/manatee/palmetto-ellenton/food/dining-guides",
+              },
+              {
+                order: 5,
+                name: "Food Events",
+                url: "/manatee/palmetto-ellenton/food/food-events",
+              },
+              {
+                order: 6,
+                name: "Local Chefs",
+                url: "/manatee/palmetto-ellenton/food/local-chefs",
+              },
+              {
+                order: 7,
+                name: "Beverages",
+                url: "/manatee/palmetto-ellenton/food/beverages",
+              },
+            ],
+          },
+          {
+            order: 6,
+            name: "Schools",
+            url: "/manatee/palmetto-ellenton/schools",
+            html: "schools",
+            subcategory: [
+              {
+                order: 1,
+                name: "Elementary",
+                url: "/manatee/palmetto-ellenton/schools/elementary",
+              },
+              {
+                order: 2,
+                name: "Middle School",
+                url: "/manatee/palmetto-ellenton/schools/middle-school",
+              },
+              {
+                order: 3,
+                name: "High School",
+                url: "/manatee/palmetto-ellenton/schools/high-school",
+              },
+              {
+                order: 4,
+                name: "College",
+                url: "/manatee/palmetto-ellenton/schools/college",
+              },
+              {
+                order: 5,
+                name: "University",
+                url: "/manatee/palmetto-ellenton/schools/university",
+              },
+              {
+                order: 6,
+                name: "Achievements",
+                url: "/manatee/palmetto-ellenton/schools/achievements",
+              },
+              {
+                order: 7,
+                name: "School Events",
+                url: "/manatee/palmetto-ellenton/schools/school-events",
+              },
+              {
+                order: 8,
+                name: "Education",
+                url: "/manatee/palmetto-ellenton/schools/education",
+              },
+            ],
+          },
+          {
+            order: 7,
+            name: "Pet",
+            url: "/manatee/palmetto-ellenton/pet",
+            html: "pet",
+            subcategory: [
+              {
+                order: 1,
+                name: "Adoption",
+                url: "/manatee/palmetto-ellenton/pet/adoption",
+              },
+              {
+                order: 2,
+                name: "Care Tips",
+                url: "/manatee/palmetto-ellenton/pet/care-tips",
+              },
+              {
+                order: 3,
+                name: "Lost & Found",
+                url: "/manatee/palmetto-ellenton/pet/lost-found",
+              },
+              {
+                order: 4,
+                name: "Pet Events",
+                url: "/manatee/palmetto-ellenton/pet/pet-events",
+              },
+              {
+                order: 5,
+                name: "Veterinary Advice",
+                url: "/manatee/palmetto-ellenton/pet/veterinary-advice",
+              },
+              {
+                order: 6,
+                name: "Pet Stories",
+                url: "/manatee/palmetto-ellenton/pet/pet-stories",
+              },
+            ],
+          },
+          {
+            order: 8,
+            name: "Outdoors",
+            url: "/manatee/palmetto-ellenton/outdoors",
+            html: "outdoors",
+            subcategory: [
+              {
+                order: 1,
+                name: "Fishing",
+                url: "/manatee/palmetto-ellenton/outdoors/fishing",
+              },
+              {
+                order: 2,
+                name: "Boating",
+                url: "/manatee/palmetto-ellenton/outdoors/boating",
+              },
+              {
+                order: 3,
+                name: "Hiking",
+                url: "/manatee/palmetto-ellenton/outdoors/hiking",
+              },
+              {
+                order: 4,
+                name: "Wildlife",
+                url: "/manatee/palmetto-ellenton/outdoors/wildlife",
+              },
+              {
+                order: 5,
+                name: "Parks & Recreation",
+                url: "/manatee/palmetto-ellenton/outdoors/parks-recreation",
+              },
+              {
+                order: 6,
+                name: "Camping",
+                url: "/manatee/palmetto-ellenton/outdoors/camping",
+              },
+              {
+                order: 7,
+                name: "Gardening",
+                url: "/manatee/palmetto-ellenton/outdoors/gardening",
+              },
+            ],
+          },
+          {
+            order: 9,
+            name: "Multimedia",
+            url: "/manatee/palmetto-ellenton/multimedia",
+            html: "multimedia",
+          },
+        ],
+      },
+      {
+        order: 3,
+        name: "Parrish",
+        url: "/manatee/parrish",
+        category: [
+          {
+            order: 1,
+            name: "Home",
+            url: "/manatee/parrish",
+            html: "home",
+          },
+          {
+            order: 2,
+            name: "News",
+            url: "/manatee/parrish/news",
+            html: "news",
+          },
+          {
+            order: 3,
+            name: "Sports",
+            url: "/manatee/parrish/sports",
+            html: "sports",
+            subcategory: [
+              {
+                order: 1,
+                name: "Football",
+                url: "/manatee/parrish/sports/football",
+              },
+              {
+                order: 2,
+                name: "Baseball",
+                url: "/manatee/parrish/sports/baseball",
+              },
+              {
+                order: 3,
+                name: "Basketball",
+                url: "/manatee/parrish/sports/basketball",
+              },
+              {
+                order: 4,
+                name: "Soccer",
+                url: "/manatee/parrish/sports/soccer",
+              },
+              {
+                order: 5,
+                name: "Hockey",
+                url: "/manatee/parrish/sports/hockey",
+              },
+              {
+                order: 6,
+                name: "Tennis",
+                url: "/manatee/parrish/sports/tennis",
+              },
+              {
+                order: 7,
+                name: "High School",
+                url: "/manatee/parrish/sports/high-school",
+              },
+              {
+                order: 8,
+                name: "College",
+                url: "/manatee/parrish/sports/college",
+              },
+              {
+                order: 9,
+                name: "Leagues",
+                url: "/manatee/parrish/sports/leagues",
+              },
+            ],
+          },
+          {
+            order: 4,
+            name: "Business",
+            url: "/manatee/parrish/business",
+            html: "business",
+            subcategory: [
+              {
+                order: 1,
+                name: "Economy",
+                url: "/manatee/parrish/business/economy",
+              },
+              {
+                order: 2,
+                name: "Real Estate",
+                url: "/manatee/parrish/business/real-estate",
+              },
+              {
+                order: 3,
+                name: "Startups",
+                url: "/manatee/parrish/business/startups",
+              },
+              {
+                order: 4,
+                name: "Small Business",
+                url: "/manatee/parrish/business/small-business",
+              },
+              {
+                order: 5,
+                name: "Finance",
+                url: "/manatee/parrish/business/finance",
+              },
+              {
+                order: 6,
+                name: "Banking",
+                url: "/manatee/parrish/business/banking",
+              },
+              {
+                order: 7,
+                name: "Jobs",
+                url: "/manatee/parrish/business/jobs",
+              },
+              {
+                order: 8,
+                name: "Employment",
+                url: "/manatee/parrish/business/employment",
+              },
+              {
+                order: 9,
+                name: "Market Trends",
+                url: "/manatee/parrish/business/market-trends",
+              },
+            ],
+          },
+          {
+            order: 5,
+            name: "Food",
+            url: "/manatee/parrish/food",
+            html: "food",
+            subcategory: [
+              {
+                order: 1,
+                name: "Restaurants",
+                url: "/manatee/parrish/food/restaurants",
+              },
+              {
+                order: 2,
+                name: "Reviews",
+                url: "/manatee/parrish/food/reviews",
+              },
+              {
+                order: 3,
+                name: "Recipes",
+                url: "/manatee/parrish/food/recipes",
+              },
+              {
+                order: 4,
+                name: "Dining Guides",
+                url: "/manatee/parrish/food/dining-guides",
+              },
+              {
+                order: 5,
+                name: "Food Events",
+                url: "/manatee/parrish/food/food-events",
+              },
+              {
+                order: 6,
+                name: "Local Chefs",
+                url: "/manatee/parrish/food/local-chefs",
+              },
+              {
+                order: 7,
+                name: "Beverages",
+                url: "/manatee/parrish/food/beverages",
+              },
+            ],
+          },
+          {
+            order: 6,
+            name: "Schools",
+            url: "/manatee/parrish/schools",
+            html: "schools",
+            subcategory: [
+              {
+                order: 1,
+                name: "Elementary",
+                url: "/manatee/parrish/schools/elementary",
+              },
+              {
+                order: 2,
+                name: "Middle School",
+                url: "/manatee/parrish/schools/middle-school",
+              },
+              {
+                order: 3,
+                name: "High School",
+                url: "/manatee/parrish/schools/high-school",
+              },
+              {
+                order: 4,
+                name: "College",
+                url: "/manatee/parrish/schools/college",
+              },
+              {
+                order: 5,
+                name: "University",
+                url: "/manatee/parrish/schools/university",
+              },
+              {
+                order: 6,
+                name: "Achievements",
+                url: "/manatee/parrish/schools/achievements",
+              },
+              {
+                order: 7,
+                name: "School Events",
+                url: "/manatee/parrish/schools/school-events",
+              },
+              {
+                order: 8,
+                name: "Education",
+                url: "/manatee/parrish/schools/education",
+              },
+            ],
+          },
+          {
+            order: 7,
+            name: "Pet",
+            url: "/manatee/parrish/pet",
+            html: "pet",
+            subcategory: [
+              {
+                order: 1,
+                name: "Adoption",
+                url: "/manatee/parrish/pet/adoption",
+              },
+              {
+                order: 2,
+                name: "Care Tips",
+                url: "/manatee/parrish/pet/care-tips",
+              },
+              {
+                order: 3,
+                name: "Lost & Found",
+                url: "/manatee/parrish/pet/lost-found",
+              },
+              {
+                order: 4,
+                name: "Pet Events",
+                url: "/manatee/parrish/pet/pet-events",
+              },
+              {
+                order: 5,
+                name: "Veterinary Advice",
+                url: "/manatee/parrish/pet/veterinary-advice",
+              },
+              {
+                order: 6,
+                name: "Pet Stories",
+                url: "/manatee/parrish/pet/pet-stories",
+              },
+            ],
+          },
+          {
+            order: 8,
+            name: "Outdoors",
+            url: "/manatee/parrish/outdoors",
+            html: "outdoors",
+            subcategory: [
+              {
+                order: 1,
+                name: "Fishing",
+                url: "/manatee/parrish/outdoors/fishing",
+              },
+              {
+                order: 2,
+                name: "Boating",
+                url: "/manatee/parrish/outdoors/boating",
+              },
+              {
+                order: 3,
+                name: "Hiking",
+                url: "/manatee/parrish/outdoors/hiking",
+              },
+              {
+                order: 4,
+                name: "Wildlife",
+                url: "/manatee/parrish/outdoors/wildlife",
+              },
+              {
+                order: 5,
+                name: "Parks & Recreation",
+                url: "/manatee/parrish/outdoors/parks-recreation",
+              },
+              {
+                order: 6,
+                name: "Camping",
+                url: "/manatee/parrish/outdoors/camping",
+              },
+              {
+                order: 7,
+                name: "Gardening",
+                url: "/manatee/parrish/outdoors/gardening",
+              },
+            ],
+          },
+          {
+            order: 9,
+            name: "Multimedia",
+            url: "/manatee/parrish/multimedia",
+            html: "multimedia",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: "Topics",
+    order: 6,
     type: "additional",
     publication: [
       { name: "Beacon Bites", order: 2, url: "/beaconbites" },
@@ -4481,7 +5398,7 @@ export const staticMenuHeader = [
   "sports",
   "transportation",
   "viewpoints",
-  "local-events",
+  "arts-entertainment-calendar",
   "obituaries",
   "gallery",
   "custserv",

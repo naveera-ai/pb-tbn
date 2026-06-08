@@ -54,7 +54,7 @@ const Footer = () => {
               </div>
               <div className="beacon-footerlink-list">
                 <span>
-                  <a href={generatePath("/local-events")} className="ourStory">
+                  <a href={generatePath("/arts-entertainment-calendar")} className="ourStory">
                     Events
                   </a>
                 </span>

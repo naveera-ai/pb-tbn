@@ -8,6 +8,8 @@ import {
   DOMAIN_NAME,
   RESIZER_URL,
   RESIZER_TOKEN_VERSION,
+  DEFAULT_IMAGE_URL,
+    
 } from "fusion:environment";
 import { getIptcCaption } from "../../image-caption/default";
 import { notLodashGet, getFileExtension } from "../../../../helpers/utils";
@@ -31,9 +33,50 @@ const BasicImageV2 = (props) => {
 
   const fallbackSource =
     fallbackSrc ||
-    props.deployment(
-      `${DOMAIN_NAME}${props.contextPath}/resources/images/tampa-bay-times-alternate-image.png`
-    );
+      `${DOMAIN_NAME}/${DEFAULT_IMAGE_URL}`
+    ;
+
+  const baseH = imageObject?.height;
+  const baseW = imageObject?.width;
+
+  const findAspectRatio = (h, w) => {
+    let arH;
+    let arW;
+    if (h > 0 && w > 0) {
+      arH = h;
+      arW = w;
+    } else if (h > 0 && baseH > 0) {
+      arH = h;
+      arW = Math.floor(baseW * (h / baseH));
+    } else if (w > 0 && baseW > 0) {
+      arH = Math.floor(baseH * (w / baseW));
+      arW = w;
+    }
+    if (!arH || !arW) {
+      return null;
+    }
+    return { height: arH, width: arW };
+  };
+
+  const getDisplayDimensions = (defaultSize, lastSize) => {
+    if (defaultSize) {
+      const ratio = findAspectRatio(
+        typeof defaultSize.height === "number" ? defaultSize.height : 0,
+        typeof defaultSize.width === "number" ? defaultSize.width : 0
+      );
+      if (ratio) return ratio;
+    }
+    if (lastSize) {
+      return findAspectRatio(
+        typeof lastSize.height === "number" ? lastSize.height : 0,
+        typeof lastSize.width === "number" ? lastSize.width : 0
+      );
+    }
+    return findAspectRatio(baseH, baseW);
+  };
+
+  const defaultSizeEntry = imageSizes.find((s) => s.isDefault);
+  const lastSizeEntry = imageSizes[imageSizes.length - 1];
 
   // Get the image ID
   // If it's an image external to Photo Center, the image ID will be its url.
@@ -47,14 +90,20 @@ const BasicImageV2 = (props) => {
 
   // If no authorization, get outta here.
   if (!auth) {
+    const displayDimensions = getDisplayDimensions(
+      defaultSizeEntry,
+      lastSizeEntry
+    );
+
     const imageConfig = {
       altText: imageObject?.alt_text || imageObject?.caption || null,
-      height: imageObject?.height || "auto",
+      fallbackSrc: fallbackSource,
+      height: displayDimensions?.height ?? undefined,
       lazy: true,
       sources: null,
       src: imageObject?.url || fallbackSource,
       style,
-      width: imageObject?.width || "100%",
+      width: displayDimensions?.width ?? undefined,
       onClick: onClick,
     };
 
@@ -78,9 +127,9 @@ const BasicImageV2 = (props) => {
   const focalPoint =
     focal_point && focal_point.min[0] && focal_point.min[1]
       ? {
-          x: focal_point.min[0],
-          y: focal_point.min[1],
-        }
+        x: focal_point.min[0],
+        y: focal_point.min[1],
+      }
       : {};
   const hasFocalPoint = Object.keys(focalPoint).length !== 0;
 
@@ -163,9 +212,8 @@ const BasicImageV2 = (props) => {
       media = `(max-width: ${a[i - 1].width + 1}px)`;
     } else {
       // Everything in between...
-      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${
-        s.width
-      }px)`;
+      media = `(min-width: ${a[i - 1].width + 1}px) and (max-width: ${s.width
+        }px)`;
     }
     return {
       type: `image/${fileExtension.toLowerCase()}`,
@@ -177,42 +225,13 @@ const BasicImageV2 = (props) => {
   // Figure aspect ratio in the event that height or width are not declared.
   // Used to make sure the lazy placeholder background is proper dimensions.
   // Also used for microdata values.
-
-  const baseH = imageObject?.height;
-  const baseW = imageObject?.width;
   let aspectRatio;
-
-  function findAspectRatio(h, w) {
-    let arH;
-    let arW;
-    if (h > 0 && w > 0) {
-      arH = h;
-      arW = w;
-    } else if (h > 0 && baseH > 0) {
-      arH = h;
-      arW = Math.floor(baseW * (h / baseH));
-    } else if (w > 0 && baseW > 0) {
-      arH = Math.floor(baseH * (w / baseW));
-      arW = w;
-    }
-    if (!arH || !arW) {
-      return null;
-    }
-    return { height: arH, width: arW };
-  }
 
   if (Object.keys(defaultImage).length !== 0) {
     aspectRatio = findAspectRatio(defaultImage?.height, defaultImage?.width);
-  } else if (
-    imageSizes.slice(-1)[0]?.height ||
-    imageSizes.slice(-1)[0]?.width
-  ) {
-    aspectRatio = findAspectRatio(
-      imageSizes.slice(-1)[0]?.height,
-      imageSizes.slice(-1)[0]?.width
-    );
-  } else {
-    aspectRatio = findAspectRatio(baseH, baseW);
+  }
+  if (!aspectRatio) {
+    aspectRatio = getDisplayDimensions(defaultSizeEntry, lastSizeEntry);
   }
 
   const lastSource =

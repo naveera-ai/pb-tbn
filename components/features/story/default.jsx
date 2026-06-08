@@ -43,7 +43,7 @@ const Story = ({ customFields }) => {
     enableAuthorName,
     isArticle,
     enablePassedDate,
-    excludeTags
+    excludeTags,
   } = customFields;
 
   const [currentOffset, setCurrentOffset] = useState(Number(initialOffset));
@@ -60,7 +60,7 @@ const Story = ({ customFields }) => {
     size,
     offset: currentOffset,
     limit: size,
-    excludeTags:excludeTags,
+    excludeTags: excludeTags,
     documentID: isArticle ? (globalContent?._id ?? null) : null,
   };
 
@@ -104,7 +104,7 @@ const Story = ({ customFields }) => {
     if (contentSource == "clavis") {
       urls = urls =
         item?.promo_items?.basic?.additional_properties?.resizeUrl &&
-          item?.promo_items?.basic?.additional_properties?.resizeUrl !==
+        item?.promo_items?.basic?.additional_properties?.resizeUrl !==
           "undefined"
           ? `${DOMAIN_NAME}/${item?.promo_items?.basic?.additional_properties?.resizeUrl}`
           : DefaultImage;
@@ -138,34 +138,16 @@ const Story = ({ customFields }) => {
     if (!isVertical) {
       return (
         <div key={item._id || index} className={layouts[layout].classes}>
-          {showImage &&
-            (image?.additional_properties ? (
-              <BasicImageV2
-                displayCaption={false}
-                imageSizes={imageSizes}
-                imageObject={{ ...image }}
-                published={image?.additional_properties?.published}
-                publishDate={image?.created_date || image?.last_updated_date}
-                onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    newPath,
-                  )
-                }
-              />
-            ) : (
-              <img
-                src={DefaultImage}
-                onClick={() =>
-                  handleRedirect(
-                    requestUri,
-                    newPath,
-                  )
-                }
-                className="redirect-link"
-                alt={headline}
-              />
-            ))}
+          {showImage && 
+            <BasicImageV2
+              displayCaption={false}
+              imageSizes={imageSizes}
+              imageObject={{ ...image }}
+              published={image?.additional_properties?.published}
+              publishDate={image?.created_date || image?.last_updated_date}
+              onClick={() => handleRedirect(requestUri, newPath)}
+            />
+          }
           {layouts[layout].count === true && urls.length > 0 && (
             <div className="count-list">
               <CameraIcon />
@@ -293,8 +275,9 @@ const Story = ({ customFields }) => {
                 : "col-xs-7 col-sm-10 col-md-8 vertical-section-content"
             }>
             <h4
-              className={`redirect-link vertical-news-header${showNumber ? " headline-unboned" : ""
-                }`}
+              className={`redirect-link vertical-news-header${
+                showNumber ? " headline-unboned" : ""
+              }`}
               onClick={() => handleRedirect(requestUri, item?.canonical_url)}>
               <span className="latest-news-headline">
                 <span className="latest-news-id">{index + 1}</span>
@@ -334,10 +317,7 @@ const Story = ({ customFields }) => {
                       image?.created_date || image?.last_updated_date
                     }
                     onClick={() =>
-                      handleRedirect(
-                        requestUri,
-                        item?.canonical_url,
-                      )
+                      handleRedirect(requestUri, item?.canonical_url)
                     }
                   />
                 ) : (
@@ -347,10 +327,7 @@ const Story = ({ customFields }) => {
                     className="redirect-link"
                     style={{ objectFit: "contain" }}
                     onClick={() =>
-                      handleRedirect(
-                        requestUri,
-                        item?.canonical_url,
-                      )
+                      handleRedirect(requestUri, item?.canonical_url)
                     }
                   />
                 ))}
