@@ -53,6 +53,12 @@
 
     input {
       flex: 1;
+      // Allow the input to shrink below its intrinsic content width so the
+      // button always gets its full single-line width — fixes button wrapping
+      // on browsers with default flex `min-width: auto` (notably ColorOS /
+      // MIUI / Samsung Internet, where text auto-sizing also inflates the
+      // button label width).
+      min-width: 0;
       padding-inline: 1.5rem;
       border: 1px solid $color-grey-200;
       border-right: 0;
@@ -72,6 +78,16 @@
       border-radius: 0 6px 6px 0;
       font-weight: 600;
       cursor: pointer;
+      // Keep the label on a single line regardless of mobile font-boosting
+      // (Oppo ColorOS Browser, Samsung Internet, MIUI Browser, etc.) and
+      // never let the flex layout squeeze the button below its content size.
+      white-space: nowrap;
+      flex-shrink: 0;
+      // Disable platform text auto-sizing on the button label itself so the
+      // boosted font-size doesn't push it back into a multi-line state on
+      // devices that still ignore the rules above.
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
       &:hover:not(:disabled) {
         background-color: $nav-active-color;
       }
