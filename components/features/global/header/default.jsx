@@ -325,6 +325,18 @@ const Header = (props) => {
                           }`}>
                           {aeItem.name}
                         </a>
+                        {aeItem.subItems && aeItem.subItems.length > 0 && (
+                          <div className="community-dropdown">
+                            {aeItem.subItems.map((subItem) => (
+                              <a
+                                key={subItem.id || subItem.url}
+                                href={generatePath(subItem.url)}
+                                className="dropdown-item">
+                                {subItem.name}
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </>
                   )}
