@@ -69,16 +69,44 @@ const Story = ({ customFields }) => {
     query,
   });
 
+  // Reset the rendered list whenever the query identity changes (navigation,
+  // customFields edits, etc.). Without this, stale items from a previous
+  // useContent emission (e.g. SSR-baked payload, cached prior page) bleed
+  // into the next render via the dedupe-merge below and the rail renders
+  // more rows than `size`.
+  useEffect(() => {
+    setItems([]);
+    setHasMore(true);
+    setLoading(false);
+    setCurrentOffset(Number(initialOffset));
+  }, [
+    contentSource,
+    sectionId,
+    collectionId,
+    excludeSections,
+    type,
+    size,
+    initialOffset,
+    excludeTags,
+    requestUri,
+    isArticle,
+    globalContent?._id,
+  ]);
+
   useEffect(() => {
     const newItems = story?.content_elements || [];
     setHasMore(newItems.length === Number(size));
     setItems((prev) => {
-      // Avoid duplicates by _id
+      // First page of the current query: always show exactly what the API
+      // returned. Replace, never merge — this is what guarantees the rail
+      // size matches `size` across SSR/CSR re-emissions.
+      if (currentOffset === Number(initialOffset)) return newItems;
+      // Load More: append the new page and dedupe by `_id` to defend against
+      // overlapping windows from publish_date:desc sort drift.
       const allItems = [...prev, ...newItems];
-      const uniqueItems = Array.from(
+      return Array.from(
         new Map(allItems.map((item) => [item._id, item])).values(),
       );
-      return uniqueItems;
     });
     setLoading(false);
     // eslint-disable-next-line
