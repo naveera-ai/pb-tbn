@@ -99,6 +99,20 @@ export default function PublicationHeader({ headerMenus, url }) {
                     className="nav-text">
                     {item.name}
                   </a>
+                  {item.subItems?.length > 0 && (
+                    <div className="beacon-dropdown-wrapper">
+                      <BeaconDropdownArrow className="dropdown-arrow" />
+                      <ul className="sub-links-dropdown">
+                        {item.subItems.map((sub) => (
+                          <li
+                            key={sub.id || sub.url}
+                            className={url.startsWith(sub.url) ? "active" : ""}>
+                            <a href={generatePath(sub.url)}>{sub.name}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
