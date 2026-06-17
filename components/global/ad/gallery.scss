@@ -32,31 +32,8 @@
     margin: 0 0 0.4rem;
     text-decoration: none;
 
-    @media (min-width: 41.4px) {
-      border-right: 0.1rem solid #ccc;
-      margin: 0 0.8rem 0 0;
-      padding: 0 0.8rem 0 0;
-    }
-
     svg {
       opacity: 0.66;
-    }
-  }
-
-  &__view {
-    color: #999;
-
-    a {
-      @include mix.transition(color 0.25s ease);
-
-      color: #999;
-      text-decoration: none;
-
-      @include mix.hover {
-        &:hover {
-          color: #333;
-        }
-      }
     }
   }
 
