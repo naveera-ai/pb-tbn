@@ -497,3 +497,64 @@
   margin: 0;
   font-weight: 600;
 }
+
+.obituary-list-item {
+  .viewpoint-images {
+    max-width: 140px;
+    margin: 0;
+
+    figure {
+      margin: 0;
+      width: 100%;
+    }
+
+    .lazy-container,
+    .lazy-container--constrained {
+      width: 100% !important;
+      max-width: 140px !important;
+      aspect-ratio: 4 / 5 !important;
+      overflow: hidden !important;
+      border-radius: 6px !important;
+      background: transparent !important;
+    }
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+      border-radius: 6px !important;
+      display: block !important;
+    }
+  }
+
+  @media only screen and (max-width: 1024px) {
+    .viewpoint-images {
+      max-width: 120px;
+
+      .lazy-container,
+      .lazy-container--constrained {
+        max-width: 120px !important;
+      }
+    }
+  }
+
+  @media (max-width: 520px) {
+    .viewpoint-images {
+      max-width: 110px;
+
+      .lazy-container,
+      .lazy-container--constrained {
+        max-width: 110px !important;
+      }
+    }
+  }
+}
