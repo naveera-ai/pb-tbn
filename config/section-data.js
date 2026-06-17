@@ -5268,8 +5268,20 @@ export const hamburgerAdditionalData = [
   },
 ];
 
+// Shared A&E dropdown items. Centralised here so every header that surfaces
+// A&E (main header, county-header, publication-header, category-header)
+// renders the same submenu. URLs are relative paths; headers run them
+// through `generatePath` so prod/sandbox/localhost prefixes are handled.
+export const aeSubItems = [
+  {
+    id: "local-events",
+    name: "Local Events",
+    url: "/arts-entertainment-calendar",
+  },
+];
+
 export const countyMenuStatic = [
-  { id: "A&E", name: "A&E", url: "/arts-entertainment/" },
+  { id: "A&E", name: "A&E", url: "/arts-entertainment/", subItems: aeSubItems },
   { id: "Newsletter", name: "Newsletter", url: "/newsletter" },
   {
     id: "centro-tampa",
@@ -5279,7 +5291,7 @@ export const countyMenuStatic = [
 ];
 
 export const publicationMenuStatic = [
-  { id: "A&E", name: "A&E", url: "/arts-entertainment/" },
+  { id: "A&E", name: "A&E", url: "/arts-entertainment/", subItems: aeSubItems },
   {
     id: "centro-tampa",
     name: "CENTRO",
@@ -5289,7 +5301,7 @@ export const publicationMenuStatic = [
 ];
 
 export const categoryMenuStatic = [
-  { id: "A&E", name: "A&E", url: "/ae" },
+  { id: "A&E", name: "A&E", url: "/ae", subItems: aeSubItems },
   {
     id: "centro-tampa",
     name: "CENTRO",

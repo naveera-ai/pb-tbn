@@ -199,6 +199,20 @@ export default function CategoryHeader({ headerMenus, url, isArticle }) {
                     className="nav-text">
                     {item.name}
                   </a>
+                  {item.subItems?.length > 0 && (
+                    <div className="beacon-dropdown-wrapper">
+                      <BeaconDropdownArrow className="dropdown-arrow" />
+                      <ul className="sub-links-dropdown">
+                        {item.subItems.map((sub) => (
+                          <li
+                            key={sub.id || sub.url}
+                            className={isCategoryActive(sub.url) ? "active" : ""}>
+                            <a href={generatePath(sub.url)}>{sub.name}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
