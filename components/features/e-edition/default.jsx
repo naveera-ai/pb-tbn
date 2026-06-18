@@ -33,6 +33,8 @@ const PUB_NAME_TO_IDS = {
   // Hernando
   "Spring Hill":                         ["d51937bc-7903-40f5-bf71-68b4f5c96e5a"],
   "Brooksville":                         ["d51937bc-7903-40f5-bf71-68b4f5c96e5a"],
+  // Manatee
+  "Palmetto & Ellenton":                 ["5f753c5b-0626-4454-a085-0d3699e9fd2d"],
 };
 
 // Converts an array of section-data publication names into a comma-separated
