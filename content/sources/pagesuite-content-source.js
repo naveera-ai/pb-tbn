@@ -17,6 +17,8 @@ const ALL_PUB_IDS = [
   "ec34f443-cfb9-4141-97c4-e9352a8a494b", // North Pinellas Tarpon Springs
   "9e5f81d7-2b10-4506-8da4-c60d8e4db855", // Palm Harbor
   "5f753c5b-0626-4454-a085-0d3699e9fd2d", // Palmetto & Ellenton
+  "dee238cd-11ba-4818-b023-7366002ca0bc", // Bradenton
+  "384cf6fd-9f7d-4f21-ae3e-88dde836be84", // Parrish
   "09ee388c-b9da-4050-8471-7ff78b449741", // Seminole
   "a1beeff6-e2cd-463a-a162-33fe1e0db5cd", // St Petersburg East
   "3c362c78-f20f-4217-96c3-841094cb3712", // St Petersburg West
