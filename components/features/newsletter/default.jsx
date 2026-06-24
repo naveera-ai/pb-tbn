@@ -1,11 +1,20 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
 import { useContent } from "fusion:content";
 import { emailRegex } from "../../../helpers/utils";
 import { DOMAIN_NAME } from "fusion:environment";
+import { sections } from "~/config/section-data";
 import layouts from "../story/layouts.json";
 import "./style.scss";
+
+const COUNTY_OPTIONS = sections
+  .filter((section) => section.type === "county")
+  .sort((a, b) => a.order - b.order)
+  .map((section) => ({
+    value: section.url.replace(/^\//, ""),
+    label: section.name,
+  }));
 
 const NewsletterSignup = ({
   customFields: {
@@ -16,11 +25,12 @@ const NewsletterSignup = ({
 }) => {
   const [form, setForm] = useState({
     email: "",
+    county: "",
     error: "",
     isValid: false,
   });
 
-  const { email, error, isValid } = form;
+  const { email, county, error, isValid } = form;
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [requestTrigger, setRequestTrigger] = useState(null);
@@ -38,12 +48,21 @@ const NewsletterSignup = ({
     setSuccessMessage("");
   }, []);
 
+  const handleCountyChange = useCallback((e) => {
+    setForm((prev) => ({
+      ...prev,
+      county: e.target.value,
+      error: "",
+    }));
+    setSuccessMessage("");
+  }, []);
+
   const contentResult =
     useContent(
       requestTrigger
         ? {
             source: "newsletter-subscription-api",
-            query: { email, _key: requestTrigger },
+            query: { email, county, _key: requestTrigger },
           }
         : null,
     ) || {};
@@ -73,7 +92,7 @@ const NewsletterSignup = ({
 
       if (success) {
         setSuccessMessage(message || "Thank you! You're all signed up!");
-        setForm({ email: "", error: "", isValid: false });
+        setForm({ email: "", county: "", error: "", isValid: false });
         setRequestTrigger(null);
       } else {
         setForm((prev) => ({
@@ -85,13 +104,18 @@ const NewsletterSignup = ({
     }
   }, [data, fetchError, requestTrigger]);
 
+  const canSubmit = useMemo(
+    () => isValid && Boolean(county) && !loading,
+    [isValid, county, loading],
+  );
+
   const handleAPI = useCallback(() => {
-    if (!isValid || loading) return;
+    if (!canSubmit) return;
     setLoading(true);
     setSuccessMessage("");
     setForm((prev) => ({ ...prev, error: "" }));
-    setRequestTrigger(email);
-  }, [email, isValid, loading]);
+    setRequestTrigger(`${email}|${county}|${Date.now()}`);
+  }, [email, county, canSubmit]);
 
   const handleSubmit = useCallback(
     (e) => {
@@ -113,23 +137,42 @@ const NewsletterSignup = ({
         />
         <div className="row">
           <form className="newsletter-form" onSubmit={handleSubmit} noValidate>
-            <input
-              type="email"
-              name="email"
-              id="newsletter-email"
-              placeholder="Enter email address"
-              value={email}
-              onChange={handleEmailChange}
-              className={error ? "error" : ""}
-              autoComplete="email"
-              aria-invalid={error ? "true" : "false"}
+            <select
+              name="county"
+              id="newsletter-county"
+              className={`newsletter-county-select${error && !county ? " error" : ""}`}
+              value={county}
+              onChange={handleCountyChange}
+              aria-invalid={error && !county ? "true" : "false"}
               aria-describedby={errorId || successId || undefined}
-              required
-            />
+              required>
+              <option value="">Select county</option>
+              {COUNTY_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
 
-            <button disabled={!isValid || loading} type="submit">
-              {loading ? "Submitting..." : "Sign Up"}
-            </button>
+            <div className="newsletter-form-row">
+              <input
+                type="email"
+                name="email"
+                id="newsletter-email"
+                placeholder="Enter email address"
+                value={email}
+                onChange={handleEmailChange}
+                className={error ? "error" : ""}
+                autoComplete="email"
+                aria-invalid={error ? "true" : "false"}
+                aria-describedby={errorId || successId || undefined}
+                required
+              />
+
+              <button disabled={!canSubmit} type="submit">
+                {loading ? "Submitting..." : "Sign Up"}
+              </button>
+            </div>
           </form>
 
           {error && (
