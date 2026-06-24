@@ -13,6 +13,7 @@ import {
   getFullPath,
   truncateByCharacters,
   imageSizes,
+  portraitImageSizes,
   getImageValues,
 } from "../../../helpers/utils";
 import DefaultImage from "~/resources/images/default-image.svg";
@@ -220,14 +221,16 @@ const Story = ({ customFields }) => {
 
     if (obituaries) {
       return (
-        <div key={item._id || index} className={layouts[layout].classes}>
+        <div
+          key={item._id || index}
+          className={`${layouts[layout].classes} obituary-list-item`}>
           <div className="btn-most-popular-news-item row">
             <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
               {showImage &&
                 (image?.additional_properties && contentSource != "clavis" ? (
                   <BasicImageV2
                     displayCaption={false}
-                    imageSizes={imageSizes}
+                    imageSizes={portraitImageSizes}
                     imageObject={{ ...image }}
                     published={image?.additional_properties?.published}
                     publishDate={

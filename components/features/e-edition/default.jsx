@@ -35,6 +35,8 @@ const PUB_NAME_TO_IDS = {
   "Brooksville":                         ["d51937bc-7903-40f5-bf71-68b4f5c96e5a"],
   // Manatee
   "Palmetto & Ellenton":                 ["5f753c5b-0626-4454-a085-0d3699e9fd2d"],
+  "Bradenton":                           ["dee238cd-11ba-4818-b023-7366002ca0bc"],
+  "Parrish":                             ["384cf6fd-9f7d-4f21-ae3e-88dde836be84"],
 };
 
 // Converts an array of section-data publication names into a comma-separated

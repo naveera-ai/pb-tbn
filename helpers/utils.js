@@ -359,6 +359,12 @@ export const imageSizes = [
   { height: "100%", width: 736 },
 ];
 
+export const portraitImageSizes = [
+  { width: 220 },
+  { isDefault: true, width: 360 },
+  { width: 540 },
+];
+
 export const getImageValues = (item) => {
   return (
     item?.promo_items?.basic ||

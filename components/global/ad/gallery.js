@@ -121,12 +121,6 @@ const InlineGallery = (props) => {
             <span className="gallery-modal__count">
               <GalleryIcon /> {count} images
             </span>
-            <span className="gallery-modal__view">
-              <a href={link}>
-                Go to gallery page{" "}
-                <CaretRightIcon />
-              </a>
-            </span>
           </div>
           <div
             className="gallery-modal__close"
