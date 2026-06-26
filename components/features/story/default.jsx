@@ -220,6 +220,14 @@ const Story = ({ customFields }) => {
     }
 
     if (obituaries) {
+      const obituaryImageSrc = Array.isArray(urls)
+        ? urls.find(Boolean) || DefaultImage
+        : urls || DefaultImage;
+      const hasValidPromoImage =
+        image?.additional_properties &&
+        contentSource !== "clavis" &&
+        (image?._id || image?.url);
+
       return (
         <div
           key={item._id || index}
@@ -227,9 +235,10 @@ const Story = ({ customFields }) => {
           <div className="btn-most-popular-news-item row">
             <div className="col-xs-5 col-sm-2 col-md-4 viewpoint-images">
               {showImage &&
-                (image?.additional_properties && contentSource != "clavis" ? (
+                (hasValidPromoImage ? (
                   <BasicImageV2
                     displayCaption={false}
+                    fallbackSrc={DefaultImage}
                     imageSizes={portraitImageSizes}
                     imageObject={{ ...image }}
                     published={image?.additional_properties?.published}
@@ -241,19 +250,20 @@ const Story = ({ customFields }) => {
                     }
                   />
                 ) : (
-                  <img
-                    src={urls || DefaultImage}
-                    alt={""}
-                    className="redirect-link"
-                    style={{ objectFit: "contain" }}
-                    onClick={() =>
-                      handleRedirect(
-                        requestUri,
-                        item?.canonical_url,
-                        item?.websites?.tbt ? "tbt" : "beacon-media",
-                      )
-                    }
-                  />
+                  <div className="obituary-image-placeholder">
+                    <img
+                      src={obituaryImageSrc}
+                      alt={""}
+                      className="redirect-link"
+                      onClick={() =>
+                        handleRedirect(
+                          requestUri,
+                          item?.canonical_url,
+                          item?.websites?.tbt ? "tbt" : "beacon-media",
+                        )
+                      }
+                    />
+                  </div>
                 ))}
             </div>
             <div className="col-xs-7 col-sm-10 col-md-8 vertical-section-content">

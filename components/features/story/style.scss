@@ -534,6 +534,30 @@
       border-radius: 6px !important;
       display: block !important;
     }
+
+    .obituary-image-placeholder {
+      position: relative;
+      width: 100%;
+      max-width: 140px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #3863ad;
+      cursor: pointer;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        transform: scale(0.9);
+        transform-origin: center center;
+        border-radius: 6px !important;
+        display: block !important;
+      }
+    }
   }
 
   @media only screen and (max-width: 1024px) {
@@ -543,6 +567,10 @@
       .lazy-container,
       .lazy-container--constrained {
         max-width: 120px !important;
+      }
+
+      .obituary-image-placeholder {
+        max-width: 120px;
       }
     }
   }
@@ -554,6 +582,10 @@
       .lazy-container,
       .lazy-container--constrained {
         max-width: 110px !important;
+      }
+
+      .obituary-image-placeholder {
+        max-width: 110px;
       }
     }
   }
