@@ -93,10 +93,20 @@ const Article = (props) => {
     authordetails?.image_url ||
     authordetails?.profile?.headshot?.url;
 
+  const inputDate = new Date(currentContent?.display_date);
+  const compareDate = new Date("2026-04-03T00:00:00Z");
+  const hideInlineImages = inputDate < compareDate;
+
+  // Images hidden at render time still exist in the content array when ad logic
+  // runs, so ads can be placed after them and appear back-to-back once rendered.
+  const contentElementsForBody = hideInlineImages
+    ? contentElements.filter((el) => el?.type !== "image")
+    : contentElements;
+
   const articleBodyElements = disableAds
-    ? contentElements
+    ? contentElementsForBody
     : inlineAdLogic(
-        contentElements,
+        contentElementsForBody,
         currentContent,
         showTopMedRect,
         continuousScroll1Ads,
@@ -177,9 +187,6 @@ const Article = (props) => {
       </div>
     );
   }
-
-  const inputDate = new Date(currentContent?.display_date);
-  const compareDate = new Date("2026-04-03T00:00:00Z");
 
   return (
     <div className="beacon-publication-specific-article ">
@@ -335,8 +342,8 @@ const Article = (props) => {
                     if (type === "divider")
                       return <div className="article__body-divider">• • •</div>;
                     if (type === "image") {
-                      if (inputDate < compareDate) { 
-                          return (<></>)
+                      if (hideInlineImages) {
+                        return null;
                       }
                       return (
                         <InlineImages
@@ -385,7 +392,7 @@ const Article = (props) => {
 
             {inlineImages &&
               inlineImages.length > 0 &&
-              inputDate < compareDate && (
+              hideInlineImages && (
                 <div className="mt-4 mb-4">
                   <Carousel images={inlineImages} />
                 </div>
