@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import PropTypes from "prop-types";
 import Consumer from "fusion:consumer";
+import { skipBottomAnchor } from "~/components/features/advertising/beacon-ad/_children/renderBottomAnchor";
+import { ensureGptServicesAndBottomAnchor } from "~/components/features/advertising/beacon-ad/_children/renderGptSlot";
 
 const DataObject = (props) => {
   const beaconMedia = {
@@ -10,14 +12,23 @@ const DataObject = (props) => {
     cms: "Arc",
   };
 
-  const { isAdmin, layout: pbLayout, template: pbTemplate, requestUri } = props;
+  const { isAdmin } = props;
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.beaconMedia = beaconMedia;
-      window._AdReady = true;
+    if (typeof window === "undefined") {
+      return;
     }
-  }, []);
+
+    window.beaconMedia = beaconMedia;
+    window._AdReady = true;
+
+    if (isAdmin) {
+      skipBottomAnchor();
+      return;
+    }
+
+    ensureGptServicesAndBottomAnchor();
+  }, [isAdmin]);
 };
 
 DataObject.propTypes = {

@@ -1,3 +1,8 @@
+import {
+  displayBottomAnchorSlot,
+  registerBottomAnchorSlot,
+} from "./renderBottomAnchor";
+
 const attachGptEventListeners = (requestedTimestamp) => {
   if (window._gptListenersAttached) return;
   window._gptListenersAttached = true;
@@ -18,12 +23,25 @@ const attachGptEventListeners = (requestedTimestamp) => {
 
 const enableGptServicesOnce = (requestedTimestamp) => {
   if (!window._gptServicesEnabled) {
+    registerBottomAnchorSlot();
     googletag.pubads().disableInitialLoad();
     attachGptEventListeners(requestedTimestamp);
     googletag.pubads().enableSingleRequest();
     googletag.enableServices();
     window._gptServicesEnabled = true;
+    displayBottomAnchorSlot();
   }
+};
+
+export const ensureGptServicesAndBottomAnchor = () => {
+  if (typeof window === "undefined" || window._gptServicesEnabled) {
+    return;
+  }
+
+  window.googletag = window.googletag || { cmd: [] };
+  googletag.cmd.push(() => {
+    enableGptServicesOnce({});
+  });
 };
 
 export const renderGptSlot = (slotId, config) => {
