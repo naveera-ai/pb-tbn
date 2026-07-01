@@ -9,7 +9,7 @@ const IS_LOCAL =
     : process?.env?.NODE_ENV !== "production";
 
 const fetch = async (query, { sendRequest }) => {
-  const { email } = query;
+  const { email, county } = query;
 
   if (!email) {
     return { success: false, error: "No email provided" };
@@ -20,6 +20,7 @@ const fetch = async (query, { sendRequest }) => {
     "Content-Type": "application/json",
     Authorization: API_AUTHORIZATION,
   };
+  const payload = { email, ...(county ? { county } : {}) };
 
   try {
     let status;
@@ -31,7 +32,7 @@ const fetch = async (query, { sendRequest }) => {
         console.log("[Newsletter API] Using Axios mode...");
       }
 
-      const response = await axios.post(url, { email }, { headers });
+      const response = await axios.post(url, payload, { headers });
       status = response.status;
       data = response.data;
     }
@@ -45,7 +46,7 @@ const fetch = async (query, { sendRequest }) => {
         url,
         method: "POST",
         headers,
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(payload),
       });
 
       status = response?.statusCode;
@@ -98,6 +99,11 @@ export default {
       displayName: "Subscriber Email",
       type: "text",
       required: true,
+    },
+    {
+      name: "county",
+      displayName: "County",
+      type: "text",
     },
   ],
 };
