@@ -95,7 +95,6 @@
     // padding: 40px 0;
   }
 
-  .footer-copyright-group,
   .footer-legal-links {
     @include mix.display-flex;
     @include mix.flex-direction(row);

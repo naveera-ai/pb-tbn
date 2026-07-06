@@ -142,12 +142,10 @@ const Footer = () => {
             </div>
           </div>
           <div className="all-rights-reserved-parent">
-            <div className="footer-copyright-group">
-              <div className="allRightsReserved">
-                © {new Date().getFullYear()} All Rights Reserved
-              </div>
-              <div className="allRightsReserved">Times Publishing Company</div>
+            <div className="allRightsReserved">
+              © {new Date().getFullYear()} All Rights Reserved
             </div>
+            <div className="allRightsReserved">Times Publishing Company</div>
             <div className="footer-legal-links">
               <a
                 href={generatePath("/privacy-policy")}
