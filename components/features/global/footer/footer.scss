@@ -89,9 +89,18 @@
     background-color: #f8b038;
     @include mix.display-flex;
     justify-content: space-between;
+    align-items: center;
     font-size: $font-size-h4;
     width: 100%;
     // padding: 40px 0;
+  }
+
+  .footer-copyright-group,
+  .footer-legal-links {
+    @include mix.display-flex;
+    @include mix.flex-direction(row);
+    @include mix.align-items(center);
+    gap: 16px;
   }
 }
 

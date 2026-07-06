@@ -8,6 +8,7 @@ import {
 } from "~/config/footer-section-data";
 import BeaconLogo from "~/resources/images/BeaconLogoBlack.svg";
 import { generatePath } from "~/helpers/utils";
+import openPrivacySettings from "~/components/global/usercentrics-cmp/openPrivacySettings";
 const DataObject = React.lazy(
   () => import("../../../../components/features/analytics/data-object/default"),
 );
@@ -141,15 +142,25 @@ const Footer = () => {
             </div>
           </div>
           <div className="all-rights-reserved-parent">
-            <div className="allRightsReserved">
-              © {new Date().getFullYear()} All Rights Reserved
+            <div className="footer-copyright-group">
+              <div className="allRightsReserved">
+                © {new Date().getFullYear()} All Rights Reserved
+              </div>
+              <div className="allRightsReserved">Times Publishing Company</div>
             </div>
-            <div className="allRightsReserved">Times Publishing Company</div>
-            <a
-              href={generatePath("/privacy-policy")}
-              className="allRightsReserved">
-              Privacy Policy
-            </a>
+            <div className="footer-legal-links">
+              <a
+                href={generatePath("/privacy-policy")}
+                className="allRightsReserved">
+                Privacy Policy
+              </a>
+              <a
+                href="#"
+                className="allRightsReserved"
+                onClick={openPrivacySettings}>
+                Customize Privacy
+              </a>
+            </div>
           </div>
         </div>
       </div>
