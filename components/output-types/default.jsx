@@ -1,6 +1,7 @@
 import React from "react";
 import { bindMxIdwithUrl } from "~/helpers/utils";
 import Favicons from "./../features/favicons";
+import UsercentricsCmp from "~/components/global/usercentrics-cmp";
 import { CLAVIS_CDN_URL, GA_TRACKING_ID, DOMAIN_NAME } from "fusion:environment";
 import { getImageValues } from "../../helpers/utils";
 export default ({
@@ -66,6 +67,7 @@ export default ({
   return (
     <html lang="en">
       <head>
+        <UsercentricsCmp />
         <title>{pageTitle}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <MetaTags />
