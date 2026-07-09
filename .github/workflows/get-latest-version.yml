@@ -1,0 +1,25 @@
+name: POC - Get Latest Bundle Version
+
+on:
+  workflow_dispatch:   # manual trigger only, for POC testing
+
+jobs:
+  get-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get latest bundle version
+        run: |
+          response=$(curl -s -X GET "https://${{ secrets.ARC_API_SANDBOX }}/deployments/fusion/services/?mxId=2a693e6d" \
+            -H "Authorization: Bearer ${{ secrets.ACCESS_TOKEN }}")
+
+          echo "Raw response: $response"
+
+          version=$(echo "$response" | jq -r '.lambdas[0].Version')
+
+          if [ -z "$version" ] || [ "$version" == "null" ]; then
+            echo "::error title=Version fetch failed::Could not extract version from response"
+            exit 1
+          fi
+
+          echo "Latest bundle version: $version"
+          echo "LATEST_VERSION=$version" >> "$GITHUB_ENV"
