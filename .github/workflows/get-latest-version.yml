@@ -14,7 +14,7 @@ jobs:
 
           echo "Raw response: $response"
 
-          version=$(echo "$response" | jq -r '.lambdas[0].Version')
+          version=$(echo "$response" | jq -r '.lambdas[-1].Version')
 
           if [ -z "$version" ] || [ "$version" == "null" ]; then
             echo "::error title=Version fetch failed::Could not extract version from response"
